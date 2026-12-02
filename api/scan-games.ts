@@ -6,9 +6,10 @@ import {
   SCAN_MODEL_CANDIDATES,
   SCAN_PROMPT,
   SCAN_RESPONSE_SCHEMA,
+  SCAN_SERVER_BUDGET_MS,
   SCAN_THINKING_CONFIG
 } from '../src/utils/scanPrompt';
-import { isThinkingRejection, withCandidateTimeout } from '../src/utils/scanTiming';
+import { isThinkingRejection, scanWithDeadline } from '../src/utils/scanTiming';
 
 /**
  * Model ids retire while still appearing in the account's model list, so a single
@@ -209,44 +210,38 @@ export default async function handler(req: HandlerRequest, res: HandlerResponse)
     return config;
   };
 
-  let lastError: unknown = null;
-  for (const model of MODEL_CANDIDATES) {
+  // 18s for every model together, so a 20s client wait still receives this response.
+  const outcome = await scanWithDeadline({
+    models: MODEL_CANDIDATES,
+    budgetMs: SCAN_SERVER_BUDGET_MS,
+    candidateMs: SCAN_CANDIDATE_TIMEOUT_MS,
+    attempt: (model, thinking) => ai.models.generateContent({ model, contents, config: configFor(thinking) }),
+    retryWithoutThinking: isThinkingRejection,
+    tryNext: (err) => {
+      console.error('scan-games model failed', err);
+      return nextModel.has(classifyProviderError(err).reason);
+    }
+  });
+
+  if (outcome.ok) {
+    const text = outcome.value.text;
+    if (!text) {
+      res.status(502).json({ error: '사진에서 게임 이름을 읽지 못했습니다. 다시 시도해주세요.' });
+      return;
+    }
+
     try {
-      let result: { text?: string };
-      try {
-        result = await withCandidateTimeout(
-          ai.models.generateContent({ model, contents, config: configFor(true) }),
-          SCAN_CANDIDATE_TIMEOUT_MS
-        );
-      } catch (err) {
-        if (!isThinkingRejection(err)) throw err;
-        result = await withCandidateTimeout(
-          ai.models.generateContent({ model, contents, config: configFor(false) }),
-          SCAN_CANDIDATE_TIMEOUT_MS
-        );
-      }
-
-      const text = result.text;
-      if (!text) {
-        res.status(502).json({ error: '사진에서 게임 이름을 읽지 못했습니다. 다시 시도해주세요.' });
-        return;
-      }
-
       const parsed = JSON.parse(text) as unknown;
       const games = parseRecognizedGames(parsed);
       res.status(200).json({ games });
-      return;
     } catch (err) {
-      console.error(`scan-games failed on ${model}`, err);
-      lastError = err;
-      const reason = classifyProviderError(err).reason;
-      // A missing, overloaded, rate-limited, or slow model can succeed on the next id.
-      // A bad key fails the same way on every one, so stop.
-      if (!nextModel.has(reason)) break;
+      const failed = classifyProviderError(err);
+      res.status(failed.status).json({ error: PUBLIC_SCAN_ERROR, code: 'SCAN_FAILED' });
     }
+    return;
   }
 
-  const classified = classifyProviderError(lastError);
+  const classified = classifyProviderError(outcome.error);
   if (classified.reason === 'MODEL_NOT_FOUND') {
     const available = await listUsableModels(apiKey);
     // A candidate rejected as "not found" that still appears in the account's own

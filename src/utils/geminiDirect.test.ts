@@ -287,4 +287,25 @@ describe('readGamesWithUserKey', () => {
     ).rejects.toMatchObject({ kind: 'timeout', message: expect.stringContaining('다시 시도') });
     expect(hanging).toHaveBeenCalledTimes(1);
   });
+
+  it('tries the next model when fetch never settles and ignores abort', async () => {
+    const fetchImpl = vi.fn();
+    fetchImpl.mockImplementationOnce(() => new Promise<Response>(() => undefined));
+    fetchImpl.mockResolvedValueOnce(gamesBody('{"games":[{"title":"카탄","confidence":0.9}]}'));
+    const started = Date.now();
+    await expect(
+      readGamesWithUserKey(SECRET, image, fetchImpl, { candidateTimeoutMs: 40, clientTimeoutMs: 300 })
+    ).resolves.toEqual({ games: [{ title: '카탄', confidence: 0.9 }] });
+    expect(Date.now() - started).toBeLessThan(500);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+
+    const stuck = vi.fn();
+    stuck.mockImplementation(() => new Promise<Response>(() => undefined));
+    const allStuck = Date.now();
+    await expect(
+      readGamesWithUserKey(SECRET, image, stuck, { candidateTimeoutMs: 30, clientTimeoutMs: 45 })
+    ).rejects.toMatchObject({ kind: 'timeout', message: expect.stringContaining('다시 시도') });
+    expect(Date.now() - allStuck).toBeLessThan(500);
+    expect(stuck.mock.calls.length).toBeLessThan(3);
+  });
 });

@@ -185,15 +185,25 @@ describe('one photo, many games', () => {
     localStorage.removeItem('boardlog_gemini_user_key');
   });
 
-  it('gives up on a hanging read and says to try again', async () => {
+  it('gives up when fetch never settles and ignores abort, and drops a late body', async () => {
+    let late: (value: unknown) => void = () => undefined;
     fetchMock
       .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ available: true }) })
-      .mockImplementationOnce((_url: string, init?: RequestInit) => {
-        return new Promise((_resolve, reject) => {
-          init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
-        });
-      });
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            late = resolve;
+          })
+      );
+    const started = Date.now();
     await expect(scanGamePhotos([file], seeds, { clientTimeoutMs: 40 })).rejects.toThrow(/다시 시도/);
+    expect(Date.now() - started).toBeLessThan(500);
+    late({
+      ok: true,
+      status: 200,
+      json: async () => ({ games: [{ title: '카탄', confidence: 1 }] })
+    });
+    await new Promise((resolve) => setTimeout(resolve, 15));
   });
 
   it('keeps a personal-key rejection when the wait has not run out', async () => {

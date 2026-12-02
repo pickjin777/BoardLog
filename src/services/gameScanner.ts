@@ -7,7 +7,9 @@ import { compressImage } from '../utils/imageCompressor';
 import { isNativeShell } from '../utils/nativeShell';
 import { readGamesWithUserKey, UserGeminiError } from '../utils/geminiDirect';
 import { PUBLIC_SCAN_ERROR } from '../utils/publicScanError';
+import { postJson } from '../utils/scanHttp';
 import { SCAN_CLIENT_TIMEOUT_MS } from '../utils/scanPrompt';
+import { isTimeoutError, withCandidateTimeout } from '../utils/scanTiming';
 import { probeScanServer, type NativeHttpResult } from '../utils/scanProbe';
 import {
   MAX_SCAN_IMAGES,
@@ -128,14 +130,17 @@ export async function planScanEntry(options?: { timeoutMs?: number }): Promise<'
 async function scanOnServer(
   image: { data: string; mimeType: string },
   seeds: SeedGame[],
+  timeoutMs: number,
   signal: AbortSignal
 ): Promise<ScanCandidate[]> {
-  const response = await fetch(scanApiUrl(), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ images: [image] }),
+  const response = await postJson(
+    scanApiUrl(),
+    { 'Content-Type': 'application/json' },
+    JSON.stringify({ images: [image] }),
+    timeoutMs,
+    fetch,
     signal
-  });
+  );
 
   let payload: { games?: unknown; error?: unknown; code?: unknown; available?: unknown } = {};
   try {
@@ -148,6 +153,10 @@ async function scanOnServer(
   return matchRecognizedGames(parseRecognizedGames(payload), seeds);
 }
 
+/**
+ * The Android fetch patch ignores AbortSignal, so aborting is not what ends the wait.
+ * The race does. A photo result that arrives after the race is dropped.
+ */
 async function withinClientBudget(
   timeoutMs: number,
   work: (signal: AbortSignal) => Promise<ScanCandidate[]>
@@ -155,12 +164,13 @@ async function withinClientBudget(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await work(controller.signal);
+    return await withCandidateTimeout(work(controller.signal), timeoutMs);
   } catch (err) {
-    if (controller.signal.aborted) throw new ScanFailedError();
+    if (isTimeoutError(err) || controller.signal.aborted) throw new ScanFailedError();
     throw err;
   } finally {
     clearTimeout(timer);
+    controller.abort();
   }
 }
 
@@ -181,7 +191,7 @@ export async function scanGamePhotos(
   if (await fetchScanAvailable()) {
     const compressed = await compressImage(file);
     const image = toInlineImage(compressed.dataUrl);
-    return withinClientBudget(timeoutMs, (signal) => scanOnServer(image, seeds, signal));
+    return withinClientBudget(timeoutMs, (signal) => scanOnServer(image, seeds, timeoutMs, signal));
   }
 
   const userKey = await readUserGeminiKey();

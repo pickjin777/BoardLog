@@ -557,6 +557,19 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                     <AlertCircle className="w-4 h-4 text-[#C0392B] shrink-0 mt-0.5" />
                     <p className="text-[11px] text-[#C0392B] leading-relaxed whitespace-pre-line break-all">{error}</p>
                   </div>
+                  {pickedLabel && !isScanning && error.includes('다시 시도') && (
+                    <div
+                      id="scan-progress-done"
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={100}
+                      aria-label="사진 인식 진행 끝"
+                      className="h-2 w-full overflow-hidden rounded-full bg-[#172033]"
+                    >
+                      <div className="h-full w-full bg-[#E2B657]" />
+                    </div>
+                  )}
                   {pickedLabel && !isScanning && (
                     <button
                       id="scan-retry-btn"

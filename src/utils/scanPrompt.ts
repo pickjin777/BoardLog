@@ -18,6 +18,12 @@ export const SCAN_CANDIDATE_TIMEOUT_MS = 10_000;
 /** The screen gives up after this and offers another try. */
 export const SCAN_CLIENT_TIMEOUT_MS = 20_000;
 
+/**
+ * Server ceiling for the whole model chain. It is under the client wait so the
+ * app receives a finished error instead of cutting the connection off itself.
+ */
+export const SCAN_SERVER_BUDGET_MS = 18_000;
+
 /** Measured setting. A model that rejects it is retried once without this block. */
 export const SCAN_THINKING_CONFIG = { thinkingLevel: 'minimal' } as const;
 

@@ -150,6 +150,7 @@ test('an empty read and a failed read stay on the one photo', async ({ page }) =
   await expect(page.locator('#scan-error')).toContainText('사진 인식을 끝내지 못했습니다');
   await expect(page.locator('#scan-error')).toContainText('다시 시도');
   await expect(page.locator('#scan-retry-btn')).toContainText('다시 시도');
+  await expect(page.locator('#scan-progress-done')).toHaveAttribute('aria-valuenow', '100');
   await expect(page.locator('#scan-error')).not.toContainText('gemini');
   await expect(page.locator('#scan-pick-photos-btn')).toBeVisible();
 });

@@ -1,3 +1,4 @@
+import { postJson } from './scanHttp';
 import {
   SCAN_CANDIDATE_TIMEOUT_MS,
   SCAN_CLIENT_TIMEOUT_MS,
@@ -6,6 +7,7 @@ import {
   SCAN_RESPONSE_SCHEMA,
   SCAN_THINKING_CONFIG
 } from './scanPrompt';
+import { isTimeoutError } from './scanTiming';
 
 /** HTTPS only. CapacitorHttp (already on) sends this from the Android shell without a WebView CORS block. */
 export const GEMINI_API_ORIGIN = 'https://generativelanguage.googleapis.com';
@@ -137,24 +139,20 @@ async function postModel(
   parent: AbortSignal
 ): Promise<Attempt> {
   if (parent.aborted || deadline - Date.now() <= 0) return 'timeout';
-  const controller = new AbortController();
   const ms = Math.min(candidateTimeoutMs, deadline - Date.now());
-  const timer = setTimeout(() => controller.abort(), ms);
-  const onParent = () => controller.abort();
-  parent.addEventListener('abort', onParent);
   try {
-    return await fetchImpl(geminiGenerateUrl(model), {
-      method: 'POST',
-      headers: { ...geminiKeyHeader(apiKey), 'Content-Type': 'application/json' },
-      body: JSON.stringify(buildGenerateBody(image, thinking)),
-      signal: controller.signal
-    });
-  } catch {
-    if (parent.aborted || controller.signal.aborted) return 'timeout';
+    // The race settles even when the Android fetch patch ignores AbortSignal.
+    return await postJson(
+      geminiGenerateUrl(model),
+      { ...geminiKeyHeader(apiKey), 'Content-Type': 'application/json' },
+      JSON.stringify(buildGenerateBody(image, thinking)),
+      ms,
+      fetchImpl,
+      parent
+    );
+  } catch (err) {
+    if (isTimeoutError(err) || parent.aborted) return 'timeout';
     return 'offline';
-  } finally {
-    clearTimeout(timer);
-    parent.removeEventListener('abort', onParent);
   }
 }
 
