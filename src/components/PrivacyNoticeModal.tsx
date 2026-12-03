@@ -32,7 +32,7 @@ export const buildPrivacySections = (googleAnalytics: boolean, place: StoragePla
   {
     heading: '사진으로 게임 등록',
     lines: [
-      '사진 인식은 만 14세 이상으로 고르고, 설정에서 켜져 있고, 안내를 확인한 뒤에만 동작합니다. 그때 고른 사진(최대 4장)은 이 기기에서 크기를 줄이고 위치 정보를 뺀 뒤, 보드로그 서버를 거쳐 Google의 AI(Gemini)로 전달되어 게임 이름을 읽는 데 쓰입니다. 보드로그는 이 사진을 저장하지 않습니다. 설정에서 끄면 사진을 보내지 않습니다.',
+      '사진 인식은 만 14세 이상으로 고르고, 설정에서 켜져 있고, 안내를 확인한 뒤에만 동작합니다. 그때 고른 사진 1장은 이 기기에서 크기를 줄이고 위치 정보를 뺀 뒤, 서버 인식을 쓸 수 있으면 보드로그 서버를 거쳐 Google의 AI(Gemini)로 갑니다. 서버를 쓸 수 없으면 이 기기에 저장한 본인 키로 Google Gemini에 직접 보냅니다. 그 키는 보드로그 서버와 백업 파일에 들어가지 않습니다. 한 장에 여러 게임이 있으면 모두 읽습니다. 무료 키는 Google이 보낸 내용을 서비스 개선에 쓸 수 있고, Gemini API는 만 18세 이상 이용 조건이 있습니다. 보드로그는 이 사진을 저장하지 않습니다. 설정에서 끄면 사진을 보내지 않습니다.',
       '본인이 찍었거나 쓸 권한이 있는 상자 사진만 올려 주세요. 사람 얼굴, 이름, 주소 같은 개인정보가 나오지 않게 해 주세요.'
     ]
   },
@@ -80,7 +80,7 @@ export const PrivacyNoticeModal: React.FC<PrivacyNoticeModalProps> = ({ isOpen, 
       <div className="w-full max-w-sm max-h-[85vh] overflow-y-auto bg-white rounded-2xl p-6 shadow-2xl border border-[#E9ECEF]">
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-2xl bg-[#4834D4]/10 text-[#4834D4] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[#E2B657]/10 text-[#E2B657] flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h3 id="privacy-notice-title" className="text-base font-black text-[#1E272E]">

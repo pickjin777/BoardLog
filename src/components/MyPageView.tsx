@@ -1,11 +1,13 @@
 import type React from 'react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Database, Download, LogOut, CheckCircle2, Upload } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { track } from '../services/analytics';
 import { storage, type ImportPlan } from '../services/storage';
+import { clearUserGeminiKey, readUserGeminiKey } from '../services/geminiKeyStore';
 import { AgeBandDialog } from './AgeBandDialog';
+import { GeminiKeyFaq, GeminiKeyForm } from './GeminiKeyForm';
 import { CONTACT, contactHref } from '../config/contact';
 import { ageBandLabel } from '../utils/ageGate';
 import { parseBackup, MAX_BACKUP_BYTES } from '../utils/backupImport';
@@ -36,8 +38,14 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
   const [scanConsent, setScanConsent] = useState(() => storage.hasPhotoScanConsent());
   const [ageBand, setAgeBand] = useState(() => storage.getAgeBand());
   const [isAgeOpen, setIsAgeOpen] = useState(false);
+  const [geminiOn, setGeminiOn] = useState(false);
+  const [geminiEditing, setGeminiEditing] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const place = storagePlace(isNativeShell(), navigator.userAgent);
+
+  useEffect(() => {
+    void readUserGeminiKey().then((key) => setGeminiOn(key.length > 0));
+  }, []);
   const contactLink = contactHref(CONTACT);
   const under14 = ageBand === 'under_14';
 
@@ -168,12 +176,12 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
                     aria-label="닉네임"
                     value={nickInput}
                     onChange={(e) => setNickInput(e.target.value)}
-                    className="min-w-0 px-2.5 py-1 bg-[#F1F3F5] border border-[#E9ECEF] rounded-xl text-xs font-bold text-[#1E272E] focus:outline-hidden focus:border-[#4834D4]"
+                    className="min-w-0 px-2.5 py-1 bg-[#F1F3F5] border border-[#E9ECEF] rounded-xl text-xs font-bold text-[#1E272E] focus:outline-hidden focus:border-[#E2B657]"
                   />
                   <button
                     type="button"
                     onClick={handleSaveNickname}
-                    className="px-3 py-1 bg-[#4834D4] text-white rounded-xl text-xs font-bold"
+                    className="px-3 py-1 bg-[#E2B657] text-white rounded-xl text-xs font-bold"
                   >
                     저장
                   </button>
@@ -187,7 +195,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
                       setNickInput(user?.nickname || '');
                       setIsEditingNick(true);
                     }}
-                    className="text-[10px] text-[#636E72] hover:text-[#4834D4] underline"
+                    className="text-[10px] text-[#636E72] hover:text-[#E2B657] underline"
                   >
                     수정
                   </button>
@@ -222,7 +230,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
       {/* External Data Honesty & Database Status Card */}
       <div className="p-4 bg-white rounded-2xl border border-[#E9ECEF] shadow-sm space-y-2 text-xs">
         <div className="flex items-center gap-2 font-bold text-[#1E272E]">
-          <Database className="w-4 h-4 text-[#4834D4]" />
+          <Database className="w-4 h-4 text-[#E2B657]" />
           <span>저장</span>
         </div>
         <p className="text-[11px] text-[#636E72] leading-relaxed">
@@ -257,7 +265,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
             <p className="mt-1 text-[11px] leading-relaxed text-[#636E72]">
               {under14
                 ? '만 14세 미만은 사진 인식이 꺼져 있습니다. 사진은 서버로 나가지 않습니다.'
-                : '끄면 사진을 서버로 보내지 않습니다. 동의는 미리 체크되지 않습니다.'}
+                : '끄면 사진을 서버나 Google로 보내지 않습니다. 동의는 미리 체크되지 않습니다. 본인 키는 이 기기에만 있고 백업에는 들어가지 않습니다.'}
             </p>
           </div>
           {under14 ? (
@@ -298,6 +306,47 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
         ) : (
           <p className="text-[11px] text-[#636E72]">다음 사진 인식 때 안내를 확인하고 동의해야 합니다.</p>
         )}
+        {!under14 && (
+          <>
+            <p id="settings-gemini-key-status" className="text-[11px] text-[#636E72]">
+              {geminiOn ? '내 제미나이 키가 이 기기에 연결되어 있습니다.' : '내 제미나이 키가 없습니다.'}
+            </p>
+            {geminiEditing ? (
+              <GeminiKeyForm
+                idPrefix="settings-gemini-key"
+                doneLabel="확인"
+                onSaved={() => {
+                  setGeminiOn(true);
+                  setGeminiEditing(false);
+                }}
+              />
+            ) : (
+              <div className="flex gap-2">
+                <button
+                  id="settings-gemini-key-edit"
+                  type="button"
+                  onClick={() => setGeminiEditing(true)}
+                  className="btn-gold min-h-12 flex-1 text-xs"
+                >
+                  {geminiOn ? '키 바꾸기' : '키 연결'}
+                </button>
+                {geminiOn && (
+                  <button
+                    id="settings-gemini-key-clear"
+                    type="button"
+                    onClick={() => {
+                      void clearUserGeminiKey().then(() => setGeminiOn(false));
+                    }}
+                    className="btn-quiet min-h-12 flex-1 text-xs"
+                  >
+                    키 지우기
+                  </button>
+                )}
+              </div>
+            )}
+            {!geminiEditing && <GeminiKeyFaq id="settings-gemini-faq" />}
+          </>
+        )}
       </div>
 
       <div id="settings-contact-card" className="space-y-3 rounded-2xl bg-[#F6EBD4] p-4 text-[#1C160E]">
@@ -335,7 +384,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
       {/* Backup / Export Section */}
       <div className="p-4 bg-white rounded-2xl border border-[#E9ECEF] shadow-sm space-y-3">
         <h3 className="text-xs font-bold text-[#1E272E] flex items-center gap-1.5">
-          <Download className="w-4 h-4 text-[#4834D4]" />
+          <Download className="w-4 h-4 text-[#E2B657]" />
           <span>백업과 도록</span>
         </h3>
         <p className="text-[11px] text-[#636E72] leading-relaxed">
@@ -349,7 +398,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
               id="mypage-open-catalog-btn"
               type="button"
               onClick={onOpenCatalog}
-              className="w-full py-2.5 bg-[#4834D4] hover:bg-[#3c2ab9] text-white rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-2.5 bg-[#E2B657] hover:bg-[#C9A24A] text-white rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors"
             >
               <Download className="w-4 h-4" />
               <span>PDF 도록</span>
@@ -363,7 +412,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
             onClick={handleExportData}
             className="w-full py-2.5 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#2D3436] rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
           >
-            <Download className="w-4 h-4 text-[#4834D4]" />
+            <Download className="w-4 h-4 text-[#E2B657]" />
             <span>{isExporting ? '파일 생성 중...' : 'JSON 백업'}</span>
           </button>
 
@@ -374,7 +423,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
             onClick={() => fileInputRef.current?.click()}
             className="w-full py-2.5 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#2D3436] rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
           >
-            <Upload className="w-4 h-4 text-[#4834D4]" />
+            <Upload className="w-4 h-4 text-[#E2B657]" />
             <span>{isImporting ? '백업 확인 중...' : '백업 파일로 복원'}</span>
           </button>
           <input

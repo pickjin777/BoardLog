@@ -117,8 +117,10 @@ test('320px games title stays wide and the 390px empty hint clears the tab', asy
 
 test('photo scan makes no network call before consent', async ({ page }) => {
   let calls = 0;
+  let posts = 0;
   await page.route('**/api/scan-games', (route) => {
     calls += 1;
+    if (route.request().method() === 'POST') posts += 1;
     return route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -144,7 +146,8 @@ test('photo scan makes no network call before consent', async ({ page }) => {
   await expect(confirm).toBeEnabled();
   await confirm.click();
   await visible('동의 후 사진 선택', page.locator('#scan-pick-photos-btn'));
-  check('사진을 고르기 전에는 요청 없음', calls === 0, String(calls));
+  check('사진을 고르기 전에는 사진을 보내지 않음', posts === 0, String(posts));
+  check('동의 뒤에만 서버 가능 여부를 묻는다', calls >= 1, String(calls));
 });
 
 test('without a scan key, a chosen photo falls back to manual entry and saves', async ({ page }) => {
@@ -189,7 +192,7 @@ test('without a scan key, a chosen photo falls back to manual entry and saves', 
   expect(pageErrors, pageErrors.join('\n')).toEqual([]);
 });
 
-test('without a scan key, several photos stay on the device and open manual entry', async ({ page }) => {
+test('without a scan key, replacing the one photo stays on the device', async ({ page }) => {
   let scanPosts = 0;
   await page.route('**/api/scan-games', (route) => {
     if (route.request().method() === 'POST') scanPosts += 1;
@@ -206,22 +209,27 @@ test('without a scan key, several photos stay on the device and open manual entr
   await page.locator('#scan-consent-check').check();
   await page.locator('#scan-consent-confirm').click();
   await visible('사진 선택 시트', page.locator('#scan-modal-sheet'));
+  await hasText('한 장만', page.locator('#scan-pick-photos-btn'), '1장');
+  check('파일 입력은 한 장', (await page.locator('#scan-file-input').getAttribute('multiple')) === null);
 
   const png = Buffer.from(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
     'base64'
   );
   const longName = `${'shelf'.repeat(24)}.png`;
-  await page.locator('#scan-file-input').setInputFiles([
-    { name: 'shelf-a.png', mimeType: 'image/png', buffer: png },
-    { name: longName, mimeType: 'image/png', buffer: png }
-  ]);
-
+  await page.locator('#scan-file-input').setInputFiles({ name: 'shelf-a.png', mimeType: 'image/png', buffer: png });
   await visible('직접 입력 안내', page.locator('#scan-manual-fallback'));
   await hasText('첫 사진 이름', page.locator('#scan-manual-fallback'), 'shelf-a.png');
-  await hasText('둘째 사진 이름', page.locator('#scan-manual-fallback'), longName);
+
+  await page.locator('#scan-file-input').setInputFiles({ name: longName, mimeType: 'image/png', buffer: png });
+  await hasText('바꾼 사진 이름', page.locator('#scan-manual-fallback'), longName);
+  await hasText('이전 사진은 남지 않음', page.locator('#scan-manual-fallback'), `선택한 파일: ${longName}`);
+  check(
+    '바꾼 뒤에는 첫 사진 이름이 없음',
+    !(await page.locator('#scan-manual-fallback').textContent())?.includes('shelf-a.png')
+  );
   await hasText('사진을 보내지 않음', page.locator('#scan-manual-fallback'), '서버로 보내지 않았습니다');
-  check('여러 장도 인식 요청 없음', scanPosts === 0, String(scanPosts));
+  check('한 장도 인식 요청 없음', scanPosts === 0, String(scanPosts));
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
@@ -473,10 +481,16 @@ test('game and play cards open from the keyboard without pressing delete', async
   await visible('키보드로 연 게임 상세', page.locator('#game-detail-modal-overlay'));
   await page.locator('#game-detail-modal-overlay').getByRole('button', { name: '닫기' }).click();
 
-  await page.locator('#game-card-key_game').getByRole('button', { name: '게임 삭제' }).click();
-  await visible('삭제는 상세를 열지 않음', page.getByRole('heading', { name: '보드게임 삭제' }));
-  await hidden('삭제 중에는 상세가 없음', page.locator('#game-detail-modal-overlay'));
+  check(
+    '표지 카드에는 삭제 버튼이 없음',
+    (await page.locator('#game-card-key_game').getByRole('button', { name: '게임 삭제' }).count()) === 0
+  );
+  await page.getByRole('button', { name: '키보드게임 열기' }).click();
+  await visible('삭제는 상세에서 연다', page.locator('#game-detail-modal-overlay'));
+  await page.locator('#game-detail-delete-btn').click();
+  await visible('삭제 확인', page.getByRole('heading', { name: '보드게임 삭제' }));
   await page.getByRole('button', { name: '취소' }).click();
+  await page.locator('#game-detail-modal-overlay').getByRole('button', { name: '닫기' }).click();
 
   await page.locator('#nav-tab-plays').click();
   await page.locator('#play-card-key_play').focus();
@@ -491,7 +505,7 @@ test('play photos open from the keyboard and the header clears the actions', asy
   const photo =
     'data:image/svg+xml,' +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#4834D4"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#E2B657"/></svg>'
     );
   await putRows(page, [
     {
@@ -614,16 +628,18 @@ test('broken catalog, seed, and play-form photos use the same fallback', async (
 
   await page.locator('#nav-tab-games').click();
   await page.locator('#games-print-catalog-btn').click();
-  await usesFallback('도록 표 표지', '#printable-catalog-document img');
+  await expect(page.locator('#printable-catalog-document [data-cover="temporary"]').first()).toContainText('깨진표지');
+  check('도록 표 표지는 임시 표지', true);
   await page.getByRole('button', { name: '수록 카드형' }).click();
-  await usesFallback('도록 카드 표지', '#printable-catalog-document img');
+  await expect(page.locator('#printable-catalog-document [data-cover="temporary"]').first()).toContainText('깨진표지');
+  check('도록 카드 표지는 임시 표지', true);
   await page.locator('#game-catalog-modal-overlay button[aria-label="닫기"]').click();
 
   await page.locator('#games-add-game-btn').click();
   await page.locator('#seed-game-search-input').fill('카탄');
   await visible(
     '시드 검색은 외부 사진 없이 자리 표시',
-    page.locator('#game-form-modal-overlay [data-cover="placeholder"]')
+    page.locator('#game-form-modal-overlay [data-cover="temporary"]')
   );
   check(
     '시드 검색이 이미지를 요청하지 않음',

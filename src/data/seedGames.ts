@@ -1,5 +1,10 @@
 import type { SeedGame } from '../types';
 
+/**
+ * Seed imageUrl stays empty on purpose.
+ * The screen draws a temporary chest cover with the Korean title (see temporaryCover.ts).
+ * A publisher's own art may be stored only after that publisher allows it.
+ */
 export const SEED_GAMES: SeedGame[] = [
   {
     id: 'seed-1',
@@ -35,6 +40,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-3',
     title: '루미큐브 클래식',
     titleEn: 'Rummikub Classic',
+    aliases: ['Rummikub', '루미큐브'],
     imageUrl: '',
     genre: ['추상전략', '타일', '수리'],
     minPlayers: 2,
@@ -1161,6 +1167,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-78',
     title: '도블',
     titleEn: 'Dobble',
+    aliases: ['Spot It', '스팟잇'],
     imageUrl: '',
     genre: ['순발력', '파티', '관찰력'],
     minPlayers: 2,

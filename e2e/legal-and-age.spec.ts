@@ -35,7 +35,6 @@ test('settings link the public policy and terms, and under 14 keeps photos on th
   await expect(dialog).toContainText('어느 쪽도 미리 선택되어 있지 않아요');
   await expectAxe(page, 'age dialog');
   await page.screenshot({ path: testInfo.outputPath('age-band.png'), fullPage: false });
-  await page.screenshot({ path: '/opt/cursor/artifacts/age-band.png' });
 
   await page.locator('#age-band-under-14').click();
   await expect(page.locator('#age-guardian-notice')).toBeVisible();
@@ -43,7 +42,6 @@ test('settings link the public policy and terms, and under 14 keeps photos on th
   await expect(page.locator('#age-guardian-ack')).toHaveText('보호자와 안내를 읽었어요');
   await expectAxe(page, 'guardian notice');
   await page.screenshot({ path: testInfo.outputPath('age-guardian.png'), fullPage: false });
-  await page.screenshot({ path: '/opt/cursor/artifacts/age-guardian.png' });
 
   await page.locator('#age-guardian-ack').click();
   await expect(dialog).toBeHidden();
@@ -52,7 +50,7 @@ test('settings link the public policy and terms, and under 14 keeps photos on th
   await page.locator('#settings-age-open').click();
   await page.locator('#age-band-14-or-over').click();
   await expect(page.locator('#age-upgrade-confirm')).toBeVisible();
-  await page.screenshot({ path: '/opt/cursor/artifacts/age-upgrade.png' });
+  await page.screenshot({ path: testInfo.outputPath('age-upgrade.png'), fullPage: false });
   await page.locator('#age-upgrade-stay').click();
   await expect(page.locator('#settings-age-status')).toContainText('만 14세 미만');
   await expect(page.locator('#settings-photo-under14')).toHaveText('꺼짐');
@@ -96,7 +94,7 @@ test('public privacy and terms pages state the reviewed wording', async ({ page 
   await expectAxe(page, 'terms page');
 });
 
-test('photo consent asks for a photo the person may use', async ({ page }) => {
+test('photo consent asks for a photo the person may use', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'networkidle' });
   await skipChest(page);
@@ -110,5 +108,5 @@ test('photo consent asks for a photo the person may use', async ({ page }) => {
   await expect(rule).toContainText('본인이 찍었거나 쓸 권한이 있는 상자 사진만 올려 주세요.');
   await expect(rule).toContainText('사람 얼굴, 이름, 주소 같은 개인정보가 나오지 않게 해 주세요.');
   await expectAxe(page, 'photo consent');
-  await page.screenshot({ path: '/opt/cursor/artifacts/photo-consent.png' });
+  await page.screenshot({ path: testInfo.outputPath('photo-consent.png'), fullPage: false });
 });
