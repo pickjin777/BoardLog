@@ -41,6 +41,8 @@ const {
   fetchScanAvailable,
   planScanEntry,
   scanGamePhotos,
+  errorForScanTransport,
+  OFFLINE_SCAN_ERROR,
   ScanConsentRequiredError,
   ScanDisabledError,
   ScanFailedError,
@@ -77,6 +79,15 @@ describe('scan consent gate', () => {
       '사진은 한 장만 보낼 수 있습니다.'
     );
     expect(errorForScanResponse({ code: 'VALIDATION', error: '모델 목록 gemini-x' })).toBeInstanceOf(ScanFailedError);
+  });
+
+  it('turns a failed fetch into an offline message and hides the browser text', () => {
+    const offline = errorForScanTransport(new TypeError('Failed to fetch'));
+    expect(offline?.message).toBe(OFFLINE_SCAN_ERROR);
+    expect(offline?.message).not.toMatch(/Failed to fetch/);
+    expect(errorForScanTransport(new Error('다른 오류'))).toBeNull();
+    expect(errorForScanTransport(Object.assign(new Error('timeout'), { status: 504 }))).toBeNull();
+    expect(errorForScanTransport(new TypeError('timeout'))).toBeNull();
   });
 });
 
@@ -183,6 +194,13 @@ describe('one photo, many games', () => {
     expect(log.mock.calls.flat().join(' ')).not.toContain(secret);
     log.mockRestore();
     localStorage.removeItem('boardlog_gemini_user_key');
+  });
+
+  it('maps a failed photo fetch to the offline sentence, not the timeout sentence', async () => {
+    fetchMock
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ available: true }) })
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await expect(scanGamePhotos([file], seeds)).rejects.toThrow(OFFLINE_SCAN_ERROR);
   });
 
   it('gives up when fetch never settles and ignores abort, and drops a late body', async () => {

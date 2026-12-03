@@ -61,6 +61,19 @@ export class ScanNeedsUserKeyError extends Error {
 
 export { UserGeminiError };
 
+export const OFFLINE_SCAN_ERROR =
+  '네트워크에 연결되지 않아 사진을 보내지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.';
+
+/**
+ * A failed fetch is a TypeError. The screen should say the device is offline, not the browser's English text.
+ * A timeout is a different failure and must keep its own message.
+ */
+export function errorForScanTransport(err: unknown): Error | null {
+  if (isTimeoutError(err)) return null;
+  if (err instanceof TypeError) return new Error(OFFLINE_SCAN_ERROR);
+  return null;
+}
+
 function looksLikeProviderDump(text: string): boolean {
   return /gemini|model|모델|쓸 수 있는/i.test(text);
 }
@@ -167,6 +180,8 @@ async function withinClientBudget(
     return await withCandidateTimeout(work(controller.signal), timeoutMs);
   } catch (err) {
     if (isTimeoutError(err) || controller.signal.aborted) throw new ScanFailedError();
+    const offline = errorForScanTransport(err);
+    if (offline) throw offline;
     throw err;
   } finally {
     clearTimeout(timer);
