@@ -1,4 +1,5 @@
 import type { SeedGame } from '../types';
+import { SEED_GAMES_EXTRA } from './seedGamesExtra';
 
 export const SEED_GAMES: SeedGame[] = [
   {
@@ -35,6 +36,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-3',
     title: '루미큐브 클래식',
     titleEn: 'Rummikub Classic',
+    aliases: ['루미큐브'],
     imageUrl: '',
     genre: ['추상전략', '타일', '수리'],
     minPlayers: 2,
@@ -59,7 +61,7 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.25,
     publisher: '프릭스가메스',
-    description: '화성을 인류가 거주할 수 있는 행성으로 개척하는 초대형 유로 전략 게임'
+    description: '화성을 인류가 거주할 수 있는 행성으로 개척하는 초대형 유로 전략 게임. 관련 확장: 서곡, 프로모.'
   },
   {
     id: 'seed-5',
@@ -89,6 +91,8 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 40,
     weight: 1.76,
     publisher: '넥스트 무브 게임즈',
+    year: 2017,
+    bggId: 230802,
     description: '포르투갈 왕궁의 벽면을 매혹적인 무어식 타일로 장식하는 타일 드래프트 명작'
   },
   {
@@ -294,12 +298,14 @@ export const SEED_GAMES: SeedGame[] = [
     genre: ['헤비전략', '엔진빌딩', '동물원경영'],
     minPlayers: 1,
     maxPlayers: 4,
-    bestPlayers: '2-3인',
+    bestPlayers: '2인',
     recommendedAge: 14,
     playTime: 120,
     weight: 3.75,
     publisher: '포이어란트 슈필레',
-    description: '현대적인 과학 동물원을 설계하고 보존 사업을 펼치는 테마 몰입형 전략 유로게임'
+    year: 2021,
+    bggId: 342942,
+    description: '현대적인 과학 동물원을 설계하고 보존 사업을 펼치는 테마 몰입형 전략 유로게임. 관련 확장: 마리월드.'
   },
   {
     id: 'seed-21',
@@ -365,6 +371,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-25',
     title: '젝스님트',
     titleEn: '6 nimmt!',
+    aliases: ['잭스님트'],
     imageUrl: '',
     genre: ['카드', '눈치', '파티'],
     minPlayers: 2,
@@ -374,6 +381,8 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.2,
     publisher: '아미고',
+    year: 1994,
+    bggId: 432,
     description: '6번째 카드를 놓는 사람이 소머리 벌점을 모두 먹는 파티형 눈치 카드게임'
   },
   {
@@ -500,6 +509,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-34',
     title: '크베들린부르크의 돌팔이 약장수',
     titleEn: 'The Quacks of Quedlinburg',
+    aliases: ['돌팔이 약장수'],
     imageUrl: '',
     genre: ['백빌딩', '푸시유어럭', '파티'],
     minPlayers: 2,
@@ -509,6 +519,8 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.95,
     publisher: '슈미트 슈필레',
+    year: 2018,
+    bggId: 244521,
     description: '주머니에서 약재 토큰을 뽑아 솥단지에 넣되, 솥이 폭발하지 않게 밀고 당기는 백빌딩 파티 게임'
   },
   {
@@ -539,7 +551,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 150,
     weight: 4.4,
     publisher: '포이어란트 슈필레',
-    description: '14개 고유 외계 종족 중 하나를 이끌고 은하계를 테라포밍하며 문명을 개척하는 초고난도 전략 게임'
+    year: 2017,
+    bggId: 220308,
+    description:
+      '14개 고유 외계 종족 중 하나를 이끌고 은하계를 테라포밍하며 문명을 개척하는 초고난도 전략 게임. 관련 확장: 풀 확장.'
   },
   {
     id: 'seed-37',
@@ -605,6 +620,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-41',
     title: '루트 (Root)',
     titleEn: 'Root',
+    aliases: ['루트'],
     imageUrl: '',
     genre: ['비대칭전략', '영역전쟁', '동물전쟁'],
     minPlayers: 2,
@@ -615,7 +631,7 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.8,
     publisher: '레더 게임즈',
     description:
-      '고양이 후작, 이어리 왕조, 우드랜드 동맹, 방랑자 등 완전히 다른 규칙으로 숲의 패권을 다투는 비대칭 전쟁'
+      '고양이 후작, 이어리 왕조, 우드랜드 동맹, 방랑자 등 완전히 다른 규칙으로 숲의 패권을 다투는 비대칭 전쟁. 관련 확장: 언더월드.'
   },
   {
     id: 'seed-42',
@@ -655,11 +671,13 @@ export const SEED_GAMES: SeedGame[] = [
     genre: ['트릭테이킹', '예측', '파티', '카드'],
     minPlayers: 2,
     maxPlayers: 8,
-    bestPlayers: '5-6인',
+    bestPlayers: '4-6인',
     recommendedAge: 8,
     playTime: 30,
     weight: 1.75,
     publisher: '그랜파 벡스 게임즈',
+    year: 2013,
+    bggId: 150145,
     description: '요호호! 자신이 따낼 트릭 수를 정확히 예측하여 점수를 얻는 해적 트릭테이킹 카드게임'
   },
   {
@@ -750,7 +768,8 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.95,
     publisher: '플러드게이트 게임즈',
-    description: '사그라다 파밀리아 대성당의 스테인드글라스를 영롱한 색상 주사위로 장식하는 주사위 퍼즐'
+    description:
+      '사그라다 파밀리아 대성당의 스테인드글라스를 영롱한 색상 주사위로 장식하는 주사위 퍼즐. 관련 확장: 파노라마.'
   },
   {
     id: 'seed-51',
@@ -830,16 +849,18 @@ export const SEED_GAMES: SeedGame[] = [
   {
     id: 'seed-56',
     title: '꼬치의 달인',
-    titleEn: 'Crazy Kushi',
+    titleEn: 'Kushi Express',
     imageUrl: '',
     genre: ['순발력', '손맛', '파티', '요리'],
     minPlayers: 2,
     maxPlayers: 4,
-    bestPlayers: '3-4인',
+    bestPlayers: '4인',
     recommendedAge: 6,
-    playTime: 15,
-    weight: 1.05,
+    playTime: 20,
+    weight: 1.17,
     publisher: '만두게임즈',
+    year: 2019,
+    bggId: 264797,
     description: '주문서 카드를 보고 누구보다 빠르게 꼬치에 치즈, 토마토, 베이컨을 꽂고 "어서옵쇼!"를 외치는 게임'
   },
   {
@@ -1050,7 +1071,8 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.5,
     publisher: '아미고',
-    description: '경매사가 되어 현대 미술품을 사고팔며 시장을 읽어내는 라이너 크니지아의 경매 게임 명작'
+    description:
+      '경매사가 되어 현대 미술품을 사고팔며 시장을 읽어내는 라이너 크니지아의 경매 게임 명작. 관련 확장: 미니 에디션, 풀 확장.'
   },
   {
     id: 'seed-71',
@@ -1189,17 +1211,20 @@ export const SEED_GAMES: SeedGame[] = [
   },
   {
     id: 'seed-80',
-    title: '치킨차차차',
-    titleEn: 'Hick Hack in Gackelwack',
+    title: '치킨차차',
+    titleEn: 'Chicken Cha Cha Cha',
+    aliases: ['치킨차차차'],
     imageUrl: '',
     genre: ['기억력', '순발력', '가족'],
     minPlayers: 2,
     maxPlayers: 4,
     bestPlayers: '4인',
-    recommendedAge: 5,
+    recommendedAge: 4,
     playTime: 20,
-    weight: 1.0,
+    weight: 1.12,
     publisher: '드라이 마기어',
+    year: 1997,
+    bggId: 3570,
     description: '닭 먼저 달걀 먼저! 기억력과 순발력으로 자기 캐릭터 말을 트랙 끝까지 이동시키는 가족 게임'
   },
   {
@@ -1221,6 +1246,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-82',
     title: '아발론',
     titleEn: 'The Resistance: Avalon',
+    aliases: ['레지스탕스 아발론'],
     imageUrl: '',
     genre: ['사회적추리', '팀전', '블러핑'],
     minPlayers: 5,
@@ -1245,7 +1271,7 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 10,
     weight: 1.3,
     publisher: '베지터블 게임즈',
-    description: '단 하룻밤, 단 한 판으로 끝나는 초고속 진행의 마피아류 사회적 추리 게임'
+    description: '단 하룻밤, 단 한 판으로 끝나는 초고속 진행의 마피아류 사회적 추리 게임. 관련 확장: 황혼 (Daybreak).'
   },
   {
     id: 'seed-84',
@@ -1461,6 +1487,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-98',
     title: '쿠프',
     titleEn: 'Coup',
+    aliases: ['쿠'],
     imageUrl: '',
     genre: ['블러핑', '카드', '정치'],
     minPlayers: 2,
@@ -1470,7 +1497,8 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.3,
     publisher: '인디 보드 앤 카드',
-    description: '단 5종의 역할 카드로 상대를 속이고 영향력을 제거해 마지막까지 살아남는 블러핑 게임'
+    description:
+      '단 5종의 역할 카드로 상대를 속이고 영향력을 제거해 마지막까지 살아남는 블러핑 게임. 관련 확장: 리포메이션 (Coup: Reformation).'
   },
   {
     id: 'seed-99',
@@ -1735,11 +1763,13 @@ export const SEED_GAMES: SeedGame[] = [
     genre: ['핸드관리', '트레킹', '자연'],
     minPlayers: 1,
     maxPlayers: 5,
-    bestPlayers: '2-4인',
+    bestPlayers: '3인',
     recommendedAge: 10,
     playTime: 40,
-    weight: 1.85,
+    weight: 2.13,
     publisher: '키마스터 게임즈',
+    year: 2019,
+    bggId: 266524,
     description: '사계절 트레일을 따라 미국 국립공원을 탐방하며 아름다운 추억을 사진으로 남기는 가족 전략 게임'
   },
   {
@@ -1911,6 +1941,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-128',
     title: '티켓 투 라이드',
     titleEn: 'Ticket to Ride',
+    aliases: ['티켓투라이드 15주년'],
     imageUrl: '',
     genre: ['네트워크', '셋컬렉션', '가족전략'],
     minPlayers: 2,
@@ -1986,6 +2017,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-133',
     title: '센추리: 스파이스 로드',
     titleEn: 'Century: Spice Road',
+    aliases: ['센추리: 향신료의 길'],
     imageUrl: '',
     genre: ['자원변환', '카드드래프트', '가족전략'],
     minPlayers: 2,
@@ -2241,6 +2273,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-150',
     title: '세븐 원더스',
     titleEn: '7 Wonders',
+    aliases: ['7 원더스'],
     imageUrl: '',
     genre: ['카드드래프트', '문명', '전략'],
     minPlayers: 3,
@@ -2466,6 +2499,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-165',
     title: '더 크루: 나인 플래닛 퀘스트',
     titleEn: 'The Crew: The Quest for Planet Nine',
+    aliases: ['스페이스 크루'],
     imageUrl: '',
     genre: ['협력', '트릭테이킹', '캠페인'],
     minPlayers: 2,
@@ -2571,6 +2605,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-172',
     title: '익스플로딩 키튼즈',
     titleEn: 'Exploding Kittens',
+    aliases: ['익스플로딩 키튼'],
     imageUrl: '',
     genre: ['파티', '카드', '러시안룰렛'],
     minPlayers: 2,
@@ -2691,6 +2726,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-180',
     title: '스시고!',
     titleEn: 'Sushi Go!',
+    aliases: ['초밥왕'],
     imageUrl: '',
     genre: ['카드드래프트', '가족', '초밥'],
     minPlayers: 2,
@@ -2706,6 +2742,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-181',
     title: '하나비',
     titleEn: 'Hanabi',
+    aliases: ['하나비 미니'],
     imageUrl: '',
     genre: ['협력', '불완전정보', '카드'],
     minPlayers: 2,
@@ -2736,6 +2773,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-183',
     title: '카토그래퍼스',
     titleEn: 'Cartographers',
+    aliases: ['지도 제작자들'],
     imageUrl: '',
     genre: ['플립앤라이트', '지도그리기', '실시간'],
     minPlayers: 1,
@@ -2745,7 +2783,8 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.6,
     publisher: '썬더웍스 게임즈',
-    description: '여왕의 지시에 따라 각자 지도에 지형을 채워나가며 왕국을 설계하는 실시간 플립앤라이트 게임'
+    description:
+      '여왕의 지시에 따라 각자 지도에 지형을 채워나가며 왕국을 설계하는 실시간 플립앤라이트 게임. 관련 확장: 풀 확장.'
   },
   {
     id: 'seed-184',
@@ -3456,6 +3495,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-231',
     title: '디아망',
     titleEn: 'Diamant (Incan Gold)',
+    aliases: ['잉카의 황금'],
     imageUrl: '',
     genre: ['푸시유어럭', '탐험', '파티'],
     minPlayers: 3,
@@ -3967,11 +4007,13 @@ export const SEED_GAMES: SeedGame[] = [
     genre: ['전략', '경제', '경로만들기'],
     minPlayers: 2,
     maxPlayers: 4,
-    bestPlayers: '3-4인',
+    bestPlayers: '3인',
     recommendedAge: 12,
     playTime: 90,
     weight: 3.29,
     publisher: '별빛바다',
+    year: 2016,
+    bggId: 196340,
     description:
       '메이지 시대 요코하마의 상인이 되어 사장을 이동시키고 상점과 교역소를 건설하며 명성을 얻는 유로 게임입니다.'
   },
@@ -4549,5 +4591,6 @@ export const SEED_GAMES: SeedGame[] = [
     publisher: '아바쿠스슈필레',
     description:
       '카드를 마차에 쌓거나 가져가며 같은 색을 모으되, 색이 너무 많아지면 오히려 손해를 보는 크니지아의 간결한 수집 카드게임'
-  }
+  },
+  ...SEED_GAMES_EXTRA
 ];

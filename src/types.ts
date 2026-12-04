@@ -103,14 +103,21 @@ export interface SeedGame {
   titleEn: string;
   imageUrl: string;
   genre: string[];
-  minPlayers: number;
-  maxPlayers: number;
-  bestPlayers: string;
-  recommendedAge: number;
-  playTime: number;
-  weight: number;
+  /** Omitted when the catalog does not have a checked player count. */
+  minPlayers?: number;
+  maxPlayers?: number;
+  bestPlayers?: string;
+  recommendedAge?: number;
+  playTime?: number;
+  weight?: number;
   publisher: string;
   description?: string;
+  /** BoardGameGeek thing id, only after the public game record was checked. */
+  bggId?: number;
+  /** Publication year from that same BoardGameGeek record. */
+  year?: number;
+  /** Other names that should find this same game (Korean spellings, short titles). */
+  aliases?: string[];
 }
 
 export type TabType = 'home' | 'games' | 'plays' | 'mypage';

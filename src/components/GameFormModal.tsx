@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import type { UserGame, SeedGame, GameOwnershipStatus, GameCondition } from '../types';
 import { SEED_GAMES } from '../data/seedGames';
+import { seedMatchesQuery } from '../utils/titleMatch';
 import { storage } from '../services/storage';
 import { formatDate } from '../utils/formatters';
 import { applyImageFallback } from '../utils/imageFallback';
@@ -177,16 +178,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
   }, [initialGame, defaultSearchQuery, isOpen]);
 
   // Seed search matching
-  const filteredSeeds = searchQuery.trim()
-    ? SEED_GAMES.filter((g) => {
-        const q = searchQuery.toLowerCase();
-        return (
-          g.title.toLowerCase().includes(q) ||
-          g.titleEn.toLowerCase().includes(q) ||
-          g.genre.some((tag) => tag.toLowerCase().includes(q))
-        );
-      })
-    : [];
+  const filteredSeeds = searchQuery.trim() ? SEED_GAMES.filter((g) => seedMatchesQuery(g, searchQuery)) : [];
 
   const handleSelectSeed = (seed: SeedGame) => {
     setSelectedSeed(seed);
@@ -194,13 +186,13 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
     setTitleEn(seed.titleEn);
     setImageUrl(seed.imageUrl);
     setGenres([...seed.genre]);
-    setMinPlayers(seed.minPlayers);
-    setMaxPlayers(seed.maxPlayers);
-    setBestPlayers(seed.bestPlayers);
-    setRecommendedAge(seed.recommendedAge);
-    setPlayTime(seed.playTime);
-    setWeight(seed.weight);
-    setPublisher(seed.publisher);
+    setMinPlayers(seed.minPlayers ?? 2);
+    setMaxPlayers(seed.maxPlayers ?? 4);
+    setBestPlayers(seed.bestPlayers ?? '');
+    setRecommendedAge(seed.recommendedAge ?? 8);
+    setPlayTime(seed.playTime ?? 30);
+    setWeight(seed.weight ?? 2.0);
+    setPublisher(seed.publisher ?? '');
     if (seed.description) {
       setNotes(seed.description);
     }
@@ -409,7 +401,13 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                               <span className="text-[10px] text-[#636E72] truncate">{seed.titleEn}</span>
                             </div>
                             <p className="text-[10px] text-[#636E72] truncate">
-                              {seed.genre.join(', ')} • {seed.minPlayers}~{seed.maxPlayers}인 • {seed.playTime}분
+                              {[
+                                seed.genre.join(', '),
+                                seed.minPlayers && seed.maxPlayers ? `${seed.minPlayers}~${seed.maxPlayers}인` : '',
+                                seed.playTime ? `${seed.playTime}분` : ''
+                              ]
+                                .filter(Boolean)
+                                .join(' • ')}
                             </p>
                           </div>
                           <span className="text-[11px] font-bold text-[#4834D4] shrink-0 bg-[#4834D4]/10 px-2.5 py-1 rounded-full">

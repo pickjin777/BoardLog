@@ -42,6 +42,20 @@ export interface SeedMatch {
   score: number;
 }
 
+export function seedNames(game: Pick<SeedGame, 'title' | 'titleEn' | 'aliases'>): string[] {
+  return [game.title, game.titleEn, ...(game.aliases ?? [])].filter((name) => name.trim().length > 0);
+}
+
+/** Search box match against the Korean title, original title, aliases, and genre chips. */
+export function seedMatchesQuery(game: SeedGame, rawQuery: string): boolean {
+  const query = rawQuery.trim().toLowerCase();
+  if (!query) return false;
+  return (
+    seedNames(game).some((name) => name.toLowerCase().includes(query)) ||
+    game.genre.some((tag) => tag.toLowerCase().includes(query))
+  );
+}
+
 /** Best seed-list entry for a photographed title, or null when nothing clears the threshold. */
 export function findSeedMatch(rawTitle: string, seeds: SeedGame[]): SeedMatch | null {
   const query = normalizeTitle(rawTitle);
@@ -49,10 +63,10 @@ export function findSeedMatch(rawTitle: string, seeds: SeedGame[]): SeedMatch | 
 
   let best: SeedMatch | null = null;
   for (const game of seeds) {
-    const score = Math.max(
-      similarity(query, normalizeTitle(game.title)),
-      game.titleEn ? similarity(query, normalizeTitle(game.titleEn)) : 0
-    );
+    let score = 0;
+    for (const name of seedNames(game)) {
+      score = Math.max(score, similarity(query, normalizeTitle(name)));
+    }
     if (!best || score > best.score) {
       best = { game, score };
     }
