@@ -1,25 +1,30 @@
 import { expect, test } from '@playwright/test';
 import { check, gameRow, hasText, hidden, playRow, putRows, requireUid, visible } from './helpers';
 
-test('records-stay-on-device notice leads to JSON backup', async ({ page }) => {
+test('records-stay-on-device notice lives on the My backup card', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'networkidle' });
 
-  await visible('기기 저장 안내', page.locator('#local-storage-notice'));
-  await hasText('안내가 유실을 말함', page.locator('#local-storage-notice'), '이 기기의 브라우저에만');
+  await hidden('홈에는 JSON 백업 배너가 없음', page.locator('#local-storage-notice'));
   await hasText('헤더는 클라우드 로그인이 아님', page.locator('#header-user-profile-btn'), '이 기기');
 
-  await page.locator('#local-storage-backup-btn').click();
-  await visible('JSON 백업 버튼으로 이동', page.locator('#export-json-btn'));
+  await page.locator('#nav-tab-mypage').click();
+  const notice = page.locator('#mypage-backup-notice');
+  await notice.scrollIntoViewIfNeeded();
+  await visible('마이 백업 안내', notice);
+  await hasText('안내가 유실을 말함', notice, '이 기기의 브라우저에만');
+  await hasText('아직 백업하지 않음', page.locator('#mypage-last-backup'), '아직 백업하지 않았어요');
+  await visible('JSON 백업 버튼', page.locator('#export-json-btn'));
+  await visible('백업 복원 버튼', page.locator('#import-json-btn'));
 
   const covered = await page.evaluate(() => {
-    const notice = document.querySelector('#local-storage-notice')?.getBoundingClientRect();
+    const card = document.querySelector('#mypage-backup-notice')?.getBoundingClientRect();
     const nav = document.querySelector('#bottom-navigation-bar')?.getBoundingClientRect();
-    if (!notice || !nav) return true;
-    const overlap = Math.min(notice.bottom, nav.bottom) - Math.max(notice.top, nav.top);
-    return overlap > 1 || notice.bottom > nav.top + 1;
+    if (!card || !nav) return true;
+    const overlap = Math.min(card.bottom, nav.bottom) - Math.max(card.top, nav.top);
+    return overlap > 1;
   });
-  check('390 기기 저장 안내가 하단 탭에 가리지 않음', !covered);
+  check('390 마이 백업 안내가 하단 탭에 가리지 않음', !covered);
 });
 
 test('320px empty lists clear the center button, and controls have names', async ({ page }) => {
@@ -360,6 +365,8 @@ test('kakao quick select keeps weight, and game detail lists only that game', as
   await page.locator('#game-card-game_heavy').click();
   const detail = page.locator('#game-detail-modal-overlay');
   await visible('이 게임 기록', detail.locator('#game-detail-play-list'));
+  await expect(detail.locator('#game-detail-heading h2')).toHaveCount(1);
+  await visible('플레이 횟수는 헤더에 남음', detail.locator('#game-detail-play-count'));
   await hasText('연결된 기록의 장소', detail, '합성 장소');
   await hasText('기록 수', detail, '이 게임 기록 1회');
   const detailText = (await detail.textContent()) ?? '';

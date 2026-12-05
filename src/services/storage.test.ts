@@ -306,6 +306,35 @@ describe('storage: collector progress is its own key', () => {
   });
 });
 
+describe('storage: last JSON backup stamp stays on this device and this account', () => {
+  it('keeps each account’s stamp apart, drops a broken value, and leaves it out of the file', async () => {
+    const stamp = `${Date.now()}`;
+    const userA = await storage.signUp(`bakstamp-a-${stamp}@example.com`, 'secret12', '에이');
+    await storage.signOut();
+    const userB = await storage.signUp(`bakstamp-b-${stamp}@example.com`, 'secret12', '비');
+    const iso = '2026-12-01T03:04:05.000Z';
+    storage.setLastBackupAt(userA.uid, iso);
+    storage.setLastBackupAt(userB.uid, '2026-11-01T00:00:00.000Z');
+    storage.setLastBackupAt(userA.uid, 'not-a-date');
+    storage.setLastBackupAt('', iso);
+
+    expect(storage.getLastBackupAt(userA.uid)).toBe(iso);
+    expect(storage.getLastBackupAt(userB.uid)).toBe('2026-11-01T00:00:00.000Z');
+    expect(storage.getLastBackupAt('')).toBeNull();
+    localStorage.setItem(`boardlog_last_backup_${userA.uid}`, '{');
+    expect(storage.getLastBackupAt(userA.uid)).toBeNull();
+    storage.setLastBackupAt(userA.uid, iso);
+
+    const exported = await storage.exportUserDataJson(userA.uid);
+    expect(exported).not.toContain('lastBackup');
+    expect(exported).not.toContain(iso);
+
+    await storage.deleteAccount(userA.uid);
+    expect(storage.getLastBackupAt(userA.uid)).toBeNull();
+    expect(storage.getLastBackupAt(userB.uid)).toBe('2026-11-01T00:00:00.000Z');
+  });
+});
+
 describe('storage: JSON backup includes collector progress', () => {
   it('restores progress onto the importing account and leaves an older file untouched', async () => {
     const stamp = `${Date.now()}`;

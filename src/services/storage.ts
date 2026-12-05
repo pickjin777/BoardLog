@@ -48,6 +48,8 @@ const gamesKey = (uid: string) => `boardlog_games_${uid}`;
 const playsKey = (uid: string) => `boardlog_plays_${uid}`;
 /** XP and quest claims. Separate from games and plays so those formats stay as they are. */
 const progressKey = (uid: string) => `boardlog_progress_${uid}`;
+/** When this account last downloaded a JSON backup. Not part of the backup file. */
+const lastBackupKey = (uid: string) => `boardlog_last_backup_${uid}`;
 
 type Backend = 'idb' | 'ls';
 
@@ -529,6 +531,7 @@ class BoardLogStorage {
     localStorage.removeItem(gamesKey(uid));
     localStorage.removeItem(playsKey(uid));
     localStorage.removeItem(progressKey(uid));
+    localStorage.removeItem(lastBackupKey(uid));
 
     let removedUser = false;
     for (const [email, record] of Object.entries(users)) {
@@ -1022,6 +1025,19 @@ class BoardLogStorage {
 
   saveCollectorProgress(uid: string, state: CollectorState): void {
     this.lsSet(progressKey(uid), state);
+  }
+
+  /** ISO time of the last successful JSON download for this account. Missing or broken values are none. */
+  getLastBackupAt(uid: string): string | null {
+    if (!uid) return null;
+    const value = this.lsGet<unknown>(lastBackupKey(uid), null);
+    if (typeof value !== 'string' || Number.isNaN(Date.parse(value))) return null;
+    return value;
+  }
+
+  setLastBackupAt(uid: string, iso: string): void {
+    if (!uid || Number.isNaN(Date.parse(iso))) return;
+    this.lsSet(lastBackupKey(uid), iso);
   }
 
   // --- Export JSON ---

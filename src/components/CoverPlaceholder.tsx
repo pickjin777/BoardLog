@@ -8,6 +8,8 @@ interface CoverPlaceholderProps {
   /** Genre and tag labels. They pick the chest only when there is no case image. */
   labels?: readonly string[] | null;
   className?: string;
+  /** cover crops to the box. contain shows the whole chest. */
+  fit?: 'cover' | 'contain';
 }
 
 const INK = '#1C160E';
@@ -445,7 +447,13 @@ function ChestArt({ spec, children }: { spec: ChestSpec; children: ReactNode }) 
  * Temporary chest cover. The Korean name sits on a cream nameplate on the chest front.
  * Publisher art stays out until they allow it. See TEMPORARY_COVER_NOTICE.
  */
-export const CoverPlaceholder: FC<CoverPlaceholderProps> = ({ title, koreanName, labels, className = '' }) => {
+export const CoverPlaceholder: FC<CoverPlaceholderProps> = ({
+  title,
+  koreanName,
+  labels,
+  className = '',
+  fit = 'cover'
+}) => {
   const layout = layoutCoverTitle(title, koreanName);
   const spec = chestSpecFor(labels);
   const lineHeight = layout.fontSize * 1.25;
@@ -469,7 +477,7 @@ export const CoverPlaceholder: FC<CoverPlaceholderProps> = ({ title, koreanName,
       <svg
         viewBox="0 0 240 320"
         className="cover-art"
-        preserveAspectRatio="xMidYMid slice"
+        preserveAspectRatio={fit === 'contain' ? 'xMidYMid meet' : 'xMidYMid slice'}
         role="img"
         aria-label={layout.name}
       >
@@ -506,6 +514,8 @@ interface CoverImageProps {
   alt?: string;
   /** Author and license, shown on the cover when the image is reusable. */
   credit?: string;
+  /** cover fills the box. contain keeps the whole picture inside it. */
+  fit?: 'cover' | 'contain';
 }
 
 export const CoverImage: FC<CoverImageProps> = ({
@@ -515,22 +525,26 @@ export const CoverImage: FC<CoverImageProps> = ({
   labels,
   className = '',
   alt = '',
-  credit = ''
+  credit = '',
+  fit = 'cover'
 }) => {
   const trimmed = imageUrl?.trim() ?? '';
   const creditText = credit.trim();
   const [failedSrc, setFailedSrc] = useState('');
   if (!trimmed || failedSrc === trimmed) {
-    return <CoverPlaceholder title={title} koreanName={koreanName} labels={labels} className={className} />;
+    return <CoverPlaceholder title={title} koreanName={koreanName} labels={labels} className={className} fit={fit} />;
   }
+  const frame =
+    fit === 'contain' ? 'relative flex h-full w-full items-center justify-center' : 'relative block h-full w-full';
+  const imageClass = fit === 'contain' ? `max-h-full max-w-full object-contain ${className}` : className;
   return (
-    <span className="relative block h-full w-full">
+    <span className={frame}>
       <img
         src={trimmed}
         alt={alt}
         title={creditText || undefined}
         referrerPolicy="no-referrer"
-        className={className}
+        className={imageClass}
         onError={() => setFailedSrc(trimmed)}
       />
       {creditText ? (

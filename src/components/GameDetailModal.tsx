@@ -130,94 +130,81 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
           exit={{ opacity: 0, y: 8 }}
           className="w-full max-w-lg md:max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#E9ECEF] overflow-hidden my-auto max-h-[92vh] flex flex-col"
         >
-          {/* Hero Image & Floating Controls */}
-          <div className="relative w-full h-56 sm:h-64 bg-[#F8F9FA] shrink-0">
-            <CoverImage
-              title={primary}
-              imageUrl={game.imageUrl}
-              labels={coverLabels(game)}
-              credit={game.imageCredit}
-              alt={primary}
-              className="h-full w-full object-cover"
-            />
+          {/* Cover fits the header. The chest art already prints the Korean name, so the title sits under it once. */}
+          <div id="game-detail-cover" className="shrink-0 bg-[#0E1628]">
+            <div className="relative h-[min(40dvh,28rem)] w-full md:h-[min(46dvh,32rem)]">
+              <div className="absolute inset-0 flex items-center justify-center px-3 pt-12 pb-1">
+                <CoverImage
+                  title={primary}
+                  imageUrl={game.imageUrl}
+                  labels={coverLabels(game)}
+                  credit={game.imageCredit}
+                  alt={primary}
+                  fit="contain"
+                  className="h-full w-full"
+                />
+              </div>
 
-            {/* Top Close & Actions */}
-            <div className="absolute top-4 right-3.5 flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleShareSingleGame}
-                className="w-8 h-8 rounded-full bg-[#FEE500] text-[#191919] hover:bg-[#F5DC00] flex items-center justify-center transition-colors shadow-xs"
-                aria-label={t('game.detail.shareKakao')}
-                title={t('game.detail.shareKakao')}
-              >
-                <MessageCircle className="w-4 h-4 fill-[#191919]" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onEdit(game)}
-                className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-[#E2B657] flex items-center justify-center transition-colors"
-                aria-label={t('game.detail.edit')}
-                title={t('game.detail.edit')}
-              >
-                <Edit className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-black/60 flex items-center justify-center transition-colors"
-                aria-label={t('common.close')}
-                title={t('common.close')}
-              >
-                <X className="w-4 h-4" />
-              </button>
+              {/* Top Close & Actions */}
+              <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleShareSingleGame}
+                  className="w-8 h-8 rounded-full bg-[#FEE500] text-[#191919] hover:bg-[#F5DC00] flex items-center justify-center transition-colors shadow-xs"
+                  aria-label={t('game.detail.shareKakao')}
+                  title={t('game.detail.shareKakao')}
+                >
+                  <MessageCircle className="w-4 h-4 fill-[#191919]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onEdit(game)}
+                  className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-[#E2B657] flex items-center justify-center transition-colors"
+                  aria-label={t('game.detail.edit')}
+                  title={t('game.detail.edit')}
+                >
+                  <Edit className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-black/60 flex items-center justify-center transition-colors"
+                  aria-label={t('common.close')}
+                  title={t('common.close')}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
-
-            {/* Bottom Title on Image */}
-            <div className="absolute bottom-3.5 left-4.5 right-4.5 text-white">
-              <div className="flex items-center gap-2 mb-1">
+            <div id="game-detail-heading" className="px-4 pb-3 pt-1">
+              <div className="mb-1 flex flex-wrap items-center gap-2">
                 <span
-                  className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${getOwnershipBadgeColor(
+                  className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${getOwnershipBadgeColor(
                     game.ownershipStatus
                   )}`}
                 >
                   {ownershipLabel(game.ownershipStatus)}
                 </span>
                 {game.condition && (
-                  <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold">
+                  <span className="rounded-full bg-[#F1F3F5] px-2 py-0.5 text-[10px] font-bold text-[#636E72]">
                     {t('game.conditionLine', { condition: conditionLabel(game.condition) })}
                   </span>
                 )}
               </div>
-              <h2 className="text-xl font-black text-white leading-tight drop-shadow-sm">{primary}</h2>
-              {secondary && <p className="text-xs text-white/80 drop-shadow-xs">{secondary}</p>}
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h2 className="text-xl font-black leading-tight text-[#1E272E]">{primary}</h2>
+                  {secondary && <p className="text-xs text-[#636E72]">{secondary}</p>}
+                </div>
+                <span id="game-detail-play-count" className="shrink-0 text-xs font-bold text-[#E2B657]">
+                  {t('game.plays', { count: game.playCount || 0 })}
+                </span>
+              </div>
             </div>
           </div>
 
           {/* Details Scroll Area */}
           <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <h2 className="text-xl font-black text-[#1E272E] leading-tight">{primary}</h2>
-                {secondary && <p className="text-xs text-[#636E72]">{secondary}</p>}
-              </div>
-              <span className="shrink-0 text-xs font-bold text-[#5C4632]">
-                {t('game.plays', { count: game.playCount || 0 })}
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${getOwnershipBadgeColor(
-                  game.ownershipStatus
-                )}`}
-              >
-                {ownershipLabel(game.ownershipStatus)}
-              </span>
-              {game.condition && (
-                <span className="px-2 py-0.5 rounded-full bg-[#F1F3F5] text-[#636E72] text-[10px] font-bold">
-                  {t('game.conditionLine', { condition: conditionLabel(game.condition) })}
-                </span>
-              )}
-            </div>
             {/* Quick Meta Grid */}
             <div className="grid grid-cols-3 gap-2 p-4 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF] text-center">
               <div>

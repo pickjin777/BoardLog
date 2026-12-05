@@ -246,6 +246,11 @@ export interface ReconcileInput {
   plays: ProgressPlay[];
   now: Date;
   nowIso: string;
+  /**
+   * Keeps a saved chest skin even when its badge is not earned.
+   * Used for the owner's cosmetic preview. It does not grant quest XP.
+   */
+  keepAllChests?: boolean;
 }
 
 /**
@@ -323,7 +328,9 @@ export function reconcileCollector(input: ReconcileInput): CollectorState {
 
   grants.sort((a, b) => a.id.localeCompare(b.id));
   const requested = normalizeChestVariant(previous?.chestVariant ?? DEFAULT_CHEST_VARIANT);
-  const chestVariant = chestVariantUnlocked(requested, doneQuestIds) ? requested : DEFAULT_CHEST_VARIANT;
+  const chestVariant = chestVariantUnlocked(requested, doneQuestIds, { allVariants: input.keepAllChests })
+    ? requested
+    : DEFAULT_CHEST_VARIANT;
 
   return {
     version: 1,
@@ -342,20 +349,26 @@ export function normalizeChestVariant(variantId: string): string {
   return variantId === 'lock-purple' ? 'lock-bronze' : variantId;
 }
 
-export function chestVariantUnlocked(variantId: string, doneQuestIds: ReadonlySet<string>): boolean {
+export function chestVariantUnlocked(
+  variantId: string,
+  doneQuestIds: ReadonlySet<string>,
+  options?: { allVariants?: boolean }
+): boolean {
   const id = normalizeChestVariant(variantId);
   const variant = CHEST_VARIANTS.find((item) => item.id === id);
   if (!variant) return false;
+  if (options?.allVariants) return true;
   return variant.badgeId == null || doneQuestIds.has(variant.badgeId);
 }
 
 export function selectChestVariant(
   state: CollectorState,
   variantId: string,
-  doneQuestIds: ReadonlySet<string>
+  doneQuestIds: ReadonlySet<string>,
+  options?: { allVariants?: boolean }
 ): CollectorState {
   const id = normalizeChestVariant(variantId);
-  if (!chestVariantUnlocked(id, doneQuestIds)) return state;
+  if (!chestVariantUnlocked(id, doneQuestIds, options)) return state;
   if (state.chestVariant === id) return state;
   return { ...state, chestVariant: id };
 }

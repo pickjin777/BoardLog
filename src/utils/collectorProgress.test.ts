@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { QUESTS, XP } from '../config/collectorXp';
 import {
+  chestVariantUnlocked,
   didLevelUp,
   emptyCollectorState,
   isRealCompanion,
@@ -294,6 +295,35 @@ describe('quests and chest variants', () => {
     expect(bronze.chestVariant).toBe('lock-bronze');
     expect(selectChestVariant(bronze, 'lock-bronze', new Set(['photos']))).toBe(bronze);
     expect(selectChestVariant(state, 'lock-purple', new Set(['photos'])).chestVariant).toBe('lock-bronze');
+  });
+
+  it('lets a cosmetic preview choose every skin and keeps that choice on reconcile', () => {
+    const state = emptyCollectorState();
+    const none = new Set<string>();
+    expect(chestVariantUnlocked('lock-cream', none)).toBe(false);
+    expect(chestVariantUnlocked('lock-bronze', none, { allVariants: true })).toBe(true);
+    expect(chestVariantUnlocked('nope', none, { allVariants: true })).toBe(false);
+    const bronze = selectChestVariant(state, 'lock-bronze', none, { allVariants: true });
+    expect(bronze.chestVariant).toBe('lock-bronze');
+    expect(selectChestVariant(state, 'lock-bronze', none).chestVariant).toBe('lock-gold');
+    const kept = reconcileCollector({
+      previous: bronze,
+      games: [],
+      plays: [],
+      now: NOW,
+      nowIso: ISO,
+      keepAllChests: true
+    });
+    expect(kept.chestVariant).toBe('lock-bronze');
+    expect(kept.grants.some((grant) => grant.kind === 'quest')).toBe(false);
+    const reset = reconcileCollector({
+      previous: bronze,
+      games: [],
+      plays: [],
+      now: NOW,
+      nowIso: ISO
+    });
+    expect(reset.chestVariant).toBe('lock-gold');
   });
 
   it('normalizes titles only by case and spaces', () => {
