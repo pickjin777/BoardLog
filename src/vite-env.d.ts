@@ -11,3 +11,16 @@ interface ImportMetaEnv {
 
 /** Inlined from android/gradle.properties `boardlog.monetization` (D-048). */
 declare const __BOARDLOG_MONETIZATION_PACKAGE__: boolean;
+
+declare module 'virtual:boardlog-titles-titleDe' {
+  const titles: Record<string, string>;
+  export default titles;
+}
+declare module 'virtual:boardlog-titles-titleFr' {
+  const titles: Record<string, string>;
+  export default titles;
+}
+declare module 'virtual:boardlog-titles-titleJa' {
+  const titles: Record<string, string>;
+  export default titles;
+}

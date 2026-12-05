@@ -6,6 +6,8 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    // Production loads English and German on demand. Tests read them up front.
+    setupFiles: ['./src/i18n/preloadLocales.ts'],
     coverage: {
       provider: 'v8',
       reporter: ['text'],

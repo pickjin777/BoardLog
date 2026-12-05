@@ -28,7 +28,7 @@ export const LanguagePicker: React.FC = () => {
         onChange={(event) => {
           const next = event.target.value;
           storage.setUiLocale(next);
-          activateLocale(next);
+          void activateLocale(next);
         }}
         className="min-h-12 w-full rounded-2xl border border-[#E9ECEF] bg-[#F8F9FA] px-3 text-sm font-bold text-[#1E272E]"
       >

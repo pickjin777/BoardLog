@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { localeTitlePlugin } from './scripts/localeTitlePlugin';
 import { shouldBundleMonetizationPlugin } from './src/utils/nativeMonetization';
 import { nativePackageEnabled } from './src/utils/omitNativeMonetization';
 
@@ -46,6 +47,7 @@ export default defineConfig(({ mode }) => {
       __BOARDLOG_MONETIZATION_PACKAGE__: packageOn ? 'true' : 'false'
     },
     plugins: [
+      localeTitlePlugin(),
       react(),
       tailwindcss(),
       omitPackageUnlessEnabled('@capacitor-community/admob', admob),
