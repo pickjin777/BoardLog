@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { ErrorBoundary, PreviewCrash } from './components/ErrorBoundary.tsx';
 import './index.css';
+import { installLocaleTitles } from './data/installLocaleTitles.ts';
+import { deviceLanguages, initI18n } from './i18n/index.ts';
 import { initAnalytics } from './services/analytics.ts';
+import { storage } from './services/storage.ts';
 import { isLocalHost } from './utils/analyticsEvents.ts';
 import { isNativeShell, shouldRegisterOfflineShell } from './utils/nativeShell.ts';
 
@@ -22,6 +25,7 @@ function VisitAnalytics() {
 
 initAnalytics();
 startShell();
+void boot();
 
 function startShell(): void {
   const native = isNativeShell();
@@ -76,15 +80,21 @@ function registerOfflineShell(): void {
   });
 }
 
-const rootElement = document.getElementById('root');
-if (!rootElement) throw new Error('Root element #root not found');
+async function boot(): Promise<void> {
+  // Korean is already in this script. The device language and the locale titles
+  // are separate chunks, fetched before the first paint so search sees every title.
+  await Promise.all([initI18n(storage.getUiLocale(), deviceLanguages()), installLocaleTitles()]);
 
-createRoot(rootElement).render(
-  <StrictMode>
-    <ErrorBoundary>
-      <PreviewCrash />
-      <App />
-      <VisitAnalytics />
-    </ErrorBoundary>
-  </StrictMode>
-);
+  const rootElement = document.getElementById('root');
+  if (!rootElement) throw new Error('Root element #root not found');
+
+  createRoot(rootElement).render(
+    <StrictMode>
+      <ErrorBoundary>
+        <PreviewCrash />
+        <App />
+        <VisitAnalytics />
+      </ErrorBoundary>
+    </StrictMode>
+  );
+}

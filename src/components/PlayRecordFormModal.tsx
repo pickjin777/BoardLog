@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useState, useEffect, useRef, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   X,
@@ -21,7 +22,11 @@ import {
 } from 'lucide-react';
 import type { PlayRecord, PlayParticipant, PlayPhoto, UserGame, MyGameResult } from '../types';
 import { SEED_GAMES } from '../data/seedGames';
+import { resultLabel } from '../i18n/labels';
+import { getLanguage } from '../i18n/language';
+import { lookup } from '../i18n/messages';
 import { formatDate, formatCurrentTime, calculateDurationMinutes, formatDuration } from '../utils/formatters';
+import { matchesAnyTitle } from '../utils/titleMatch';
 import { compressImage, rotateDataUrl } from '../utils/imageCompressor';
 import { applyImageFallback } from '../utils/imageFallback';
 import { coverLabels } from '../utils/temporaryCover';
@@ -44,14 +49,31 @@ const MY_RESULT_OPTIONS: MyGameResult[] = ['승리', '패배', '무승부', '참
 const NO_PLAYS: PlayRecord[] = [];
 const MAX_COMPANION_CHIPS = 8;
 
-const isPlaceholderName = (name: string) => !name.trim() || /^(동행|플레이어) \d+$/.test(name.trim());
+function matchesNumberedTemplate(template: string | undefined, name: string): boolean {
+  if (!template?.includes('{{n}}')) return false;
+  const source = template.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{\\\{n\\\}\\\}/g, '\\d+');
+  return new RegExp(`^${source}$`).test(name);
+}
 
-const isMe = (p: PlayParticipant) => p.id === 'p_me' || p.name === '나';
+const isPlaceholderName = (name: string) => {
+  const trimmed = name.trim();
+  if (!trimmed) return true;
+  const templates = [
+    lookup('ko', 'play.companionName'),
+    lookup(getLanguage(), 'play.companionName'),
+    lookup('ko', 'play.playerName'),
+    lookup(getLanguage(), 'play.playerName')
+  ];
+  return templates.some((template) => matchesNumberedTemplate(template, trimmed));
+};
+
+const isMe = (p: PlayParticipant) =>
+  p.id === 'p_me' || p.name === lookup('ko', 'play.selfName') || p.name === lookup(getLanguage(), 'play.selfName');
 
 // No result is preselected: a default of '승리' got saved unchanged and inflated win rates.
-const newPlayParticipants = (): PlayParticipant[] => [
-  { id: 'p_me', name: '나', score: null, rank: null, isWinner: false, notes: '' },
-  { id: 'p_2', name: '동행 1', score: null, rank: null, isWinner: false, notes: '' }
+const newPlayParticipants = (selfName: string, companionName: string): PlayParticipant[] => [
+  { id: 'p_me', name: selfName, score: null, rank: null, isWinner: false, notes: '' },
+  { id: 'p_2', name: companionName, score: null, rank: null, isWinner: false, notes: '' }
 ];
 
 /** Null when no winner is marked yet, so the user's explicit result choice is kept. */
@@ -61,7 +83,7 @@ const deriveMyResult = (participants: PlayParticipant[]): MyGameResult | null =>
   return winners.some(isMe) ? '승리' : '패배';
 };
 
-const LOCATION_PRESETS = ['보드게임 카페', '우리 집', '친구 집', '동호회 모임', 'MT / 파티룸', '아지트'];
+const LOCATION_IDS = ['cafe', 'home', 'friend', 'club', 'partyRoom', 'hideout'] as const;
 
 export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
   isOpen,
@@ -72,6 +94,8 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
   preselectedGame,
   pastPlays = NO_PLAYS
 }) => {
+  const { t } = useTranslation();
+  const freshParticipants = () => newPlayParticipants(t('play.selfName'), t('play.companionName', { n: 1 }));
   // Game Selection State
   const [gameId, setGameId] = useState<string | null>(null);
   const [gameTitle, setGameTitle] = useState('');
@@ -86,10 +110,10 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
   const [startTime, setStartTime] = useState('19:00');
   const [endTime, setEndTime] = useState('20:00');
   const [durationMinutes, setDurationMinutes] = useState(60);
-  const [location, setLocation] = useState('보드게임 카페');
+  const [location, setLocation] = useState(() => t('play.locations.cafe'));
 
   // Participants
-  const [participants, setParticipants] = useState<PlayParticipant[]>(newPlayParticipants);
+  const [participants, setParticipants] = useState<PlayParticipant[]>(freshParticipants);
   const [myResult, setMyResult] = useState<MyGameResult | null>(null);
   const [isTeamPlay, setIsTeamPlay] = useState(false);
   const [hasExpansion, setHasExpansion] = useState(false);
@@ -126,11 +150,11 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       setStartTime(initialPlay.startTime || '19:00');
       setEndTime(initialPlay.endTime || '20:00');
       setDurationMinutes(initialPlay.durationMinutes || 60);
-      setLocation(initialPlay.location || '보드게임 카페');
+      setLocation(initialPlay.location || t('play.locations.cafe'));
       setParticipants(
         initialPlay.participants && initialPlay.participants.length > 0
           ? initialPlay.participants
-          : [{ id: 'p_me', name: '나', score: null, rank: 1, isWinner: true }]
+          : [{ id: 'p_me', name: t('play.selfName'), score: null, rank: 1, isWinner: true }]
       );
       setMyResult(initialPlay.myResult || null);
       setIsTeamPlay(initialPlay.isTeamPlay || false);
@@ -155,8 +179,8 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       const eM = String(now.getMinutes()).padStart(2, '0');
       setEndTime(`${eH}:${eM}`);
 
-      setLocation(preselectedGame.storageLocation ? '우리 집' : '보드게임 카페');
-      setParticipants(newPlayParticipants());
+      setLocation(preselectedGame.storageLocation ? t('play.locations.home') : t('play.locations.cafe'));
+      setParticipants(freshParticipants());
       setMyResult(null);
       setIsTeamPlay(false);
       setHasExpansion(false);
@@ -180,8 +204,8 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       const eM = String(now.getMinutes()).padStart(2, '0');
       setEndTime(`${eH}:${eM}`);
 
-      setLocation('보드게임 카페');
-      setParticipants(newPlayParticipants());
+      setLocation(t('play.locations.cafe'));
+      setParticipants(freshParticipants());
       setMyResult(null);
       setIsTeamPlay(false);
       setHasExpansion(false);
@@ -203,6 +227,9 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       isOwned: true,
       title: ug.title,
       titleEn: ug.titleEn || '',
+      titleDe: ug.titleDe || '',
+      titleFr: ug.titleFr || '',
+      titleJa: ug.titleJa || '',
       imageUrl: ug.imageUrl,
       genre: ug.genre || [],
       minPlayers: ug.minPlayers,
@@ -226,6 +253,9 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       isOwned: false,
       title: sg.title,
       titleEn: sg.titleEn || '',
+      titleDe: sg.titleDe || '',
+      titleFr: sg.titleFr || '',
+      titleJa: sg.titleJa || '',
       imageUrl: sg.imageUrl,
       genre: sg.genre || [],
       minPlayers: sg.minPlayers,
@@ -303,9 +333,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
 
     return list.filter((g) => {
       return (
-        g.title.toLowerCase().includes(query) ||
-        g.titleEn.toLowerCase().includes(query) ||
-        g.aliases.some((alias) => alias.toLowerCase().includes(query)) ||
+        matchesAnyTitle(g, query) ||
         g.publisher.toLowerCase().includes(query) ||
         g.genre.some((gr) => gr.toLowerCase().includes(query))
       );
@@ -338,8 +366,9 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       setEndTime(`${eH}:${eM}`);
     }
 
-    if (!game.isOwned && location === '우리 집') {
-      setLocation('보드게임 카페');
+    const home = lookup('ko', 'play.locations.home');
+    if (!game.isOwned && (location === home || location === t('play.locations.home'))) {
+      setLocation(t('play.locations.cafe'));
     }
 
     setIsSelectingGame(false);
@@ -373,7 +402,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       ...prev,
       {
         id: `p_${Math.random().toString(36).substring(2, 7)}`,
-        name: `플레이어 ${nextRank}`,
+        name: t('play.playerName', { n: nextRank }),
         score: null,
         rank: nextRank,
         isWinner: false,
@@ -384,7 +413,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
 
   const removeParticipant = (index: number) => {
     if (participants.length <= 1) {
-      setFormError('참여자는 최소 1명 이상이어야 합니다.');
+      setFormError(t('play.errors.minOne'));
       return;
     }
     setParticipants((prev) => prev.filter((_, i) => i !== index));
@@ -396,7 +425,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
     if (!files || files.length === 0) return;
 
     if (photos.length + files.length > 6) {
-      setFormError('사진은 1개 기록당 최대 6장까지만 등록 가능합니다.');
+      setFormError(t('play.errors.photoLimit'));
       e.target.value = '';
       return;
     }
@@ -418,7 +447,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       }
       setPhotos((prev) => [...prev, ...newPhotos]);
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : '사진 압축 및 등록 중 오류가 발생했습니다.');
+      setFormError(err instanceof Error ? err.message : t('play.errors.photoCompress'));
     } finally {
       setIsUploadingPhoto(false);
       if (fileInputRef.current) {
@@ -442,7 +471,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
         return next;
       });
     } catch {
-      setFormError('사진 회전 중 오류가 발생했습니다.');
+      setFormError(t('play.errors.photoRotate'));
     }
   };
 
@@ -462,16 +491,16 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!gameTitle.trim()) {
-      setFormError('플레이한 보드게임명을 검색하거나 입력해 주세요.');
+      setFormError(t('play.errors.needGame'));
       setIsSelectingGame(true);
       return;
     }
     if (participants.length === 0) {
-      setFormError('참여자를 최소 1명 이상 입력해 주세요.');
+      setFormError(t('play.errors.needParticipant'));
       return;
     }
     if (!myResult) {
-      setFormError('승자를 탭하거나 나의 결과를 골라 주세요.');
+      setFormError(t('play.errors.needResult'));
       return;
     }
 
@@ -489,7 +518,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
         startTime: startTime || '19:00',
         endTime: endTime || '20:00',
         durationMinutes: Number(durationMinutes) || 60,
-        location: location.trim() || '보드게임 카페',
+        location: location.trim() || t('play.locations.cafe'),
         participants,
         winnerNames,
         myResult,
@@ -503,7 +532,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
 
       onClose();
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : '기록 저장 중 오류가 발생했습니다.');
+      setFormError(err instanceof Error ? err.message : t('play.errors.save'));
     } finally {
       setIsSubmitting(false);
     }
@@ -538,14 +567,16 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                 <Trophy className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base font-black text-[#1E272E]">{initialPlay ? '기록 수정' : '플레이 기록'}</h2>
-                <p className="text-[11px] text-[#636E72]">소장하지 않은 게임도 기록할 수 있습니다</p>
+                <h2 className="text-base font-black text-[#1E272E]">
+                  {initialPlay ? t('play.editRecord') : t('play.form.newTitle')}
+                </h2>
+                <p className="text-[11px] text-[#636E72]">{t('play.form.unownedHint')}</p>
               </div>
             </div>
             <button
               id="play-form-close-btn"
               type="button"
-              aria-label="닫기"
+              aria-label={t('common.close')}
               onClick={onClose}
               className="p-2 text-[#636E72] hover:text-[#1E272E] rounded-full hover:bg-[#F1F3F5] transition-colors"
             >
@@ -570,7 +601,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                   className="text-xs font-bold text-[#1E272E] flex items-center gap-1.5"
                 >
                   <Dices className="w-3.5 h-3.5 text-[#E2B657]" />
-                  <span>플레이한 보드게임</span>
+                  <span>{t('play.form.playedGame')}</span>
                   <span className="text-[#EB4D4B]">*</span>
                 </label>
                 {gameTitle && !isSelectingGame && (
@@ -580,7 +611,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                     className="text-[11px] font-bold text-[#E2B657] hover:underline flex items-center gap-1"
                   >
                     <Search className="w-3 h-3" />
-                    <span>다른 게임 검색 / 변경</span>
+                    <span>{t('play.form.searchChange')}</span>
                   </button>
                 )}
               </div>
@@ -604,11 +635,11 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                         <h3 className="text-sm font-black text-[#1E272E] truncate">{gameTitle}</h3>
                         {gameId ? (
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E2B657]/10 text-[#E2B657] border border-[#E2B657]/20">
-                            내 소장 게임
+                            {t('play.form.ownedBadge')}
                           </span>
                         ) : (
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1B7A43]/10 text-[#1B7A43] border border-[#1B7A43]/20">
-                            카페 / 미소장 게임
+                            {t('play.form.cafeUnowned')}
                           </span>
                         )}
                       </div>
@@ -621,7 +652,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                     onClick={() => setIsSelectingGame(true)}
                     className="px-3 py-1.5 bg-white hover:bg-[#F1F3F5] text-[#1E272E] border border-[#E9ECEF] rounded-xl text-xs font-bold shrink-0 transition-colors"
                   >
-                    변경
+                    {t('play.form.change')}
                   </button>
                 </div>
               ) : (
@@ -638,7 +669,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                           : 'bg-white text-[#636E72] border border-[#898B8D] hover:bg-[#F1F3F5]'
                       }`}
                     >
-                      전체 목록 ({combinedCatalog.length})
+                      {t('play.form.allList', { n: combinedCatalog.length })}
                     </button>
                     <button
                       type="button"
@@ -649,7 +680,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                           : 'bg-white text-[#636E72] border border-[#898B8D] hover:bg-[#F1F3F5]'
                       }`}
                     >
-                      포함된 게임 목록 ({SEED_GAMES.length})
+                      {t('play.form.seedList', { n: SEED_GAMES.length })}
                     </button>
                     {userGames.length > 0 && (
                       <button
@@ -661,7 +692,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                             : 'bg-white text-[#636E72] border border-[#898B8D] hover:bg-[#F1F3F5]'
                         }`}
                       >
-                        내 소장 게임 ({userGames.length})
+                        {t('play.form.ownedList', { n: userGames.length })}
                       </button>
                     )}
                   </div>
@@ -677,7 +708,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                       type="text"
                       // biome-ignore lint/a11y/noAutofocus: TBD-018: autofocus is intentional when the game picker opens; keep until focus handling is reviewed
                       autoFocus={isSelectingGame}
-                      placeholder="게임 이름"
+                      placeholder={t('play.form.gameNamePlaceholder')}
                       value={gameSearchQuery}
                       onChange={(e) => setGameSearchQuery(e.target.value)}
                       onKeyDown={(e) => {
@@ -696,7 +727,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                     {gameSearchQuery && (
                       <button
                         type="button"
-                        aria-label="검색 지우기"
+                        aria-label={t('play.form.clearSearch')}
                         onClick={() => setGameSearchQuery('')}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-[#636E72] hover:text-[#1E272E]"
                       >
@@ -713,12 +744,10 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                       className="w-full p-2.5 rounded-xl bg-white hover:bg-[#E2B657]/5 border border-dashed border-[#E2B657]/40 text-left text-xs font-bold text-[#E2B657] flex items-center justify-between transition-colors shadow-2xs"
                     >
                       <div className="flex items-center gap-2 truncate">
-                        <span className="truncate">
-                          <strong>"{gameSearchQuery}"</strong> 이름으로 직접 기록하기
-                        </span>
+                        <span className="truncate">{t('play.form.recordAsName', { name: gameSearchQuery })}</span>
                       </div>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#E2B657]/10 font-bold shrink-0">
-                        직접 입력 선택
+                        {t('play.form.pickCustom')}
                       </span>
                     </button>
                   )}
@@ -746,27 +775,25 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                                 <span className="text-xs font-black text-[#1E272E] truncate">{game.title}</span>
                                 {game.recentRank !== null && (
                                   <span className="text-[9px] px-1.5 py-0.2 rounded-md bg-amber-100 text-amber-700 font-bold shrink-0">
-                                    최근
+                                    {t('play.form.recent')}
                                   </span>
                                 )}
                                 {game.isOwned ? (
                                   <span className="text-[9px] px-1.5 py-0.2 rounded-md bg-[#E2B657]/10 text-[#E2B657] font-bold shrink-0">
-                                    소장
+                                    {t('play.form.ownedShort')}
                                   </span>
                                 ) : (
                                   <span className="text-[9px] px-1.5 py-0.2 rounded-md bg-[#1B7A43]/10 text-[#1B7A43] font-bold shrink-0">
-                                    목록
+                                    {t('play.form.catalogShort')}
                                   </span>
                                 )}
                               </div>
                               <div className="text-[10px] text-[#636E72] flex items-center gap-1.5 mt-0.5">
                                 {game.titleEn && <span className="truncate max-w-[100px]">{game.titleEn}</span>}
                                 {game.minPlayers && (
-                                  <span>
-                                    • {game.minPlayers}~{game.maxPlayers}인
-                                  </span>
+                                  <span>• {t('play.playerRange', { min: game.minPlayers, max: game.maxPlayers })}</span>
                                 )}
-                                {game.playTime && <span>• {game.playTime}분</span>}
+                                {game.playTime && <span>• {t('play.minutes', { n: game.playTime })}</span>}
                               </div>
                             </div>
                           </div>
@@ -776,9 +803,9 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                       ))
                     ) : (
                       <div className="p-4 text-center text-xs text-[#636E72] bg-white rounded-xl border border-[#E9ECEF]">
-                        <p>일치하는 보드게임을 찾을 수 없습니다.</p>
+                        <p>{t('play.form.noMatch')}</p>
                         <p className="text-[11px] text-[#636E72] mt-0.5">
-                          상단의 <strong>"{gameSearchQuery}" 직접 기록하기</strong>를 누르면 바로 기록할 수 있습니다.
+                          {t('play.form.noMatchHint', { query: gameSearchQuery })}
                         </p>
                       </div>
                     )}
@@ -791,7 +818,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                       onClick={() => setIsSelectingGame(false)}
                       className="w-full py-1.5 text-center text-xs text-[#636E72] hover:text-[#1E272E] font-bold"
                     >
-                      닫기 (현재 선택: {gameTitle})
+                      {t('play.form.closeCurrent', { title: gameTitle })}
                     </button>
                   )}
                 </div>
@@ -807,7 +834,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                     className="block text-[11px] font-bold text-[#1E272E] mb-1 flex items-center gap-1"
                   >
                     <Calendar className="w-3 h-3 text-[#E2B657]" />
-                    <span>플레이 날짜</span>
+                    <span>{t('play.form.playDate')}</span>
                   </label>
                   <input
                     id="play-input-date"
@@ -825,12 +852,12 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                     className="block text-[11px] font-bold text-[#1E272E] mb-1 flex items-center gap-1"
                   >
                     <MapPin className="w-3 h-3 text-[#E2B657]" />
-                    <span>장소</span>
+                    <span>{t('play.location')}</span>
                   </label>
                   <input
                     id="play-input-location"
                     type="text"
-                    placeholder="장소"
+                    placeholder={t('play.location')}
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     className="w-full px-3 py-2 bg-white border border-[#898B8D] rounded-xl text-xs font-semibold text-[#1E272E] focus:outline-hidden focus:border-[#E2B657] transition-colors"
@@ -840,22 +867,24 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
 
               {/* Quick Location Chips */}
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                <span className="text-[10px] text-[#636E72] font-bold shrink-0">추천 장소:</span>
-                {LOCATION_PRESETS.map((loc) => {
-                  const pureName = loc.replace(/^[^\s]+\s/, '');
-                  const isSelected = location.includes(pureName);
+                <span className="text-[10px] text-[#636E72] font-bold shrink-0">{t('play.form.suggestedPlaces')}</span>
+                {LOCATION_IDS.map((id) => {
+                  const canonical = lookup('ko', `play.locations.${id}`) ?? '';
+                  const label = t(`play.locations.${id}`);
+                  const pureName = canonical.replace(/^[^\s]+\s/, '');
+                  const isSelected = (pureName.length > 0 && location.includes(pureName)) || location === label;
                   return (
                     <button
-                      key={loc}
+                      key={id}
                       type="button"
-                      onClick={() => setLocation(loc)}
+                      onClick={() => setLocation(label)}
                       className={`px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 transition-colors border ${
                         isSelected
                           ? 'bg-[#E2B657] text-white border-[#E2B657] shadow-2xs'
                           : 'bg-white text-[#636E72] border-[#898B8D] hover:bg-[#F1F3F5]'
                       }`}
                     >
-                      {loc}
+                      {label}
                     </button>
                   );
                 })}
@@ -866,14 +895,14 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                 <div className="flex items-center justify-between">
                   <div className="text-[11px] font-bold text-[#1E272E] flex items-center gap-1">
                     <Clock className="w-3 h-3 text-[#E2B657]" />
-                    <span>시작 / 종료 시간</span>
+                    <span>{t('play.form.timeRange')}</span>
                   </div>
 
                   {/* Total Duration Highlight Pill */}
                   <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#E2B657]/10 border border-[#E2B657]/20 rounded-full text-xs font-black text-[#E2B657]">
-                    <span className="text-[10px] font-bold text-[#636E72]">총 플레이:</span>
+                    <span className="text-[10px] font-bold text-[#636E72]">{t('play.form.totalPlay')}</span>
                     <span>
-                      {formatDuration(durationMinutes)} ({durationMinutes}분)
+                      {formatDuration(durationMinutes)} {t('play.minutesParen', { n: durationMinutes })}
                     </span>
                   </div>
                 </div>
@@ -882,7 +911,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-white px-3 py-2 rounded-xl border border-[#898B8D] flex flex-col justify-center">
                     <label htmlFor="play-input-start-time" className="text-[9px] text-[#636E72] font-bold block mb-0.5">
-                      시작
+                      {t('play.form.start')}
                     </label>
                     <input
                       id="play-input-start-time"
@@ -895,7 +924,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
 
                   <div className="bg-white px-3 py-2 rounded-xl border border-[#898B8D] flex flex-col justify-center">
                     <label htmlFor="play-input-end-time" className="text-[9px] text-[#636E72] font-bold block mb-0.5">
-                      종료
+                      {t('play.form.end')}
                     </label>
                     <input
                       id="play-input-end-time"
@@ -909,7 +938,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
 
                 {/* Quick duration presets */}
                 <div className="flex items-center gap-1 overflow-x-auto py-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-                  <span className="text-[10px] text-[#636E72] font-bold shrink-0">빠른 설정:</span>
+                  <span className="text-[10px] text-[#636E72] font-bold shrink-0">{t('play.form.quickSet')}</span>
                   {[30, 45, 60, 90, 120].map((mins) => (
                     <button
                       key={mins}
@@ -929,7 +958,11 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                           : 'bg-white text-[#636E72] border-[#898B8D] hover:bg-[#F1F3F5]'
                       }`}
                     >
-                      {mins < 60 ? `+${mins}분` : `+${mins / 60}시간${mins % 60 !== 0 ? ` ${mins % 60}분` : ''}`}
+                      {mins < 60
+                        ? t('play.plusMinutes', { n: mins })
+                        : mins % 60 !== 0
+                          ? t('play.plusHoursMinutes', { hours: mins / 60, minutes: mins % 60 })
+                          : t('play.plusHours', { n: mins / 60 })}
                     </button>
                   ))}
                 </div>
@@ -940,10 +973,8 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
             <fieldset className="border-0 p-0 m-0 min-w-0">
               <legend className="block text-xs font-bold text-[#1E272E] mb-1.5 flex items-center gap-1.5">
                 <Trophy className="w-3.5 h-3.5 text-[#E2B657]" />
-                <span>나의 결과</span>
-                {!myResult && (
-                  <span className="font-medium text-[#636E72]">· 아래에서 승자를 탭하면 자동으로 정해져요</span>
-                )}
+                <span>{t('play.form.myResult')}</span>
+                {!myResult && <span className="font-medium text-[#636E72]">{t('play.form.winnerHint')}</span>}
               </legend>
               <div className="grid grid-cols-4 gap-2">
                 {MY_RESULT_OPTIONS.map((res) => (
@@ -964,7 +995,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                         : 'bg-[#F8F9FA] text-[#636E72] border-[#898B8D] hover:bg-[#F1F3F5]'
                     }`}
                   >
-                    {res}
+                    {resultLabel(res)}
                   </button>
                 ))}
               </div>
@@ -975,7 +1006,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
               <div className="flex items-center justify-between">
                 <div className="text-xs font-bold text-[#1E272E] flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5 text-[#636E72]" />
-                  <span>참여자 & 점수/순위</span>
+                  <span>{t('play.form.participants')}</span>
                 </div>
                 <button
                   type="button"
@@ -983,13 +1014,13 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                   className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E2B657] bg-[#E2B657]/10 hover:bg-[#E2B657]/20 px-2.5 py-1 rounded-full transition-colors"
                 >
                   <Plus className="w-3 h-3" />
-                  <span>참여자 추가</span>
+                  <span>{t('play.form.addParticipant')}</span>
                 </button>
               </div>
 
               {companionSuggestions.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] font-bold text-[#636E72]">최근 함께한 사람</span>
+                  <span className="text-[10px] font-bold text-[#636E72]">{t('play.form.recentCompanions')}</span>
                   {companionSuggestions.map((name) => (
                     <button
                       key={name}
@@ -1017,8 +1048,8 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                       <button
                         type="button"
                         onClick={() => updateParticipant(idx, { isWinner: !p.isWinner })}
-                        title="승자 토글"
-                        aria-label="승자 토글"
+                        title={t('play.form.toggleWinner')}
+                        aria-label={t('play.form.toggleWinner')}
                         aria-pressed={p.isWinner}
                         className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 border transition-colors ${
                           p.isWinner
@@ -1031,8 +1062,8 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                       <input
                         id={`play-participant-${idx}-name`}
                         type="text"
-                        aria-label={`참여자 ${idx + 1} 이름`}
-                        placeholder="이름"
+                        aria-label={t('play.form.participantName', { n: idx + 1 })}
+                        placeholder={t('play.form.namePlaceholder')}
                         value={p.name}
                         onChange={(e) => updateParticipant(idx, { name: e.target.value })}
                         className="w-full px-2.5 py-1.5 bg-white border border-[#898B8D] rounded-xl text-xs font-bold text-[#1E272E] focus:outline-hidden focus:border-[#E2B657]"
@@ -1046,12 +1077,12 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                           htmlFor={`play-participant-${idx}-rank`}
                           className="text-[10px] text-[#636E72] shrink-0 font-medium"
                         >
-                          순위:
+                          {t('play.form.rank')}
                         </label>
                         <input
                           id={`play-participant-${idx}-rank`}
                           type="number"
-                          placeholder="순위"
+                          placeholder={t('play.form.rankPlaceholder')}
                           value={p.rank || ''}
                           onChange={(e) =>
                             updateParticipant(idx, {
@@ -1066,12 +1097,12 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                           htmlFor={`play-participant-${idx}-score`}
                           className="text-[10px] text-[#636E72] shrink-0 font-medium"
                         >
-                          점수:
+                          {t('play.form.score')}
                         </label>
                         <input
                           id={`play-participant-${idx}-score`}
                           type="number"
-                          placeholder="점수"
+                          placeholder={t('play.form.scorePlaceholder')}
                           value={p.score ?? ''}
                           onChange={(e) =>
                             updateParticipant(idx, {
@@ -1088,8 +1119,8 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                       type="button"
                       onClick={() => removeParticipant(idx)}
                       className="p-1.5 text-[#636E72] hover:text-[#EB4D4B] rounded-full ml-auto hover:bg-[#F1F3F5] transition-colors"
-                      aria-label="참여자 삭제"
-                      title="참여자 삭제"
+                      aria-label={t('play.form.deleteParticipant')}
+                      title={t('play.form.deleteParticipant')}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -1106,9 +1137,11 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                   className="text-xs font-bold text-[#1E272E] flex items-center gap-1.5"
                 >
                   <Camera className="w-3.5 h-3.5 text-[#636E72]" />
-                  <span>플레이 현장 사진 (최대 6장)</span>
+                  <span>{t('play.form.photos')}</span>
                 </label>
-                <span className="text-[11px] font-bold text-[#636E72]">{photos.length} / 6장</span>
+                <span className="text-[11px] font-bold text-[#636E72]">
+                  {t('play.form.photoCount', { n: photos.length })}
+                </span>
               </div>
 
               <input
@@ -1129,7 +1162,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                   >
                     <img
                       src={photo.url}
-                      alt="플레이 사진"
+                      alt={t('play.form.photoAlt')}
                       referrerPolicy="no-referrer"
                       onError={applyImageFallback}
                       className="w-full h-full object-cover"
@@ -1141,8 +1174,8 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                         type="button"
                         onClick={() => handleRotatePhoto(pIdx)}
                         className="p-1 text-white hover:text-[#B8860B] transition-colors"
-                        aria-label="90도 회전"
-                        title="90도 회전"
+                        aria-label={t('play.form.rotate')}
+                        title={t('play.form.rotate')}
                       >
                         <RotateCw className="w-3 h-3" />
                       </button>
@@ -1150,8 +1183,8 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                         type="button"
                         onClick={() => handleDeletePhoto(pIdx)}
                         className="p-1 text-white hover:text-[#EB4D4B] transition-colors"
-                        aria-label="사진 삭제"
-                        title="사진 삭제"
+                        aria-label={t('play.form.deletePhoto')}
+                        title={t('play.form.deletePhoto')}
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -1161,8 +1194,8 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                     <div className="absolute bottom-0 inset-x-0 bg-black/60 p-1.5">
                       <input
                         type="text"
-                        aria-label={`사진 ${pIdx + 1} 설명`}
-                        placeholder="사진 설명"
+                        aria-label={t('play.form.photoCaption', { n: pIdx + 1 })}
+                        placeholder={t('play.form.photoCaptionPlaceholder')}
                         value={photo.caption}
                         onChange={(e) => handleUpdateCaption(pIdx, e.target.value)}
                         className="w-full px-1 py-0.5 bg-transparent text-[10px] text-white placeholder-stone-400 focus:outline-hidden"
@@ -1179,7 +1212,9 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                     className="flex flex-col items-center justify-center p-3 rounded-2xl border border-dashed border-[#CED6E0] hover:border-[#E2B657] bg-[#F8F9FA] hover:bg-[#E2B657]/5 aspect-square transition-colors text-[#636E72] hover:text-[#E2B657]"
                   >
                     <Camera className="w-5 h-5 mb-1 text-[#636E72]" />
-                    <span className="text-[10px] font-bold">{isUploadingPhoto ? '압축 중...' : '사진 추가'}</span>
+                    <span className="text-[10px] font-bold">
+                      {isUploadingPhoto ? t('play.form.compressing') : t('play.form.addPhoto')}
+                    </span>
                   </button>
                 )}
               </div>
@@ -1188,13 +1223,13 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
             {/* 6. Rating (Stars) & Review Note */}
             <div className="space-y-3 pt-1">
               <fieldset className="border-0 p-0 m-0 min-w-0">
-                <legend className="block text-xs font-bold text-[#1E272E] mb-1.5">이번 플레이 만족도</legend>
+                <legend className="block text-xs font-bold text-[#1E272E] mb-1.5">{t('play.form.satisfaction')}</legend>
                 <div className="flex items-center gap-2">
                   {[1, 2, 3, 4, 5].map((starVal) => (
                     <button
                       key={starVal}
                       type="button"
-                      aria-label={`${starVal}점`}
+                      aria-label={t('play.points', { n: starVal })}
                       aria-pressed={rating === starVal}
                       onClick={() => setRating(starVal)}
                       className="p-1 text-[#636E72] hover:text-[#B8860B] transition-colors"
@@ -1204,18 +1239,20 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                       />
                     </button>
                   ))}
-                  <span className="text-xs font-bold text-[#E2B657] ml-2">{rating}점 / 5점</span>
+                  <span className="text-xs font-bold text-[#E2B657] ml-2">
+                    {t('play.form.ratingOutOf', { rating })}
+                  </span>
                 </div>
               </fieldset>
 
               <div>
                 <label htmlFor="play-input-review" className="block text-xs font-bold text-[#1E272E] mb-1">
-                  플레이 후기 & 전략 메모
+                  {t('play.form.review')}
                 </label>
                 <textarea
                   id="play-input-review"
                   rows={3}
-                  placeholder="한 판에 대한 메모"
+                  placeholder={t('play.form.reviewPlaceholder')}
                   value={review}
                   onChange={(e) => setReview(e.target.value)}
                   className="w-full p-3 bg-[#F8F9FA] border border-[#898B8D] rounded-2xl text-xs text-[#1E272E] focus:bg-white focus:outline-hidden focus:border-[#E2B657] focus:ring-2 focus:ring-[#E2B657]/10 transition-colors"
@@ -1233,7 +1270,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
               onClick={onClose}
               className="px-4 py-2.5 text-xs font-bold text-[#636E72] hover:bg-[#F1F3F5] rounded-full transition-colors disabled:opacity-50"
             >
-              취소
+              {t('common.cancel')}
             </button>
             <button
               id="play-form-save-btn"
@@ -1243,7 +1280,9 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
               className="inline-flex items-center gap-1.5 px-6 py-2.5 bg-[#E2B657] hover:bg-[#C9A24A] active:bg-[#A07C32] text-white text-xs font-bold rounded-full transition-colors disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
-              <span>{isSubmitting ? '저장 중...' : initialPlay ? '수정 완료' : '기록 저장'}</span>
+              <span>
+                {isSubmitting ? t('play.saving') : initialPlay ? t('play.form.editDone') : t('play.form.saveRecord')}
+              </span>
             </button>
           </div>
         </motion.div>

@@ -57,6 +57,13 @@ describe('seed catalog', () => {
       weight: 1.17,
       bestPlayers: '4인'
     });
+    expect(byTitle.get('카탄')).toMatchObject({
+      titleEn: 'Catan',
+      titleDe: 'Die Siedler von Catan',
+      titleFr: 'Les Colons de Catane',
+      titleJa: 'カタンの開拓者'
+    });
+    expect(byTitle.get('윙스팬')?.titleDe).toBe('Flügelschlag');
     expect(byTitle.get('치킨차차')).toMatchObject({
       titleEn: 'Chicken Cha Cha Cha',
       weight: 1.12,

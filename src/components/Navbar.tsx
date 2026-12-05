@@ -1,4 +1,5 @@
 import type React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Database, UserCheck, LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { isNativeShell } from '../utils/nativeShell';
@@ -11,6 +12,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, chestVariant }) => {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const onDevice = storagePlace(isNativeShell(), navigator.userAgent) === 'device';
 
@@ -24,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, chestVariant }) => {
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <h1 className="text-lg font-black  text-[#1E272E]">보드로그</h1>
+              <h1 className="text-lg font-black  text-[#1E272E]">{t('shell.brand')}</h1>
               <span className="hidden rounded-full border border-[#E9ECEF] bg-[#F1F3F5] px-2 py-0.5 text-[10px] font-bold text-[#E2B657] sm:inline">
                 Board Log
               </span>
@@ -35,15 +37,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, chestVariant }) => {
         {/* Right action & status */}
         <div className="flex items-center gap-2">
           <div
-            title={
-              onDevice
-                ? '이 기기에 저장됩니다. 새로고침 후에도 남습니다.'
-                : '이 브라우저에 저장됩니다. 새로고침 후에도 남습니다.'
-            }
+            title={t(onDevice ? 'shell.navbar.savedDevice' : 'shell.navbar.savedBrowser')}
             className="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F1F3F5] border border-[#E9ECEF] text-[11px] text-[#636E72] font-medium"
           >
             <Database className="w-3 h-3 text-[#1B7A43]" />
-            <span>로컬 DB</span>
+            <span>{t('shell.navbar.localDb')}</span>
           </div>
 
           <button
@@ -52,24 +50,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, chestVariant }) => {
             onClick={onOpenAuth}
             title={
               user?.isAnonymous
-                ? onDevice
-                  ? '이 기기에만 있는 계정입니다. 다른 기기와 동기화되지 않습니다.'
-                  : '이 브라우저에만 있는 계정입니다. 다른 기기와 동기화되지 않습니다.'
-                : onDevice
-                  ? '이 기기에 저장된 계정'
-                  : '이 브라우저에 저장된 계정'
+                ? t(onDevice ? 'shell.navbar.accountDeviceOnly' : 'shell.navbar.accountBrowserOnly')
+                : t(onDevice ? 'shell.navbar.accountOnDevice' : 'shell.navbar.accountOnBrowser')
             }
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F1F3F5] hover:bg-[#E9ECEF] active:bg-[#DFE4EA] text-[#2D3436] text-xs font-semibold transition-colors"
           >
             {user?.isAnonymous ? (
               <>
                 <LogIn className="w-3.5 h-3.5 text-[#636E72]" />
-                <span className="max-w-[70px] truncate">이 기기</span>
+                <span className="max-w-[70px] truncate">{t('shell.navbar.thisDevice')}</span>
               </>
             ) : (
               <>
                 <UserCheck className="w-3.5 h-3.5 text-[#E2B657]" />
-                <span className="max-w-[80px] truncate">{user?.nickname || '내 계정'}</span>
+                <span className="max-w-[80px] truncate">{user?.nickname || t('shell.navbar.myAccount')}</span>
               </>
             )}
           </button>

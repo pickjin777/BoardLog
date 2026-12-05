@@ -6,7 +6,6 @@ import { resolveApiUrl } from '../utils/apiOrigin';
 import { compressImage } from '../utils/imageCompressor';
 import { isNativeShell } from '../utils/nativeShell';
 import { readGamesWithUserKey, UserGeminiError } from '../utils/geminiDirect';
-import { PUBLIC_SCAN_ERROR } from '../utils/publicScanError';
 import { postJson } from '../utils/scanHttp';
 import { SCAN_CLIENT_TIMEOUT_MS } from '../utils/scanPrompt';
 import { isTimeoutError, withCandidateTimeout } from '../utils/scanTiming';
@@ -19,34 +18,35 @@ import {
   type ScanCandidate
 } from '../utils/scanRecognition';
 import { readUserGeminiKey } from './geminiKeyStore';
+import { translate } from '../i18n/translate';
 
 export { MAX_SCAN_IMAGES, ONE_PHOTO_LIMIT_MESSAGE };
 export type { ScanCandidate };
 
 export class ScanNotConfiguredError extends Error {
   constructor() {
-    super('사진 인식 기능이 아직 설정되지 않았습니다. 관리자에게 문의해주세요.');
+    super(translate('scan.notConfigured'));
     this.name = 'ScanNotConfiguredError';
   }
 }
 
 export class ScanConsentRequiredError extends Error {
   constructor() {
-    super('사진 인식 동의가 필요합니다.');
+    super(translate('scan.consentRequired'));
     this.name = 'ScanConsentRequiredError';
   }
 }
 
 export class ScanDisabledError extends Error {
   constructor() {
-    super('사진 인식이 꺼져 있습니다.');
+    super(translate('scan.disabled'));
     this.name = 'ScanDisabledError';
   }
 }
 
 export class ScanFailedError extends Error {
   constructor() {
-    super(PUBLIC_SCAN_ERROR);
+    super(translate('scan.failed'));
     this.name = 'ScanFailedError';
   }
 }
@@ -161,7 +161,7 @@ async function scanOnServer(
   try {
     payload = await response.json();
   } catch {
-    throw new Error('사진 인식 서버 응답을 읽지 못했습니다.');
+    throw new Error(translate('errors.scanUnreadable'));
   }
 
   if (!response.ok) throw errorForScanResponse(payload);

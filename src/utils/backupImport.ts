@@ -7,6 +7,7 @@ import type {
   GameOwnershipStatus,
   GameCondition
 } from '../types';
+import { translate } from '../i18n/translate';
 import { parseCollectorState, type CollectorState } from './collectorProgress';
 import { cleanMemo, cleanTags } from './shelf';
 
@@ -79,6 +80,9 @@ function normalizeGame(raw: unknown): ImportedGame | null {
     data: {
       title,
       titleEn: str(raw.titleEn),
+      ...(str(raw.titleDe).trim() ? { titleDe: str(raw.titleDe).trim() } : {}),
+      ...(str(raw.titleFr).trim() ? { titleFr: str(raw.titleFr).trim() } : {}),
+      ...(str(raw.titleJa).trim() ? { titleJa: str(raw.titleJa).trim() } : {}),
       imageUrl: safeImageUrl(raw.imageUrl),
       genre: strArray(raw.genre),
       minPlayers: num(raw.minPlayers, 1),
@@ -184,17 +188,17 @@ export function normalizePlay(raw: unknown): ImportedPlay | null {
 /** Throws a user-facing Korean message when the file cannot be a BoardLog backup at all. */
 export function parseBackup(text: string): ParsedBackup {
   if (text.length > MAX_BACKUP_BYTES) {
-    throw new Error('백업 파일이 너무 큽니다.');
+    throw new Error(translate('backup.tooBig'));
   }
 
   let root: unknown;
   try {
     root = JSON.parse(text);
   } catch {
-    throw new Error('JSON 형식의 백업 파일이 아닙니다.');
+    throw new Error(translate('backup.notJson'));
   }
   if (!isObject(root) || !Array.isArray(root.games) || !Array.isArray(root.plays)) {
-    throw new Error('보드로그 백업 파일 형식이 아닙니다.');
+    throw new Error(translate('backup.notBoardlog'));
   }
 
   const games = root.games.map(normalizeGame);

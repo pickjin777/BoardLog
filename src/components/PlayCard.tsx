@@ -1,4 +1,5 @@
 import type React from 'react';
+import { useTranslation } from 'react-i18next';
 import type { PlayRecord, UserGame } from '../types';
 import { applyImageFallback } from '../utils/imageFallback';
 import { memoryFace } from '../utils/memoryCard';
@@ -28,6 +29,7 @@ function MemoryPhoto({ url, title, labels }: { url: string | null; title: string
 }
 
 export const PlayCard: React.FC<PlayCardProps> = ({ play, games = [], onClick, variant = 'list' }) => {
+  const { t } = useTranslation();
   const face = memoryFace(play);
   const labels = labelsForGameTitle(play.gameTitle, play.gameId, games);
   const body = (
@@ -42,7 +44,7 @@ export const PlayCard: React.FC<PlayCardProps> = ({ play, games = [], onClick, v
         <MemoryPhoto url={face.imageUrl} title={play.gameTitle} labels={labels} />
       </div>
       <div className={variant === 'sheet' ? 'min-w-0 flex-1 space-y-1' : 'mt-3 min-w-0 space-y-1.5'}>
-        <p className="text-xs font-medium text-[#1C160E]">추억 카드</p>
+        <p className="text-xs font-medium text-[#1C160E]">{t('play.memoryCard')}</p>
         <p className="text-sm text-[#1C160E]">{face.dateLabel}</p>
         <p className="break-words text-base font-medium text-[#1C160E]">{play.gameTitle}</p>
         <p className="break-words text-sm text-[#5C4632]">{face.playerLabel}</p>

@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Database, Download, LogOut, CheckCircle2, Upload } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -14,6 +15,7 @@ import { parseBackup, MAX_BACKUP_BYTES } from '../utils/backupImport';
 import { isNativeShell } from '../utils/nativeShell';
 import { storagePlace } from '../utils/storageNotice';
 import { ConfirmModal } from './ConfirmModal';
+import { LanguagePicker } from './LanguagePicker';
 import { PrivacyNoticeModal } from './PrivacyNoticeModal';
 
 interface MyPageViewProps {
@@ -23,6 +25,7 @@ interface MyPageViewProps {
 }
 
 export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalog, onDataImported }) => {
+  const { t } = useTranslation();
   const { user, signOut, updateNickname, deleteAccount } = useAuth();
   const { showToast } = useToast();
 
@@ -32,6 +35,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
   const [isImporting, setIsImporting] = useState(false);
   const [pendingImport, setPendingImport] = useState<ImportPlan | null>(null);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const [legalMode, setLegalMode] = useState<'privacy' | 'terms'>('privacy');
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [scanOn, setScanOn] = useState(() => storage.isPhotoRecognitionEnabled());
@@ -61,7 +65,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
     e.target.value = '';
     if (!file || !user) return;
     if (file.size > MAX_BACKUP_BYTES) {
-      showToast('백업 파일이 너무 큽니다.', 'error');
+      showToast(t('backup.tooBig'), 'error');
       return;
     }
 
@@ -69,12 +73,12 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
     try {
       const plan = await storage.planImport(user.uid, parseBackup(await file.text()));
       if (plan.newGames.length === 0 && plan.newPlays.length === 0) {
-        showToast('새로 추가할 데이터가 없습니다. 이미 모두 들어 있어요.', 'info');
+        showToast(t('mypage.nothingToAdd'), 'info');
         return;
       }
       setPendingImport(plan);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : '백업 파일을 읽지 못했습니다.', 'error');
+      showToast(err instanceof Error ? err.message : t('mypage.backupReadFailed'), 'error');
     } finally {
       setIsImporting(false);
     }
@@ -88,10 +92,10 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
     try {
       await storage.commitImport(user.uid, plan);
       track('backup_restored');
-      showToast(`게임 ${plan.newGames.length}개, 플레이 기록 ${plan.newPlays.length}개를 복원했습니다.`, 'success');
+      showToast(t('mypage.restored', { games: plan.newGames.length, plays: plan.newPlays.length }), 'success');
       onDataImported?.();
     } catch (err) {
-      showToast(err instanceof Error ? err.message : '복원 중 오류가 발생했습니다.', 'error');
+      showToast(err instanceof Error ? err.message : t('mypage.restoreFailed'), 'error');
     } finally {
       setIsImporting(false);
     }
@@ -99,12 +103,12 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
 
   const importSummary = pendingImport
     ? [
-        `게임 ${pendingImport.newGames.length}개, 플레이 기록 ${pendingImport.newPlays.length}개를 추가합니다.`,
+        t('mypage.importAdd', { games: pendingImport.newGames.length, plays: pendingImport.newPlays.length }),
         pendingImport.skippedGames + pendingImport.skippedPlays > 0
-          ? `이미 있는 게임 ${pendingImport.skippedGames}개, 기록 ${pendingImport.skippedPlays}개는 건너뜁니다.`
+          ? t('mypage.importSkip', { games: pendingImport.skippedGames, plays: pendingImport.skippedPlays })
           : '',
-        pendingImport.invalidCount > 0 ? `형식이 잘못된 항목 ${pendingImport.invalidCount}개는 제외됩니다.` : '',
-        '기존 데이터는 지워지지 않습니다.'
+        pendingImport.invalidCount > 0 ? t('mypage.importInvalid', { count: pendingImport.invalidCount }) : '',
+        t('mypage.importKeep')
       ]
         .filter(Boolean)
         .join(' ')
@@ -116,10 +120,10 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
     try {
       await deleteAccount();
       setIsDeleteOpen(false);
-      showToast('이 계정의 기록과 로그인 정보를 이 기기에서 지웠습니다.', 'info');
+      showToast(t('mypage.accountDeleted'), 'info');
       onDataImported?.();
     } catch (err) {
-      showToast(err instanceof Error ? err.message : '삭제 중 오류가 발생했습니다.', 'error');
+      showToast(err instanceof Error ? err.message : t('mypage.deleteFailed'), 'error');
     } finally {
       setIsDeleting(false);
     }
@@ -129,9 +133,9 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
     try {
       await updateNickname(nickInput.trim());
       setIsEditingNick(false);
-      showToast('닉네임이 수정되었습니다.', 'success');
+      showToast(t('mypage.nicknameUpdated'), 'success');
     } catch {
-      showToast('닉네임 수정 실패', 'error');
+      showToast(t('mypage.nicknameUpdateFailed'), 'error');
     }
   };
 
@@ -150,9 +154,9 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       track('backup_exported');
-      showToast('데이터 백업 파일이 다운로드되었습니다.', 'success');
+      showToast(t('mypage.backupDownloaded'), 'success');
     } catch {
-      showToast('데이터 내보내기 중 오류가 발생했습니다.', 'error');
+      showToast(t('mypage.exportFailed'), 'error');
     } finally {
       setIsExporting(false);
     }
@@ -173,7 +177,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
                   <input
                     id="mypage-nickname-input"
                     type="text"
-                    aria-label="닉네임"
+                    aria-label={t('mypage.nickname')}
                     value={nickInput}
                     onChange={(e) => setNickInput(e.target.value)}
                     className="min-w-0 px-2.5 py-1 bg-[#F1F3F5] border border-[#E9ECEF] rounded-xl text-xs font-bold text-[#1E272E] focus:outline-hidden focus:border-[#E2B657]"
@@ -183,12 +187,14 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
                     onClick={handleSaveNickname}
                     className="px-3 py-1 bg-[#E2B657] text-white rounded-xl text-xs font-bold"
                   >
-                    저장
+                    {t('common.save')}
                   </button>
                 </div>
               ) : (
                 <div className="flex min-w-0 items-center gap-1.5">
-                  <h2 className="min-w-0 text-base font-black text-[#1E272E]">{user?.nickname || '사용자'}</h2>
+                  <h2 className="min-w-0 text-base font-black text-[#1E272E]">
+                    {user?.nickname || t('mypage.userFallback')}
+                  </h2>
                   <button
                     type="button"
                     onClick={() => {
@@ -197,11 +203,13 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
                     }}
                     className="text-[10px] text-[#636E72] hover:text-[#E2B657] underline"
                   >
-                    수정
+                    {t('common.edit')}
                   </button>
                 </div>
               )}
-              <p className="text-xs text-[#636E72] mt-0.5">{user?.isAnonymous ? '게스트 계정' : user?.email}</p>
+              <p className="text-xs text-[#636E72] mt-0.5">
+                {user?.isAnonymous ? t('mypage.guestAccount') : user?.email}
+              </p>
             </div>
           </div>
 
@@ -210,7 +218,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
             onClick={onOpenAuth}
             className="shrink-0 px-4 py-1.5 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#2D3436] rounded-full text-xs font-bold transition-colors"
           >
-            {user?.isAnonymous ? '로그인 / 가입' : '계정 관리'}
+            {user?.isAnonymous ? t('mypage.signInOrJoin') : t('mypage.manageAccount')}
           </button>
         </div>
 
@@ -219,10 +227,10 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
           id="mypage-storage-status"
           className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-2xl border border-[#E9ECEF] bg-[#F8F9FA] p-3 text-xs text-[#636E72]"
         >
-          <span>저장 위치</span>
+          <span>{t('mypage.storageLocation')}</span>
           <span className="flex items-center gap-1 font-bold text-[#1B7A43]">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>이 기기에만 저장됨</span>
+            <span>{t('mypage.storedOnDevice')}</span>
           </span>
         </div>
       </div>
@@ -231,11 +239,12 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
       <div className="p-4 bg-white rounded-2xl border border-[#E9ECEF] shadow-sm space-y-2 text-xs">
         <div className="flex items-center gap-2 font-bold text-[#1E272E]">
           <Database className="w-4 h-4 text-[#E2B657]" />
-          <span>저장</span>
+          <span>{t('mypage.storageTitle')}</span>
         </div>
         <p className="text-[11px] text-[#636E72] leading-relaxed">
-          기록은 {place === 'device' ? '이 기기에' : '이 브라우저에'} 남습니다. 새로고침해도 유지됩니다. 외부 게임
-          데이터베이스는 연결되지 않았습니다. 앱에 넣어 둔 게임 목록과 직접 입력으로 게임을 찾습니다.
+          {t('mypage.storageBody', {
+            place: place === 'device' ? t('mypage.placeOnDevice') : t('mypage.placeInBrowser')
+          })}
         </p>
       </div>
 
@@ -261,16 +270,14 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
       >
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h3 className="text-xs font-bold text-[#1E272E]">사진 인식</h3>
+            <h3 className="text-xs font-bold text-[#1E272E]">{t('mypage.photoRecognition')}</h3>
             <p className="mt-1 text-[11px] leading-relaxed text-[#636E72]">
-              {under14
-                ? '만 14세 미만은 사진 인식이 꺼져 있습니다. 사진은 서버로 나가지 않습니다.'
-                : '끄면 사진을 서버나 Google로 보내지 않습니다. 동의는 미리 체크되지 않습니다. 본인 키는 이 기기에만 있고 백업에는 들어가지 않습니다.'}
+              {under14 ? t('mypage.photoUnder14') : t('mypage.photoHelpByok')}
             </p>
           </div>
           {under14 ? (
             <p id="settings-photo-under14" className="shrink-0 text-xs font-bold text-[#1C160E]">
-              꺼짐
+              {t('mypage.off')}
             </p>
           ) : (
             <button
@@ -287,7 +294,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
                 scanOn ? 'bg-[#E2B657] text-[#1A1408]' : 'bg-[#F1F3F5] text-[#1C160E]'
               }`}
             >
-              {scanOn ? '켜짐' : '꺼짐'}
+              {scanOn ? t('mypage.on') : t('mypage.off')}
             </button>
           )}
         </div>
@@ -301,10 +308,10 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
             }}
             className="min-h-12 w-full rounded-full bg-[#F1F3F5] text-xs font-bold text-[#1C160E]"
           >
-            사진 인식 동의 철회
+            {t('mypage.revokeScanConsent')}
           </button>
         ) : (
-          <p className="text-[11px] text-[#636E72]">다음 사진 인식 때 안내를 확인하고 동의해야 합니다.</p>
+          <p className="text-[11px] text-[#636E72]">{t('mypage.scanConsentNext')}</p>
         )}
         {!under14 && (
           <>
@@ -350,7 +357,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
       </div>
 
       <div id="settings-contact-card" className="space-y-3 rounded-2xl bg-[#F6EBD4] p-4 text-[#1C160E]">
-        <h3 className="text-xs font-semibold">문의</h3>
+        <h3 className="text-xs font-semibold">{t('mypage.contact')}</h3>
         <p className="text-sm leading-relaxed">
           {CONTACT.developerName} ({CONTACT.businessName})
           <br />
@@ -364,20 +371,22 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
           >
             {CONTACT.email}
           </a>
-        ) : null}
+        ) : (
+          <p className="text-[11px] leading-relaxed">{t('mypage.contactUnset')}</p>
+        )}
         <a
           id="mypage-privacy-policy-link"
-          href="/privacy.html"
+          href="/privacy"
           className="btn-cream flex min-h-12 items-center justify-center px-3 text-xs"
         >
-          개인정보처리방침
+          {t('legal.privacyButton')}
         </a>
         <a
           id="mypage-terms-link"
-          href="/terms.html"
+          href="/terms"
           className="btn-cream flex min-h-12 items-center justify-center px-3 text-xs"
         >
-          이용약관
+          {t('legal.termsButton')}
         </a>
       </div>
 
@@ -385,12 +394,9 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
       <div className="p-4 bg-white rounded-2xl border border-[#E9ECEF] shadow-sm space-y-3">
         <h3 className="text-xs font-bold text-[#1E272E] flex items-center gap-1.5">
           <Download className="w-4 h-4 text-[#E2B657]" />
-          <span>백업과 도록</span>
+          <span>{t('mypage.backupAndCatalog')}</span>
         </h3>
-        <p className="text-[11px] text-[#636E72] leading-relaxed">
-          PDF 도록으로 인쇄하거나 JSON으로 저장합니다. 기록은 이 기기에만 있으니 기기를 바꾸거나 앱을 지우기 전에
-          백업하세요.
-        </p>
+        <p className="text-[11px] text-[#636E72] leading-relaxed">{t('mypage.backupHelp')}</p>
 
         <div className="space-y-2">
           {onOpenCatalog && (
@@ -401,7 +407,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
               className="w-full py-2.5 bg-[#E2B657] hover:bg-[#C9A24A] text-white rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors"
             >
               <Download className="w-4 h-4" />
-              <span>PDF 도록</span>
+              <span>{t('mypage.pdfCatalog')}</span>
             </button>
           )}
 
@@ -413,7 +419,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
             className="w-full py-2.5 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#2D3436] rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
           >
             <Download className="w-4 h-4 text-[#E2B657]" />
-            <span>{isExporting ? '파일 생성 중...' : 'JSON 백업'}</span>
+            <span>{isExporting ? t('mypage.creatingFile') : t('mypage.jsonBackup')}</span>
           </button>
 
           <button
@@ -424,7 +430,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
             className="w-full py-2.5 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#2D3436] rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
           >
             <Upload className="w-4 h-4 text-[#E2B657]" />
-            <span>{isImporting ? '백업 확인 중...' : '백업 파일로 복원'}</span>
+            <span>{isImporting ? t('mypage.checkingBackup') : t('mypage.restoreFromFile')}</span>
           </button>
           <input
             ref={fileInputRef}
@@ -439,17 +445,17 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
 
       <ConfirmModal
         isOpen={!!pendingImport}
-        title="백업 복원"
+        title={t('mypage.restoreTitle')}
         message={importSummary}
-        confirmText="복원하기"
+        confirmText={t('mypage.restoreConfirm')}
         onConfirm={handleConfirmImport}
         onCancel={() => setPendingImport(null)}
       />
       <ConfirmModal
         isOpen={isDeleteOpen}
-        title="계정과 기록을 삭제할까요?"
-        message="이 계정의 게임, 플레이, 로그인 정보를 이 기기에서 지웁니다. 다른 계정은 남습니다. 서버에는 계정이 없습니다. 지운 뒤에는 되돌릴 수 없습니다."
-        confirmText={isDeleting ? '삭제 중...' : '삭제하기'}
+        title={t('mypage.deleteAccountTitle')}
+        message={t('mypage.deleteAccountMessage')}
+        confirmText={isDeleting ? t('mypage.deleting') : t('mypage.deleteConfirm')}
         onConfirm={handleDeleteAccount}
         onCancel={() => {
           if (!isDeleting) setIsDeleteOpen(false);
@@ -462,25 +468,41 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
         onClick={() => setIsDeleteOpen(true)}
         className="w-full py-3 bg-white border border-[#EB4D4B]/40 hover:bg-[#FEEBEC] text-[#EB4D4B] rounded-2xl text-xs font-bold transition-colors shadow-sm"
       >
-        계정과 이 기기의 기록 삭제
+        {t('mypage.deleteAccountButton')}
       </button>
       <a
         id="mypage-account-deletion-link"
         href="/account-deletion/"
         className="flex min-h-12 items-center justify-center text-center text-[11px] font-bold text-[#636E72] underline underline-offset-2"
       >
-        계정 삭제 안내 페이지
+        {t('mypage.deletionPage')}
       </a>
+
+      <LanguagePicker />
 
       <button
         id="mypage-privacy-btn"
         type="button"
-        onClick={() => setIsPrivacyOpen(true)}
+        onClick={() => {
+          setLegalMode('privacy');
+          setIsPrivacyOpen(true);
+        }}
         className="w-full py-2 text-[11px] font-bold text-[#636E72] hover:text-[#2D3436] underline underline-offset-2 transition-colors"
       >
-        개인정보·이용 통계 안내
+        {t('legal.privacyButton')}
       </button>
-      <PrivacyNoticeModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />
+      <button
+        id="mypage-terms-btn"
+        type="button"
+        onClick={() => {
+          setLegalMode('terms');
+          setIsPrivacyOpen(true);
+        }}
+        className="w-full py-2 text-[11px] font-bold text-[#636E72] hover:text-[#2D3436] underline underline-offset-2 transition-colors"
+      >
+        {t('legal.termsButton')}
+      </button>
+      <PrivacyNoticeModal isOpen={isPrivacyOpen} mode={legalMode} onClose={() => setIsPrivacyOpen(false)} />
 
       {/* Sign out */}
       <div className="pt-2">
@@ -489,12 +511,12 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
           type="button"
           onClick={() => {
             signOut();
-            showToast('로그아웃 되었습니다.', 'info');
+            showToast(t('mypage.signedOut'), 'info');
           }}
           className="w-full py-3 bg-white border border-[#E9ECEF] hover:bg-[#F8F9FA] text-[#636E72] rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
         >
           <LogOut className="w-4 h-4 text-[#636E72]" />
-          <span>로그아웃 (게스트 모드로 전환)</span>
+          <span>{t('mypage.signOutToGuest')}</span>
         </button>
       </div>
     </div>

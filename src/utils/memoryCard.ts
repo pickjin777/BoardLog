@@ -2,6 +2,8 @@
  * A memory card is a view of a play already stored on the device.
  * Nothing here is uploaded, and nothing is written back to IndexedDB.
  */
+import { resultLabelOrRaw } from '../i18n/labels';
+import { translate } from '../i18n/translate';
 
 export interface MemorySource {
   date: string;
@@ -64,19 +66,21 @@ export function memoryImage(play: Pick<MemorySource, 'photos' | 'gameImageUrl'>)
 }
 
 export function playerLine(play: Pick<MemorySource, 'participants'>): string {
-  if (play.participants.length === 0) return '참여자 없음';
-  return `참여 ${play.participants.map((person) => person.name).join(', ')}`;
+  if (play.participants.length === 0) return translate('memory.noPlayers');
+  return translate('memory.players', { names: play.participants.map((person) => person.name).join(', ') });
 }
 
 export function winnerLine(play: Pick<MemorySource, 'participants' | 'winnerNames' | 'myResult'>): string {
   const winners = play.participants.filter((person) => person.isWinner);
   if (winners.length > 0) {
-    const parts = winners.map((person) => (person.score === null ? person.name : `${person.name} ${person.score}점`));
-    return `승자 ${parts.join(', ')}`;
+    const parts = winners.map((person) =>
+      person.score === null ? person.name : translate('memory.score', { name: person.name, score: person.score })
+    );
+    return translate('memory.winner', { names: parts.join(', ') });
   }
   const named = (play.winnerNames ?? []).map((name) => name.trim()).filter((name) => name.length > 0);
-  if (named.length > 0) return `승자 ${named.join(', ')}`;
-  return play.myResult;
+  if (named.length > 0) return translate('memory.winner', { names: named.join(', ') });
+  return resultLabelOrRaw(play.myResult);
 }
 
 export function memoryFace(play: MemorySource): MemoryFace {
@@ -167,14 +171,14 @@ export function monthGrid(year: number, month: number, counts: ReadonlyMap<strin
  * Screen readers still hear the full date, for example "12 11월 12일, 게임 2판".
  */
 export function dayAriaLabel(month: number, day: number, playCount: number): string {
-  const detail = playCount > 0 ? `게임 ${playCount}판` : '기록 없음';
-  return `${day} ${month}월 ${day}일, ${detail}`;
+  const detail = playCount > 0 ? translate('memory.dayGames', { count: playCount }) : translate('memory.dayEmpty');
+  return translate('memory.dayAria', { day, month, detail });
 }
 
 export function dayHeading(dateKey: string): string {
   const parsed = parsePlayDate(dateKey);
   if (!parsed) return dateKey;
-  return `${parsed.month}월 ${parsed.day}일`;
+  return translate('memory.dayHeading', { month: parsed.month, day: parsed.day });
 }
 
 export function shiftMonth(year: number, month: number, delta: number): { year: number; month: number } {

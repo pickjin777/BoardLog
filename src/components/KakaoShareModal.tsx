@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useState, useMemo, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { Copy, Check, Users, Search, X, MessageCircle, Tag, Dices, Image as ImageIcon } from 'lucide-react';
 import type { UserGame } from '../types';
@@ -10,7 +11,12 @@ import { coverLabels } from '../utils/temporaryCover';
 import { CoverImage } from './CoverPlaceholder';
 import { useDialogA11y } from './useDialogA11y';
 import { safePageLocation } from '../utils/analyticsEvents';
+import { lookup } from '../i18n/messages';
 import { gameMatchesShareFilter, type SharePlayerPreset, type ShareWeightPreset } from '../utils/shareGameFilter';
+
+const ALL_GENRE = lookup('ko', 'common.all') ?? '';
+const STRATEGY_GENRE = lookup('ko', 'game.genres.strategy') ?? '';
+const PARTY_GENRE = lookup('ko', 'game.genres.party') ?? '';
 
 interface KakaoShareModalProps {
   isOpen: boolean;
@@ -23,6 +29,7 @@ type PlayerPreset = SharePlayerPreset;
 type WeightPreset = ShareWeightPreset;
 
 export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games, ownerName, onClose }) => {
+  const { t } = useTranslation();
   const { showToast } = useToast();
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -30,8 +37,8 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
   const [shareMode, setShareMode] = useState<'all' | 'selective'>('selective');
 
   // Filter Presets
-  const [playerPreset, setPlayerPreset] = useState<PlayerPreset>('under4'); // default 4인 이하 as requested
-  const [selectedGenre, setSelectedGenre] = useState<string>('전체');
+  const [playerPreset, setPlayerPreset] = useState<PlayerPreset>('under4');
+  const [selectedGenre, setSelectedGenre] = useState<string>(ALL_GENRE);
   const [weightPreset, setWeightPreset] = useState<WeightPreset>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -54,7 +61,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
   });
 
   // Custom sharing message / header
-  const [customMessage, setCustomMessage] = useState('오늘 모임에서 같이 할 게임을 골라 보세요');
+  const [customMessage, setCustomMessage] = useState(() => t('play.kakao.defaultMessage'));
   const [includePlaytime, setIncludePlaytime] = useState(true);
   const [includePlayers, setIncludePlayers] = useState(true);
   const [includeGenre, setIncludeGenre] = useState(true);
@@ -139,7 +146,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
     });
     setSelectedGameIds(newSet);
 
-    showToast(`${matching.length}개의 게임이 선택되었습니다.`, 'success');
+    showToast(t('play.kakao.selectedToast', { n: matching.length }), 'success');
   };
 
   // Select / Deselect All
@@ -158,31 +165,35 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
       set.add(g.id);
     });
     setSelectedGameIds(set);
-    showToast(`필터된 ${filteredPresetGames.length}개 게임이 선택되었습니다.`, 'success');
+    showToast(t('play.kakao.filteredToast', { n: filteredPresetGames.length }), 'success');
   };
 
   // Generate KakaoTalk Formatted Text
   const kakaoFormattedText = useMemo(() => {
-    const titleHeader = `${ownerName || '보드게이머'}님의 보드게임 소장 목록`;
-    const subDesc = shareMode === 'all' ? `전체 소장 ${gamesToShare.length}종` : `고른 게임 ${gamesToShare.length}종`;
+    const owner = ownerName || t('play.kakao.ownerFallback');
+    const titleHeader = t('play.kakao.collectionTitle', { name: owner });
+    const subDesc =
+      shareMode === 'all'
+        ? t('play.kakao.allKinds', { n: gamesToShare.length })
+        : t('play.kakao.pickedKinds', { n: gamesToShare.length });
 
     const lines = [titleHeader, subDesc, customMessage ? customMessage : '', '──────────────────'].filter(Boolean);
 
     if (gamesToShare.length === 0) {
-      lines.push('(선택된 게임이 없습니다)');
+      lines.push(t('play.kakao.noneParen'));
     } else {
       gamesToShare.forEach((g, idx) => {
         const line = `${idx + 1}. ${g.title}`;
         const metaParts: string[] = [];
 
         if (includePlayers) {
-          metaParts.push(`${g.minPlayers}~${g.maxPlayers}인`);
+          metaParts.push(t('play.playerRange', { min: g.minPlayers, max: g.maxPlayers }));
         }
         if (includePlaytime && g.playTime) {
-          metaParts.push(`${g.playTime}분`);
+          metaParts.push(t('play.minutes', { n: g.playTime }));
         }
         if (includeWeight && g.weight) {
-          metaParts.push(`난이도 ${g.weight.toFixed(1)}/5`);
+          metaParts.push(t('play.kakao.weightOutOf', { weight: g.weight.toFixed(1) }));
         }
         if (includeGenre && g.genre && g.genre.length > 0) {
           metaParts.push(`${g.genre.slice(0, 2).join(', ')}`);
@@ -196,10 +207,20 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
     }
 
     lines.push('──────────────────');
-    lines.push(`보드로그: ${window.location.origin}`);
+    lines.push(t('play.kakao.brandLine', { origin: window.location.origin }));
 
     return lines.join('\n');
-  }, [ownerName, gamesToShare, shareMode, customMessage, includePlayers, includePlaytime, includeWeight, includeGenre]);
+  }, [
+    ownerName,
+    gamesToShare,
+    shareMode,
+    customMessage,
+    includePlayers,
+    includePlaytime,
+    includeWeight,
+    includeGenre,
+    t
+  ]);
 
   // Copy to Clipboard
   const handleCopyText = async () => {
@@ -207,17 +228,20 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
       await navigator.clipboard.writeText(kakaoFormattedText);
       track('kakao_list_shared');
       setIsCopied(true);
-      showToast('카카오톡 공유 문구가 클립보드에 복사되었습니다! 카톡 채팅방에 붙여넣기(Ctrl+V)하세요.', 'success');
+      showToast(t('play.kakao.copied'), 'success');
       if (copiedTimer.current != null) window.clearTimeout(copiedTimer.current);
       copiedTimer.current = window.setTimeout(() => setIsCopied(false), 2500);
     } catch {
-      showToast('문구 복사에 실패했습니다.', 'error');
+      showToast(t('play.kakao.copyFailed'), 'error');
     }
   };
 
   // Direct Kakao Share / Web Share API
   const handleNativeOrKakaoShare = async () => {
-    const shareTitle = `${ownerName || '보드게이머'}님의 보드게임 목록 (${gamesToShare.length}종)`;
+    const shareTitle = t('play.kakao.shareTitle', {
+      name: ownerName || t('play.kakao.ownerFallback'),
+      n: gamesToShare.length
+    });
     // A shared play sits in the hash and includes friends' names. The collection share must not carry it.
     const pageUrl = safePageLocation(window.location.href);
 
@@ -230,7 +254,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
           url: pageUrl
         });
         track('kakao_list_shared');
-        showToast('카카오톡 또는 원하는 앱으로 공유를 시작했습니다.', 'success');
+        showToast(t('play.kakao.shareStarted'), 'success');
         return;
       } catch (err) {
         if ((err as Error).name !== 'AbortError') {
@@ -270,9 +294,9 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
       link.click();
 
       track('kakao_list_shared');
-      showToast('카카오톡 공유용 이미지 카드가 저장되었습니다.', 'success');
+      showToast(t('play.kakao.imageSaved'), 'success');
     } catch {
-      showToast('이미지 카드 생성에 실패했습니다.', 'error');
+      showToast(t('play.kakao.imageFailed'), 'error');
     } finally {
       setIsExportingImage(false);
     }
@@ -308,19 +332,17 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-base font-black text-[#1E272E]">카카오톡 보드게임 목록 공유</h2>
+                  <h2 className="text-base font-black text-[#1E272E]">{t('play.kakao.title')}</h2>
                   <span className="px-2 py-0.5 rounded-full bg-[#FEE500] text-[#191919] text-[10px] font-black">
                     KakaoTalk
                   </span>
                 </div>
-                <p className="text-[11px] text-[#636E72]">
-                  전체 또는 원하는 조건(장르, 4인이하 등)으로 골라 친구들에게 공유하세요
-                </p>
+                <p className="text-[11px] text-[#636E72]">{t('play.kakao.hint')}</p>
               </div>
             </div>
             <button
               type="button"
-              aria-label="닫기"
+              aria-label={t('common.close')}
               onClick={onClose}
               className="p-2 rounded-full hover:bg-[#F1F3F5] text-[#636E72] hover:text-[#1E272E] transition-colors"
             >
@@ -340,7 +362,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                     : 'bg-white text-[#636E72] hover:bg-[#E9ECEF] border border-[#E9ECEF]'
                 }`}
               >
-                1. 공유할 게임 선택 ({gamesToShare.length}개)
+                {t('play.kakao.tabSelect', { n: gamesToShare.length })}
               </button>
               <button
                 type="button"
@@ -351,13 +373,13 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                     : 'bg-white text-[#636E72] hover:bg-[#E9ECEF] border border-[#E9ECEF]'
                 }`}
               >
-                <span>2. 카카오톡 미리보기</span>
+                <span>{t('play.kakao.tabPreview')}</span>
                 <span className="w-2 h-2 rounded-full bg-[#EB4D4B]"></span>
               </button>
             </div>
 
             <div className="text-xs font-bold text-[#E2B657]">
-              선택: {gamesToShare.length} / {games.length}개
+              {t('play.kakao.selection', { selected: gamesToShare.length, total: games.length })}
             </div>
           </div>
 
@@ -378,10 +400,10 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-bold">전체 소장 게임</span>
+                      <span className="text-xs font-bold">{t('play.kakao.allOwned')}</span>
                       {shareMode === 'all' && <Check className="w-4 h-4 text-[#E2B657]" />}
                     </div>
-                    <p className="text-[11px] text-[#636E72]">보유한 {games.length}개 전체를 목록으로 공유합니다</p>
+                    <p className="text-[11px] text-[#636E72]">{t('play.kakao.allOwnedHelp', { n: games.length })}</p>
                   </button>
 
                   <button
@@ -395,17 +417,17 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-bold">고른 게임만</span>
+                      <span className="text-xs font-bold">{t('play.kakao.pickedOnly')}</span>
                       {shareMode === 'selective' && <Check className="w-4 h-4 text-[#E2B657]" />}
                     </div>
-                    <p className="text-[11px] text-[#636E72]">인원수(4인이하), 장르 등 조건에 맞는 게임만 선택</p>
+                    <p className="text-[11px] text-[#636E72]">{t('play.kakao.pickedOnlyHelp')}</p>
                   </button>
                 </div>
 
                 {/* 2. Quick Presets Section (Active when in Selective mode) */}
                 {shareMode === 'selective' && (
                   <div className="p-4 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF] space-y-3">
-                    <p className="text-xs font-medium text-[#F6EBD4]">필터</p>
+                    <p className="text-xs font-medium text-[#F6EBD4]">{t('play.kakao.filter')}</p>
 
                     {/* Presets Chips */}
                     <div className="flex flex-wrap gap-1.5">
@@ -419,7 +441,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                         }`}
                       >
                         <Users className="w-3.5 h-3.5" />
-                        <span>4인 이하</span>
+                        <span>{t('play.kakao.under4')}</span>
                       </button>
 
                       <button
@@ -432,7 +454,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                         }`}
                       >
                         <Users className="w-3.5 h-3.5" />
-                        <span>2인</span>
+                        <span>{t('play.kakao.two')}</span>
                       </button>
 
                       <button
@@ -445,33 +467,33 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                         }`}
                       >
                         <Users className="w-3.5 h-3.5" />
-                        <span>5인 이상</span>
+                        <span>{t('play.kakao.fivePlus')}</span>
                       </button>
 
                       <button
                         type="button"
-                        onClick={() => applyPresetFilter('all', '전략')}
+                        onClick={() => applyPresetFilter('all', STRATEGY_GENRE)}
                         className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors flex items-center gap-1 ${
-                          selectedGenre === '전략'
+                          selectedGenre === STRATEGY_GENRE
                             ? 'bg-[#E2B657] text-white'
                             : 'bg-white text-[#2D3436] border border-[#E9ECEF] hover:bg-[#F1F3F5]'
                         }`}
                       >
                         <Tag className="w-3.5 h-3.5" />
-                        <span>전략</span>
+                        <span>{t('game.genres.strategy')}</span>
                       </button>
 
                       <button
                         type="button"
-                        onClick={() => applyPresetFilter('all', '파티')}
+                        onClick={() => applyPresetFilter('all', PARTY_GENRE)}
                         className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors flex items-center gap-1 ${
-                          selectedGenre === '파티'
+                          selectedGenre === PARTY_GENRE
                             ? 'bg-[#E67E22] text-[#1A1408] shadow-xs'
                             : 'bg-white text-[#2D3436] border border-[#E9ECEF] hover:bg-[#F1F3F5]'
                         }`}
                       >
                         <Tag className="w-3.5 h-3.5" />
-                        <span>파티</span>
+                        <span>{t('game.genres.party')}</span>
                       </button>
                     </div>
 
@@ -480,7 +502,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                       {/* Genre Select */}
                       <div>
                         <label htmlFor="kakao-filter-genre" className="block text-[10px] font-bold text-[#636E72] mb-1">
-                          장르 선택
+                          {t('play.kakao.genreSelect')}
                         </label>
                         <select
                           id="kakao-filter-genre"
@@ -491,7 +513,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                           }}
                           className="w-full px-2.5 py-1.5 bg-white border border-[#E9ECEF] rounded-xl text-xs font-bold text-[#1E272E] focus:outline-hidden"
                         >
-                          <option value="전체">전체 장르</option>
+                          <option value={ALL_GENRE}>{t('play.kakao.genreAll')}</option>
                           {allGenres.map((g) => (
                             <option key={g} value={g}>
                               {g}
@@ -506,7 +528,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                           htmlFor="kakao-filter-weight"
                           className="block text-[10px] font-bold text-[#636E72] mb-1"
                         >
-                          난이도 (웨이트)
+                          {t('play.kakao.weightLabel')}
                         </label>
                         <select
                           id="kakao-filter-weight"
@@ -514,10 +536,10 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                           onChange={(e) => setWeightPreset(e.target.value as WeightPreset)}
                           className="w-full px-2.5 py-1.5 bg-white border border-[#E9ECEF] rounded-xl text-xs font-bold text-[#1E272E] focus:outline-hidden"
                         >
-                          <option value="all">전체 난이도</option>
-                          <option value="easy">초보/입문 (2.2 이하)</option>
-                          <option value="medium">중급 전략 (2.0~3.2)</option>
-                          <option value="heavy">헤비 전략 (3.2 이상)</option>
+                          <option value="all">{t('play.kakao.weightAll')}</option>
+                          <option value="easy">{t('play.kakao.weightEasy')}</option>
+                          <option value="medium">{t('play.kakao.weightMedium')}</option>
+                          <option value="heavy">{t('play.kakao.weightHeavy')}</option>
                         </select>
                       </div>
 
@@ -527,7 +549,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                           htmlFor="kakao-filter-search"
                           className="block text-[10px] font-bold text-[#636E72] mb-1"
                         >
-                          게임 직접 검색
+                          {t('play.kakao.directSearch')}
                         </label>
                         <div className="relative">
                           <Search
@@ -537,7 +559,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                           <input
                             id="kakao-filter-search"
                             type="text"
-                            placeholder="검색"
+                            placeholder={t('common.search')}
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             className="w-full pl-7 pr-2.5 py-1.5 bg-white border border-[#E9ECEF] rounded-xl text-xs text-[#1E272E] focus:outline-hidden"
@@ -554,7 +576,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-[#1E272E]">
-                          게임 개별 선택 ({selectedGameIds.size}/{games.length}개 선택됨)
+                          {t('play.kakao.individual', { selected: selectedGameIds.size, total: games.length })}
                         </span>
                       </div>
 
@@ -564,21 +586,21 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                           onClick={handleSelectFilteredOnly}
                           className="px-2.5 py-1 bg-[#E2B657]/10 hover:bg-[#E2B657]/20 text-[#E2B657] rounded-lg text-[11px] font-bold transition-colors"
                         >
-                          필터된 항목만 선택
+                          {t('play.kakao.selectFiltered')}
                         </button>
                         <button
                           type="button"
                           onClick={handleSelectAll}
                           className="px-2.5 py-1 bg-white hover:bg-[#F1F3F5] text-[#636E72] border border-[#E9ECEF] rounded-lg text-[11px] font-bold transition-colors"
                         >
-                          전체 선택
+                          {t('play.kakao.selectAll')}
                         </button>
                         <button
                           type="button"
                           onClick={handleDeselectAll}
                           className="px-2.5 py-1 bg-white hover:bg-[#F1F3F5] text-[#636E72] border border-[#E9ECEF] rounded-lg text-[11px] font-bold transition-colors"
                         >
-                          선택 해제
+                          {t('play.kakao.clearSelection')}
                         </button>
                       </div>
                     </div>
@@ -631,11 +653,11 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                                     </span>
                                   </div>
                                   <div className="text-[10px] text-[#636E72] flex items-center gap-1.5 mt-0.5 flex-wrap">
-                                    <span>
-                                      {game.minPlayers}~{game.maxPlayers}인
-                                    </span>
-                                    {game.playTime && <span>• {game.playTime}분</span>}
-                                    {game.weight && <span>• 난이도 {game.weight.toFixed(1)}</span>}
+                                    <span>{t('play.playerRange', { min: game.minPlayers, max: game.maxPlayers })}</span>
+                                    {game.playTime && <span>• {t('play.minutes', { n: game.playTime })}</span>}
+                                    {game.weight && (
+                                      <span>• {t('play.kakao.weightShort', { weight: game.weight.toFixed(1) })}</span>
+                                    )}
                                     {game.genre && game.genre.length > 0 && (
                                       <span className="text-[#E2B657]">• {game.genre.slice(0, 2).join(', ')}</span>
                                     )}
@@ -644,15 +666,13 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                               </div>
 
                               <span className="text-[11px] font-bold shrink-0 text-[#636E72]">
-                                {isSelected ? '포함됨' : '제외됨'}
+                                {isSelected ? t('play.kakao.included') : t('play.kakao.excluded')}
                               </span>
                             </button>
                           );
                         })
                       ) : (
-                        <div className="p-4 text-center text-xs text-[#636E72]">
-                          선택한 필터 조건에 맞는 게임이 없습니다.
-                        </div>
+                        <div className="p-4 text-center text-xs text-[#636E72]">{t('play.kakao.noFiltered')}</div>
                       )}
                     </div>
                   </div>
@@ -661,12 +681,12 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                 {/* 4. Message Options & Greetings */}
                 <div className="p-4 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF] space-y-2">
                   <label htmlFor="kakao-custom-message" className="block text-xs font-bold text-[#1E272E]">
-                    카카오톡 공유 상단 메시지 (선택 입력)
+                    {t('play.kakao.headerMessage')}
                   </label>
                   <input
                     id="kakao-custom-message"
                     type="text"
-                    placeholder="예: 이번 주말 모임에서 할 보드게임 골라주세요!"
+                    placeholder={t('play.kakao.headerPlaceholder')}
                     value={customMessage}
                     onChange={(e) => setCustomMessage(e.target.value)}
                     className="w-full px-3 py-2 bg-white border border-[#E9ECEF] rounded-xl text-xs font-medium text-[#1E272E] focus:outline-hidden focus:border-[#E2B657]"
@@ -681,7 +701,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                         onChange={(e) => setIncludePlayers(e.target.checked)}
                         className="h-6 w-6 shrink-0 rounded accent-[#E2B657]"
                       />
-                      <span>인원수 표시</span>
+                      <span>{t('play.kakao.showPlayers')}</span>
                     </label>
 
                     <label className="flex min-h-12 items-center gap-2 cursor-pointer font-medium text-[#636E72]">
@@ -691,7 +711,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                         onChange={(e) => setIncludePlaytime(e.target.checked)}
                         className="h-6 w-6 shrink-0 rounded accent-[#E2B657]"
                       />
-                      <span>플레이 시간 표시</span>
+                      <span>{t('play.kakao.showTime')}</span>
                     </label>
 
                     <label className="flex min-h-12 items-center gap-2 cursor-pointer font-medium text-[#636E72]">
@@ -701,7 +721,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                         onChange={(e) => setIncludeWeight(e.target.checked)}
                         className="h-6 w-6 shrink-0 rounded accent-[#E2B657]"
                       />
-                      <span>난이도 표시</span>
+                      <span>{t('play.kakao.showWeight')}</span>
                     </label>
 
                     <label className="flex min-h-12 items-center gap-2 cursor-pointer font-medium text-[#636E72]">
@@ -711,7 +731,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                         onChange={(e) => setIncludeGenre(e.target.checked)}
                         className="h-6 w-6 shrink-0 rounded accent-[#E2B657]"
                       />
-                      <span>장르 표시</span>
+                      <span>{t('play.kakao.showGenre')}</span>
                     </label>
                   </div>
                 </div>
@@ -721,16 +741,16 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
               <div className="space-y-4">
                 <div className="p-3 bg-[#FFF3CD] border border-[#FFEBAA] rounded-2xl text-xs text-[#856404] flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span>카카오톡에 이렇게 보입니다</span>
+                    <span>{t('play.kakao.previewLooks')}</span>
                   </div>
-                  <span className="font-bold">총 {gamesToShare.length}개 게임</span>
+                  <span className="font-bold">{t('play.kakao.totalGames', { n: gamesToShare.length })}</span>
                 </div>
 
                 {/* Simulated KakaoTalk Chat Room Background */}
                 <div className="p-4 sm:p-5 rounded-3xl bg-[#B2C7D9] border border-[#9FB7CC] shadow-inner space-y-3">
                   <div className="text-center">
                     <span className="px-3 py-1 bg-[#1C2830] rounded-full text-[10px] text-[#F6EBD4] font-medium">
-                      보드게임 모임 카카오톡 대화방
+                      {t('play.kakao.chatRoom')}
                     </span>
                   </div>
 
@@ -744,10 +764,12 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                       <div className="flex items-center justify-between border-b border-black/10 pb-2">
                         <div className="flex items-center gap-1.5 font-black text-xs">
                           <Dices className="w-4 h-4" />
-                          <span>{ownerName || '보드게이머'}님의 보드게임 컬렉션</span>
+                          <span>
+                            {t('play.kakao.bubbleTitle', { name: ownerName || t('play.kakao.ownerFallback') })}
+                          </span>
                         </div>
                         <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-black/10">
-                          {gamesToShare.length}개
+                          {t('play.kakao.count', { n: gamesToShare.length })}
                         </span>
                       </div>
 
@@ -781,26 +803,28 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                                 <div className="text-xs font-black text-[#191919] truncate">{g.title}</div>
                                 <div className="text-[10px] text-[#555] flex items-center gap-1 flex-wrap">
                                   {includePlayers && (
-                                    <span>
-                                      {g.minPlayers}~{g.maxPlayers}인
-                                    </span>
+                                    <span>{t('play.playerRange', { min: g.minPlayers, max: g.maxPlayers })}</span>
                                   )}
-                                  {includePlaytime && g.playTime && <span>• {g.playTime}분</span>}
-                                  {includeWeight && g.weight && <span>• 난이도 {g.weight.toFixed(1)}</span>}
+                                  {includePlaytime && g.playTime && (
+                                    <span>• {t('play.minutes', { n: g.playTime })}</span>
+                                  )}
+                                  {includeWeight && g.weight && (
+                                    <span>• {t('play.kakao.weightShort', { weight: g.weight.toFixed(1) })}</span>
+                                  )}
                                   {includeGenre && g.genre.length > 0 && <span>• {g.genre[0]}</span>}
                                 </div>
                               </div>
                             </div>
                           ))
                         ) : (
-                          <div className="p-3 text-center text-xs text-[#3A3A3A]">선택된 게임이 없습니다.</div>
+                          <div className="p-3 text-center text-xs text-[#3A3A3A]">{t('play.kakao.none')}</div>
                         )}
                       </div>
 
                       {/* Bubble Footer */}
                       <div className="pt-1.5 border-t border-black/10 flex items-center justify-between text-[10px] text-[#555]">
-                        <span>보드로그</span>
-                        <span className="font-bold">보드게임 로그</span>
+                        <span>{t('play.kakao.brand')}</span>
+                        <span className="font-bold">{t('play.kakao.brandLong')}</span>
                       </div>
                     </div>
                   </div>
@@ -809,14 +833,14 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                 {/* Plain Text View Box */}
                 <div className="p-4 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF] space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-bold text-[#1E272E]">
-                    <span>텍스트 전문 미리보기</span>
+                    <span>{t('play.kakao.textPreview')}</span>
                     <button
                       type="button"
                       onClick={handleCopyText}
                       className="text-[#E2B657] hover:underline flex items-center gap-1 font-bold text-[11px]"
                     >
                       <Copy className="w-3 h-3" />
-                      <span>복사</span>
+                      <span>{t('play.copy')}</span>
                     </button>
                   </div>
                   <pre className="p-2.5 bg-white rounded-xl border border-[#E9ECEF] text-[11px] font-mono text-[#2D3436] whitespace-pre-wrap max-h-36 overflow-y-auto">
@@ -835,11 +859,11 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                 onClick={handleExportImageCard}
                 disabled={isExportingImage || gamesToShare.length === 0}
                 className="px-3 py-2.5 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#1E272E] text-xs font-bold rounded-2xl transition-colors flex items-center gap-1.5 disabled:opacity-50"
-                title="이미지 카드로 저장"
+                title={t('play.kakao.saveImage')}
               >
                 <ImageIcon className="w-4 h-4 text-[#636E72]" />
-                <span className="hidden sm:inline">이미지 카드로 저장</span>
-                <span className="sm:hidden">이미지</span>
+                <span className="hidden sm:inline">{t('play.kakao.saveImage')}</span>
+                <span className="sm:hidden">{t('play.kakao.imageShort')}</span>
               </button>
 
               <button
@@ -847,17 +871,17 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                 onClick={handleCopyText}
                 disabled={gamesToShare.length === 0}
                 className="px-4 py-2.5 bg-white hover:bg-[#F8F9FA] text-[#1E272E] border border-[#E9ECEF] text-xs font-bold rounded-2xl transition-colors flex items-center gap-1.5 disabled:opacity-50"
-                title="카카오톡 문구 복사"
+                title={t('play.kakao.copyTitle')}
               >
                 {isCopied ? (
                   <>
                     <Check className="w-4 h-4 text-[#1B7A43]" />
-                    <span className="text-[#1B7A43]">복사 완료!</span>
+                    <span className="text-[#1B7A43]">{t('play.kakao.copiedDone')}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-4 h-4 text-[#636E72]" />
-                    <span>문구 복사</span>
+                    <span>{t('play.copyPhrase')}</span>
                   </>
                 )}
               </button>
@@ -869,7 +893,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                 onClick={onClose}
                 className="px-3 py-2.5 text-xs text-[#636E72] hover:text-[#1E272E] font-bold"
               >
-                닫기
+                {t('common.close')}
               </button>
 
               <button
@@ -880,7 +904,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                 className="px-5 py-2.5 bg-[#FEE500] hover:bg-[#F5DC00] active:bg-[#E8CE00] text-[#191919] text-xs font-black rounded-2xl transition-colors flex items-center gap-2 disabled:opacity-50"
               >
                 <MessageCircle className="w-4 h-4 fill-[#191919]" />
-                <span>카카오톡으로 공유하기</span>
+                <span>{t('play.kakao.shareButton')}</span>
               </button>
             </div>
           </div>

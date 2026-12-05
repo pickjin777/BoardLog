@@ -378,6 +378,15 @@ describe('storage: photo recognition prefs and login delay', () => {
     expect(storage.hasPhotoScanConsent()).toBe(false);
   });
 
+  it('stores a two-letter language choice and ignores anything else', () => {
+    storage.setUiLocale('en');
+    expect(storage.getUiLocale()).toBe('en');
+    storage.setUiLocale('german');
+    expect(storage.getUiLocale()).toBe('en');
+    storage.setUiLocale('de');
+    expect(storage.getUiLocale()).toBe('de');
+  });
+
   it('waits longer after a repeated wrong password and resets after success', async () => {
     const stamp = `${Date.now()}`;
     const email = `slow-${stamp}@example.com`;

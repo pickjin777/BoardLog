@@ -1,3 +1,5 @@
+import { matchesAnyTitle } from './titleMatch';
+
 function text(value: unknown): string {
   return typeof value === 'string' ? value.toLowerCase() : '';
 }
@@ -17,6 +19,10 @@ export function gameMatchesFilters(
   game: {
     title?: unknown;
     titleEn?: unknown;
+    titleDe?: unknown;
+    titleFr?: unknown;
+    titleJa?: unknown;
+    aliases?: unknown;
     publisher?: unknown;
     storageLocation?: unknown;
     genre?: unknown;
@@ -26,10 +32,20 @@ export function gameMatchesFilters(
   input: GameQuery
 ): boolean {
   const query = input.query.trim().toLowerCase();
+  const asString = (value: unknown) => (typeof value === 'string' ? value : '');
   const matchesSearch =
     query.length === 0 ||
-    text(game.title).includes(query) ||
-    text(game.titleEn).includes(query) ||
+    matchesAnyTitle(
+      {
+        title: asString(game.title),
+        titleEn: asString(game.titleEn),
+        titleDe: asString(game.titleDe),
+        titleFr: asString(game.titleFr),
+        titleJa: asString(game.titleJa),
+        aliases: list(game.aliases).filter((name): name is string => typeof name === 'string')
+      },
+      query
+    ) ||
     text(game.publisher).includes(query) ||
     text(game.storageLocation).includes(query) ||
     list(game.genre).some((tag) => text(tag).includes(query));

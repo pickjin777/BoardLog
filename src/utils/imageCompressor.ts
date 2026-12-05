@@ -1,3 +1,5 @@
+import { translate } from '../i18n/translate';
+
 export interface CompressionResult {
   dataUrl: string;
   sizeBytes: number;
@@ -90,7 +92,7 @@ export async function compressImage(file: File, rotationDeg: number = 0): Promis
 
     const ctx = canvas.getContext('2d');
     if (!ctx) {
-      throw new Error('브라우저 Canvas를 초기화할 수 없습니다.');
+      throw new Error(translate('image.canvas'));
     }
 
     const isRotatedQuarter = rotationDeg === 90 || rotationDeg === 270;
@@ -107,9 +109,7 @@ export async function compressImage(file: File, rotationDeg: number = 0): Promis
     const sizeBytes = jpegBytes(dataUrl);
     const MAX_SIZE = 2 * 1024 * 1024;
     if (sizeBytes > MAX_SIZE) {
-      throw new Error(
-        `이미지 압축 후 용량(${Math.round(sizeBytes / 1024)}KB)이 2MB를 초과하여 등록할 수 없습니다. 더 작은 사진을 사용해주세요.`
-      );
+      throw new Error(translate('image.tooBig', { size: Math.round(sizeBytes / 1024) }));
     }
 
     return {
@@ -120,7 +120,7 @@ export async function compressImage(file: File, rotationDeg: number = 0): Promis
     };
   } catch (err) {
     if (err instanceof Error) throw err;
-    throw new Error('이미지 처리 중 오류가 발생했습니다.');
+    throw new Error(translate('image.process'));
   } finally {
     if (img) releaseImage(img);
     URL.revokeObjectURL(url);
@@ -135,7 +135,7 @@ export async function rotateDataUrl(dataUrl: string, rotationDegDelta: number = 
   try {
     img = await loadImage(dataUrl);
     const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('Canvas 에러');
+    if (!ctx) throw new Error(translate('image.canvasShort'));
 
     canvas.width = img.height;
     canvas.height = img.width;

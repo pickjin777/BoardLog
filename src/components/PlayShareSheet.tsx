@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { Share2, Copy, X } from 'lucide-react';
 import type { PlayRecord, UserGame } from '../types';
@@ -19,11 +20,12 @@ interface PlayShareSheetProps {
 }
 
 export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onClose, onShared }) => {
+  const { t } = useTranslation();
   const { showToast } = useToast();
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogA11y(!!play, onClose, dialogRef);
   const { user } = useAuth();
-  // Friends cannot tell who '게스트 플레이어' is, so a guest is asked for a name once.
+  // Friends cannot tell who an unnamed guest is, so a guest is asked for a name once.
   const [sharerName, setSharerName] = useState(
     () => storage.getShareName() || (user && !user.isAnonymous ? user.nickname : '')
   );
@@ -41,10 +43,10 @@ export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onC
     try {
       await navigator.clipboard.writeText(text);
       if (play) onShared?.(play.id);
-      showToast('결과가 복사됐어요. 카톡 채팅방에 붙여넣으세요.', 'success');
+      showToast(t('play.share.copied'), 'success');
       onClose();
     } catch {
-      showToast('복사에 실패했습니다. 문구를 길게 눌러 직접 복사해 주세요.', 'error');
+      showToast(t('play.share.copyFailed'), 'error');
     }
   };
 
@@ -86,11 +88,11 @@ export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onC
           >
             <PlayCard play={play} games={games} variant="sheet" />
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-medium text-[#F6EBD4]">결과 공유</h3>
+              <h3 className="text-sm font-medium text-[#F6EBD4]">{t('play.share.title')}</h3>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="닫기"
+                aria-label={t('common.close')}
                 className="rounded-full p-1 text-[#636E72] hover:bg-[#F1F3F5]"
               >
                 <X className="h-4 w-4" />
@@ -98,14 +100,14 @@ export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onC
             </div>
 
             <label className="mb-3 flex flex-col gap-1">
-              <span className="text-[11px] font-bold text-[#636E72]">친구들에게 보일 내 이름</span>
+              <span className="text-[11px] font-bold text-[#636E72]">{t('play.share.myName')}</span>
               <input
                 id="play-share-name-input"
                 type="text"
                 value={sharerName}
                 maxLength={30}
                 onChange={(e) => setSharerName(e.target.value)}
-                placeholder="예: 철수"
+                placeholder={t('play.share.namePlaceholder')}
                 className="rounded-xl border border-[#E9ECEF] bg-white px-3 py-2 text-xs text-[#1E272E] focus:border-[#E2B657] focus:outline-none"
               />
             </label>
@@ -124,7 +126,7 @@ export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onC
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#FEE500] py-2.5 text-xs font-black text-[#191919] transition-transform disabled:opacity-40"
                 >
                   <Share2 className="h-3.5 w-3.5" />
-                  카톡 등으로 공유
+                  {t('play.share.native')}
                 </button>
               )}
               <button
@@ -137,7 +139,7 @@ export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onC
                 }`}
               >
                 <Copy className="h-3.5 w-3.5" />
-                문구 복사
+                {t('play.copyPhrase')}
               </button>
             </div>
             <button
@@ -145,7 +147,7 @@ export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onC
               onClick={onClose}
               className="mt-2 w-full py-2 text-[11px] font-bold text-[#636E72] hover:text-[#2D3436]"
             >
-              다음에 할게요
+              {t('play.later')}
             </button>
           </motion.div>
         </motion.div>

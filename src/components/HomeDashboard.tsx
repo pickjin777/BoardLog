@@ -1,4 +1,5 @@
 import type React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Layers, Plus, ArrowRight, Download, MessageCircle } from 'lucide-react';
 import type { UserGame, PlayRecord } from '../types';
 import { StableGameCard, StablePlayCard } from './stableCards';
@@ -10,6 +11,7 @@ import { coverLabels } from '../utils/temporaryCover';
 import { CoverImage } from './CoverPlaceholder';
 
 export interface QuestTeaser {
+  id: string;
   title: string;
   hint: string;
   current: number;
@@ -49,6 +51,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   onNavigateTab,
   onRemoveSampleData
 }) => {
+  const { t } = useTranslation();
+  const sampleLead = t('shell.home.sampleBefore');
+  const sampleMark = t('shell.home.sampleEmphasis');
+  const sampleTail = t('shell.home.sampleAfter');
   const removableSample = findRemovableSampleData(games, plays);
   const hasSampleData = removableSample.samplePlays.length + removableSample.sampleGames.length > 0;
 
@@ -70,9 +76,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       <section id="home-treasure" className="home-hero rounded-3xl px-3 py-3">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-xs text-[#E2B657]">오늘의 보물</p>
+            <p className="text-xs text-[#E2B657]">{t('shell.home.todaysTreasure')}</p>
             <h2 className="mt-1 text-xl font-medium leading-snug text-[#F6EBD4]">
-              {treasure ? treasure.title : '오늘 플레이한 게임을 기록하세요'}
+              {treasure ? treasure.title : t('shell.home.recordToday')}
             </h2>
             <p id="home-activity-14" className="mt-1 text-xs leading-relaxed text-[#E4D3B4]">
               {activity.line}
@@ -83,7 +89,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               type="button"
               onClick={() => onSelectGame(treasure)}
               className="shrink-0 rounded-xl"
-              aria-label={`${treasure.title} 열기`}
+              aria-label={t('shell.home.openGame', { title: treasure.title })}
             >
               <CoverImage
                 title={treasure.title}
@@ -113,7 +119,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             className="btn-gold inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-center text-sm font-medium"
           >
             <Plus className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-            <span>새 플레이 기록</span>
+            <span>{t('shell.home.newPlay')}</span>
           </button>
           <button
             id="dashboard-add-game-cta"
@@ -122,7 +128,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             className="btn-cream inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-center text-sm font-medium"
           >
             <Layers className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-            <span>게임 등록</span>
+            <span>{t('shell.games.add')}</span>
           </button>
         </div>
         <div className="mt-2 grid grid-cols-2 gap-2">
@@ -134,7 +140,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FEE500] px-3 py-2 text-center text-sm font-medium text-[#191919]"
             >
               <MessageCircle className="h-4 w-4 shrink-0 fill-[#191919]" strokeWidth={1.5} />
-              <span>카톡 목록 공유</span>
+              <span>{t('shell.home.kakaoList')}</span>
             </button>
           )}
           {onOpenCatalog && (
@@ -145,7 +151,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               className="btn-quiet inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-center text-sm font-medium"
             >
               <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-              <span>PDF 도록</span>
+              <span>{t('shell.home.pdfCatalog')}</span>
             </button>
           )}
         </div>
@@ -154,7 +160,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       {hasSampleData && onRemoveSampleData && (
         <div className="paper flex items-center gap-3 rounded-2xl px-4 py-3">
           <p className="flex-1 text-xs leading-relaxed text-[#1C160E]">
-            처음에 넣어둔 <strong>예시 기록</strong>이 승률과 통계에 섞여 있어요.
+            {[sampleLead, <strong key="sample">{sampleMark}</strong>, sampleTail]}
           </p>
           <button
             id="dashboard-remove-sample-btn"
@@ -162,31 +168,33 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             onClick={onRemoveSampleData}
             className="btn-quiet shrink-0 rounded-full px-3 text-xs"
           >
-            예시 지우기
+            {t('shell.home.removeSample')}
           </button>
         </div>
       )}
 
       <div className="grid grid-cols-4 gap-2">
         <div id="home-kpi-games" className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">보유 게임</span>
+          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.ownedGames')}</span>
           <span className="text-xl font-medium tabular-nums text-[#1C160E]">{totalGames}</span>
-          <span className="block text-[12px] text-[#5C4632]">개</span>
+          <span className="block text-[12px] text-[#5C4632]">{t('shell.home.gamesUnit', { count: totalGames })}</span>
         </div>
         <div className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">총 플레이</span>
+          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.totalPlays')}</span>
           <span className="text-xl font-medium tabular-nums text-[#1C160E]">{totalPlays}</span>
-          <span className="block text-[12px] text-[#5C4632]">회</span>
+          <span className="block text-[12px] text-[#5C4632]">{t('shell.home.playsUnit', { count: totalPlays })}</span>
         </div>
         <div className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">승률</span>
+          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.winRate')}</span>
           <span id="home-kpi-winrate" className="stat-win text-xl font-medium tabular-nums">
             {winRate}%
           </span>
-          <span className="block text-[12px] text-[#5C4632]">{winCount}승</span>
+          <span className="block text-[12px] text-[#5C4632]">
+            {t('shell.home.wins', { count: winCount, n: winCount })}
+          </span>
         </div>
         <div className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">총 시간</span>
+          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.totalTime')}</span>
           <span className="mt-1 block text-sm font-medium tabular-nums text-[#1C160E]">
             {formatDuration(totalMinutes)}
           </span>
@@ -194,8 +202,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       </div>
 
       {recentRail.length > 0 && (
-        <section id="home-rail-recent" aria-label="최근 플레이">
-          <h3 className="mb-2 text-base font-medium text-[#F6EBD4]">최근 플레이</h3>
+        <section id="home-rail-recent" aria-label={t('shell.home.recentPlays')}>
+          <h3 className="mb-2 text-base font-medium text-[#F6EBD4]">{t('shell.home.recentPlays')}</h3>
           <div className="flex gap-2 overflow-x-auto pb-1">
             {recentRail.map((item) => (
               <button
@@ -228,8 +236,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       )}
 
       {quietRail.length > 0 && (
-        <section id="home-rail-neglected" aria-label="오래 안 한 게임">
-          <h3 className="mb-2 text-base font-medium text-[#F6EBD4]">오래 안 한 게임</h3>
+        <section id="home-rail-neglected" aria-label={t('shell.home.neglected')}>
+          <h3 className="mb-2 text-base font-medium text-[#F6EBD4]">{t('shell.home.neglected')}</h3>
           <div className="flex gap-2 overflow-x-auto pb-1">
             {quietRail.map((game) => (
               <button
@@ -254,13 +262,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-base font-medium text-[#F6EBD4]">최근 플레이 기록</h3>
+          <h3 className="text-base font-medium text-[#F6EBD4]">{t('shell.home.recentRecords')}</h3>
           <button
             type="button"
             onClick={() => onNavigateTab('plays')}
             className="flex items-center gap-1 text-xs text-[#E4D3B4]"
           >
-            <span>전체 보기</span>
+            <span>{t('shell.home.seeAll')}</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
@@ -273,9 +281,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         ) : (
           <div id="home-empty-hint" className="paper rounded-2xl border border-dashed border-[#C6B48A] p-4 text-center">
-            <p className="mb-3 text-xs text-[#5C4632]">
-              아직 기록이 없어요. 게임이 끝나면 누가 이겼는지만 남겨도 충분해요.
-            </p>
+            <p className="mb-3 text-xs text-[#5C4632]">{t('shell.home.emptyRecords')}</p>
             <button
               id="home-empty-add-play-btn"
               type="button"
@@ -283,7 +289,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               className="btn-gold inline-flex items-center gap-1.5 rounded-full px-4 text-xs"
             >
               <Plus className="h-4 w-4" />
-              <span>첫 플레이 기록 남기기</span>
+              <span>{t('shell.plays.first')}</span>
             </button>
           </div>
         )}
@@ -292,12 +298,12 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       <LevelTrack xp={xp} onOpen={onOpenLevel} />
 
       {questTeaser && (
-        <section className="paper rounded-2xl px-3 py-3" aria-label="이번 주 문제">
+        <section className="paper rounded-2xl px-3 py-3" aria-label={t('shell.quest.weekly')}>
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-xs text-[#5C4632]">이번 주 문제</p>
-              <p className="mt-1 text-sm font-medium text-[#1C160E]">{questTeaser.title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#5C4632]">{questTeaser.hint}</p>
+              <p className="text-xs text-[#5C4632]">{t('shell.quest.weekly')}</p>
+              <p className="mt-1 text-sm font-medium text-[#1C160E]">{t(`quests.${questTeaser.id}.title`)}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#5C4632]">{t(`quests.${questTeaser.id}.hint`)}</p>
               <p className="mt-1 text-xs text-[#1C160E]">
                 {Math.min(questTeaser.current, questTeaser.goal)}/{questTeaser.goal}
               </p>
@@ -308,7 +314,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               onClick={onOpenQuests}
               className="btn-quiet shrink-0 rounded-full px-3 text-xs"
             >
-              문제 보기
+              {t('shell.home.viewQuest')}
             </button>
           </div>
         </section>
@@ -316,13 +322,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-base font-medium text-[#F6EBD4]">많이 플레이한 게임</h3>
+          <h3 className="text-base font-medium text-[#F6EBD4]">{t('shell.home.mostPlayed')}</h3>
           <button
             type="button"
             onClick={() => onNavigateTab('games')}
             className="flex items-center gap-1 text-xs text-[#E4D3B4]"
           >
-            <span>내 게임 전체</span>
+            <span>{t('shell.home.allMyGames')}</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
@@ -335,14 +341,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         ) : (
           <div className="paper rounded-2xl border border-dashed border-[#C6B48A] p-6 text-center">
-            <p className="mb-3 text-xs text-[#5C4632]">등록된 게임이 없습니다.</p>
+            <p className="mb-3 text-xs text-[#5C4632]">{t('shell.home.noGames')}</p>
             <button
               type="button"
               onClick={onOpenAddGame}
               className="btn-cream inline-flex items-center gap-1.5 rounded-full px-4 text-xs"
             >
               <Plus className="h-4 w-4" />
-              <span>게임 등록</span>
+              <span>{t('shell.games.add')}</span>
             </button>
           </div>
         )}

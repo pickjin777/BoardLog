@@ -1,5 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { calculateDurationMinutes, formatCurrentTime, formatDate, formatDuration, formatWon } from './formatters';
+import { setLanguage } from '../i18n/language';
+import {
+  calculateDurationMinutes,
+  formatCurrentTime,
+  formatDate,
+  formatDuration,
+  formatLocaleDate,
+  formatNumber,
+  formatPlayerLabel,
+  formatWon
+} from './formatters';
 
 describe('formatWon', () => {
   it('formats a positive amount with the won sign and thousands separators', () => {
@@ -53,6 +63,44 @@ describe('calculateDurationMinutes', () => {
     ['10:00', 'x']
   ])('is zero for missing or unparsable input (%j, %j)', (start, end) => {
     expect(calculateDurationMinutes(start, end)).toBe(0);
+  });
+});
+
+describe('locale formatting', () => {
+  afterEach(() => {
+    setLanguage('ko');
+  });
+
+  it('keeps Korean dates, durations, prices, and player labels', () => {
+    expect(formatLocaleDate('2026-03-09')).toBe('2026.03.09');
+    expect(formatDuration(125)).toBe('2시간 5분');
+    expect(formatWon(45000)).toBe('₩45,000');
+    expect(formatPlayerLabel('3인')).toBe('3인');
+    expect(formatPlayerLabel('3-4인')).toBe('3~4인');
+    expect(formatPlayerLabel('추천')).toBe('추천');
+  });
+
+  it('formats English and German differently from Korean', () => {
+    setLanguage('en');
+    expect(formatLocaleDate('2026.03.09')).toMatch(/2026/);
+    expect(formatLocaleDate('2026.03.09')).not.toBe('2026.03.09');
+    expect(formatDuration(60)).toBe('1 hour');
+    expect(formatDuration(120)).toBe('2 hours');
+    expect(formatDuration(1)).toBe('1 min');
+    expect(formatNumber(45000)).toBe('45,000');
+    expect(formatPlayerLabel('1인')).toBe('1 player');
+    expect(formatPlayerLabel('4인')).toBe('4 players');
+    expect(formatPlayerLabel('2~5인')).toBe('2–5 players');
+
+    setLanguage('de');
+    expect(formatWon(45000)).toBe('₩45.000');
+    expect(formatDuration(90)).toBe('1 Std. 30 Min.');
+    expect(formatPlayerLabel('2인')).toBe('2 Personen');
+  });
+
+  it('leaves a date that is not YYYY.MM.DD untouched', () => {
+    setLanguage('en');
+    expect(formatLocaleDate('soon')).toBe('soon');
   });
 });
 

@@ -16,6 +16,8 @@ export default defineConfig({
   reporter: [['list']],
   outputDir: 'test-results',
   use: {
+    // The app follows the device language. These specs assert the Korean UI.
+    locale: 'ko-KR',
     viewport: { width: 420, height: 900 },
     launchOptions: {
       // Lets a machine with a pre-installed Chromium skip `playwright install`.
