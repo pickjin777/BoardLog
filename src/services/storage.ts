@@ -24,6 +24,8 @@ import {
   googleUid,
   nicknameForGoogleSignIn
 } from '../utils/googleIdentity';
+import { parseCloudSession, type CloudSession } from '../utils/cloudSession';
+import { sha256Hex, usageSubjectMaterial } from '../utils/subjectHash';
 
 export { StorageDataError };
 
@@ -43,6 +45,9 @@ const LS_AGE_BAND = 'boardlog_age_band';
 const LS_TERMS_VERSION = 'boardlog_terms_version';
 const LS_UI_LOCALE = 'boardlog_ui_locale';
 const LS_LOGIN_FAILURES = 'boardlog_login_failures';
+const LS_DISMISSED_NOTICES = 'boardlog_dismissed_notices';
+const LS_CATALOG_DRAFT = 'boardlog_catalog_draft';
+const LS_CLOUD_SESSION = 'boardlog_cloud_session';
 
 const PBKDF2_ITERATIONS = 210_000;
 const PBKDF2_HASH = 'SHA-256';
@@ -1041,6 +1046,75 @@ class BoardLogStorage {
   setUiLocale(code: string): void {
     if (!/^[a-z]{2}$/.test(code)) return;
     this.lsSetQuiet(LS_UI_LOCALE, code);
+  }
+
+  /** Notice ids the person closed on this device. Capped so the list cannot grow without bound. */
+  dismissedNoticeIds(): string[] {
+    const raw = this.lsGet<unknown>(LS_DISMISSED_NOTICES, []);
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((id): id is string => typeof id === 'string' && /^[A-Za-z0-9-]{1,80}$/.test(id)).slice(0, 50);
+  }
+
+  dismissNotice(id: string): void {
+    if (!/^[A-Za-z0-9-]{1,80}$/.test(id)) return;
+    const next = [...new Set([...this.dismissedNoticeIds(), id])].slice(-50);
+    this.lsSetQuiet(LS_DISMISSED_NOTICES, next);
+  }
+
+  getCatalogDraft(): unknown {
+    return this.lsGet<unknown>(LS_CATALOG_DRAFT, null);
+  }
+
+  setCatalogDraft(value: unknown): void {
+    this.lsSetQuiet(LS_CATALOG_DRAFT, value);
+  }
+
+  clearCatalogDraft(): void {
+    try {
+      localStorage.removeItem(LS_CATALOG_DRAFT);
+    } catch (err) {
+      console.warn('Catalog draft clear skipped', err);
+    }
+  }
+
+  getCloudSession(): CloudSession | null {
+    return parseCloudSession(this.lsGet<unknown>(LS_CLOUD_SESSION, null));
+  }
+
+  setCloudSession(session: CloudSession): void {
+    const parsed = parseCloudSession(session);
+    if (!parsed) return;
+    this.lsSetQuiet(LS_CLOUD_SESSION, parsed);
+  }
+
+  clearCloudSession(): void {
+    try {
+      localStorage.removeItem(LS_CLOUD_SESSION);
+    } catch (err) {
+      console.warn('Cloud session clear skipped', err);
+    }
+  }
+
+  /**
+   * SHA-256 of the active Google subject. Null for a guest or a legacy account.
+   * The subject itself is not returned.
+   */
+  async activeGoogleSubjectHash(): Promise<string | null> {
+    const session = await this.getActiveSession();
+    if (!session || session.isAnonymous || session.authProvider !== 'google') return null;
+    let users: Record<string, StoredUser>;
+    try {
+      users = this.readUsers();
+    } catch {
+      return null;
+    }
+    for (const [key, record] of Object.entries(users)) {
+      if (record.profile?.uid !== session.uid || !key.startsWith('google:')) continue;
+      const sub = key.slice('google:'.length);
+      if (!sub) return null;
+      return sha256Hex(usageSubjectMaterial(sub));
+    }
+    return null;
   }
 
   // --- Import JSON backup ---

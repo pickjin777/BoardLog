@@ -11,6 +11,7 @@
       "vite.config.ts",
       "capacitor.config.ts",
       "e2e/**/*.ts",
+      "supabase/tests/**/*.ts",
       "playwright.config.ts",
       "vitest.config.ts"
     ]

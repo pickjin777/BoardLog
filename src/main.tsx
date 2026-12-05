@@ -8,6 +8,8 @@ import { deviceLanguages, initI18n } from './i18n/index.ts';
 import { initAnalytics } from './services/analytics.ts';
 import { storage } from './services/storage.ts';
 import { isLocalHost } from './utils/analyticsEvents.ts';
+import { isAdminPath } from './utils/adminGate.ts';
+import { supabaseConfigured } from './config/supabasePublic.ts';
 import { isNativeShell, shouldRegisterOfflineShell } from './utils/nativeShell.ts';
 
 const VercelAnalytics = lazy(() =>
@@ -84,16 +86,22 @@ async function boot(): Promise<void> {
   // Korean is already in this script. The device language and the locale titles
   // are separate chunks, fetched before the first paint so search sees every title.
   await Promise.all([initI18n(storage.getUiLocale(), deviceLanguages()), installLocaleTitles()]);
+  if (supabaseConfigured()) {
+    void import('./services/cloud/publicCloud.ts').then((mod) => mod.warmPublicCloud());
+  }
 
   const rootElement = document.getElementById('root');
   if (!rootElement) throw new Error('Root element #root not found');
+
+  const admin = isAdminPath(window.location.pathname);
+  const Root = admin ? (await import('./admin/AdminApp.tsx')).AdminApp : App;
 
   createRoot(rootElement).render(
     <StrictMode>
       <ErrorBoundary>
         <PreviewCrash />
-        <App />
-        <VisitAnalytics />
+        <Root />
+        {admin ? null : <VisitAnalytics />}
       </ErrorBoundary>
     </StrictMode>
   );

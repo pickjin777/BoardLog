@@ -63,6 +63,9 @@ until `boardlog.monetization=true` (D-048). It is not what Vercel serves.
 11. **Owner chest skins follow the verified Google email** `pickjin777@gmail.com`
     (`isOwnerAccount`, D-060). A nickname, a guest, or an unverified address does not unlock them.
     The web client id is `VITE_GOOGLE_WEB_CLIENT_ID`. Empty leaves the Google button off.
+12. **Admin writes are allowed only by Postgres** (`is_boardlog_admin`, D-061). The device flag
+    opens the local catalog workshop only when `VITE_SUPABASE_URL` is unset. Notices, requests,
+    and usage counts stay off without that config. Usage rows store a subject hash and two counts.
 
 Coding standards (naming, async loading/error states, comments): [05-engineering-standards](docs/design/05-engineering-standards.md).
 

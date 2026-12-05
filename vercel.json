@@ -2,6 +2,8 @@
   "rewrites": [
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
-    { "source": "/account-deletion", "destination": "/account-deletion/index.html" }
+    { "source": "/account-deletion", "destination": "/account-deletion/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/", "destination": "/index.html" }
   ]
 }
