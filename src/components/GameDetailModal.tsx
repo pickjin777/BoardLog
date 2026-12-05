@@ -108,6 +108,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
             <CoverImage
               title={game.title}
               imageUrl={game.imageUrl}
+              credit={game.imageCredit}
               alt={game.title}
               className="h-full w-full object-cover"
             />

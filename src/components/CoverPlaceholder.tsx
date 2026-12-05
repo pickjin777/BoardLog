@@ -27,12 +27,29 @@ interface CoverImageProps {
   imageUrl?: string | null;
   className?: string;
   alt?: string;
+  /** Author and license, shown on the cover when the image is reusable. */
+  credit?: string;
 }
 
-export const CoverImage: React.FC<CoverImageProps> = ({ title, imageUrl, className = '', alt = '' }) => {
+export const CoverImage: React.FC<CoverImageProps> = ({ title, imageUrl, className = '', alt = '', credit = '' }) => {
   const trimmed = imageUrl?.trim() ?? '';
+  const creditText = credit.trim();
   if (!trimmed) return <CoverPlaceholder title={title} className={className} />;
   return (
-    <img src={trimmed} alt={alt} referrerPolicy="no-referrer" className={className} onError={applyImageFallback} />
+    <span className="relative block h-full w-full">
+      <img
+        src={trimmed}
+        alt={alt}
+        title={creditText || undefined}
+        referrerPolicy="no-referrer"
+        className={className}
+        onError={applyImageFallback}
+      />
+      {creditText ? (
+        <span className="absolute inset-x-0 bottom-0 truncate bg-black/60 px-1 py-0.5 text-left text-[8px] leading-tight text-white">
+          {creditText}
+        </span>
+      ) : null}
+    </span>
   );
 };

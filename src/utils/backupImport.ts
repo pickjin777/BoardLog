@@ -97,6 +97,9 @@ function normalizeGame(raw: unknown): ImportedGame | null {
       tags: cleanTags(raw.tags),
       notes: str(raw.notes),
       ...(typeof raw.memo === 'string' ? { memo: cleanMemo(raw.memo) } : {}),
+      ...(typeof raw.imageSource === 'string' ? { imageSource: raw.imageSource } : {}),
+      ...(typeof raw.imageLicense === 'string' ? { imageLicense: raw.imageLicense } : {}),
+      ...(typeof raw.imageCredit === 'string' ? { imageCredit: raw.imageCredit } : {}),
       ownershipStatus: oneOf(raw.ownershipStatus, OWNERSHIP, '보유중'),
       playCount: Math.max(0, Math.floor(num(raw.playCount))),
       priceMeta: {

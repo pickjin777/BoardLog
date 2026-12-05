@@ -605,6 +605,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                                 <CoverImage
                                   title={game.title}
                                   imageUrl={game.imageUrl}
+                                  credit={game.imageCredit}
                                   alt={game.title}
                                   className="h-10 w-10 shrink-0 rounded-lg border border-[#E9ECEF] object-cover"
                                 />
@@ -761,6 +762,7 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                               <CoverImage
                                 title={g.title}
                                 imageUrl={g.imageUrl}
+                                credit={g.imageCredit}
                                 alt={g.title}
                                 className="h-8 w-8 shrink-0 rounded-lg object-cover"
                               />

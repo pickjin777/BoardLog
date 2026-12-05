@@ -39,6 +39,10 @@ export interface UserGame {
   notes: string;
   /** One-line personal note. Missing on records saved before this field existed. */
   memo?: string;
+  /** Cover credit, only when imageUrl is a reusable licensed image. */
+  imageSource?: string;
+  imageLicense?: string;
+  imageCredit?: string;
   ownershipStatus: GameOwnershipStatus;
   playCount: number;
   priceMeta: PriceMeta;
@@ -118,6 +122,10 @@ export interface SeedGame {
   year?: number;
   /** Other names that should find this same game (Korean spellings, short titles). */
   aliases?: string[];
+  /** Set together when imageUrl is a reusable Commons or press image. */
+  imageSource?: string;
+  imageLicense?: string;
+  imageCredit?: string;
 }
 
 export type TabType = 'home' | 'games' | 'plays' | 'mypage';

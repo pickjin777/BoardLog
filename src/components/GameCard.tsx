@@ -51,6 +51,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onClick, onDelete, den
           <CoverImage
             title={game.title}
             imageUrl={game.imageUrl}
+            credit={game.imageCredit}
             alt={game.title}
             className="h-full w-full object-cover"
           />

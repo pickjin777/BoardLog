@@ -86,6 +86,9 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
   const [title, setTitle] = useState('');
   const [titleEn, setTitleEn] = useState('');
   const [imageUrl, setImageUrl] = useState('');
+  const [imageSource, setImageSource] = useState('');
+  const [imageLicense, setImageLicense] = useState('');
+  const [imageCredit, setImageCredit] = useState('');
   const [genres, setGenres] = useState<string[]>([]);
   const [minPlayers, setMinPlayers] = useState(2);
   const [maxPlayers, setMaxPlayers] = useState(4);
@@ -125,6 +128,9 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
       setTitle(initialGame.title || '');
       setTitleEn(initialGame.titleEn || '');
       setImageUrl(initialGame.imageUrl || '');
+      setImageSource(initialGame.imageSource || '');
+      setImageLicense(initialGame.imageLicense || '');
+      setImageCredit(initialGame.imageCredit || '');
       setGenres(initialGame.genre || []);
       setMinPlayers(initialGame.minPlayers || 2);
       setMaxPlayers(initialGame.maxPlayers || 4);
@@ -151,6 +157,9 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
       setTitle('');
       setTitleEn('');
       setImageUrl('');
+      setImageSource('');
+      setImageLicense('');
+      setImageCredit('');
       setGenres(['전략']);
       setMinPlayers(2);
       setMaxPlayers(4);
@@ -185,6 +194,9 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
     setTitle(seed.title);
     setTitleEn(seed.titleEn);
     setImageUrl(seed.imageUrl);
+    setImageSource(seed.imageSource ?? '');
+    setImageLicense(seed.imageLicense ?? '');
+    setImageCredit(seed.imageCredit ?? '');
     setGenres([...seed.genre]);
     setMinPlayers(seed.minPlayers ?? 2);
     setMaxPlayers(seed.maxPlayers ?? 4);
@@ -226,6 +238,13 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
           title: title.trim(),
           titleEn: titleEn.trim(),
           imageUrl: imageUrl.trim(),
+          ...(imageCredit.trim()
+            ? {
+                imageSource: imageSource.trim(),
+                imageLicense: imageLicense.trim(),
+                imageCredit: imageCredit.trim()
+              }
+            : {}),
           genre: genres.length > 0 ? genres : ['기타'],
           minPlayers: Number(minPlayers) || 1,
           maxPlayers: Number(maxPlayers) || 4,
@@ -392,6 +411,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                           <CoverImage
                             title={seed.title}
                             imageUrl={seed.imageUrl}
+                            credit={seed.imageCredit}
                             alt=""
                             className="w-10 h-10 rounded-xl object-cover bg-stone-100 shrink-0"
                           />

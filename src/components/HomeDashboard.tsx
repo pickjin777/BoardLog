@@ -88,6 +88,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               <CoverImage
                 title={treasure.title}
                 imageUrl={treasure.imageUrl}
+                credit={treasure.imageCredit}
                 className="home-chest rounded-xl object-cover"
               />
             </button>
@@ -212,6 +213,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 <CoverImage
                   title={item.title}
                   imageUrl={item.imageUrl}
+                  credit={games.find((entry) => entry.id === item.gameId)?.imageCredit}
                   className="aspect-[3/4] w-full rounded-lg object-cover"
                 />
                 <span className="mt-1 block text-xs text-[#F6EBD4]">{item.title}</span>
@@ -235,6 +237,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 <CoverImage
                   title={game.title}
                   imageUrl={game.imageUrl}
+                  credit={game.imageCredit}
                   className="aspect-[3/4] w-full rounded-lg object-cover"
                 />
                 <span className="mt-1 block text-xs text-[#F6EBD4]">{game.title}</span>

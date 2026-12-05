@@ -10,7 +10,6 @@ describe('seed catalog', () => {
     for (const game of SEED_GAMES) {
       expect(ids.has(game.id), game.id).toBe(false);
       ids.add(game.id);
-      expect(game.imageUrl, game.title).toBe('');
       expect(game.title, game.title).not.toMatch(/미개봉|컴포업글|오거나이저/);
       if (game.bggId !== undefined) {
         expect(bggIds.has(game.bggId), `${game.title} ${game.bggId}`).toBe(false);
