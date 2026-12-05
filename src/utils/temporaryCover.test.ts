@@ -70,7 +70,7 @@ describe('temporary cover names', () => {
   });
 
   it('fits every seed title into the temporary cover', () => {
-    expect(SEED_GAMES).toHaveLength(300);
+    expect(SEED_GAMES).toHaveLength(969);
     for (const game of SEED_GAMES) {
       const layout = layoutCoverTitle(game.title);
       expect(layout.lines.length, game.title).toBeLessThanOrEqual(2);
@@ -138,7 +138,7 @@ describe('temporary cover names', () => {
       expect(CHEST_KINDS).toContain(kind);
       counts.set(kind, (counts.get(kind) ?? 0) + 1);
     }
-    expect([...counts.values()].reduce((sum, n) => sum + n, 0)).toBe(300);
+    expect([...counts.values()].reduce((sum, n) => sum + n, 0)).toBe(969);
     expect(counts.get('default')).toBeGreaterThan(0);
     expect(counts.get('strategy')).toBeGreaterThan(0);
   });
