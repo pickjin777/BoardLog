@@ -163,15 +163,6 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => onDelete(game)}
-                className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-[#EB4D4B] flex items-center justify-center transition-colors"
-                aria-label={t('game.detail.remove')}
-                title={t('game.detail.remove')}
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
                 onClick={onClose}
                 className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-black/60 flex items-center justify-center transition-colors"
                 aria-label={t('common.close')}

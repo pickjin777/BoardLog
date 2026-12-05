@@ -26,8 +26,8 @@ test('settings link the public policy and terms, and under 14 keeps photos on th
   await expect(page.locator('#settings-contact')).toHaveAttribute('href', 'mailto:pickjin777@gmail.com');
   await expect(page.locator('#settings-contact-card')).toContainText('진상두');
   await expect(page.locator('#settings-contact-card')).toContainText('경기도 군포시 번영로 314');
-  await expect(page.locator('#mypage-privacy-policy-link')).toHaveAttribute('href', '/privacy.html');
-  await expect(page.locator('#mypage-terms-link')).toHaveAttribute('href', '/terms.html');
+  await expect(page.locator('#mypage-privacy-policy-link')).toHaveAttribute('href', '/privacy');
+  await expect(page.locator('#mypage-terms-link')).toHaveAttribute('href', '/terms');
 
   await page.locator('#settings-age-open').click();
   const dialog = page.locator('#age-band-dialog');
