@@ -14,6 +14,7 @@ import { ageBandLabel } from '../utils/ageGate';
 import { parseBackup, MAX_BACKUP_BYTES } from '../utils/backupImport';
 import { lastBackupLabel } from '../utils/lastBackup';
 import { isNativeShell } from '../utils/nativeShell';
+import { applyImageFallback } from '../utils/imageFallback';
 import { localStorageNoticeText, storagePlace } from '../utils/storageNotice';
 import { ConfirmModal } from './ConfirmModal';
 import { LanguagePicker } from './LanguagePicker';
@@ -182,9 +183,19 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
       <div className="p-5 bg-white rounded-2xl border border-[#E9ECEF] shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="w-13 h-13 rounded-2xl bg-[#3A2C22] text-[#F6EBD4] font-black text-lg flex items-center justify-center">
-              {user?.nickname ? user.nickname.slice(0, 1).toUpperCase() : 'B'}
-            </div>
+            {user?.photoUrl ? (
+              <img
+                src={user.photoUrl}
+                alt=""
+                referrerPolicy="no-referrer"
+                onError={applyImageFallback}
+                className="h-13 w-13 rounded-2xl object-cover"
+              />
+            ) : (
+              <div className="w-13 h-13 rounded-2xl bg-[#3A2C22] text-[#F6EBD4] font-black text-lg flex items-center justify-center">
+                {user?.nickname ? user.nickname.slice(0, 1).toUpperCase() : 'B'}
+              </div>
+            )}
             <div className="min-w-0">
               {isEditingNick ? (
                 <div className="flex items-center gap-1.5">
@@ -224,6 +235,9 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
               <p className="text-xs text-[#636E72] mt-0.5">
                 {user?.isAnonymous ? t('mypage.guestAccount') : user?.email}
               </p>
+              {user?.authProvider === 'google' && (
+                <p className="text-[11px] text-[#5C4632]">{t('mypage.googleAccount')}</p>
+              )}
             </div>
           </div>
 

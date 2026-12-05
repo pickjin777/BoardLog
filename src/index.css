@@ -820,6 +820,35 @@ button:has(> svg:only-child):not([aria-pressed]):not([class*='EB4D4B']):not([cla
   }
 }
 
+/* Google's sign-in button keeps Google's colors. The brass plates must not repaint it. */
+button.google-sign-in-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  background-color: #fff;
+  background-image: none;
+  color: #1f1f1f;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  box-shadow: none;
+}
+
+button.google-sign-in-btn:focus-visible {
+  outline: 2px solid #1f1f1f;
+  outline-offset: 2px;
+}
+
+button.google-sign-in-btn:disabled {
+  cursor: not-allowed;
+}
+
 .paper {
   background-color: #f6ebd4 !important;
   background-image: none !important;

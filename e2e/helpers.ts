@@ -40,6 +40,33 @@ export const hidden = (name: string, locator: Locator) => expect.soft(locator, n
 
 export const hasText = (name: string, locator: Locator, text: string) => expect.soft(locator, name).toContainText(text);
 
+export interface GoogleMockIdentity {
+  sub: string;
+  email: string;
+  emailVerified: boolean;
+  name: string;
+  picture?: string | null;
+}
+
+/** Localhost stand-in for Google. The production host ignores this hook. */
+export async function signInWithGoogleMock(page: Page, identity: GoogleMockIdentity) {
+  await page.addInitScript((value) => {
+    (window as unknown as { __BOARDLOG_GOOGLE_MOCK__?: GoogleMockIdentity }).__BOARDLOG_GOOGLE_MOCK__ = value;
+  }, identity);
+  await page.reload({ waitUntil: 'networkidle' });
+  const skip = page.locator('#treasure-skip-btn');
+  if (await skip.isVisible()) await skip.click();
+  await page.locator('#header-user-profile-btn').click();
+  const google = page.locator('#auth-google-btn');
+  await expect(google).toBeEnabled();
+  await google.click();
+  await page.waitForFunction(
+    (email) => JSON.parse(localStorage.getItem('boardlog_active_user') ?? 'null')?.email === email,
+    identity.email,
+    { timeout: 15_000 }
+  );
+}
+
 export const activeUid = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('boardlog_active_user') ?? 'null')?.uid as string | undefined);
 

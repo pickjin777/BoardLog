@@ -1,13 +1,27 @@
-/**
- * Cosmetic preview for the app owner's device account.
- * Accounts live only on the device, so there is no server user id to pin.
- * The navbar shows this nickname for a signed-in account (`Navbar`), and that
- * is the name the owner asked to treat as theirs.
- * A guest never matches: the guest control shows "이 기기", not a nickname.
- */
-export const OWNER_PROFILE_NAME = '픽진';
+import { normalizeEmail } from './googleIdentity';
 
-export function isOwnerAccount(user: { nickname?: string | null; isAnonymous?: boolean } | null | undefined): boolean {
+/**
+ * Cosmetic preview for one verified Google account.
+ * A nickname is not an identity: anyone could type it. The address has to come
+ * from Google sign-in with `email_verified`, and it has to be this mailbox.
+ * A guest, a legacy device password, or a different Google account does not match.
+ */
+export const OWNER_ACCOUNT_EMAIL = 'pickjin777@gmail.com';
+
+export function isOwnerAccount(
+  user:
+    | {
+        email?: string | null;
+        /** Ignored. A display name is not an account. */
+        nickname?: string | null;
+        isAnonymous?: boolean;
+        authProvider?: string | null;
+        emailVerified?: boolean | null;
+      }
+    | null
+    | undefined
+): boolean {
   if (!user || user.isAnonymous) return false;
-  return (user.nickname ?? '').normalize('NFC').trim() === OWNER_PROFILE_NAME;
+  if (user.authProvider !== 'google' || user.emailVerified !== true) return false;
+  return normalizeEmail(user.email ?? '') === OWNER_ACCOUNT_EMAIL;
 }

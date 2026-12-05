@@ -103,6 +103,12 @@ export interface UserProfile {
   isAnonymous: boolean;
   createdAt: string;
   theme?: 'light' | 'dark' | 'auto';
+  /** Missing on accounts created before Google sign-in. Those are legacy device accounts. */
+  authProvider?: 'google' | 'legacy';
+  /** True only when Google's ID token said the address was verified. */
+  emailVerified?: boolean;
+  /** https URL of the Google profile photo. The image itself is not stored. */
+  photoUrl?: string | null;
 }
 
 export interface SeedGame {

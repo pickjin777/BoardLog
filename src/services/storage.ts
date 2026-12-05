@@ -17,6 +17,13 @@ import {
   recordId,
   StorageDataError
 } from '../utils/storedRecords';
+import {
+  acceptedGoogleIdentity,
+  adoptionSourceUids,
+  type GoogleIdentity,
+  googleUid,
+  nicknameForGoogleSignIn
+} from '../utils/googleIdentity';
 
 export { StorageDataError };
 
@@ -411,7 +418,8 @@ class BoardLogStorage {
       nickname: nickname.trim() || cleanEmail.split('@')[0],
       isAnonymous: false,
       createdAt: formatDate(),
-      theme: 'light'
+      theme: 'light',
+      authProvider: 'legacy'
     };
 
     users[cleanEmail] = { profile: newUser, password: await createPasswordRecord(password) };
@@ -490,6 +498,152 @@ class BoardLogStorage {
     }
   }
 
+  /**
+   * Google sign-in for this device. Records on the current guest or legacy
+   * account move to the Google id. Another Google account on the device is not
+   * taken over. The nickname already stored for this Google account, or the
+   * legacy nickname, is kept.
+   */
+  async signInWithGoogle(identity: GoogleIdentity): Promise<UserProfile> {
+    const accepted = acceptedGoogleIdentity(identity);
+    if (!accepted) throw new Error(translate('errors.googleIdentity'));
+
+    const users = this.readUsers();
+    const uid = googleUid(accepted.sub);
+    const userKey = `google:${accepted.sub}`;
+    const active = await this.getActiveSession();
+    const sources = adoptionSourceUids({
+      active: active
+        ? { uid: active.uid, isAnonymous: active.isAnonymous, authProvider: active.authProvider ?? null }
+        : null,
+      legacyUids: this.legacyUids(users),
+      googleUid: uid
+    });
+    for (const source of sources) {
+      await this.reassignAccountData(source, uid);
+    }
+
+    const existing = users[userKey]?.profile;
+    const legacyNickname = this.adoptedLegacyNickname(users, sources);
+    const nickname =
+      nicknameForGoogleSignIn({
+        googleName: accepted.name,
+        existingNickname: existing?.nickname ?? null,
+        adoptedLegacyNickname: legacyNickname
+      }) || translate('mypage.userFallback');
+    const profile: UserProfile = {
+      uid,
+      email: accepted.email,
+      nickname,
+      isAnonymous: false,
+      createdAt: existing?.createdAt || formatDate(),
+      theme: existing?.theme ?? this.adoptedTheme(users, active, sources),
+      authProvider: 'google',
+      emailVerified: true,
+      photoUrl: accepted.picture
+    };
+
+    for (const [key, record] of Object.entries(users)) {
+      const owner = record.profile;
+      if (!owner || owner.authProvider === 'google' || owner.isAnonymous) continue;
+      if (sources.includes(owner.uid)) delete users[key];
+    }
+    users[userKey] = { profile };
+    this.lsSet(LS_ALL_USERS, users);
+    await this.setActiveSession(profile);
+    return profile;
+  }
+
+  private legacyUids(users: Record<string, StoredUser>): string[] {
+    const uids: string[] = [];
+    for (const record of Object.values(users)) {
+      const profile = record.profile;
+      if (!profile || profile.isAnonymous || profile.authProvider === 'google') continue;
+      if (!profile.uid || profile.uid.startsWith('google_')) continue;
+      uids.push(profile.uid);
+    }
+    return uids;
+  }
+
+  private adoptedLegacyNickname(users: Record<string, StoredUser>, sources: readonly string[]): string | null {
+    for (const record of Object.values(users)) {
+      const profile = record.profile;
+      if (!profile || profile.isAnonymous || profile.authProvider === 'google') continue;
+      if (sources.includes(profile.uid)) return profile.nickname;
+    }
+    return null;
+  }
+
+  private adoptedTheme(
+    users: Record<string, StoredUser>,
+    active: UserProfile | null,
+    sources: readonly string[]
+  ): 'light' | 'dark' | 'auto' {
+    if (active && !active.isAnonymous && sources.includes(active.uid) && active.theme) return active.theme;
+    for (const record of Object.values(users)) {
+      const profile = record.profile;
+      if (profile && sources.includes(profile.uid) && profile.theme) return profile.theme;
+    }
+    return 'light';
+  }
+
+  /** Moves one account's games, plays, collector progress, and backup stamp. */
+  private async reassignAccountData(fromUid: string, toUid: string): Promise<void> {
+    if (!fromUid || fromUid === toUid) return;
+    const fromBackend = await this.resolveBackend(fromUid);
+    const toBackend = await this.resolveBackend(toUid);
+    if (fromBackend === 'idb' && toBackend === 'idb') {
+      const games = await this.idbReadAll<UserGame>(STORE_GAMES, fromUid);
+      const plays = await this.idbReadAll<PlayRecord>(STORE_PLAYS, fromUid);
+      if (!games || !plays) throw new Error(translate('errors.restoreFailed'));
+      if (games.length > 0 || plays.length > 0) {
+        const moved = await this.idbWriteTx([STORE_GAMES, STORE_PLAYS], (tx) => {
+          const gameStore = tx.objectStore(STORE_GAMES);
+          const playStore = tx.objectStore(STORE_PLAYS);
+          for (const game of games) gameStore.put({ ...game, userId: toUid });
+          for (const play of plays) playStore.put({ ...play, userId: toUid });
+        });
+        if (!moved) throw new Error(translate('errors.restoreFailed'));
+      }
+    } else if (fromBackend === 'ls' && toBackend === 'ls') {
+      this.mergeLocalList(gamesKey(fromUid), gamesKey(toUid));
+      this.mergeLocalList(playsKey(fromUid), playsKey(toUid));
+    } else {
+      throw new Error(translate('errors.restoreFailed'));
+    }
+    this.moveLocalKeyIfAbsent(progressKey(fromUid), progressKey(toUid));
+    this.moveLocalKeyIfAbsent(lastBackupKey(fromUid), lastBackupKey(toUid));
+    this.backends.delete(fromUid);
+    this.backends.delete(toUid);
+  }
+
+  private mergeLocalList(fromKey: string, toKey: string): void {
+    const incoming = this.readCollection(fromKey);
+    if (incoming.length === 0) {
+      localStorage.removeItem(fromKey);
+      return;
+    }
+    const existing = this.readCollection(toKey);
+    const seen = new Set(existing.map((item) => recordId(item)).filter((id): id is string => id !== null));
+    const merged = [...existing];
+    for (const item of incoming) {
+      const id = recordId(item);
+      if (id && seen.has(id)) continue;
+      if (id) seen.add(id);
+      merged.push(item);
+    }
+    this.lsSet(toKey, merged);
+    localStorage.removeItem(fromKey);
+  }
+
+  private moveLocalKeyIfAbsent(fromKey: string, toKey: string): void {
+    const incoming = localStorage.getItem(fromKey);
+    if (incoming == null) return;
+    if (localStorage.getItem(toKey) != null) return;
+    localStorage.setItem(toKey, incoming);
+    localStorage.removeItem(fromKey);
+  }
+
   async signInAnonymously(): Promise<UserProfile> {
     const guestUid = this.getOrCreateGuestUid();
     const guestUser: UserProfile = {
@@ -557,13 +711,22 @@ class BoardLogStorage {
     if (!current || current.uid !== uid) {
       throw new Error(translate('errors.needLogin'));
     }
-    const updated: UserProfile = { ...current, ...updates };
-    if (!current.isAnonymous && current.email) {
+    // Email, provider, and verification come only from Google sign-in.
+    const updated: UserProfile = { ...current };
+    if (typeof updates.nickname === 'string') updated.nickname = updates.nickname;
+    if (updates.theme === 'light' || updates.theme === 'dark' || updates.theme === 'auto') {
+      updated.theme = updates.theme;
+    }
+    if (!current.isAnonymous) {
       const users = this.readUsers();
-      if (users[current.email]) {
-        users[current.email].profile = updated;
-        this.lsSet(LS_ALL_USERS, users);
+      let changed = false;
+      for (const record of Object.values(users)) {
+        if (record.profile?.uid === uid) {
+          record.profile = updated;
+          changed = true;
+        }
       }
+      if (changed) this.lsSet(LS_ALL_USERS, users);
     }
     await this.setActiveSession(updated);
     return updated;
