@@ -6,19 +6,17 @@ This English text follows the Korean draft in [privacy-policy.draft.md](privacy-
 
 Scope matched to this repository: the screen theme is the treasure vault (base color `#4834D4`). The package offered on Play does not include AdMob or Play Billing (D-048). The shell is Capacitor and the application id is `com.pickjin.boardlog`. The website from the same repository is described with the app. The two do not share a store.
 
-Fill these in before the page is public:
+- Developer name: Sangdu Jin (진상두)
+- Contact email: pickjin777@gmail.com
+- This draft is not yet posted as its own public page. Questions and deletion requests go to pickjin777@gmail.com.
 
-- Developer name: [developer name]
-- Contact email: [contact email]
-- Address of this page: [public URL]
-
-Play Console and the app should link to that URL as a normal web page. A PDF, a login wall, or a region block does not meet the store requirement. Do not put the link in the app until the address exists.
+When a public page exists, Play Console and the app should link to that page as a normal web page. A PDF, a login wall, or a region block does not meet the store requirement.
 
 Support is offered in Korean and English only. Screens in other languages are for reference. Replies are sent only in Korean or English.
 
 ## Who processes the data
 
-[Developer name] provides BoardLog. Contact is [contact email]. Until that address is chosen, there is no public inbox. Deletion is done on the device, as described below.
+Sangdu Jin (진상두) provides BoardLog. Contact is pickjin777@gmail.com. Deletion on the device is described below. A deletion request can also be sent to that email.
 
 BoardLog keeps a board-game collection and a play log on the device. The notes below describe what the code in this repository does. Cloud backup is designed and not built. The shipping package does not show ads and does not start in-app purchases.
 
@@ -66,7 +64,7 @@ How long Google keeps an image sent for photo recognition is unverified. The ret
 
 Because an account can be created, store policy asks for a way to delete the account and related data both inside the app and at a web address outside the app. In-app deletion is on My page. A draft page is at `public/account-deletion/index.html`. A public HTTPS address does not exist yet. Do not publish this draft before that address is chosen. On the web you can clear the site's data. On Android you can clear BoardLog's storage in system settings or uninstall the app.
 
-The public contact for a deletion request is [contact email]. It is not set in the app yet (TBD-020).
+The public contact for a deletion request is pickjin777@gmail.com. The developer is Sangdu Jin (진상두).
 
 ## Other parties
 
@@ -86,4 +84,4 @@ No feature aimed at a specific age was found in the code. Whether that meets chi
 
 ## Changes
 
-This document is a draft. After it is posted at [public URL], a change should be dated on that page.
+This document is a draft. It is not yet posted as its own public page. After it is posted, a change should be dated on that page. Until then, contact is pickjin777@gmail.com.

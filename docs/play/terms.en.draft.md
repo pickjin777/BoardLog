@@ -6,7 +6,7 @@ A separate Korean terms document was not in the repository. This English draft i
 
 Support is offered in Korean and English only.
 
-Fill in before publication: [developer name], [contact email], [public URL].
+Developer: Sangdu Jin (진상두). Contact and deletion email: pickjin777@gmail.com. This draft is not yet posted as its own public page.
 
 ## The service
 
@@ -42,8 +42,8 @@ The app can fail, and a device or browser can delete local data. Keep a JSON bac
 
 ## Contact
 
-Questions and deletion requests: [contact email]. Until that address is published, deletion is the in-app control and the device's own storage settings. Replies are in Korean or English only.
+Questions and deletion requests: pickjin777@gmail.com. The developer is Sangdu Jin (진상두). Deletion is also available in the app and in the device's own storage settings. Replies are in Korean or English only.
 
 ## Changes and status
 
-This is a draft for legal review. It has no legal effect until [developer name] publishes it at [public URL] and dates that page.
+This is a draft for legal review. It has no legal effect until Sangdu Jin (진상두) publishes it on a public page and dates that page. Until then, contact is pickjin777@gmail.com.

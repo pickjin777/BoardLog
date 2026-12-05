@@ -179,13 +179,13 @@
     "shareHeading": "Freigabelinks",
     "shareBody": "Ein geteilter Partie-Link enthält Spiel, Datum, Ort sowie Namen und Punkte der Mitspielenden. Wer den Link hat, sieht das. Schick ihn nur an Leute, denen du vertraust.",
     "deletionHeading": "Löschen und Kontakt",
-    "deletionBody": "Spiele und Partien kannst du in der App löschen. Eine Bestätigung im Bereich „Mein Bereich“ löscht Spiele, Partien und Anmeldedaten dieses Kontos von diesem Gerät. Es gibt kein Serverkonto. Eine öffentliche Kontaktadresse ist noch nicht festgelegt.",
+    "deletionBody": "Spiele und Partien kannst du in der App löschen. Eine Bestätigung im Bereich „Mein Bereich“ löscht Spiele, Partien und Anmeldedaten dieses Kontos von diesem Gerät. Es gibt kein Serverkonto. Entwickler ist Sangdu Jin (진상두). Löschanfragen und Fragen gehen an pickjin777@gmail.com.",
     "termsIntro": "BoardLog ist eine App, die eine Brettspielsammlung und ein Partieprotokoll auf diesem Gerät behält. Diese Bedingungen beschreiben die Nutzung.",
     "termsDevice": "Spiele, Partien, Namen der Mitspielenden, Punkte, Orte, Notizen, Fotos sowie E-Mail und Passwort-Hash eines selbst angelegten Kontos bleiben auf diesem Gerät. Website und Android-App gleichen sich nicht automatisch ab.",
     "termsPhoto": "Ein Foto wird erst gesendet, wenn die Fotoerkennung an ist und du zugestimmt hast. Ein gesendetes Foto verarbeitet Google Gemini über den BoardLog-Server. BoardLog speichert dieses Foto nicht. Das ist eine Verarbeitung durch Dritte.",
     "termsAds": "Die bei Play angebotene Version hat keine Werbung und keine In-App-Käufe.",
     "termsSupport": "Support gibt es nur auf Koreanisch und Englisch. Andere Sprachen sind zur Orientierung, Antworten gibt es nur auf Koreanisch oder Englisch.",
-    "termsLaw": "Dieses Dokument ist ein Entwurf. Es ist nicht anwaltlich geprüft und kein endgültiger Text mit Rechtswirkung. Der deutsche Wortlaut ist maschinell und braucht eine muttersprachliche Prüfung."
+    "termsLaw": "Dieses Dokument ist ein Entwurf. Es ist nicht anwaltlich geprüft und kein endgültiger Text mit Rechtswirkung. Der deutsche Wortlaut ist maschinell und braucht eine muttersprachliche Prüfung. Entwickler ist Sangdu Jin (진상두). Kontakt ist pickjin777@gmail.com."
   },
   "game": {
     "open": "{{title}} öffnen",
@@ -469,7 +469,7 @@
     "scanConsentNext": "Bei der nächsten Fotoerkennung musst du den Hinweis lesen und zustimmen.",
     "contact": "Kontakt",
     "contactAction": "Kontakt aufnehmen",
-    "contactUnset": "Name, E-Mail und öffentliche Adresse der Entwicklung sind noch nicht festgelegt.",
+    "contactUnset": "Entwickler ist Sangdu Jin (진상두). Kontakt ist pickjin777@gmail.com. Eine öffentliche Seite für diesen Text gibt es noch nicht.",
     "backupAndCatalog": "Sicherung und Katalog",
     "backupHelp": "Als PDF-Katalog drucken oder als JSON speichern. Die Aufzeichnungen liegen nur auf diesem Gerät, also sichere sie, bevor du das Gerät wechselst oder die App löschst.",
     "pdfCatalog": "PDF-Katalog",

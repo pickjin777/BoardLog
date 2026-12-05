@@ -157,7 +157,7 @@
 | 파일 | 내용 |
 |---|---|
 | [store-listing.draft.md](store-listing.draft.md) | 앱 이름 `보드로그`(4자). 짧은 설명 44자. 2026-11-10 자세한 설명은 749자였고, 2026-11-12에 광고·결제 없음과 기기 저장을 반영해 871자다. 카테고리 제안은 생산성. 스크린샷은 화면 후보만 |
-| [privacy-policy.draft.md](privacy-policy.draft.md) | 한국어 처리방침 초안. 개발자 이름, 문의 메일, 게시 주소는 `[자리표시자]` |
+| [privacy-policy.draft.md](privacy-policy.draft.md) | 한국어 처리방침 초안. 개발자는 진상두, 문의와 삭제는 pickjin777@gmail.com. 별도 공개 페이지 주소는 아직 없음 |
 | [data-safety-and-content-rating.draft.md](data-safety-and-content-rating.draft.md) | Data safety와 등급 설문의 예상 답. 코드 근거가 없는 칸은 미확인 |
 
 ### 512 아이콘

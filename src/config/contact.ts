@@ -1,11 +1,10 @@
 /**
- * TODO: 개발자 이름, 문의 메일, 공개 URL은 아직 정해지지 않았다.
- * 비어 있는 동안 설정의 문의 항목은 누르지 않는다.
- * 개인정보처리방침과 이용약관, 계정 삭제 안내의 자리표시자도 여기서 채우지 않는다.
+ * The owner set the public name and deletion mailbox on 2026-12-05.
+ * A public page for the privacy policy and terms is not posted yet, so those URLs stay empty.
  */
 export const CONTACT = {
-  developerName: '',
-  email: '',
+  developerName: '진상두',
+  email: 'pickjin777@gmail.com',
   privacyPolicyUrl: '',
   termsUrl: '',
   accountDeletionUrl: '',

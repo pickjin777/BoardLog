@@ -6,6 +6,14 @@ The screen is the treasure vault (base color `#4834D4`). The package offered on 
 
 Support is offered in Korean and English only.
 
+## Developer and contact
+
+Sangdu Jin (진상두)
+
+pickjin777@gmail.com
+
+This address is for support and deletion requests. Replies are in Korean or English only.
+
 ## Title
 
 `BoardLog`

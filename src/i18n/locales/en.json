@@ -177,13 +177,13 @@
     "shareHeading": "Share links",
     "shareBody": "A shared play link contains the game, date, place, and the names and scores of the people who played. Anyone with the link can see that, so send it only to people you trust.",
     "deletionHeading": "Deletion and contact",
-    "deletionBody": "You can delete games and plays inside the app. Confirming on My page deletes that account's games, plays, and sign-in details from this device. There is no server account. A public contact email has not been chosen yet. Until it is, deletion is done on the device: in the app, or by clearing the site data or the app's storage.",
+    "deletionBody": "You can delete games and plays inside the app. Confirming on My page deletes that account's games, plays, and sign-in details from this device. There is no server account. The developer is Sangdu Jin (진상두). Deletion requests and questions go to pickjin777@gmail.com. You can also clear the site data or the app's storage.",
     "termsIntro": "BoardLog is an app for keeping a board-game collection and play log on this device. These terms describe how you may use it.",
     "termsDevice": "Games, records, the names of people you played with, scores, places, notes, photos, and the email and password hash of an account you create stay on this device. The website and the Android app do not sync with each other.",
     "termsPhoto": "A photo is not sent until photo recognition is on and you have agreed. A sent photo is processed by Google Gemini via the BoardLog server. BoardLog does not store that photo. This is third-party processing.",
     "termsAds": "The version offered on Play has no ads and no in-app purchases.",
     "termsSupport": "Support is offered in Korean and English only. Screens in other languages are for reference, and replies are sent only in Korean or English.",
-    "termsLaw": "This document is a draft. It has not been reviewed by a lawyer and is not a final text with legal effect."
+    "termsLaw": "This document is a draft. It has not been reviewed by a lawyer and is not a final text with legal effect. The developer is Sangdu Jin (진상두). Contact is pickjin777@gmail.com."
   },
   "game": {
     "open": "Open {{title}}",
@@ -467,7 +467,7 @@
     "scanConsentNext": "The next time you use photo recognition, read the notice and agree.",
     "contact": "Contact",
     "contactAction": "Contact us",
-    "contactUnset": "The developer name, email, and public address have not been decided yet.",
+    "contactUnset": "The developer is Sangdu Jin (진상두). Contact is pickjin777@gmail.com. A public page for this policy has not been posted yet.",
     "backupAndCatalog": "Backup and catalog",
     "backupHelp": "Print a PDF catalog or save JSON. Records stay on this device only, so back up before you switch devices or delete the app.",
     "pdfCatalog": "PDF catalog",
