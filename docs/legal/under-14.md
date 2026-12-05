@@ -8,7 +8,7 @@
 
 기기 밖으로 나가는 경로는 세 가지뿐이다.
 
-1. 사진 인식. 설정의 스위치, 확인란 동의, 서버 키가 모두 있을 때 줄인 사진을 `POST /api/scan-games`로 보내고, Vercel 함수가 Google Gemini에 넘긴다.
+1. 사진 인식. 설정의 스위치, 확인란 동의, 만 14세 이상이 모두 있을 때 줄인 사진 1장을 보낸다. 서버 키가 있으면 `POST /api/scan-games`로 가고, Vercel 함수가 Google Gemini에 넘긴다. 서버 키가 없으면 이 기기에 저장한 본인 키로 Google Gemini에 직접 보낸다. 본인 키는 보드로그 서버와 백업 파일에 들어가지 않는다. 키가 둘 다 없으면 사진을 보내지 않는다. 만 14세 미만이거나 나이를 아직 고르지 않았으면 이 경로는 시작하지 않는다.
 2. Google Analytics. 빌드에 `VITE_GA_MEASUREMENT_ID`가 있을 때만. 기본 빌드에는 없다.
 3. Vercel Web Analytics. 로컬이 아닌 웹에서만. 안드로이드 앱의 WebView 출처는 `https://localhost`라서 보내지 않는다.
 
