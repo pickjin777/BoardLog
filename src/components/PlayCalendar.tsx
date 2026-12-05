@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PlayRecord } from '../types';
 import {
@@ -19,7 +20,7 @@ interface PlayCalendarProps {
   onSelectDate: (dateKey: string) => void;
 }
 
-const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 
 function DayThumb({ url }: { url: string | null }) {
   const [src, setSrc] = useState<string | null>(null);
@@ -54,6 +55,7 @@ function dayClass(cell: MonthCell, selected: boolean, today: boolean, hasPhoto: 
 }
 
 export function PlayCalendar({ plays, selectedDate, onSelectDate }: PlayCalendarProps) {
+  const { t } = useTranslation();
   const [cursor, setCursor] = useState(() => {
     const now = new Date();
     return anchorMonth(plays, { year: now.getFullYear(), month: now.getMonth() + 1 });
@@ -72,36 +74,44 @@ export function PlayCalendar({ plays, selectedDate, onSelectDate }: PlayCalendar
   const today = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
 
   return (
-    <section id="play-calendar" aria-label="플레이 달력" className="play-calendar logbook rounded-3xl px-1 py-3">
+    <section
+      id="play-calendar"
+      aria-label={t('shell.calendar.label')}
+      className="play-calendar logbook rounded-3xl px-1 py-3"
+    >
       <div className="mb-2 flex items-center justify-between gap-2">
         <button
           id="calendar-prev-month"
           type="button"
-          aria-label="이전 달"
+          aria-label={t('shell.calendar.prev')}
           onClick={() => setCursor((current) => shiftMonth(current.year, current.month, -1))}
           className="btn-gold inline-flex shrink-0 items-center justify-center gap-0.5 rounded-full px-2 text-xs"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-          <span>이전</span>
+          <span>{t('shell.calendar.prevShort')}</span>
         </button>
         <h3 className="min-w-0 flex-1 text-center text-base font-medium text-[#1C160E]">
-          {cursor.year}년 {cursor.month}월
+          {t('shell.calendar.month', {
+            year: cursor.year,
+            n: cursor.month,
+            month: t(`shell.calendar.months.${cursor.month}`)
+          })}
         </h3>
         <button
           id="calendar-next-month"
           type="button"
-          aria-label="다음 달"
+          aria-label={t('shell.calendar.next')}
           onClick={() => setCursor((current) => shiftMonth(current.year, current.month, 1))}
           className="btn-gold inline-flex shrink-0 items-center justify-center gap-0.5 rounded-full px-2 text-xs"
         >
-          <span>다음</span>
+          <span>{t('shell.calendar.nextShort')}</span>
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
       <div className="play-calendar-grid">
-        {WEEKDAYS.map((label) => (
-          <span key={label} aria-hidden="true" className="py-1 text-center text-xs font-medium text-[#5C4632]">
-            {label}
+        {WEEKDAYS.map((day) => (
+          <span key={day} aria-hidden="true" className="py-1 text-center text-xs font-medium text-[#5C4632]">
+            {t(`shell.calendar.weekday.${day}`)}
           </span>
         ))}
         {cells.map((cell) => {

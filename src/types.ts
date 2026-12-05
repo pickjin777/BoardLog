@@ -20,6 +20,10 @@ export interface UserGame {
   id: string;
   title: string;
   titleEn: string;
+  /** Short common name in that language. Empty or missing falls back to titleEn, then title. */
+  titleDe?: string;
+  titleFr?: string;
+  titleJa?: string;
   imageUrl: string;
   genre: string[];
   minPlayers: number;
@@ -105,6 +109,10 @@ export interface SeedGame {
   id: string;
   title: string;
   titleEn: string;
+  /** Short common name in that language, only when a public source clearly names this game that way. */
+  titleDe?: string;
+  titleFr?: string;
+  titleJa?: string;
   imageUrl: string;
   genre: string[];
   /** Omitted when the catalog does not have a checked player count. */

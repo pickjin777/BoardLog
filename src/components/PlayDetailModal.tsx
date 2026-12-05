@@ -1,15 +1,21 @@
 import type React from 'react';
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Trophy, Clock, Calendar, MapPin, Users, Star, Edit, Trash2, Image as ImageIcon } from 'lucide-react';
+import { resultLabel } from '../i18n/labels';
+import { lookup } from '../i18n/messages';
 import type { PlayPhoto, PlayRecord } from '../types';
-import { formatDuration } from '../utils/formatters';
+import { formatDuration, formatLocaleDate } from '../utils/formatters';
 import { applyImageFallback, coverSrc } from '../utils/imageFallback';
 import { useDialogA11y } from './useDialogA11y';
 
-function photoOpenName(photo: PlayPhoto, index: number): string {
-  const base = `현장 사진 ${index + 1}`;
-  return photo.caption ? `${base}, ${photo.caption} 확대` : `${base} 확대`;
+function photoOpenName(photo: PlayPhoto, index: number, t: TFunction): string {
+  const base = t('play.detail.photoBase', { n: index + 1 });
+  return photo.caption
+    ? t('play.detail.photoOpenCaption', { base, caption: photo.caption })
+    : t('play.detail.photoOpen', { base });
 }
 
 interface PlayDetailModalProps {
@@ -21,6 +27,7 @@ interface PlayDetailModalProps {
 }
 
 export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, onClose, onEdit, onDelete }) => {
+  const { t } = useTranslation();
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const photoButtons = useRef<Array<HTMLButtonElement | null>>([]);
   const lightboxCloseRef = useRef<HTMLButtonElement | null>(null);
@@ -87,7 +94,7 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
                       : 'bg-[#F1F3F5] text-[#636E72] border-[#E9ECEF]'
                   }`}
                 >
-                  {play.myResult === '승리' ? '내 승리' : play.myResult}
+                  {play.myResult === '승리' ? t('play.myWin') : resultLabel(play.myResult)}
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -95,8 +102,8 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
                   type="button"
                   onClick={() => onEdit(play)}
                   className="p-2 text-[#636E72] hover:text-[#4834D4] rounded-full hover:bg-[#F1F3F5] transition-colors"
-                  aria-label="기록 수정"
-                  title="기록 수정"
+                  aria-label={t('play.editRecord')}
+                  title={t('play.editRecord')}
                 >
                   <Edit className="w-4 h-4" />
                 </button>
@@ -104,8 +111,8 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
                   type="button"
                   onClick={() => onDelete(play)}
                   className="p-2 text-[#636E72] hover:text-[#EB4D4B] rounded-full hover:bg-[#F1F3F5] transition-colors"
-                  aria-label="기록 삭제"
-                  title="기록 삭제"
+                  aria-label={t('play.deleteRecord')}
+                  title={t('play.deleteRecord')}
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -113,7 +120,7 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
                   type="button"
                   onClick={onClose}
                   className="p-2 text-[#636E72] hover:text-[#1E272E] rounded-full hover:bg-[#F1F3F5] transition-colors"
-                  aria-label="닫기"
+                  aria-label={t('common.close')}
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -123,7 +130,7 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
                 className="col-start-2 col-span-2 text-xs text-[#636E72] flex flex-wrap items-center gap-x-1 gap-y-0.5 font-medium"
               >
                 <Calendar className="w-3 h-3 shrink-0 text-[#636E72]" />
-                <span>{play.date}</span>
+                <span>{formatLocaleDate(play.date)}</span>
                 <span>•</span>
                 <Clock className="w-3 h-3 shrink-0 text-[#636E72]" />
                 <span>{formatDuration(play.durationMinutes)}</span>
@@ -136,24 +143,26 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
             {/* Meta bar */}
             <div className="grid grid-cols-3 gap-2 p-4 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF] text-center text-xs">
               <div>
-                <span className="text-[10px] text-[#636E72] block mb-0.5 font-bold">장소</span>
+                <span className="text-[10px] text-[#636E72] block mb-0.5 font-bold">{t('play.location')}</span>
                 <span className="font-bold text-[#1E272E] flex items-center justify-center gap-1">
                   <MapPin className="w-3 h-3 text-[#4834D4]" />
-                  {play.location || '미입력'}
+                  {play.location || t('play.detail.noLocation')}
                 </span>
               </div>
               <div className="border-x border-[#E9ECEF]">
-                <span className="text-[10px] text-[#636E72] block mb-0.5 font-bold">플레이 시간대</span>
+                <span className="text-[10px] text-[#636E72] block mb-0.5 font-bold">{t('play.detail.timeWindow')}</span>
                 <span className="font-bold text-[#1E272E]">
                   {play.startTime} ~ {play.endTime}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-[#636E72] block mb-0.5 font-bold">만족도</span>
+                <span className="text-[10px] text-[#636E72] block mb-0.5 font-bold">
+                  {t('play.detail.satisfaction')}
+                </span>
                 <div
                   className="flex items-center justify-center gap-0.5"
                   role="img"
-                  aria-label={`만족도 ${play.rating}점`}
+                  aria-label={t('play.detail.ratingAria', { rating: play.rating })}
                 >
                   {[...Array(5)].map((_, i) => (
                     <Star
@@ -171,7 +180,7 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
             <div>
               <h3 className="text-xs font-bold text-[#1E272E] mb-2 flex items-center gap-1.5">
                 <Users className="w-4 h-4 text-[#636E72]" />
-                <span>참여자 순위 & 점수표</span>
+                <span>{t('play.detail.leaderboard')}</span>
               </h3>
 
               <div className="bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF] overflow-hidden divide-y divide-[#E9ECEF]">
@@ -196,20 +205,22 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
                       </span>
                       <span className="text-[#1E272E] flex items-center gap-1">
                         {p.name}
-                        {p.name === '나' && (
+                        {(p.name === lookup('ko', 'play.selfName') || p.name === t('play.selfName')) && (
                           <span className="text-[9px] px-1.5 py-0.5 bg-[#4834D4]/10 text-[#4834D4] rounded-full font-bold">
-                            본인
+                            {t('play.selfBadge')}
                           </span>
                         )}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      {p.score !== null && <span className="font-black text-[#1E272E] text-sm">{p.score}점</span>}
+                      {p.score !== null && (
+                        <span className="font-black text-[#1E272E] text-sm">{t('play.points', { n: p.score })}</span>
+                      )}
                       {p.isWinner && (
                         <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4834D4] bg-[#4834D4]/10 px-2.5 py-0.5 rounded-full">
                           <Trophy className="w-3 h-3" />
-                          <span>승리</span>
+                          <span>{resultLabel('승리')}</span>
                         </span>
                       )}
                     </div>
@@ -223,7 +234,7 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
               <div>
                 <h3 className="text-xs font-bold text-[#1E272E] mb-2 flex items-center gap-1.5">
                   <ImageIcon className="w-4 h-4 text-[#636E72]" />
-                  <span>현장 사진 ({play.photos.length}장)</span>
+                  <span>{t('play.detail.photos', { n: play.photos.length })}</span>
                 </h3>
 
                 <div className="grid grid-cols-3 gap-2">
@@ -235,7 +246,7 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
                         photoButtons.current[pIdx] = node;
                       }}
                       onClick={() => openPhoto(pIdx)}
-                      aria-label={photoOpenName(photo, pIdx)}
+                      aria-label={photoOpenName(photo, pIdx, t)}
                       className="group relative block w-full min-w-0 p-0 text-left rounded-2xl overflow-hidden border border-[#E9ECEF] bg-[#F1F3F5] aspect-square cursor-pointer shadow-xs"
                     >
                       <img
@@ -259,7 +270,7 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
             {/* Review Note */}
             {play.review && (
               <div className="p-4 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF] text-xs text-[#1E272E] space-y-1">
-                <span className="text-[10px] font-bold text-[#636E72] block">플레이 소감 & 전략 메모</span>
+                <span className="text-[10px] font-bold text-[#636E72] block">{t('play.detail.review')}</span>
                 <p className="leading-relaxed whitespace-pre-line text-[#636E72]">{play.review}</p>
               </div>
             )}
@@ -267,13 +278,15 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
 
           {/* Modal Footer */}
           <div className="p-4 border-t border-[#E9ECEF] bg-white flex items-center justify-between">
-            <span className="text-[11px] text-[#636E72] font-medium">작성일: {play.createdAt || play.date}</span>
+            <span className="text-[11px] text-[#636E72] font-medium">
+              {t('play.detail.writtenOn', { date: formatLocaleDate(play.createdAt || play.date) })}
+            </span>
             <button
               type="button"
               onClick={onClose}
               className="px-5 py-2.5 bg-[#4834D4] hover:bg-[#3c2ab9] text-white text-xs font-bold rounded-full transition-colors"
             >
-              확인
+              {t('common.confirm')}
             </button>
           </div>
         </motion.div>
@@ -285,21 +298,21 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
             ref={lightboxRef}
             role="dialog"
             aria-modal="true"
-            aria-label="확대 사진"
+            aria-label={t('play.detail.lightbox')}
             tabIndex={-1}
             className="fixed inset-0 z-60 bg-black/90 flex flex-col items-center justify-center p-4"
           >
             <button
               type="button"
               tabIndex={-1}
-              aria-label="바깥을 눌러 확대 사진 닫기"
+              aria-label={t('play.detail.lightboxBackdrop')}
               className="absolute inset-0 cursor-default"
               onClick={closePhoto}
             />
             <div className="relative z-10 max-w-lg w-full max-h-[85vh] flex flex-col items-center">
               <img
                 src={play.photos[selectedPhotoIndex].url}
-                alt={play.photos[selectedPhotoIndex].caption || '확대 사진'}
+                alt={play.photos[selectedPhotoIndex].caption || t('play.detail.lightbox')}
                 referrerPolicy="no-referrer"
                 onError={applyImageFallback}
                 className="max-w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl"
@@ -313,7 +326,7 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({ play, isOpen, 
                 id="photo-lightbox-close-btn"
                 ref={lightboxCloseRef}
                 type="button"
-                aria-label="확대 사진 닫기"
+                aria-label={t('play.detail.lightboxClose')}
                 onClick={closePhoto}
                 className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-white/20 transition-colors"
               >

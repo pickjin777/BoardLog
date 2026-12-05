@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Printer,
@@ -16,7 +17,9 @@ import {
   Loader2
 } from 'lucide-react';
 import type { UserGame, GameOwnershipStatus } from '../types';
-import { formatDate } from '../utils/formatters';
+import { genreLabel, ownershipLabel } from '../i18n/labels';
+import { formatLocaleDate, formatPlayerLabel } from '../utils/formatters';
+import { matchesAnyTitle } from '../utils/titleMatch';
 import { CoverImage } from './CoverPlaceholder';
 import { useDialogA11y } from './useDialogA11y';
 import { getGameIndexKey, KOREAN_INDEX_KEYS } from '../utils/koreanIndex';
@@ -34,6 +37,7 @@ type CatalogViewMode = 'table' | 'cards' | 'index';
 type SortOption = 'title' | 'location' | 'playCount' | 'weight' | 'recent';
 
 export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, games, ownerName, onClose }) => {
+  const { t } = useTranslation();
   const { showToast } = useToast();
 
   // Settings
@@ -55,8 +59,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
       const matchesStatus = statusFilter === '전체' || g.ownershipStatus === statusFilter;
       const matchesQuery =
         !searchQuery.trim() ||
-        g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        g.titleEn.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        matchesAnyTitle(g, searchQuery) ||
         g.storageLocation.toLowerCase().includes(searchQuery.toLowerCase()) ||
         g.genre.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
       return matchesStatus && matchesQuery;
@@ -122,7 +125,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
     }
 
     setIsGeneratingPdf(true);
-    showToast('PDF 파일을 생성하고 있습니다. 잠시만 기다려주세요...', 'info');
+    showToast(t('game.catalog.generating'), 'info');
 
     try {
       // Loaded here so the PDF libraries stay out of the first screen.
@@ -163,14 +166,17 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
       }
 
       const dateStr = new Date().toISOString().slice(0, 10);
-      const fileName = `${ownerName || '보드게임'}_서가_수록_목록_${dateStr}.pdf`;
+      const fileName = t('game.catalog.fileName', {
+        name: ownerName || t('game.catalog.fallbackName'),
+        date: dateStr
+      });
       pdf.save(fileName);
       track('catalog_exported');
 
-      showToast(`"${fileName}" PDF 저장이 완료되었습니다!`, 'success');
+      showToast(t('game.catalog.pdfDone', { fileName }), 'success');
     } catch (error) {
       console.error('PDF Generation Error:', error);
-      showToast('직접 PDF 생성이 완료되지 않아 인쇄 창으로 전환합니다. "PDF로 저장"을 선택해주세요.', 'info');
+      showToast(t('game.catalog.pdfFailed'), 'info');
       window.print();
     } finally {
       setIsGeneratingPdf(false);
@@ -179,7 +185,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
 
   // Browser print fallback handler
   const handlePrint = () => {
-    showToast('인쇄 대화상자에서 "PDF로 저장" 또는 연결된 프린터를 선택하세요.', 'info');
+    showToast(t('game.catalog.printHint'), 'info');
     setTimeout(() => {
       window.print();
     }, 250);
@@ -188,40 +194,54 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
   // Copy as Text / TSV table for spreadsheet
   const handleCopyText = () => {
     const headers = [
-      '색인번호',
-      '게임명',
-      '영문명',
-      '인원',
-      '시간(분)',
-      '난이도',
-      '장르',
-      '보관위치',
-      '상태',
-      '플레이횟수'
+      t('game.catalog.colIndex'),
+      t('game.catalog.colTitle'),
+      t('game.catalog.colTitleEn'),
+      t('game.catalog.colPlayers'),
+      t('game.catalog.colMinutes'),
+      t('game.catalog.colWeight'),
+      t('game.catalog.colGenre'),
+      t('game.catalog.colLocation'),
+      t('game.catalog.colStatus'),
+      t('game.catalog.colPlays')
     ];
     const rows = processedGames.map((g, idx) => [
       `#${String(idx + 1).padStart(3, '0')}`,
       g.title,
       g.titleEn || '-',
-      `${g.minPlayers}~${g.maxPlayers}명`,
-      `${g.playTime}분`,
+      t('game.catalog.playersNamed', { min: g.minPlayers, max: g.maxPlayers }),
+      t('duration.minutes_other', { count: g.playTime }),
       `${g.weight.toFixed(1)}/5.0`,
-      g.genre.join(', '),
-      g.storageLocation || '미지정',
-      g.ownershipStatus,
-      `${g.playCount || 0}회`
+      g.genre.map((tag) => genreLabel(tag)).join(', '),
+      g.storageLocation || t('game.unspecified'),
+      ownershipLabel(g.ownershipStatus),
+      t('game.plays', { count: g.playCount || 0 })
     ]);
 
     const tsvContent = [headers.join('\t'), ...rows.map((r) => r.join('\t'))].join('\n');
     navigator.clipboard.writeText(tsvContent);
     track('catalog_exported');
-    showToast('엑셀/스프레드시트에 붙여넣을 수 있는 표 데이터가 복사되었습니다.', 'success');
+    showToast(t('game.catalog.copyDone'), 'success');
   };
 
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogA11y(isOpen, onClose, dialogRef);
 
   if (!isOpen) return null;
+
+  const sortOptions: { id: SortOption; label: string }[] = [
+    { id: 'title', label: t('game.catalog.sortTitle') },
+    { id: 'location', label: t('game.catalog.sortLocation') },
+    { id: 'playCount', label: t('game.catalog.sortPlays') },
+    { id: 'weight', label: t('game.catalog.sortWeight') },
+    { id: 'recent', label: t('game.catalog.sortRecent') }
+  ];
+  const sortLabel = sortOptions.find((opt) => opt.id === sortOption)?.label ?? '';
+  const playerChip = (game: UserGame) =>
+    game.minPlayers === game.maxPlayers
+      ? formatPlayerLabel(`${game.minPlayers}인`)
+      : formatPlayerLabel(`${game.minPlayers}~${game.maxPlayers}인`);
+  const minutes = (count: number) => t('duration.minutes_other', { count });
 
   return (
     <AnimatePresence>
@@ -248,10 +268,12 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-base font-medium text-[#F6EBD4]">서가 도록</h2>
-                  <span className="text-xs text-[#E4D3B4]">{processedGames.length}종</span>
+                  <h2 className="text-base font-medium text-[#F6EBD4]">{t('game.catalog.title')}</h2>
+                  <span className="text-xs text-[#E4D3B4]">
+                    {t('game.catalog.kinds', { count: processedGames.length })}
+                  </span>
                 </div>
-                <p className="text-[11px] text-[#636E72]">PDF로 저장하거나 인쇄합니다</p>
+                <p className="text-[11px] text-[#636E72]">{t('game.catalog.subtitle')}</p>
               </div>
             </div>
 
@@ -260,20 +282,20 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 type="button"
                 onClick={handleCopyText}
                 className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#1E272E] text-xs font-bold rounded-full transition-colors"
-                title="엑셀용 데이터 복사"
+                title={t('game.catalog.copyTitle')}
               >
                 <Copy className="w-3.5 h-3.5 text-[#636E72]" />
-                <span>표 복사</span>
+                <span>{t('game.catalog.copy')}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handlePrint}
                 className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#1E272E] text-xs font-bold rounded-full transition-colors"
-                title="인쇄 미리보기 및 브라우저 인쇄"
+                title={t('game.catalog.printTitle')}
               >
                 <Printer className="w-3.5 h-3.5 text-[#636E72]" />
-                <span>인쇄</span>
+                <span>{t('game.catalog.print')}</span>
               </button>
 
               {/* Target Focused Button: catalog-print-btn */}
@@ -285,12 +307,12 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 className="inline-flex items-center gap-2 px-4 py-2 bg-[#4834D4] hover:bg-[#3c2ab9] text-white text-xs font-bold rounded-full transition-colors disabled:opacity-60"
               >
                 {isGeneratingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                <span>{isGeneratingPdf ? 'PDF 생성 중...' : 'PDF로 저장'}</span>
+                <span>{isGeneratingPdf ? t('game.catalog.savingPdf') : t('game.catalog.savePdf')}</span>
               </button>
 
               <button
                 type="button"
-                aria-label="닫기"
+                aria-label={t('common.close')}
                 onClick={onClose}
                 className="p-2 text-[#636E72] hover:text-[#1E272E] rounded-full hover:bg-[#F1F3F5] transition-colors ml-1"
               >
@@ -313,7 +335,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   }`}
                 >
                   <List className="w-3.5 h-3.5" />
-                  <span>서가 색인표형</span>
+                  <span>{t('game.catalog.viewTable')}</span>
                 </button>
                 <button
                   type="button"
@@ -324,7 +346,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
-                  <span>수록 카드형</span>
+                  <span>{t('game.catalog.viewCards')}</span>
                 </button>
                 <button
                   type="button"
@@ -335,7 +357,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   }`}
                 >
                   <BookOpen className="w-3.5 h-3.5" />
-                  <span>가나다 목차형</span>
+                  <span>{t('game.catalog.viewIndex')}</span>
                 </button>
               </div>
 
@@ -343,7 +365,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
               <div className="flex items-center gap-2 flex-1 sm:flex-initial">
                 <div className="relative flex-1 sm:w-48">
                   <label htmlFor="catalog-search-input" className="sr-only">
-                    도록 내 검색
+                    {t('game.catalog.searchLabel')}
                   </label>
                   <Search
                     className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#636E72]"
@@ -352,7 +374,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   <input
                     id="catalog-search-input"
                     type="text"
-                    placeholder="검색"
+                    placeholder={t('common.search')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-8 pr-3 py-1.5 bg-white border border-[#E9ECEF] rounded-full text-xs text-[#1E272E] focus:outline-hidden focus:border-[#4834D4]"
@@ -360,7 +382,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 </div>
 
                 <label htmlFor="catalog-status-filter" className="sr-only">
-                  소장 상태
+                  {t('game.catalog.statusLabel')}
                 </label>
                 <select
                   id="catalog-status-filter"
@@ -368,12 +390,12 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   onChange={(e) => setStatusFilter(e.target.value as GameOwnershipStatus | '전체')}
                   className="px-2.5 py-1.5 bg-white border border-[#E9ECEF] rounded-full text-xs font-bold text-[#1E272E] focus:outline-hidden focus:border-[#4834D4]"
                 >
-                  <option value="전체">전체 상태</option>
-                  <option value="보유중">보유중만</option>
-                  <option value="빌려줌">빌려줌</option>
-                  <option value="빌림">빌림</option>
-                  <option value="판매예정">판매예정</option>
-                  <option value="판매완료">판매완료</option>
+                  <option value="전체">{t('game.catalog.statusAll')}</option>
+                  <option value="보유중">{t('game.catalog.ownedOnly')}</option>
+                  <option value="빌려줌">{ownershipLabel('빌려줌')}</option>
+                  <option value="빌림">{ownershipLabel('빌림')}</option>
+                  <option value="판매예정">{ownershipLabel('판매예정')}</option>
+                  <option value="판매완료">{ownershipLabel('판매완료')}</option>
                 </select>
               </div>
             </div>
@@ -381,16 +403,8 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
             {/* Row 2: Sort and Visibility Toggles */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E9ECEF]/70">
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold text-[#636E72]">정렬:</span>
-                {(
-                  [
-                    { id: 'title', label: '가나다순' },
-                    { id: 'location', label: '보관위치순' },
-                    { id: 'playCount', label: '플레이순' },
-                    { id: 'weight', label: '난이도순' },
-                    { id: 'recent', label: '등록순' }
-                  ] as const
-                ).map((opt) => (
+                <span className="text-[11px] font-bold text-[#636E72]">{t('game.catalog.sortBy')}</span>
+                {sortOptions.map((opt) => (
                   <button
                     key={opt.id}
                     type="button"
@@ -416,7 +430,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                     onChange={(e) => setShowImages(e.target.checked)}
                     className="rounded text-[#4834D4]"
                   />
-                  <span>사진 표시</span>
+                  <span>{t('game.catalog.showPhotos')}</span>
                 </label>
                 <label className="flex min-h-12 items-center gap-1.5 cursor-pointer select-none">
                   <input
@@ -425,7 +439,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                     onChange={(e) => setShowLocations(e.target.checked)}
                     className="rounded text-[#4834D4]"
                   />
-                  <span>보관위치 강조</span>
+                  <span>{t('game.catalog.emphasizeLocation')}</span>
                 </label>
                 <label className="flex min-h-12 items-center gap-1.5 cursor-pointer select-none">
                   <input
@@ -434,7 +448,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                     onChange={(e) => setShowStatsCover(e.target.checked)}
                     className="rounded text-[#4834D4]"
                   />
-                  <span>표지/통계 포함</span>
+                  <span>{t('game.catalog.includeCover')}</span>
                 </label>
               </div>
             </div>
@@ -445,7 +459,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
             id="printable-catalog-document"
             // biome-ignore lint/a11y/noNoninteractiveTabindex: axe requires a keyboard stop so this scroll region can move
             tabIndex={0}
-            aria-label="도록 미리보기"
+            aria-label={t('game.catalog.previewLabel')}
             className="printable-catalog-content p-5 sm:p-8 overflow-y-auto flex-1 bg-white space-y-6"
           >
             {/* Document Cover / Header Section */}
@@ -454,24 +468,17 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#1E272E]/10 pb-4">
                   <div>
                     <h1 className="text-2xl font-medium text-[#1E272E] sm:text-3xl">
-                      {ownerName}의 보드게임 서가 도록
+                      {t('game.catalog.coverTitle', { name: ownerName })}
                     </h1>
-                    <p className="text-xs text-[#636E72] mt-0.5 font-medium">인쇄용 소장 목록</p>
+                    <p className="text-xs text-[#636E72] mt-0.5 font-medium">{t('game.catalog.printList')}</p>
                   </div>
 
                   <div className="text-right text-xs text-[#636E72] shrink-0">
-                    <p className="font-bold text-[#1E272E]">발행일: {formatDate()}</p>
+                    <p className="font-bold text-[#1E272E]">
+                      {t('game.catalog.published', { date: formatLocaleDate() })}
+                    </p>
                     <p className="text-[11px] text-[#636E72]">
-                      정렬:{' '}
-                      {sortOption === 'title'
-                        ? '가나다순'
-                        : sortOption === 'location'
-                          ? '보관위치순'
-                          : sortOption === 'playCount'
-                            ? '플레이순'
-                            : sortOption === 'weight'
-                              ? '난이도순'
-                              : '등록순'}
+                      {t('game.catalog.sortBy')} {sortLabel}
                     </p>
                   </div>
                 </div>
@@ -479,24 +486,24 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 {/* KPI Metrics */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                   <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
-                    <span className="text-[10px] text-[#636E72] font-bold block">총 수록 게임</span>
+                    <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statGames')}</span>
                     <span className="text-xl font-black text-[#1E272E]">{stats.total}</span>
-                    <span className="text-[10px] text-[#636E72] font-semibold"> 종</span>
+                    <span className="text-[10px] text-[#636E72] font-semibold"> {t('game.catalog.unitKind')}</span>
                   </div>
                   <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
-                    <span className="text-[10px] text-[#636E72] font-bold block">총 누적 플레이</span>
+                    <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statPlays')}</span>
                     <span className="text-xl font-black text-[#4834D4]">{stats.totalPlays}</span>
-                    <span className="text-[10px] text-[#636E72] font-semibold"> 회</span>
+                    <span className="text-[10px] text-[#636E72] font-semibold"> {t('game.catalog.unitPlays')}</span>
                   </div>
                   <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
-                    <span className="text-[10px] text-[#636E72] font-bold block">구분된 서가/보관처</span>
+                    <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statPlaces')}</span>
                     <span className="text-xl font-black text-[#1E272E]">{stats.locationCount}</span>
-                    <span className="text-[10px] text-[#636E72] font-semibold"> 곳</span>
+                    <span className="text-[10px] text-[#636E72] font-semibold"> {t('game.catalog.unitPlaces')}</span>
                   </div>
                   <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
-                    <span className="text-[10px] text-[#636E72] font-bold block">주요 소장 장르</span>
+                    <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statGenres')}</span>
                     <div className="text-[11px] font-black text-[#1E272E] truncate mt-1">
-                      {stats.topGenres.map(([g]) => g).join(', ') || '다양한 장르'}
+                      {stats.topGenres.map(([tag]) => genreLabel(tag)).join(', ') || t('game.catalog.variousGenres')}
                     </div>
                   </div>
                 </div>
@@ -507,8 +514,8 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
             {processedGames.length === 0 ? (
               <div className="p-12 text-center text-[#636E72] space-y-2 border-2 border-dashed border-[#E9ECEF] rounded-3xl">
                 <Dices className="w-8 h-8 mx-auto text-[#636E72]" />
-                <p className="font-bold text-sm text-[#1E272E]">조건에 맞는 보드게임이 없습니다.</p>
-                <p className="text-xs">검색어나 상태 필터를 변경해 보세요.</p>
+                <p className="font-bold text-sm text-[#1E272E]">{t('game.catalog.empty')}</p>
+                <p className="text-xs">{t('game.catalog.emptyHint')}</p>
               </div>
             ) : null}
 
@@ -518,22 +525,22 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 <section
                   // biome-ignore lint/a11y/noNoninteractiveTabindex: the wide table scrolls sideways and needs a keyboard stop
                   tabIndex={0}
-                  aria-label="도록 표"
+                  aria-label={t('game.catalog.tableLabel')}
                   className="overflow-x-auto rounded-2xl border border-[#E9ECEF]"
                 >
                   <table className="print-table w-full text-left text-xs text-[#1E272E] border-collapse">
                     <thead>
                       <tr className="bg-[#F8F9FA] border-b border-[#E9ECEF] text-[11px] font-black text-[#636E72]">
                         <th className="p-2.5 text-center w-12">No.</th>
-                        {showImages && <th className="p-2.5 w-12 text-center">표지</th>}
-                        <th className="p-2.5 min-w-[140px]">게임명 / 원제</th>
-                        <th className="p-2.5 text-center w-20">인원</th>
-                        <th className="p-2.5 text-center w-16">시간</th>
-                        <th className="p-2.5 text-center w-16">난이도</th>
-                        <th className="p-2.5 min-w-[100px]">장르</th>
-                        {showLocations && <th className="p-2.5 min-w-[110px]">보관 위치</th>}
-                        <th className="p-2.5 text-center w-16">플레이</th>
-                        <th className="p-2.5 text-center w-16">상태</th>
+                        {showImages && <th className="p-2.5 w-12 text-center">{t('game.catalog.colCover')}</th>}
+                        <th className="p-2.5 min-w-[140px]">{t('game.catalog.colTitleOriginal')}</th>
+                        <th className="p-2.5 text-center w-20">{t('game.catalog.colPlayers')}</th>
+                        <th className="p-2.5 text-center w-16">{t('game.catalog.colTime')}</th>
+                        <th className="p-2.5 text-center w-16">{t('game.catalog.colWeight')}</th>
+                        <th className="p-2.5 min-w-[100px]">{t('game.catalog.colGenre')}</th>
+                        {showLocations && <th className="p-2.5 min-w-[110px]">{t('game.catalog.colStorage')}</th>}
+                        <th className="p-2.5 text-center w-16">{t('game.catalog.colPlay')}</th>
+                        <th className="p-2.5 text-center w-16">{t('game.catalog.colStatus')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E9ECEF]">
@@ -561,13 +568,9 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                             )}
                           </td>
 
-                          <td className="p-2.5 text-center font-semibold text-[11px]">
-                            {game.minPlayers === game.maxPlayers
-                              ? `${game.minPlayers}인`
-                              : `${game.minPlayers}~${game.maxPlayers}인`}
-                          </td>
+                          <td className="p-2.5 text-center font-semibold text-[11px]">{playerChip(game)}</td>
 
-                          <td className="p-2.5 text-center font-semibold text-[11px]">{game.playTime}분</td>
+                          <td className="p-2.5 text-center font-semibold text-[11px]">{minutes(game.playTime)}</td>
 
                           <td className="p-2.5 text-center">
                             <span className="inline-block px-1.5 py-0.5 rounded-md bg-[#F1F3F5] font-black text-[10px] text-[#1E272E]">
@@ -583,7 +586,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                                   key={gIdx}
                                   className="text-[9px] px-1.5 py-0.5 rounded-md bg-[#F1F3F5] text-[#636E72] font-semibold"
                                 >
-                                  {gen}
+                                  {genreLabel(gen)}
                                 </span>
                               ))}
                             </div>
@@ -603,7 +606,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                           )}
 
                           <td className="p-2.5 text-center font-bold text-[#1E272E] text-[11px]">
-                            {game.playCount || 0}회
+                            {t('game.plays', { count: game.playCount || 0 })}
                           </td>
 
                           <td className="p-2.5 text-center">
@@ -616,7 +619,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                                     : 'bg-[#F1F3F5] text-[#636E72]'
                               }`}
                             >
-                              {game.ownershipStatus}
+                              {ownershipLabel(game.ownershipStatus)}
                             </span>
                           </td>
                         </tr>
@@ -658,7 +661,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                               : 'bg-[#F1F3F5] text-[#636E72]'
                           }`}
                         >
-                          {game.ownershipStatus}
+                          {ownershipLabel(game.ownershipStatus)}
                         </span>
                         {game.storageLocation && showLocations && (
                           <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#4834D4] bg-[#4834D4]/10 px-2 py-0.5 rounded-full">
@@ -676,19 +679,15 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                       {/* Specs */}
                       <div className="grid grid-cols-3 gap-1 py-1.5 my-1.5 border-y border-[#E9ECEF] text-[10px] text-center">
                         <div>
-                          <span className="text-[#636E72] block text-[9px]">인원</span>
-                          <span className="font-bold text-[#1E272E]">
-                            {game.minPlayers === game.maxPlayers
-                              ? `${game.minPlayers}인`
-                              : `${game.minPlayers}~${game.maxPlayers}인`}
-                          </span>
+                          <span className="text-[#636E72] block text-[9px]">{t('game.catalog.colPlayers')}</span>
+                          <span className="font-bold text-[#1E272E]">{playerChip(game)}</span>
                         </div>
                         <div>
-                          <span className="text-[#636E72] block text-[9px]">시간</span>
-                          <span className="font-bold text-[#1E272E]">{game.playTime}분</span>
+                          <span className="text-[#636E72] block text-[9px]">{t('game.catalog.colTime')}</span>
+                          <span className="font-bold text-[#1E272E]">{minutes(game.playTime)}</span>
                         </div>
                         <div>
-                          <span className="text-[#636E72] block text-[9px]">난이도</span>
+                          <span className="text-[#636E72] block text-[9px]">{t('game.catalog.colWeight')}</span>
                           <span className="font-bold text-[#4834D4]">{game.weight.toFixed(1)}</span>
                         </div>
                       </div>
@@ -701,7 +700,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                             key={gIdx}
                             className="text-[9px] px-1.5 py-0.5 rounded-md bg-[#F1F3F5] text-[#636E72] font-semibold"
                           >
-                            {gen}
+                            {genreLabel(gen)}
                           </span>
                         ))}
                       </div>
@@ -732,7 +731,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                           {key}
                         </span>
                         <h4 className="text-sm font-black text-[#1E272E]">
-                          색인 '{key}' 섹션 ({items.length}종)
+                          {t('game.catalog.indexSection', { key, count: items.length })}
                         </h4>
                       </div>
 
@@ -745,11 +744,9 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                             <div className="min-w-0">
                               <div className="font-bold text-[#1E272E] truncate">{game.title}</div>
                               <div className="text-[10px] text-[#636E72] flex items-center gap-2 mt-0.5">
-                                <span>
-                                  {game.minPlayers}~{game.maxPlayers}인
-                                </span>
+                                <span>{formatPlayerLabel(`${game.minPlayers}~${game.maxPlayers}인`)}</span>
                                 <span>•</span>
-                                <span>{game.playTime}분</span>
+                                <span>{minutes(game.playTime)}</span>
                                 {game.storageLocation && (
                                   <>
                                     <span>•</span>
@@ -773,9 +770,9 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
 
             {/* Document Bottom Footer */}
             <div className="print-avoid-break pt-6 border-t border-[#E9ECEF] flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#636E72]">
-              <div>보드로그 (BoardLog) • {ownerName}의 보드게임 서가 도록 색인부</div>
+              <div>{t('game.catalog.footerIndex', { name: ownerName })}</div>
               <div className="mt-1 sm:mt-0 font-medium">
-                출력 일시: {formatDate()} • 총 {processedGames.length}종
+                {t('game.catalog.printedAt', { date: formatLocaleDate(), count: processedGames.length })}
               </div>
             </div>
           </section>
@@ -785,8 +782,12 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
             <div className="flex items-center gap-2 text-xs text-[#636E72]">
               <Info className="w-4 h-4 text-[#4834D4] shrink-0" />
               <span>
-                <strong>'PDF로 저장'</strong>을 누르면 즉시 도록이 PDF 파일로 저장되며, <strong>'인쇄'</strong> 버튼으로
-                실물 출력이 가능합니다.
+                {[
+                  <strong key="save">{t('game.catalog.savePdfQuoted')}</strong>,
+                  t('game.catalog.hintAfterSave'),
+                  <strong key="print">{t('game.catalog.printQuoted')}</strong>,
+                  t('game.catalog.hintAfterPrint')
+                ]}
               </span>
             </div>
 
@@ -796,7 +797,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 onClick={onClose}
                 className="px-4 py-2 text-xs font-bold text-[#636E72] hover:bg-[#E9ECEF] rounded-full transition-colors"
               >
-                닫기
+                {t('common.close')}
               </button>
               <button
                 type="button"
@@ -804,7 +805,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 className="px-4 py-2.5 bg-white hover:bg-[#F1F3F5] text-[#1E272E] border border-[#E9ECEF] text-xs font-bold rounded-full transition-colors inline-flex items-center gap-1.5"
               >
                 <Printer className="w-3.5 h-3.5 text-[#636E72]" />
-                <span>인쇄 대화상자</span>
+                <span>{t('game.catalog.printDialog')}</span>
               </button>
               <button
                 id="catalog-bottom-save-pdf-btn"
@@ -814,7 +815,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4834D4] hover:bg-[#3c2ab9] text-white text-xs font-bold rounded-full transition-colors disabled:opacity-60"
               >
                 {isGeneratingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                <span>{isGeneratingPdf ? 'PDF 생성 중...' : 'PDF로 저장'}</span>
+                <span>{isGeneratingPdf ? t('game.catalog.savingPdf') : t('game.catalog.savePdf')}</span>
               </button>
             </div>
           </div>

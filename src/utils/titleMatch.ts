@@ -42,18 +42,38 @@ export interface SeedMatch {
   score: number;
 }
 
-export function seedNames(game: Pick<SeedGame, 'title' | 'titleEn' | 'aliases'>): string[] {
-  return [game.title, game.titleEn, ...(game.aliases ?? [])].filter((name) => name.trim().length > 0);
+export interface TitleFields {
+  title?: string;
+  titleEn?: string;
+  titleDe?: string;
+  titleFr?: string;
+  titleJa?: string;
+  aliases?: readonly string[];
 }
 
-/** Search box match against the Korean title, original title, aliases, and genre chips. */
+/** Korean title, English title, locale titles, and aliases. Blank fields are skipped. */
+export function titleHaystack(game: TitleFields): string[] {
+  return [game.title, game.titleEn, game.titleDe, game.titleFr, game.titleJa, ...(game.aliases ?? [])].filter(
+    (name): name is string => typeof name === 'string' && name.trim().length > 0
+  );
+}
+
+export function seedNames(game: TitleFields): string[] {
+  return titleHaystack(game);
+}
+
+/** Case-insensitive substring match across every title field and alias. */
+export function matchesAnyTitle(game: TitleFields, rawQuery: string): boolean {
+  const query = rawQuery.trim().toLowerCase();
+  if (!query) return false;
+  return titleHaystack(game).some((name) => name.toLowerCase().includes(query));
+}
+
+/** Search box match against every title field, aliases, and genre chips. */
 export function seedMatchesQuery(game: SeedGame, rawQuery: string): boolean {
   const query = rawQuery.trim().toLowerCase();
   if (!query) return false;
-  return (
-    seedNames(game).some((name) => name.toLowerCase().includes(query)) ||
-    game.genre.some((tag) => tag.toLowerCase().includes(query))
-  );
+  return matchesAnyTitle(game, query) || game.genre.some((tag) => tag.toLowerCase().includes(query));
 }
 
 /** Best seed-list entry for a photographed title, or null when nothing clears the threshold. */

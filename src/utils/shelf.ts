@@ -1,3 +1,4 @@
+import { translate } from '../i18n/translate';
 import type { PlayRecord, UserGame } from '../types';
 import { formatDotDate } from './collectorProgress';
 
@@ -59,7 +60,7 @@ export function activitySummary(
   return {
     plays: recent.length,
     people: people.size,
-    line: `최근 14일 · ${recent.length}회 · 함께한 사람 ${people.size}명`
+    line: translate('shelf.recent', { plays: recent.length, people: people.size })
   };
 }
 

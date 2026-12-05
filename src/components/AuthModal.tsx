@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Mail, Lock, User, LogIn, UserPlus, LogOut, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -14,6 +15,7 @@ interface AuthModalProps {
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
+  const { t } = useTranslation();
   const { user, signIn, signUp, signOut, signInAnonymously } = useAuth();
   const { showToast } = useToast();
 
@@ -34,12 +36,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
     setErrorMessage(null);
 
     if (!email.trim() || !password.trim()) {
-      setErrorMessage('이메일과 비밀번호를 모두 입력해 주세요.');
+      setErrorMessage(t('mypage.auth.emailPasswordRequired'));
       return;
     }
 
     if (mode === 'signup' && password.length < 6) {
-      setErrorMessage('비밀번호는 최소 6자리 이상이어야 합니다.');
+      setErrorMessage(t('mypage.auth.passwordMin'));
       return;
     }
 
@@ -47,14 +49,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
     try {
       if (mode === 'login') {
         await signIn(email, password);
-        showToast('성공적으로 로그인되었습니다.', 'success');
+        showToast(t('mypage.auth.signedIn'), 'success');
       } else {
         await signUp(email, password, nickname);
-        showToast('회원가입이 완료되어 자동 로그인되었습니다.', 'success');
+        showToast(t('mypage.auth.signedUp'), 'success');
       }
       onClose();
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : '인증 처리 중 오류가 발생했습니다.');
+      setErrorMessage(err instanceof Error ? err.message : t('mypage.auth.authFailed'));
     } finally {
       setIsSubmitting(false);
     }
@@ -64,10 +66,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
     setIsSubmitting(true);
     try {
       await signInAnonymously();
-      showToast('게스트 모드로 시작합니다.', 'info');
+      showToast(t('mypage.auth.guestStarted'), 'info');
       onClose();
     } catch {
-      showToast('게스트 로그인 실패', 'error');
+      showToast(t('mypage.auth.guestFailed'), 'error');
     } finally {
       setIsSubmitting(false);
     }
@@ -77,7 +79,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
     setIsSubmitting(true);
     try {
       await signOut();
-      showToast('로그아웃 되었습니다.', 'info');
+      showToast(t('mypage.signedOut'), 'info');
       onClose();
     } finally {
       setIsSubmitting(false);
@@ -109,13 +111,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 <ShieldCheck className="w-4.5 h-4.5" />
               </div>
               <h2 id="auth-modal-title" className="text-base font-black text-[#1E272E]">
-                {user && !user.isAnonymous ? '내 계정 정보' : mode === 'login' ? '로그인' : '회원가입'}
+                {user && !user.isAnonymous
+                  ? t('mypage.auth.accountInfo')
+                  : mode === 'login'
+                    ? t('mypage.auth.signIn')
+                    : t('mypage.auth.signUp')}
               </h2>
             </div>
             <button
               id="auth-modal-close-btn"
               type="button"
-              aria-label="닫기"
+              aria-label={t('common.close')}
               onClick={onClose}
               className="p-1.5 text-[#636E72] hover:text-[#1E272E] rounded-full hover:bg-[#F1F3F5] transition-colors"
             >
@@ -138,7 +144,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] text-[#1B7A43] pt-2 border-t border-[#E9ECEF] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>데이터가 이 계정에 안전하게 격리되어 보관됩니다.</span>
+                  <span>{t('mypage.auth.isolated')}</span>
                 </div>
               </div>
 
@@ -150,15 +156,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 className="w-full flex items-center justify-center gap-2 py-3 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#636E72] rounded-full text-xs font-bold transition-colors disabled:opacity-50"
               >
                 <LogOut className="w-4 h-4 text-[#636E72]" />
-                <span>로그아웃 (게스트 계정으로 전환)</span>
+                <span>{t('mypage.auth.signOutToGuestAccount')}</span>
               </button>
             </div>
           ) : (
             <>
               {user?.isAnonymous && (
                 <p className="mb-4 rounded-2xl border border-[#E9ECEF] bg-[#F8F9FA] p-3 text-xs leading-relaxed text-[#F6EBD4]">
-                  게스트로 쓰는 중입니다. 가입해도 기록은 {onDevice ? '이 기기에만' : '이 브라우저에만'} 남습니다.
-                  기기를 바꾸기 전에 마이에서 백업하세요.
+                  {t('mypage.auth.guestNotice', {
+                    place: onDevice ? t('mypage.auth.placeDeviceOnly') : t('mypage.auth.placeBrowserOnly')
+                  })}
                 </p>
               )}
 
@@ -174,7 +181,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     mode === 'login' ? 'bg-white text-[#1E272E] shadow-sm' : 'text-[#636E72]'
                   }`}
                 >
-                  로그인
+                  {t('mypage.auth.signIn')}
                 </button>
                 <button
                   type="button"
@@ -186,7 +193,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     mode === 'signup' ? 'bg-white text-[#1E272E] shadow-sm' : 'text-[#636E72]'
                   }`}
                 >
-                  회원가입
+                  {t('mypage.auth.signUp')}
                 </button>
               </div>
 
@@ -202,14 +209,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 {mode === 'signup' && (
                   <div>
                     <label htmlFor="auth-input-nickname" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                      닉네임
+                      {t('mypage.nickname')}
                     </label>
                     <div className="relative">
                       <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#636E72]" />
                       <input
                         id="auth-input-nickname"
                         type="text"
-                        placeholder="예: 보드게임마스터"
+                        placeholder={t('mypage.auth.nicknamePlaceholder')}
                         value={nickname}
                         onChange={(e) => setNickname(e.target.value)}
                         className="w-full pl-9 pr-3 py-2 bg-[#F1F3F5] border border-[#E9ECEF] rounded-2xl text-xs text-[#1E272E] focus:bg-white focus:outline-hidden focus:border-[#4834D4] transition-colors font-medium"
@@ -220,7 +227,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
                 <div>
                   <label htmlFor="auth-input-email" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                    이메일 주소
+                    {t('mypage.auth.email')}
                   </label>
                   <div className="relative">
                     <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#636E72]" />
@@ -238,7 +245,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
                 <div>
                   <label htmlFor="auth-input-password" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                    비밀번호
+                    {t('mypage.auth.password')}
                   </label>
                   <div className="relative">
                     <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#636E72]" />
@@ -246,7 +253,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       id="auth-input-password"
                       type="password"
                       required
-                      placeholder="6자리 이상 입력"
+                      placeholder={t('mypage.auth.passwordPlaceholder')}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       className="w-full pl-9 pr-3 py-2 bg-[#F1F3F5] border border-[#E9ECEF] rounded-2xl text-xs text-[#1E272E] focus:bg-white focus:outline-hidden focus:border-[#4834D4] transition-colors font-medium"
@@ -261,7 +268,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   className="w-full mt-2 py-2.5 bg-[#4834D4] hover:bg-[#3c2ab9] text-white rounded-full text-xs font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {mode === 'login' ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
-                  <span>{isSubmitting ? '처리 중...' : mode === 'login' ? '로그인하기' : '회원가입 완료'}</span>
+                  <span>
+                    {isSubmitting
+                      ? t('mypage.auth.working')
+                      : mode === 'login'
+                        ? t('mypage.auth.signInAction')
+                        : t('mypage.auth.signUpDone')}
+                  </span>
                 </button>
               </form>
 
@@ -270,7 +283,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   <div className="w-full border-t border-[#E9ECEF]" />
                 </div>
                 <div className="relative flex justify-center text-xs">
-                  <span className="bg-white px-2 text-[#636E72] font-bold">또는</span>
+                  <span className="bg-white px-2 text-[#636E72] font-bold">{t('mypage.auth.or')}</span>
                 </div>
               </div>
 
@@ -281,7 +294,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 onClick={handleGuestLogin}
                 className="w-full py-2.5 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#2D3436] rounded-full text-xs font-bold transition-colors disabled:opacity-50"
               >
-                가입 없이 게스트로 계속 이용하기
+                {t('mypage.auth.continueAsGuest')}
               </button>
             </>
           )}

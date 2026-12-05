@@ -1,17 +1,12 @@
 import type React from 'react';
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { TreasureChest } from './TreasureChest';
 
 const ENTER_MS = 2200;
 const REDUCED_MS = 800;
 
 export type TreasureMoment = 'enter' | 'acquire' | 'level';
-
-const COPY: Record<TreasureMoment, string> = {
-  enter: '보물상자가 열립니다',
-  acquire: '새 게임이 들어왔습니다',
-  level: '레벨이 올랐습니다'
-};
 
 /**
  * Lightweight entrance. CSS animates the SVG; nothing is fetched.
@@ -23,6 +18,7 @@ export const TreasureReveal: React.FC<{ kind: TreasureMoment; variant?: string; 
   variant,
   onDone
 }) => {
+  const { t } = useTranslation();
   const skipRef = useRef<HTMLButtonElement>(null);
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
@@ -42,7 +38,7 @@ export const TreasureReveal: React.FC<{ kind: TreasureMoment; variant?: string; 
     };
   }, [reduced]);
 
-  const message = COPY[kind];
+  const message = t(`shell.treasure.${kind}`);
 
   return (
     <div
@@ -62,10 +58,10 @@ export const TreasureReveal: React.FC<{ kind: TreasureMoment; variant?: string; 
           ref={skipRef}
           type="button"
           className="treasure-skip pointer-events-auto"
-          aria-label={`${message}. 건너뛰기`}
+          aria-label={t('shell.treasure.skipAria', { message })}
           onClick={onDone}
         >
-          건너뛰기
+          {t('shell.treasure.skip')}
         </button>
       </div>
     </div>

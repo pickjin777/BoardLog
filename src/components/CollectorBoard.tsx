@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDialogA11y } from './useDialogA11y';
 import { CHEST_VARIANTS } from '../config/collectorXp';
 import {
@@ -29,6 +30,7 @@ interface CollectorBoardProps {
 }
 
 function QuestRow({ quest }: { quest: QuestSnapshot }) {
+  const { t } = useTranslation();
   const shown = Math.min(quest.current, quest.goal);
   return (
     <li
@@ -37,15 +39,15 @@ function QuestRow({ quest }: { quest: QuestSnapshot }) {
       className="on-navy rounded-2xl bg-[#172033] px-3 py-3 text-[#F6EBD4]"
     >
       <div className="mb-1 flex items-start justify-between gap-2">
-        <p className="min-w-0 text-sm font-medium">{quest.title}</p>
+        <p className="min-w-0 text-sm font-medium">{t(`quests.${quest.id}.title`)}</p>
         <span className="is-ink shrink-0 rounded-full bg-[#F6EBD4] px-2 py-1 text-xs font-medium text-[#1C160E]">
-          {quest.done ? '완료' : '진행 중'}
+          {quest.done ? t('shell.collector.done') : t('shell.collector.inProgress')}
         </span>
       </div>
-      <p className="text-xs leading-relaxed text-[#E4D3B4]">{quest.hint}</p>
+      <p className="text-xs leading-relaxed text-[#E4D3B4]">{t(`quests.${quest.id}.hint`)}</p>
       <p className="mt-2 text-xs text-[#F6EBD4]">
         {shown}/{quest.goal}
-        {quest.done ? ` · ${quest.badge} 배지` : ''}
+        {quest.done ? t('shell.collector.badgeEarned', { badge: t(`quests.${quest.id}.badge`) }) : ''}
       </p>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#0E1628]" aria-hidden="true">
         <div className="h-full rounded-full bg-[#E2B657]" style={{ width: `${(shown / quest.goal) * 100}%` }} />
@@ -63,6 +65,7 @@ function BoardBody({
   onSelectVariant,
   showcase
 }: Omit<CollectorBoardProps, 'sheet' | 'onClose'>) {
+  const { t } = useTranslation();
   const xp = totalXp(state);
   const info = levelFromXp(xp);
   const snapshots = questSnapshots(games, plays, now);
@@ -70,29 +73,28 @@ function BoardBody({
   const weekQuests = snapshots.filter((quest) => visible.has(quest.id));
   const finishedElsewhere = snapshots.filter((quest) => quest.done && !visible.has(quest.id));
   const doneIds = new Set(snapshots.filter((quest) => quest.done).map((quest) => quest.id));
+  const chestId = CHEST_VARIANTS.find((item) => item.id === state.chestVariant)?.id ?? 'lock-gold';
 
   if (mode === 'track') {
     return (
-      <section id="level-track-detail" aria-label="레벨 경로">
-        <h2 className="text-lg font-medium text-[#1C160E]">레벨 경로</h2>
+      <section id="level-track-detail" aria-label={t('shell.collector.pathTitle')}>
+        <h2 className="text-lg font-medium text-[#1C160E]">{t('shell.collector.pathTitle')}</h2>
         <p className="mt-1 text-sm text-[#5C4632]">
-          Lv.{info.level} · {info.xp} XP · 이 칸에서 {info.into}/{info.span}
+          {t('shell.collector.pathSummary', { level: info.level, xp: info.xp, into: info.into, span: info.span })}
         </p>
         <div className="mt-3">
           <LevelPath level={info.level} count={0} />
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-[#5C4632]">
-          말은 지금 칸 위에 있습니다. 번호만으로도 칸을 알 수 있어요.
-        </p>
+        <p className="mt-3 text-xs leading-relaxed text-[#5C4632]">{t('shell.collector.pathHint')}</p>
       </section>
     );
   }
 
   if (mode === 'quests') {
     return (
-      <section id="quest-list" aria-label="이번 주 문제">
-        <h2 className="text-lg font-medium text-[#1C160E]">이번 주 문제</h2>
-        <p className="mt-1 text-sm text-[#5C4632]">기록에 있는 것만 셉니다.</p>
+      <section id="quest-list" aria-label={t('shell.quest.weekly')}>
+        <h2 className="text-lg font-medium text-[#1C160E]">{t('shell.quest.weekly')}</h2>
+        <p className="mt-1 text-sm text-[#5C4632]">{t('shell.collector.questsHint')}</p>
         <ul className="mt-3 space-y-2">
           {weekQuests.map((quest) => (
             <QuestRow key={quest.id} quest={quest} />
@@ -100,7 +102,7 @@ function BoardBody({
         </ul>
         {finishedElsewhere.length > 0 && (
           <>
-            <h3 className="mt-4 text-sm font-medium text-[#1C160E]">이미 푼 문제</h3>
+            <h3 className="mt-4 text-sm font-medium text-[#1C160E]">{t('shell.collector.solved')}</h3>
             <ul className="mt-2 space-y-2">
               {finishedElsewhere.map((quest) => (
                 <QuestRow key={quest.id} quest={quest} />
@@ -113,28 +115,34 @@ function BoardBody({
   }
 
   const featured = snapshots.find((quest) => quest.done);
+  const earned = snapshots.filter((quest) => quest.done).length;
 
   return (
-    <section id="badge-shelf" aria-label="배지">
+    <section id="badge-shelf" aria-label={t('shell.collector.badges')}>
       <div id="profile-showcase" className="mb-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs text-[#5C4632]">수집가</p>
+            <p className="text-xs text-[#5C4632]">{t('shell.collector.name')}</p>
             <p className="text-xl font-medium text-[#1C160E]">Lv.{info.level}</p>
           </div>
           <div className="on-navy rounded-2xl bg-[#172033] px-3 py-2">
-            <p className="text-xs text-[#E4D3B4]">대표 배지</p>
-            <p className="text-sm font-medium text-[#F6EBD4]">{featured ? featured.badge : '아직 없음'}</p>
+            <p className="text-xs text-[#E4D3B4]">{t('shell.collector.featured')}</p>
+            <p className="text-sm font-medium text-[#F6EBD4]">
+              {featured ? t(`quests.${featured.id}.badge`) : t('shell.collector.noneYet')}
+            </p>
           </div>
         </div>
-        <h2 className="mt-4 text-lg font-medium text-[#1C160E]">전시대</h2>
+        <h2 className="mt-4 text-lg font-medium text-[#1C160E]">{t('shell.collector.showcase')}</h2>
         <p className="mt-1 text-sm text-[#5C4632]">
           {showcase?.mostPlayedTitle
-            ? `가장 많이 한 게임 ${showcase.mostPlayedTitle} · ${showcase.mostPlayedCount}회`
-            : '아직 많이 한 게임이 없어요'}
+            ? t(
+                showcase.mostPlayedCount === 1 ? 'shell.collector.mostPlayed_one' : 'shell.collector.mostPlayed_other',
+                { title: showcase.mostPlayedTitle, n: showcase.mostPlayedCount }
+              )
+            : t('shell.collector.noMostPlayed')}
         </p>
         <p className="mt-1 text-sm text-[#5C4632]">
-          잠금 {CHEST_VARIANTS.find((item) => item.id === state.chestVariant)?.label ?? '금색 미플 잠금'}
+          {t('shell.collector.lockLine', { label: t(`chests.${chestId}`) })}
         </p>
         {showcase && showcase.photos.length > 0 && (
           <div id="profile-photo-strip" className="mt-2 flex gap-2 overflow-x-auto">
@@ -144,9 +152,9 @@ function BoardBody({
           </div>
         )}
       </div>
-      <h2 className="text-lg font-medium text-[#1C160E]">배지</h2>
+      <h2 className="text-lg font-medium text-[#1C160E]">{t('shell.collector.badges')}</h2>
       <p className="mt-1 text-sm text-[#5C4632]">
-        {snapshots.filter((quest) => quest.done).length}/{snapshots.length}개 획득
+        {t('shell.collector.earnedCount', { earned, total: snapshots.length })}
       </p>
       <ul className="mt-3 grid grid-cols-2 gap-2">
         {snapshots.map((quest) => (
@@ -156,13 +164,15 @@ function BoardBody({
             data-badge-state={quest.done ? 'earned' : 'locked'}
             className="on-navy rounded-2xl bg-[#172033] px-3 py-3"
           >
-            <p className="text-sm font-medium">{quest.badge}</p>
-            <p className="mt-1 text-xs text-[#E4D3B4]">{quest.done ? '획득' : '아직'}</p>
+            <p className="text-sm font-medium">{t(`quests.${quest.id}.badge`)}</p>
+            <p className="mt-1 text-xs text-[#E4D3B4]">
+              {quest.done ? t('shell.collector.earned') : t('shell.collector.notYet')}
+            </p>
           </li>
         ))}
       </ul>
-      <h3 className="mt-4 text-sm font-medium text-[#1C160E]">상자 잠금</h3>
-      <p className="mt-1 text-xs leading-relaxed text-[#5C4632]">모양만 바뀝니다. 기록은 그대로예요.</p>
+      <h3 className="mt-4 text-sm font-medium text-[#1C160E]">{t('shell.collector.chestLock')}</h3>
+      <p className="mt-1 text-xs leading-relaxed text-[#5C4632]">{t('shell.collector.chestHint')}</p>
       <div className="mt-2 flex flex-col gap-2">
         {CHEST_VARIANTS.map((variant) => {
           const unlocked = chestVariantUnlocked(variant.id, doneIds);
@@ -176,8 +186,12 @@ function BoardBody({
               onClick={() => onSelectVariant(variant.id)}
               className="on-navy flex items-center justify-between gap-2 rounded-full bg-[#172033] px-4 text-left text-sm disabled:text-[#E4D3B4]"
             >
-              <span>{variant.label}</span>
-              <span className="text-xs">{!unlocked ? '잠김' : selected ? '사용 중' : '고르기'}</span>
+              <span>{t(`chests.${variant.id}`)}</span>
+              <span className="text-xs">
+                {t(
+                  !unlocked ? 'shell.collector.locked' : selected ? 'shell.collector.inUse' : 'shell.collector.choose'
+                )}
+              </span>
             </button>
           );
         })}
@@ -187,6 +201,7 @@ function BoardBody({
 }
 
 export function CollectorBoard(props: CollectorBoardProps) {
+  const { t } = useTranslation();
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogA11y(Boolean(props.sheet), () => props.onClose?.(), dialogRef);
@@ -212,7 +227,7 @@ export function CollectorBoard(props: CollectorBoardProps) {
       <div className="paper max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl px-4 py-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <p id="collector-sheet-title" className="text-sm text-[#5C4632]">
-            수집가
+            {t('shell.collector.name')}
           </p>
           <button
             id="collector-close"
@@ -221,7 +236,7 @@ export function CollectorBoard(props: CollectorBoardProps) {
             onClick={props.onClose}
             className="btn-quiet rounded-full px-4 text-sm"
           >
-            닫기
+            {t('common.close')}
           </button>
         </div>
         {body}

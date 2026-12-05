@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { AlertTriangle, X } from 'lucide-react';
 import { useDialogA11y } from './useDialogA11y';
@@ -19,12 +20,13 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   isOpen,
   title,
   message,
-  confirmText = '삭제하기',
-  cancelText = '취소',
+  confirmText,
+  cancelText,
   isDestructive = true,
   onConfirm,
   onCancel
 }) => {
+  const { t } = useTranslation();
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogA11y(isOpen, onCancel, dialogRef);
   if (!isOpen) return null;
@@ -62,7 +64,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             </div>
             <button
               type="button"
-              aria-label="닫기"
+              aria-label={t('common.close')}
               onClick={onCancel}
               className="p-1.5 text-[#636E72] hover:text-[#1E272E] rounded-full hover:bg-[#F1F3F5] transition-colors"
             >
@@ -79,7 +81,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
               onClick={onCancel}
               className="px-4 py-2 text-xs font-bold text-[#636E72] bg-[#F1F3F5] hover:bg-[#E9ECEF] rounded-full transition-colors"
             >
-              {cancelText}
+              {cancelText ?? t('common.cancel')}
             </button>
             <button
               id="confirm-modal-action-btn"
@@ -89,7 +91,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
                 isDestructive ? 'bg-[#EB4D4B] hover:bg-[#d63b39]' : 'bg-[#4834D4] hover:bg-[#3c2ab9]'
               }`}
             >
-              {confirmText}
+              {confirmText ?? t('shell.confirm.delete')}
             </button>
           </div>
         </motion.div>

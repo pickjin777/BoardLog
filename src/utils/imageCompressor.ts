@@ -1,3 +1,5 @@
+import { translate } from '../i18n/translate';
+
 export interface CompressionResult {
   dataUrl: string;
   sizeBytes: number;
@@ -16,15 +18,15 @@ export async function compressImage(file: File, rotationDeg: number = 0): Promis
   // Validate MIME type
   const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/jpg'];
   if (!allowedTypes.includes(file.type.toLowerCase())) {
-    throw new Error('지원되지 않는 이미지 형식입니다. (JPG, PNG, WebP 형식만 지원)');
+    throw new Error(translate('image.type'));
   }
 
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error('이미지 파일을 읽는 중 오류가 발생했습니다.'));
+    reader.onerror = () => reject(new Error(translate('image.read')));
     reader.onload = () => {
       const img = new Image();
-      img.onerror = () => reject(new Error('이미지 데이터를 파싱할 수 없습니다.'));
+      img.onerror = () => reject(new Error(translate('image.parse')));
       img.onload = () => {
         try {
           const maxDim = 1600;
@@ -44,7 +46,7 @@ export async function compressImage(file: File, rotationDeg: number = 0): Promis
           const canvas = document.createElement('canvas');
           const ctx = canvas.getContext('2d');
           if (!ctx) {
-            return reject(new Error('브라우저 Canvas를 초기화할 수 없습니다.'));
+            return reject(new Error(translate('image.canvas')));
           }
 
           // Handle rotation
@@ -68,11 +70,7 @@ export async function compressImage(file: File, rotationDeg: number = 0): Promis
           // 2MB check
           const MAX_SIZE = 2 * 1024 * 1024;
           if (sizeBytes > MAX_SIZE) {
-            return reject(
-              new Error(
-                `이미지 압축 후 용량(${Math.round(sizeBytes / 1024)}KB)이 2MB를 초과하여 등록할 수 없습니다. 더 작은 사진을 사용해주세요.`
-              )
-            );
+            return reject(new Error(translate('image.tooBig', { size: Math.round(sizeBytes / 1024) })));
           }
 
           resolve({
@@ -82,7 +80,7 @@ export async function compressImage(file: File, rotationDeg: number = 0): Promis
             height: canvas.height
           });
         } catch (err) {
-          reject(err instanceof Error ? err : new Error('이미지 처리 중 오류가 발생했습니다.'));
+          reject(err instanceof Error ? err : new Error(translate('image.process')));
         }
       };
       img.src = reader.result as string;
@@ -97,11 +95,11 @@ export async function compressImage(file: File, rotationDeg: number = 0): Promis
 export async function rotateDataUrl(dataUrl: string, rotationDegDelta: number = 90): Promise<string> {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.onerror = () => reject(new Error('이미지를 회전하는 중 오류가 발생했습니다.'));
+    img.onerror = () => reject(new Error(translate('image.rotate')));
     img.onload = () => {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
-      if (!ctx) return reject(new Error('Canvas 에러'));
+      if (!ctx) return reject(new Error(translate('image.canvasShort')));
 
       canvas.width = img.height;
       canvas.height = img.width;

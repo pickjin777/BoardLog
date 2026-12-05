@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   X,
@@ -18,11 +19,12 @@ import {
 } from 'lucide-react';
 import type { PlayRecord, UserGame } from '../types';
 import { playsForGame } from '../utils/gamePlays';
-import { formatWon } from '../utils/formatters';
+import { formatDuration, formatLocaleDate, formatPlayerLabel, formatWon } from '../utils/formatters';
+import { conditionLabel, genreLabel, ownershipLabel, resultLabelOrRaw } from '../i18n/labels';
 import { getOwnershipBadgeColor } from './GameCard';
 import { useToast } from '../context/ToastContext';
-import { formatDuration } from '../utils/formatters';
 import { CoverImage } from './CoverPlaceholder';
+import { useGameTitle } from './useGameTitle';
 import { useDialogA11y } from './useDialogA11y';
 import { cleanMemo } from '../utils/shelf';
 
@@ -51,7 +53,9 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
   onOpenPlay,
   onSaveMemo
 }) => {
+  const { t } = useTranslation();
   const { showToast } = useToast();
+  const { primary, secondary } = useGameTitle(game ?? { title: '', titleEn: '' });
   const [memo, setMemo] = useState(game?.memo ?? '');
   useEffect(() => {
     const next = game?.memo ?? '';
@@ -68,7 +72,15 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
   const photos = gamePlays.flatMap((play) => play.photos.map((photo) => photo.url)).slice(0, 12);
 
   const handleShareSingleGame = async () => {
-    const text = `${game.title}\n인원: ${game.minPlayers}~${game.maxPlayers}인${game.bestPlayers ? ` (추천 ${game.bestPlayers})` : ''}\n시간: ${game.playTime}분\n난이도: ${game.weight?.toFixed(1) || '2.0'}/5.0\n장르: ${game.genre.join(', ')}\n${game.notes ? `메모: ${game.notes}\n` : ''}같이 플레이해요`;
+    const text = t('game.share.body', {
+      title: game.title,
+      players: formatPlayerLabel(`${game.minPlayers}~${game.maxPlayers}인`),
+      best: game.bestPlayers ? t('game.share.best', { players: formatPlayerLabel(game.bestPlayers) }) : '',
+      time: t('duration.minutes_other', { count: game.playTime }),
+      weight: game.weight?.toFixed(1) || '2.0',
+      genres: game.genre.map((tag) => genreLabel(tag)).join(', '),
+      notes: game.notes ? t('game.share.notes', { notes: game.notes }) : ''
+    });
     if (navigator.share) {
       try {
         await navigator.share({
@@ -76,15 +88,29 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
           text: text,
           url: window.location.href
         });
-        showToast('카카오톡 등으로 공유를 시작했습니다.', 'success');
+        showToast(t('game.share.started'), 'success');
         return;
       } catch (e) {
         if ((e as Error).name === 'AbortError') return;
       }
     }
     await navigator.clipboard.writeText(text);
-    showToast('게임 정보가 복사되었습니다! 카톡 채팅방에 붙여넣기(Ctrl+V)하세요.', 'success');
+    showToast(t('game.share.copied'), 'success');
   };
+  const weightBand =
+    game.weight <= 1.5
+      ? t('game.detail.weightLight')
+      : game.weight <= 2.8
+        ? t('game.detail.weightMedium')
+        : game.weight <= 3.8
+          ? t('game.detail.weightHeavy')
+          : t('game.detail.weightVeryHeavy');
+  const players =
+    game.minPlayers === game.maxPlayers
+      ? formatPlayerLabel(`${game.minPlayers}인`)
+      : formatPlayerLabel(`${game.minPlayers}~${game.maxPlayers}인`);
+  const lastPlayed = gamePlays[0]?.date ? formatLocaleDate(gamePlays[0].date) : t('game.none');
+  const verifiedPriceDate = game.priceMeta?.verifiedDate || game.purchaseDate;
 
   return (
     <AnimatePresence>
@@ -106,10 +132,10 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
           {/* Hero Image & Floating Controls */}
           <div className="relative w-full h-56 sm:h-64 bg-[#F8F9FA] shrink-0">
             <CoverImage
-              title={game.title}
+              title={primary}
               imageUrl={game.imageUrl}
               credit={game.imageCredit}
-              alt={game.title}
+              alt={primary}
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -120,8 +146,8 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                 type="button"
                 onClick={handleShareSingleGame}
                 className="w-8 h-8 rounded-full bg-[#FEE500] text-[#191919] hover:bg-[#F5DC00] flex items-center justify-center transition-colors shadow-xs"
-                aria-label="카카오톡으로 공유하기"
-                title="카카오톡으로 공유하기"
+                aria-label={t('game.detail.shareKakao')}
+                title={t('game.detail.shareKakao')}
               >
                 <MessageCircle className="w-4 h-4 fill-[#191919]" />
               </button>
@@ -129,8 +155,8 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                 type="button"
                 onClick={() => onEdit(game)}
                 className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-[#4834D4] flex items-center justify-center transition-colors"
-                aria-label="수정하기"
-                title="수정하기"
+                aria-label={t('game.detail.edit')}
+                title={t('game.detail.edit')}
               >
                 <Edit className="w-3.5 h-3.5" />
               </button>
@@ -138,8 +164,8 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                 type="button"
                 onClick={() => onDelete(game)}
                 className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-[#EB4D4B] flex items-center justify-center transition-colors"
-                aria-label="삭제하기"
-                title="삭제하기"
+                aria-label={t('game.detail.remove')}
+                title={t('game.detail.remove')}
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -147,8 +173,8 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                 type="button"
                 onClick={onClose}
                 className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-black/60 flex items-center justify-center transition-colors"
-                aria-label="닫기"
-                title="닫기"
+                aria-label={t('common.close')}
+                title={t('common.close')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -162,16 +188,16 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                     game.ownershipStatus
                   )}`}
                 >
-                  {game.ownershipStatus}
+                  {ownershipLabel(game.ownershipStatus)}
                 </span>
                 {game.condition && (
                   <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold">
-                    상태: {game.condition}
+                    {t('game.conditionLine', { condition: conditionLabel(game.condition) })}
                   </span>
                 )}
               </div>
-              <h2 className="text-xl font-black text-white leading-tight drop-shadow-sm">{game.title}</h2>
-              {game.titleEn && <p className="text-xs text-white/80 drop-shadow-xs">{game.titleEn}</p>}
+              <h2 className="text-xl font-black text-white leading-tight drop-shadow-sm">{primary}</h2>
+              {secondary && <p className="text-xs text-white/80 drop-shadow-xs">{secondary}</p>}
             </div>
           </div>
 
@@ -182,56 +208,54 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               <div>
                 <div className="flex items-center justify-center gap-1 text-[#636E72] mb-0.5">
                   <Users className="w-3.5 h-3.5" />
-                  <span className="text-[10px] font-bold">추천 인원</span>
+                  <span className="text-[10px] font-bold">{t('game.detail.players')}</span>
                 </div>
-                <p className="text-xs font-black text-[#1E272E]">
-                  {game.minPlayers === game.maxPlayers
-                    ? `${game.minPlayers}인`
-                    : `${game.minPlayers}~${game.maxPlayers}인`}
-                </p>
+                <p className="text-xs font-black text-[#1E272E]">{players}</p>
                 {game.bestPlayers && (
-                  <span className="text-[9px] text-[#4834D4] font-bold">(추천 {game.bestPlayers})</span>
+                  <span className="text-[9px] text-[#4834D4] font-bold">
+                    {t('game.detail.best', { players: formatPlayerLabel(game.bestPlayers) })}
+                  </span>
                 )}
               </div>
 
               <div className="border-x border-[#E9ECEF]">
                 <div className="flex items-center justify-center gap-1 text-[#636E72] mb-0.5">
                   <Clock className="w-3.5 h-3.5" />
-                  <span className="text-[10px] font-bold">플레이 타임</span>
+                  <span className="text-[10px] font-bold">{t('game.detail.playTime')}</span>
                 </div>
-                <p className="text-xs font-black text-[#1E272E]">{game.playTime}분</p>
-                <span className="text-[9px] text-[#636E72]">{game.recommendedAge}세 이상</span>
+                <p className="text-xs font-black text-[#1E272E]">
+                  {t('duration.minutes_other', { count: game.playTime })}
+                </p>
+                <span className="text-[9px] text-[#636E72]">{t('game.detail.age', { age: game.recommendedAge })}</span>
               </div>
 
               <div>
                 <div className="flex items-center justify-center gap-1 text-[#636E72] mb-0.5">
                   <Flame className="w-3.5 h-3.5 text-[#4834D4]" />
-                  <span className="text-[10px] font-bold">난이도</span>
+                  <span className="text-[10px] font-bold">{t('game.detail.weight')}</span>
                 </div>
                 <p className="text-xs font-black text-[#1E272E]">{game.weight.toFixed(1)} / 5.0</p>
-                <span className="text-[9px] text-[#636E72]">
-                  {game.weight <= 1.5 ? '입문' : game.weight <= 2.8 ? '보통' : game.weight <= 3.8 ? '중상' : '헤비'}
-                </span>
+                <span className="text-[9px] text-[#636E72]">{weightBand}</span>
               </div>
             </div>
 
             <div id="game-detail-stats" className="grid grid-cols-2 gap-2 text-center text-xs">
               <div className="rounded-2xl bg-[#F8F9FA] px-2 py-2">
-                <p className="text-[#636E72]">플레이</p>
-                <p className="text-base font-medium text-[#1E272E]">{gamePlays.length}회</p>
+                <p className="text-[#636E72]">{t('game.detail.playsLabel')}</p>
+                <p className="text-base font-medium text-[#1E272E]">{t('game.plays', { count: gamePlays.length })}</p>
               </div>
               <div className="rounded-2xl bg-[#F8F9FA] px-2 py-2">
-                <p className="text-[#636E72]">승 / 승률</p>
+                <p className="text-[#636E72]">{t('game.detail.winsLabel')}</p>
                 <p className="text-base font-medium text-[#1E272E]">
-                  {wins}승 · {winRate}%
+                  {t('game.detail.winSummary', { wins, rate: winRate })}
                 </p>
               </div>
               <div className="rounded-2xl bg-[#F8F9FA] px-2 py-2">
-                <p className="text-[#636E72]">마지막</p>
-                <p className="text-base font-medium text-[#1E272E]">{gamePlays[0]?.date || '없음'}</p>
+                <p className="text-[#636E72]">{t('game.detail.last')}</p>
+                <p className="text-base font-medium text-[#1E272E]">{lastPlayed}</p>
               </div>
               <div className="rounded-2xl bg-[#F8F9FA] px-2 py-2">
-                <p className="text-[#636E72]">총 시간</p>
+                <p className="text-[#636E72]">{t('game.detail.totalTime')}</p>
                 <p className="text-base font-medium text-[#1E272E]">{formatDuration(minutes)}</p>
               </div>
             </div>
@@ -262,18 +286,18 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               }}
             >
               <label className="min-w-0 flex-1">
-                <span className="mb-1 block text-xs text-[#636E72]">한 줄 메모</span>
+                <span className="mb-1 block text-xs text-[#636E72]">{t('game.detail.memo')}</span>
                 <input
                   id="game-detail-memo"
                   value={memo}
                   maxLength={80}
                   onChange={(event) => setMemo(event.target.value)}
-                  placeholder="이 게임에 대한 한 줄"
+                  placeholder={t('game.detail.memoPlaceholder')}
                   className="w-full rounded-full border border-[#E9ECEF] bg-white px-3 text-sm text-[#1E272E]"
                 />
               </label>
               <button id="game-detail-memo-save" type="submit" className="btn-gold shrink-0 rounded-full px-3 text-xs">
-                메모 저장
+                {t('game.detail.saveMemo')}
               </button>
             </form>
 
@@ -284,8 +308,10 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                   <CheckSquare className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <p className="text-xs font-black text-[#1E272E]">이 게임 기록 {gamePlays.length}회</p>
-                  <p className="text-[10px] text-[#636E72]">연결된 기록과, 이름만 같고 아직 연결되지 않은 기록</p>
+                  <p className="text-xs font-black text-[#1E272E]">
+                    {t('game.detail.recordCount', { count: gamePlays.length })}
+                  </p>
+                  <p className="text-[10px] text-[#636E72]">{t('game.detail.recordHint')}</p>
                 </div>
               </div>
 
@@ -296,15 +322,15 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                 className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#4834D4] hover:bg-[#3c2ab9] text-white rounded-full text-xs font-bold transition-colors"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
-                <span>기록 추가</span>
+                <span>{t('game.detail.addRecord')}</span>
               </button>
             </div>
 
             <div id="game-detail-play-list" className="space-y-1.5">
-              <h4 className="text-[11px] font-bold text-[#636E72]">이 게임의 플레이 기록</h4>
+              <h4 className="text-[11px] font-bold text-[#636E72]">{t('game.detail.playList')}</h4>
               {gamePlays.length === 0 ? (
                 <p id="game-detail-plays-empty" className="text-xs text-[#636E72]">
-                  아직 이 게임의 기록이 없어요.
+                  {t('game.detail.playsEmpty')}
                 </p>
               ) : (
                 <ul className="space-y-1.5">
@@ -316,15 +342,19 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                         className="w-full text-left px-3 py-2 rounded-xl bg-[#F8F9FA] border border-[#E9ECEF] flex items-center justify-between gap-2"
                       >
                         <span className="min-w-0">
-                          <span className="block text-xs font-bold text-[#1E272E]">{play.date}</span>
+                          <span className="block text-xs font-bold text-[#1E272E]">
+                            {play.date ? formatLocaleDate(play.date) : ''}
+                          </span>
                           <span className="block text-[10px] text-[#636E72] truncate">
-                            {play.location || '장소 없음'}
+                            {play.location || t('game.noPlace')}
                             {play.participants.length > 0
                               ? ` · ${play.participants.map((person) => person.name).join(', ')}`
                               : ''}
                           </span>
                         </span>
-                        <span className="shrink-0 text-[10px] font-bold text-[#4834D4]">{play.myResult}</span>
+                        <span className="shrink-0 text-[10px] font-bold text-[#4834D4]">
+                          {resultLabelOrRaw(play.myResult)}
+                        </span>
                       </button>
                     </li>
                   ))}
@@ -337,7 +367,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               <div>
                 <h4 className="text-[11px] font-bold text-[#636E72] mb-1.5 flex items-center gap-1">
                   <Tag className="w-3 h-3" />
-                  <span>장르 & 태그</span>
+                  <span>{t('game.detail.genres')}</span>
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {game.genre.map((g) => (
@@ -345,7 +375,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                       key={g}
                       className="px-2.5 py-0.5 rounded-full bg-[#F1F3F5] text-[#2D3436] text-xs font-medium"
                     >
-                      {g}
+                      {genreLabel(g)}
                     </span>
                   ))}
                 </div>
@@ -355,23 +385,25 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
             {/* Storage, Purchase Date & Publisher */}
             <div className="grid grid-cols-3 gap-2 text-xs">
               <div className="p-3 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF]">
-                <span className="text-[10px] text-[#636E72] block mb-0.5">구매일시</span>
+                <span className="text-[10px] text-[#636E72] block mb-0.5">{t('game.detail.purchased')}</span>
                 <span className="font-bold text-[#1E272E] flex items-center gap-1 text-[11px]">
                   <Calendar className="w-3 h-3 text-[#4834D4] shrink-0" />
-                  <span className="truncate">{game.purchaseDate || '미지정'}</span>
+                  <span className="truncate">
+                    {game.purchaseDate ? formatLocaleDate(game.purchaseDate) : t('game.unspecified')}
+                  </span>
                 </span>
               </div>
               <div className="p-3 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF]">
-                <span className="text-[10px] text-[#636E72] block mb-0.5">보관 장소</span>
+                <span className="text-[10px] text-[#636E72] block mb-0.5">{t('game.detail.storage')}</span>
                 <span className="font-bold text-[#1E272E] flex items-center gap-1 text-[11px]">
                   <MapPin className="w-3 h-3 text-[#4834D4] shrink-0" />
-                  <span className="truncate">{game.storageLocation || '미지정'}</span>
+                  <span className="truncate">{game.storageLocation || t('game.unspecified')}</span>
                 </span>
               </div>
               <div className="p-3 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF]">
-                <span className="text-[10px] text-[#636E72] block mb-0.5">제작사 / 유통사</span>
+                <span className="text-[10px] text-[#636E72] block mb-0.5">{t('game.detail.publisher')}</span>
                 <span className="font-bold text-[#1E272E] truncate block text-[11px]">
-                  {game.publisher || '미입력'}
+                  {game.publisher || t('game.notEntered')}
                 </span>
               </div>
             </div>
@@ -380,36 +412,42 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
             {(game.purchasePrice > 0 || game.originalPrice > 0 || game.marketPrice > 0) && (
               <div className="p-4 bg-white rounded-2xl border border-[#E9ECEF] shadow-sm space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold text-[#1E272E]">
-                  <span>가격 정보</span>
+                  <span>{t('game.detail.price')}</span>
                   <span className="text-[10px] font-bold text-[#4834D4] bg-[#4834D4]/10 px-2 py-0.5 rounded-full flex items-center gap-0.5">
                     <HelpCircle className="w-2.5 h-2.5" />
-                    수동 입력 ({game.priceMeta?.verifiedDate || game.purchaseDate})
+                    {t('game.detail.manualPrice', {
+                      date: verifiedPriceDate ? formatLocaleDate(verifiedPriceDate) : ''
+                    })}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 text-center pt-1 text-xs">
                   <div className="p-2 bg-[#F8F9FA] rounded-xl border border-[#E9ECEF]">
-                    <span className="text-[9px] text-[#636E72] block">구매가</span>
+                    <span className="text-[9px] text-[#636E72] block">{t('game.detail.purchasePrice')}</span>
                     <span className="font-black text-[#1E272E]">{formatWon(game.purchasePrice)}</span>
                   </div>
                   <div className="p-2 bg-[#F8F9FA] rounded-xl border border-[#E9ECEF]">
-                    <span className="text-[9px] text-[#636E72] block">정가</span>
+                    <span className="text-[9px] text-[#636E72] block">{t('game.detail.listPrice')}</span>
                     <span className="font-bold text-[#636E72]">{formatWon(game.originalPrice)}</span>
                   </div>
                   <div className="p-2 bg-[#F8F9FA] rounded-xl border border-[#E9ECEF]">
-                    <span className="text-[9px] text-[#636E72] block">중고 시세</span>
+                    <span className="text-[9px] text-[#636E72] block">{t('game.detail.marketPrice')}</span>
                     <span className="font-bold text-[#636E72]">{formatWon(game.marketPrice)}</span>
                   </div>
                 </div>
 
-                {game.priceMeta?.source && <p className="text-[10px] text-[#636E72]">출처: {game.priceMeta.source}</p>}
+                {game.priceMeta?.source && (
+                  <p className="text-[10px] text-[#636E72]">
+                    {t('game.detail.source', { source: game.priceMeta.source })}
+                  </p>
+                )}
               </div>
             )}
 
             {/* Notes */}
             {game.notes && (
               <div className="p-4 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF] text-xs text-[#636E72]">
-                <span className="text-[10px] font-bold text-[#636E72] block mb-1">메모</span>
+                <span className="text-[10px] font-bold text-[#636E72] block mb-1">{t('game.detail.notes')}</span>
                 <p className="leading-relaxed whitespace-pre-line">{game.notes}</p>
               </div>
             )}
@@ -422,17 +460,17 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               type="button"
               onClick={() => onDelete(game)}
               className="px-4 py-3 bg-[#FEEBEC] hover:bg-[#FCD7D7] text-[#EB4D4B] text-xs font-bold rounded-full transition-colors flex items-center justify-center gap-1 shrink-0"
-              title="게임 삭제"
+              title={t('game.delete')}
             >
               <Trash2 className="w-4 h-4" />
-              <span>삭제</span>
+              <span>{t('common.delete')}</span>
             </button>
             <button
               type="button"
               onClick={() => onEdit(game)}
               className="flex-1 py-3 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#2D3436] text-xs font-bold rounded-full transition-colors text-center"
             >
-              정보 수정
+              {t('game.detail.editInfo')}
             </button>
             <button
               id="game-detail-start-play-btn"
@@ -441,7 +479,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               className="flex-2 py-3 bg-[#4834D4] hover:bg-[#3c2ab9] active:bg-[#3c2ab9] text-white text-xs font-bold rounded-full transition-colors text-center flex items-center justify-center gap-1.5"
             >
               <PlusCircle className="w-4 h-4" />
-              <span>플레이 기록</span>
+              <span>{t('game.detail.logPlay')}</span>
             </button>
           </div>
         </motion.div>

@@ -5,7 +5,7 @@ import { storage } from './storage';
 import { resolveApiUrl } from '../utils/apiOrigin';
 import { compressImage } from '../utils/imageCompressor';
 import { isNativeShell } from '../utils/nativeShell';
-import { PUBLIC_SCAN_ERROR } from '../utils/publicScanError';
+import { translate } from '../i18n/translate';
 import { scanAvailableFromResponse } from '../utils/scanAvailability';
 import { findSeedMatch, type SeedMatch } from '../utils/titleMatch';
 
@@ -29,28 +29,28 @@ export interface ScanCandidate {
 
 export class ScanNotConfiguredError extends Error {
   constructor() {
-    super('사진 인식 기능이 아직 설정되지 않았습니다. 관리자에게 문의해주세요.');
+    super(translate('scan.notConfigured'));
     this.name = 'ScanNotConfiguredError';
   }
 }
 
 export class ScanConsentRequiredError extends Error {
   constructor() {
-    super('사진 인식 동의가 필요합니다.');
+    super(translate('scan.consentRequired'));
     this.name = 'ScanConsentRequiredError';
   }
 }
 
 export class ScanDisabledError extends Error {
   constructor() {
-    super('사진 인식이 꺼져 있습니다.');
+    super(translate('scan.disabled'));
     this.name = 'ScanDisabledError';
   }
 }
 
 export class ScanFailedError extends Error {
   constructor() {
-    super(PUBLIC_SCAN_ERROR);
+    super(translate('scan.failed'));
     this.name = 'ScanFailedError';
   }
 }
@@ -120,7 +120,7 @@ export async function scanGamePhotos(files: File[], seeds: SeedGame[] = SEED_GAM
   assertScanAllowed();
   if (files.length === 0) return [];
   if (files.length > MAX_SCAN_IMAGES) {
-    throw new Error(`사진은 한 번에 ${MAX_SCAN_IMAGES}장까지 인식할 수 있습니다.`);
+    throw new Error(translate('errors.scanTooMany', { count: MAX_SCAN_IMAGES }));
   }
 
   const compressed = await Promise.all(files.map((file) => compressImage(file)));
@@ -136,7 +136,7 @@ export async function scanGamePhotos(files: File[], seeds: SeedGame[] = SEED_GAM
   try {
     payload = await response.json();
   } catch {
-    throw new Error('사진 인식 서버 응답을 읽지 못했습니다.');
+    throw new Error(translate('errors.scanUnreadable'));
   }
 
   if (!response.ok) throw errorForScanResponse(payload);

@@ -104,6 +104,22 @@ describe('parseBackup: games', () => {
     });
   });
 
+  it('keeps a locale title and still drops fields the file must not set', () => {
+    const game = parseGame({
+      title: '카탄',
+      titleDe: ' Die Siedler von Catan ',
+      titleFr: 'Les Colons de Catane',
+      titleJa: 'カタンの開拓者',
+      userId: 'attacker',
+      order: 4
+    });
+    expect(game.data.titleDe).toBe('Die Siedler von Catan');
+    expect(game.data.titleFr).toBe('Les Colons de Catane');
+    expect(game.data.titleJa).toBe('カタンの開拓者');
+    expect(game.data).not.toHaveProperty('userId');
+    expect(game.data).not.toHaveProperty('order');
+  });
+
   it('keeps valid values and remembers the backup id only as sourceId', () => {
     const game = parseGame({
       id: 'game_from_backup',

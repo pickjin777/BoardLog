@@ -1,5 +1,6 @@
 import type React from 'react';
 import { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Search, Plus, LayoutGrid, List, Download, MessageCircle } from 'lucide-react';
 import type { UserGame, PlayRecord, GameOwnershipStatus, MyGameResult, TabType } from './types';
 import { ToastProvider, useToast } from './context/ToastContext';
@@ -32,7 +33,10 @@ import { ConfirmModal } from './components/ConfirmModal';
 import { LocalStorageNotice } from './components/LocalStorageNotice';
 import { LoadingState, EmptyState, ErrorState } from './components/StateViews';
 import { TreasureReveal, type TreasureMoment } from './components/TreasureReveal';
+import { ownershipLabel, resultLabel } from './i18n/labels';
+import { formatLocaleDate } from './utils/formatters';
 import { dayHeading } from './utils/memoryCard';
+import { matchesAnyTitle } from './utils/titleMatch';
 import { cleanMemo, mostPlayed } from './utils/shelf';
 import {
   didLevelUp,
@@ -69,6 +73,7 @@ const OWNERSHIP_TABS: (GameOwnershipStatus | '전체')[] = [
 const PLAY_RESULT_TABS: (MyGameResult | '전체')[] = ['전체', '승리', '패배', '무승부'];
 
 const MainApp: React.FC = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { showToast } = useToast();
 
@@ -227,12 +232,12 @@ const MainApp: React.FC = () => {
       setPlays(fetchedPlays);
       syncProgress(fetchedGames, fetchedPlays);
     } catch {
-      setLoadError('데이터를 불러오는 중 오류가 발생했습니다.');
-      showToast('데이터 불러오기 실패', 'error');
+      setLoadError(t('shell.toast.loadDataError'));
+      showToast(t('shell.toast.loadDataFailed'), 'error');
     } finally {
       setIsLoading(false);
     }
-  }, [user, showToast, syncProgress]);
+  }, [user, showToast, syncProgress, t]);
 
   useEffect(() => {
     loadData();
@@ -254,7 +259,7 @@ const MainApp: React.FC = () => {
         if (viewingGame?.id === updated.id) {
           setViewingGame(updated);
         }
-        showToast(`'${updated.title}' 정보가 수정되었습니다.`, 'success');
+        showToast(t('shell.toast.gameUpdated', { title: updated.title }), 'success');
       }
     } else {
       // Create
@@ -263,7 +268,7 @@ const MainApp: React.FC = () => {
       const nextGames = [newGame, ...games];
       setGames(nextGames);
       if (!syncProgress(nextGames, plays)) setTreasure('acquire');
-      showToast(`'${newGame.title}'이(가) 내 게임에 추가되었습니다!`, 'success');
+      showToast(t('shell.toast.gameAdded', { title: newGame.title }), 'success');
     }
     setEditingGame(null);
     setIsGameFormOpen(false);
@@ -274,7 +279,7 @@ const MainApp: React.FC = () => {
     const updated = await storage.updateUserGame(user.uid, viewingGame.id, { memo: cleanMemo(memo) });
     setGames((current) => current.map((game) => (game.id === updated.id ? updated : game)));
     setViewingGame(updated);
-    showToast('메모를 저장했습니다.', 'success');
+    showToast(t('shell.toast.memoSaved'), 'success');
   };
 
   const handleRegisterScannedGames = async (scanned: Omit<UserGame, 'id' | 'createdAt' | 'updatedAt'>[]) => {
@@ -293,7 +298,7 @@ const MainApp: React.FC = () => {
         if (!syncProgress(nextGames, plays)) setTreasure('acquire');
       }
     }
-    showToast(`${created.length}개 게임이 등록되었습니다.`, 'success');
+    showToast(t('shell.toast.gamesRegistered', { count: created.length, n: created.length }), 'success');
   };
 
   const handleConfirmDeleteGame = async () => {
@@ -307,10 +312,10 @@ const MainApp: React.FC = () => {
         if (viewingGame?.id === deletingGame.id) {
           setViewingGame(null);
         }
-        showToast(`'${deletingGame.title}'이(가) 삭제되었습니다.`, 'info');
+        showToast(t('shell.toast.gameDeleted', { title: deletingGame.title }), 'info');
       }
     } catch {
-      showToast('삭제 중 오류가 발생했습니다.', 'error');
+      showToast(t('shell.toast.deleteError'), 'error');
     } finally {
       setDeletingGame(null);
     }
@@ -330,19 +335,19 @@ const MainApp: React.FC = () => {
         track('share_link_opened');
         setIncomingShare(shared);
       } else {
-        showToast('공유 링크가 손상되어 기록을 열 수 없습니다.', 'error');
+        showToast(t('shell.toast.shareDamaged'), 'error');
       }
     };
     readSharedHash();
     window.addEventListener('hashchange', readSharedHash);
     return () => window.removeEventListener('hashchange', readSharedHash);
-  }, [showToast]);
+  }, [showToast, t]);
 
   const handleAddSharedPlay = async (myIndex: number) => {
     if (!user || !incomingShare) return;
     const imported = normalizePlay(toRecipientRecord(incomingShare, myIndex));
     if (!imported) {
-      showToast('공유된 기록을 읽지 못했습니다.', 'error');
+      showToast(t('shell.toast.shareUnreadable'), 'error');
       return;
     }
     try {
@@ -354,16 +359,16 @@ const MainApp: React.FC = () => {
         progress: null
       });
       if (plan.newPlays.length === 0) {
-        showToast('이미 내 기록에 있는 게임이에요.', 'info');
+        showToast(t('shell.toast.shareDuplicate'), 'info');
       } else {
         await storage.commitImport(user.uid, plan);
         track('share_link_added');
         await loadData();
-        showToast('내 기록에 추가했어요.', 'success');
+        showToast(t('shell.toast.shareAdded'), 'success');
       }
       setIncomingShare(null);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : '기록을 추가하지 못했습니다.', 'error');
+      showToast(err instanceof Error ? err.message : t('shell.toast.shareAddFailed'), 'error');
     }
   };
 
@@ -372,9 +377,9 @@ const MainApp: React.FC = () => {
     try {
       const removed = await storage.removeSampleData(user.uid);
       await loadData();
-      showToast(`예시 기록 ${removed.plays}개, 예시 게임 ${removed.games}개를 지웠습니다.`, 'success');
+      showToast(t('shell.toast.sampleRemoved', { plays: removed.plays, games: removed.games }), 'success');
     } catch {
-      showToast('예시 데이터를 지우지 못했습니다.', 'error');
+      showToast(t('shell.toast.sampleRemoveFailed'), 'error');
     }
   };
 
@@ -395,7 +400,7 @@ const MainApp: React.FC = () => {
         const updatedGames = await storage.getUserGames(user.uid);
         setGames(updatedGames);
         syncProgress(updatedGames, nextPlays);
-        showToast('플레이 기록이 수정되었습니다.', 'success');
+        showToast(t('shell.toast.playUpdated'), 'success');
       }
     } else {
       // Create
@@ -408,7 +413,7 @@ const MainApp: React.FC = () => {
       const updatedGames = await storage.getUserGames(user.uid);
       setGames(updatedGames);
       syncProgress(updatedGames, nextPlays);
-      showToast('플레이 기록을 저장했습니다', 'success');
+      showToast(t('shell.toast.playSaved'), 'success');
       track('share_sheet_opened');
       setSharingPlay(newPlay);
     }
@@ -430,10 +435,10 @@ const MainApp: React.FC = () => {
         const updatedGames = await storage.getUserGames(user.uid);
         setGames(updatedGames);
         syncProgress(updatedGames, nextPlays);
-        showToast('플레이 기록이 삭제되었습니다.', 'info');
+        showToast(t('shell.toast.playDeleted'), 'info');
       }
     } catch {
-      showToast('기록 삭제 중 오류가 발생했습니다.', 'error');
+      showToast(t('shell.toast.playDeleteError'), 'error');
     } finally {
       setDeletingPlay(null);
     }
@@ -451,8 +456,7 @@ const MainApp: React.FC = () => {
   const filteredGames = games.filter((g) => {
     const matchesSearch =
       !gameSearch.trim() ||
-      g.title.toLowerCase().includes(gameSearch.toLowerCase()) ||
-      g.titleEn.toLowerCase().includes(gameSearch.toLowerCase()) ||
+      matchesAnyTitle(g, gameSearch) ||
       g.publisher.toLowerCase().includes(gameSearch.toLowerCase()) ||
       g.genre.some((tag) => tag.toLowerCase().includes(gameSearch.toLowerCase())) ||
       g.storageLocation.toLowerCase().includes(gameSearch.toLowerCase());
@@ -522,7 +526,7 @@ const MainApp: React.FC = () => {
           }}
         />
         {isLoading ? (
-          <LoadingState message="보드로그 데이터를 불러오는 중입니다..." />
+          <LoadingState message={t('shell.state.loadingBoardlog')} />
         ) : loadError ? (
           <ErrorState message={loadError} onRetry={loadData} />
         ) : (
@@ -557,13 +561,15 @@ const MainApp: React.FC = () => {
             {/* 2. GAMES TAB (내 보드게임) */}
             {activeTab === 'games' && (
               <div className="space-y-4 pb-6">
-                {/* Title stays full width. At 320px a side-by-side row crushed it into "내 보드게 / 임". */}
+                {/* Title stays full width. At 320px a side-by-side row wrapped the heading mid-word. */}
                 <div className="space-y-3">
                   <div>
                     <h2 id="games-tab-title" className="text-xl font-black text-[#1E272E]">
-                      내 보드게임 컬렉션
+                      {t('shell.games.collection')}
                     </h2>
-                    <p className="text-xs text-[#636E72]">총 {games.length}개의 게임</p>
+                    <p className="text-xs text-[#636E72]">
+                      {t('shell.games.total', { count: games.length, n: games.length })}
+                    </p>
                   </div>
 
                   <div className="flex items-center gap-1.5 overflow-x-auto pb-1 [&>button]:shrink-0">
@@ -576,10 +582,10 @@ const MainApp: React.FC = () => {
                         setIsGameFormOpen(true);
                       }}
                       className="btn-gold inline-flex items-center gap-1.5 rounded-full px-4 text-xs font-medium"
-                      title="게임 등록"
+                      title={t('shell.games.add')}
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      <span>게임 등록</span>
+                      <span>{t('shell.games.add')}</span>
                     </button>
 
                     {/* KakaoTalk Share Button */}
@@ -588,11 +594,11 @@ const MainApp: React.FC = () => {
                       type="button"
                       onClick={() => setIsKakaoShareOpen(true)}
                       className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FEE500] hover:bg-[#F5DC00] active:bg-[#E8CE00] text-[#191919] rounded-2xl text-xs font-black shadow-xs transition-colors border border-[#F5DC00]"
-                      title="소장 보드게임 목록 카카오톡 공유 (전체 / 4인이하 등 조건 선택)"
+                      title={t('shell.games.kakaoTitle')}
                     >
                       <MessageCircle className="w-3.5 h-3.5 fill-[#191919]" />
-                      <span className="hidden sm:inline">카카오톡 공유</span>
-                      <span className="sm:hidden">카톡 공유</span>
+                      <span className="hidden sm:inline">{t('shell.games.kakaoShare')}</span>
+                      <span className="sm:hidden">{t('shell.games.kakaoShareShort')}</span>
                     </button>
 
                     {/* Catalog Print & PDF Export Button */}
@@ -601,10 +607,10 @@ const MainApp: React.FC = () => {
                       type="button"
                       onClick={() => setIsCatalogModalOpen(true)}
                       className="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-[#F8F9FA] text-[#1E272E] rounded-2xl text-xs font-bold border border-[#E9ECEF] shadow-sm transition-colors"
-                      title="소장 도록 PDF 저장 및 인쇄"
+                      title={t('shell.games.catalogTitle')}
                     >
                       <Download className="w-3.5 h-3.5 text-[#4834D4]" />
-                      <span className="hidden sm:inline">PDF 도록 / 인쇄</span>
+                      <span className="hidden sm:inline">{t('shell.games.catalog')}</span>
                       <span className="sm:hidden">PDF</span>
                     </button>
 
@@ -613,9 +619,9 @@ const MainApp: React.FC = () => {
                         type="button"
                         onClick={() => setGameViewMode('grid')}
                         className={`rounded-xl ${gameViewMode === 'grid' ? 'chip-on' : 'chip-off'}`}
-                        aria-label="격자 보기"
+                        aria-label={t('shell.games.grid')}
                         aria-pressed={gameViewMode === 'grid'}
-                        title="격자 보기"
+                        title={t('shell.games.grid')}
                       >
                         <LayoutGrid className="w-4 h-4" />
                       </button>
@@ -623,9 +629,9 @@ const MainApp: React.FC = () => {
                         type="button"
                         onClick={() => setGameViewMode('list')}
                         className={`rounded-xl ${gameViewMode === 'list' ? 'chip-on' : 'chip-off'}`}
-                        aria-label="목록 보기"
+                        aria-label={t('shell.games.list')}
                         aria-pressed={gameViewMode === 'list'}
-                        title="목록 보기"
+                        title={t('shell.games.list')}
                       >
                         <List className="w-4 h-4" />
                       </button>
@@ -642,8 +648,8 @@ const MainApp: React.FC = () => {
                   <input
                     id="games-search-input"
                     type="text"
-                    aria-label="게임 검색"
-                    placeholder="게임, 장르, 보관 장소"
+                    aria-label={t('shell.games.searchLabel')}
+                    placeholder={t('shell.games.searchPlaceholder')}
                     value={gameSearch}
                     onChange={(e) => setGameSearch(e.target.value)}
                     className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E9ECEF] rounded-full text-xs text-[#1E272E] focus:outline-hidden focus:ring-2 focus:ring-[#4834D4]/20 focus:border-[#4834D4] shadow-sm transition-colors"
@@ -662,7 +668,7 @@ const MainApp: React.FC = () => {
                         selectedOwnership === tab ? 'chip-on' : 'chip-off'
                       }`}
                     >
-                      {tab}
+                      {tab === '전체' ? t('common.all') : ownershipLabel(tab)}
                     </button>
                   ))}
                 </div>
@@ -680,7 +686,7 @@ const MainApp: React.FC = () => {
                         onClick={() => setSelectedTag(null)}
                         className={`shrink-0 whitespace-nowrap rounded-full px-4 ${selectedTag === null ? 'chip-on' : 'chip-off'}`}
                       >
-                        태그 전체
+                        {t('shell.games.allTags')}
                       </button>
                       {tags.map((tag) => (
                         <button
@@ -731,9 +737,9 @@ const MainApp: React.FC = () => {
                   )
                 ) : games.length === 0 ? (
                   <EmptyState
-                    title="등록된 게임이 없습니다"
-                    description="게임을 등록하면 플레이를 이 기록에 묶을 수 있습니다."
-                    actionText="게임 등록"
+                    title={t('shell.games.emptyTitle')}
+                    description={t('shell.games.emptyDescription')}
+                    actionText={t('shell.games.add')}
                     onAction={() => {
                       setEditingGame(null);
                       setIsGameFormOpen(true);
@@ -741,7 +747,7 @@ const MainApp: React.FC = () => {
                   />
                 ) : (
                   <div className="p-8 bg-white rounded-2xl border border-[#E9ECEF] text-center space-y-3 shadow-sm">
-                    <p className="text-xs text-[#636E72]">'{gameSearch}' 검색 조건에 맞는 게임이 없습니다.</p>
+                    <p className="text-xs text-[#636E72]">{t('shell.games.noMatch', { query: gameSearch })}</p>
                     <button
                       type="button"
                       onClick={() => {
@@ -751,7 +757,7 @@ const MainApp: React.FC = () => {
                       className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#4834D4] hover:bg-[#3c2ab9] text-white text-xs font-bold rounded-full transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      <span>'{gameSearch}' 직접 등록하기</span>
+                      <span>{t('shell.state.directAdd', { query: gameSearch })}</span>
                     </button>
                   </div>
                 )}
@@ -764,8 +770,10 @@ const MainApp: React.FC = () => {
                 {/* Header */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <h2 className="text-xl font-black text-[#1E272E]">플레이 기록</h2>
-                    <p className="text-xs text-[#636E72]">총 {plays.length}회의 플레이 기록</p>
+                    <h2 className="text-xl font-black text-[#1E272E]">{t('shell.nav.plays')}</h2>
+                    <p className="text-xs text-[#636E72]">
+                      {t('shell.plays.total', { count: plays.length, n: plays.length })}
+                    </p>
                   </div>
 
                   <button
@@ -779,7 +787,7 @@ const MainApp: React.FC = () => {
                     className="btn-gold inline-flex items-center gap-1.5 rounded-full px-4 text-xs font-medium"
                   >
                     <Plus className="w-4 h-4" />
-                    <span>새 기록</span>
+                    <span>{t('shell.plays.new')}</span>
                   </button>
                 </div>
 
@@ -787,7 +795,7 @@ const MainApp: React.FC = () => {
                   <Suspense
                     fallback={
                       <div role="status" className="paper rounded-3xl px-4 py-6 text-sm text-[#1C160E]">
-                        달력을 불러오는 중
+                        {t('shell.plays.calendarLoading')}
                       </div>
                     }
                   >
@@ -803,14 +811,16 @@ const MainApp: React.FC = () => {
 
                 {selectedPlayDate && (
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-[#F6EBD4]">{dayHeading(selectedPlayDate)}의 추억 카드</p>
+                    <p className="text-sm font-bold text-[#F6EBD4]">
+                      {t('shell.plays.memoryCards', { day: dayHeading(selectedPlayDate) })}
+                    </p>
                     <button
                       id="plays-show-all-btn"
                       type="button"
                       onClick={() => setSelectedPlayDate(null)}
                       className="btn-cream rounded-full px-4 text-sm"
                     >
-                      전체 기록
+                      {t('shell.plays.all')}
                     </button>
                   </div>
                 )}
@@ -824,8 +834,8 @@ const MainApp: React.FC = () => {
                   <input
                     id="plays-search-input"
                     type="text"
-                    aria-label="플레이 기록 검색"
-                    placeholder="게임, 참여자, 장소"
+                    aria-label={t('shell.plays.searchLabel')}
+                    placeholder={t('shell.plays.searchPlaceholder')}
                     value={playSearch}
                     onChange={(e) => setPlaySearch(e.target.value)}
                     className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E9ECEF] rounded-full text-xs text-[#1E272E] focus:outline-hidden focus:ring-2 focus:ring-[#4834D4]/20 focus:border-[#4834D4] shadow-sm transition-colors"
@@ -844,7 +854,7 @@ const MainApp: React.FC = () => {
                         selectedPlayResult === tab ? 'chip-on' : 'chip-off'
                       }`}
                     >
-                      {tab}
+                      {tab === '전체' ? t('common.all') : resultLabel(tab)}
                     </button>
                   ))}
                 </div>
@@ -858,9 +868,9 @@ const MainApp: React.FC = () => {
                   </div>
                 ) : plays.length === 0 ? (
                   <EmptyState
-                    title="아직 플레이 기록이 없습니다"
-                    description="참여자와 승자만 적어도 한 판이 남습니다."
-                    actionText="첫 플레이 기록 남기기"
+                    title={t('shell.plays.emptyTitle')}
+                    description={t('shell.plays.emptyDescription')}
+                    actionText={t('shell.plays.first')}
                     onAction={() => {
                       setEditingPlay(null);
                       setPreselectedGameForPlay(null);
@@ -873,8 +883,8 @@ const MainApp: React.FC = () => {
                     className="p-8 bg-white rounded-2xl border border-[#E9ECEF] text-center text-sm text-[#F6EBD4] shadow-sm"
                   >
                     {selectedPlayDate
-                      ? `${dayHeading(selectedPlayDate)}의 조건에 맞는 기록이 없습니다.`
-                      : `'${playSearch}' 조건에 해당하는 플레이 기록이 없습니다.`}
+                      ? t('shell.plays.noDayMatch', { day: dayHeading(selectedPlayDate) })
+                      : t('shell.plays.noSearchMatch', { query: playSearch })}
                   </div>
                 )}
               </div>
@@ -885,7 +895,7 @@ const MainApp: React.FC = () => {
               <Suspense
                 fallback={
                   <p role="status" className="paper mb-4 rounded-3xl px-4 py-4 text-sm text-[#1C160E]">
-                    배지를 불러오는 중
+                    {t('shell.plays.badgesLoading')}
                   </p>
                 }
               >
@@ -936,7 +946,7 @@ const MainApp: React.FC = () => {
       <KakaoShareModal
         isOpen={isKakaoShareOpen}
         games={games}
-        ownerName={user?.nickname || '나'}
+        ownerName={user?.nickname || t('shell.me')}
         onClose={() => setIsKakaoShareOpen(false)}
       />
 
@@ -944,7 +954,7 @@ const MainApp: React.FC = () => {
       <GameCatalogModal
         isOpen={isCatalogModalOpen}
         games={games}
-        ownerName={user?.nickname || '나'}
+        ownerName={user?.nickname || t('shell.me')}
         onClose={() => setIsCatalogModalOpen(false)}
       />
 
@@ -987,7 +997,7 @@ const MainApp: React.FC = () => {
       />
 
       {viewingGame && (
-        <Suspense fallback={<p role="status">게임을 여는 중</p>}>
+        <Suspense fallback={<p role="status">{t('shell.games.opening')}</p>}>
           <GameDetailModal
             isOpen
             game={viewingGame}
@@ -1076,9 +1086,9 @@ const MainApp: React.FC = () => {
       {/* Delete Game Confirmation Modal */}
       <ConfirmModal
         isOpen={!!deletingGame}
-        title="보드게임 삭제"
-        message={`'${deletingGame?.title}' 게임을 내 목록에서 삭제하시겠습니까? 기록된 플레이 내역은 유지됩니다.`}
-        confirmText="삭제하기"
+        title={t('shell.games.deleteTitle')}
+        message={t('shell.games.deleteMessage', { title: deletingGame?.title ?? '' })}
+        confirmText={t('shell.confirm.delete')}
         isDestructive
         onConfirm={handleConfirmDeleteGame}
         onCancel={() => setDeletingGame(null)}
@@ -1087,9 +1097,12 @@ const MainApp: React.FC = () => {
       {/* Delete Play Confirmation Modal */}
       <ConfirmModal
         isOpen={!!deletingPlay}
-        title="플레이 기록 삭제"
-        message={`'${deletingPlay?.gameTitle}' (${deletingPlay?.date}) 기록을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.`}
-        confirmText="삭제하기"
+        title={t('shell.plays.deleteTitle')}
+        message={t('shell.plays.deleteMessage', {
+          title: deletingPlay?.gameTitle ?? '',
+          date: deletingPlay?.date ? formatLocaleDate(deletingPlay.date) : ''
+        })}
+        confirmText={t('shell.confirm.delete')}
         isDestructive
         onConfirm={handleConfirmDeletePlay}
         onCancel={() => setDeletingPlay(null)}

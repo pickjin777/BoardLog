@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SEED_GAMES } from '../data/seedGames';
 import type { SeedGame } from '../types';
-import { findSeedMatch, MATCH_THRESHOLD, normalizeTitle, similarity } from './titleMatch';
+import { findSeedMatch, MATCH_THRESHOLD, matchesAnyTitle, normalizeTitle, similarity } from './titleMatch';
 
 const seed = (title: string, titleEn = ''): SeedGame => ({ ...SEED_GAMES[0], id: title, title, titleEn });
 
@@ -43,6 +43,21 @@ describe('findSeedMatch', () => {
 
   it('matches through the English title', () => {
     expect(findSeedMatch('SPLENDOR!', seeds)?.game.title).toBe('스플렌더');
+  });
+
+  it('matches a locale title and every alias field', () => {
+    const localized = {
+      ...seed('카탄', 'Catan'),
+      titleDe: 'Die Siedler von Catan',
+      titleJa: 'カタンの開拓者',
+      aliases: ['카탄의 개척자']
+    };
+    expect(findSeedMatch('Die Siedler von Catan', [localized])?.game.title).toBe('카탄');
+    expect(findSeedMatch('カタンの開拓者', [localized])?.game.title).toBe('카탄');
+    expect(matchesAnyTitle(localized, 'siedler')).toBe(true);
+    expect(matchesAnyTitle(localized, '개척자')).toBe(true);
+    expect(matchesAnyTitle(localized, '   ')).toBe(false);
+    expect(matchesAnyTitle({ title: '카탄', titleFr: '' }, 'colons')).toBe(false);
   });
 
   it('tolerates a one-letter misread', () => {

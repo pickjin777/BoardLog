@@ -1,8 +1,12 @@
 import type React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Users, Clock, Flame, CheckSquare, Trash2 } from 'lucide-react';
 import type { UserGame } from '../types';
+import { ownershipLabel } from '../i18n/labels';
+import { formatPlayerLabel } from '../utils/formatters';
 import { getOwnershipBadgeColor } from './GameCard';
 import { CoverImage } from './CoverPlaceholder';
+import { useGameTitle } from './useGameTitle';
 
 interface GameListItemProps {
   game: UserGame;
@@ -11,6 +15,12 @@ interface GameListItemProps {
 }
 
 export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDelete }) => {
+  const { t } = useTranslation();
+  const { primary, secondary } = useGameTitle(game);
+  const players =
+    game.minPlayers === game.maxPlayers
+      ? formatPlayerLabel(`${game.minPlayers}인`)
+      : formatPlayerLabel(`${game.minPlayers}-${game.maxPlayers}인`);
   return (
     <div
       id={`game-list-item-${game.id}`}
@@ -19,17 +29,17 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDel
       <button
         type="button"
         onClick={onClick}
-        aria-label={`${game.title} 열기`}
+        aria-label={t('game.open', { title: primary })}
         className="absolute inset-0 z-0 rounded-2xl"
       />
       <div className="relative z-10 flex min-w-0 flex-1 items-center gap-4 pointer-events-none">
         {/* Thumbnail */}
         <div className="relative w-16 h-16 rounded-xl bg-[#F8F9FA] overflow-hidden shrink-0 border border-[#E9ECEF]">
           <CoverImage
-            title={game.title}
+            title={primary}
             imageUrl={game.imageUrl}
             credit={game.imageCredit}
-            alt={game.title}
+            alt={primary}
             className="h-full w-full object-cover"
           />
         </div>
@@ -42,22 +52,23 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDel
                 game.ownershipStatus
               )}`}
             >
-              {game.ownershipStatus}
+              {ownershipLabel(game.ownershipStatus)}
             </span>
             <h4 className="text-xs font-black text-[#1E272E] truncate group-hover:text-[#4834D4] transition-colors">
-              {game.title}
+              {primary}
+              {secondary ? <span className="truncate text-[10px] font-medium text-[#636E72]">{secondary}</span> : null}
             </h4>
           </div>
 
           <div className="flex items-center gap-2 text-[10px] text-[#636E72]">
             <span className="flex items-center gap-0.5">
               <Users className="w-3 h-3 text-[#636E72]" />
-              {game.minPlayers === game.maxPlayers ? `${game.minPlayers}인` : `${game.minPlayers}~${game.maxPlayers}인`}
+              {players}
             </span>
             <span>•</span>
             <span className="flex items-center gap-0.5">
               <Clock className="w-3 h-3 text-[#636E72]" />
-              {game.playTime}분
+              {t('duration.minutes_other', { count: game.playTime })}
             </span>
             {game.weight > 0 && (
               <>
@@ -77,14 +88,14 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDel
         <div className="text-right shrink-0 flex items-center gap-2">
           <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#636E72] bg-[#F1F3F5] px-2.5 py-1 rounded-full border border-[#E9ECEF]">
             <CheckSquare className="w-3 h-3 text-[#4834D4]" />
-            {game.playCount || 0}회
+            {t('game.plays', { count: game.playCount || 0 })}
           </span>
 
           {onDelete && (
             <button
               type="button"
-              aria-label="게임 삭제"
-              title="게임 삭제"
+              aria-label={t('game.delete')}
+              title={t('game.delete')}
               onClick={onDelete}
               className="pointer-events-auto relative z-20 w-7 h-7 rounded-full text-[#636E72] hover:text-[#EB4D4B] hover:bg-[#FEEBEC] flex items-center justify-center transition-colors"
             >

@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Camera, Loader2, AlertCircle, Check, RotateCw, ArrowDown, ArrowRight } from 'lucide-react';
 import type { UserGame } from '../types';
@@ -16,7 +17,7 @@ import {
   type TitleOrientation,
   MAX_SCAN_IMAGES
 } from '../services/gameScanner';
-import { PUBLIC_SCAN_ERROR } from '../utils/publicScanError';
+import { translate } from '../i18n/translate';
 import { normalizeTitle } from '../utils/titleMatch';
 import { useDialogA11y } from './useDialogA11y';
 
@@ -29,14 +30,13 @@ const UNMATCHED_DEFAULTS = {
   maxPlayers: 4,
   recommendedAge: 8,
   playTime: 30,
-  weight: 2.0,
-  notes: '사진으로 등록했습니다. 상세 정보를 채워주세요.'
+  weight: 2.0
 } as const;
 
-const ORIENTATION_LABEL: Record<TitleOrientation, { text: string; Icon: typeof ArrowRight }> = {
-  horizontal: { text: '가로', Icon: ArrowRight },
-  vertical: { text: '세로', Icon: ArrowDown },
-  rotated: { text: '세워짐', Icon: RotateCw }
+const ORIENTATION_LABEL: Record<TitleOrientation, { key: string; Icon: typeof ArrowRight }> = {
+  horizontal: { key: 'game.scan.horizontal', Icon: ArrowRight },
+  vertical: { key: 'game.scan.vertical', Icon: ArrowDown },
+  rotated: { key: 'game.scan.rotated', Icon: RotateCw }
 };
 
 interface GameScanModalProps {
@@ -57,6 +57,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
   existingGames,
   onRegister
 }) => {
+  const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const [isScanning, setIsScanning] = useState(false);
@@ -132,7 +133,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
       try {
         const found = await scanGamePhotos(files);
         if (found.length === 0) {
-          setError('사진에서 보드게임 박스를 찾지 못했습니다. 제목이 보이도록 다시 찍어주세요.');
+          setError(t('game.scan.noneFound'));
         }
         setCandidates(found);
         setTitles(Object.fromEntries(found.map((c) => [c.id, c.match?.game.title ?? c.detection.title])));
@@ -147,12 +148,14 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
           setError(null);
           return;
         }
-        setError(err instanceof ScanFailedError ? err.message : err instanceof Error ? err.message : PUBLIC_SCAN_ERROR);
+        setError(
+          err instanceof ScanFailedError ? err.message : err instanceof Error ? err.message : translate('scan.failed')
+        );
       } finally {
         setIsScanning(false);
       }
     },
-    [recognitionOn]
+    [recognitionOn, t]
   );
 
   const selected = useMemo(
@@ -171,6 +174,13 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
       return {
         title,
         titleEn: seed?.titleEn ?? candidate.detection.titleEn ?? '',
+        ...(seed && title === seed.title
+          ? {
+              ...(seed.titleDe ? { titleDe: seed.titleDe } : {}),
+              ...(seed.titleFr ? { titleFr: seed.titleFr } : {}),
+              ...(seed.titleJa ? { titleJa: seed.titleJa } : {})
+            }
+          : {}),
         imageUrl: seed?.imageUrl ?? '',
         ...(seed?.imageCredit
           ? {
@@ -194,10 +204,10 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
         storageLocation: '',
         condition: '상',
         tags: seed ? [...seed.genre] : [...UNMATCHED_DEFAULTS.genre],
-        notes: seed?.description ?? UNMATCHED_DEFAULTS.notes,
+        notes: seed?.description ?? t('game.scan.defaultNotes'),
         ownershipStatus: '보유중',
         playCount: 0,
-        priceMeta: { source: '사진 인식 등록', verifiedDate: formatDate(), isManual: false }
+        priceMeta: { source: t('game.scan.registeredSource'), verifiedDate: formatDate(), isManual: false }
       };
     });
 
@@ -206,11 +216,11 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
       reset();
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : '등록 중 오류가 발생했습니다.');
+      setError(err instanceof Error ? err.message : t('game.scan.registerFailed'));
     } finally {
       setIsSaving(false);
     }
-  }, [selected, titles, onRegister, reset, onClose]);
+  }, [selected, titles, onRegister, reset, onClose, t]);
 
   return (
     <AnimatePresence>
@@ -241,15 +251,15 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                 </div>
                 <div>
                   <h2 id="scan-modal-title" className="text-base font-black text-[#1E272E]">
-                    사진으로 일괄 등록
+                    {t('game.scan.title')}
                   </h2>
-                  <p className="text-[11px] text-[#636E72]">책장 사진을 올리면 박스 제목을 읽어 한 번에 등록합니다</p>
+                  <p className="text-[11px] text-[#636E72]">{t('game.scan.subtitle')}</p>
                 </div>
               </div>
               <button
                 id="scan-modal-close-btn"
                 type="button"
-                aria-label="닫기"
+                aria-label={t('common.close')}
                 onClick={handleClose}
                 className="p-1.5 text-[#636E72] hover:text-[#1E272E] rounded-full hover:bg-[#F1F3F5] transition-colors"
               >
@@ -273,11 +283,9 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                   id="scan-consent-dialog"
                   className="space-y-3 rounded-2xl border border-[#C6B48A] bg-[#F6EBD4] p-4"
                 >
-                  <h3 className="text-sm font-medium text-[#1C160E]">사진 인식 안내</h3>
+                  <h3 className="text-sm font-medium text-[#1C160E]">{t('game.scan.consentTitle')}</h3>
                   <p className="text-xs leading-relaxed text-[#1C160E]">
-                    고른 사진(최대 {MAX_SCAN_IMAGES}장)은 이 기기에서 크기를 줄이고, 위치 등 사진에 붙은 정보(EXIF)를
-                    제거한 뒤 보드로그 서버를 거쳐 Google Gemini로 보내 게임 이름을 읽는 데 쓰입니다. 보드로그는 이
-                    사진을 저장하지 않습니다.
+                    {t('game.scan.consentBody', { count: MAX_SCAN_IMAGES })}
                   </p>
                   <label
                     className="flex min-h-12 items-center gap-2 text-xs text-[#1C160E]"
@@ -289,7 +297,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                       checked={consentChecked}
                       onChange={(event) => setConsentChecked(event.target.checked)}
                     />
-                    위 내용을 확인했습니다
+                    {t('game.scan.consentChecked')}
                   </label>
                   <div className="flex gap-2">
                     <button
@@ -298,7 +306,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                       onClick={handleClose}
                       className="min-h-12 flex-1 rounded-full bg-[#243044] px-3 text-xs font-medium text-[#F6EBD4]"
                     >
-                      동의하지 않음
+                      {t('game.scan.decline')}
                     </button>
                     <button
                       id="scan-consent-confirm"
@@ -311,7 +319,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                       }}
                       className="btn-gold min-h-12 flex-1 rounded-full px-3 text-xs font-medium disabled:opacity-50"
                     >
-                      동의하고 계속
+                      {t('game.scan.accept')}
                     </button>
                   </div>
                 </div>
@@ -325,21 +333,21 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                   className="w-full py-10 border-2 border-dashed border-[#E9ECEF] hover:border-[#4834D4] rounded-2xl flex flex-col items-center gap-2 transition-colors"
                 >
                   <Camera className="w-7 h-7 text-[#636E72]" />
-                  <span className="text-xs font-bold text-[#1E272E]">사진 선택 (최대 {MAX_SCAN_IMAGES}장)</span>
+                  <span className="text-xs font-bold text-[#1E272E]">
+                    {t('game.scan.pick', { count: MAX_SCAN_IMAGES })}
+                  </span>
                   <span className="text-[11px] text-[#636E72]">
-                    {allowRecognition
-                      ? '가로·세로로 쓰인 제목, 세워둔 박스 모두 인식합니다'
-                      : '인식 설정이 없으면 이름은 읽지 않고, 고른 사진은 기기에만 있습니다'}
+                    {allowRecognition ? t('game.scan.recognizeAll') : t('game.scan.stayOnDevice')}
                   </span>
                 </button>
               )}
 
               {manualEntry && (
                 <div id="scan-manual-fallback" className="rounded-2xl border border-[#898B8D] bg-[#F8F9FA] p-4">
-                  <p className="text-xs font-bold text-[#1E272E]">이 사진에서 이름을 읽지 않았습니다.</p>
+                  <p className="text-xs font-bold text-[#1E272E]">{t('game.scan.notRead')}</p>
                   <p className="mt-1 break-all text-[11px] leading-relaxed text-[#636E72]">
-                    인식 설정이 없어 고른 사진은 서버로 보내지 않았습니다.
-                    {pickedLabel ? ` 선택한 파일: ${pickedLabel}` : ''}
+                    {t('game.scan.notSent')}
+                    {pickedLabel ? t('game.scan.pickedFile', { name: pickedLabel }) : ''}
                   </p>
                   <button
                     id="scan-manual-entry-btn"
@@ -347,7 +355,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                     onClick={onManualEntry}
                     className="mt-3 inline-flex rounded-full bg-[#4834D4] px-4 py-2.5 text-[11px] font-bold text-white"
                   >
-                    직접 입력으로 등록
+                    {t('game.form.manualEntry')}
                   </button>
                 </div>
               )}
@@ -355,8 +363,8 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
               {isScanning && (
                 <div className="py-12 flex flex-col items-center gap-3">
                   <Loader2 className="w-7 h-7 text-[#4834D4] animate-spin" />
-                  <span className="text-xs font-bold text-[#1E272E]">사진에서 게임 이름을 읽는 중…</span>
-                  <span className="text-[11px] text-[#636E72]">10초 정도 걸릴 수 있습니다</span>
+                  <span className="text-xs font-bold text-[#1E272E]">{t('game.scan.reading')}</span>
+                  <span className="text-[11px] text-[#636E72]">{t('game.scan.mayTake')}</span>
                 </div>
               )}
 
@@ -371,7 +379,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                 <>
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#1E272E]">
-                      {candidates.length}개 인식 · {selected.length}개 선택됨
+                      {t('game.scan.summary', { found: candidates.length, selected: selected.length })}
                     </span>
                     <button
                       id="scan-rescan-btn"
@@ -379,7 +387,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                       onClick={() => fileInputRef.current?.click()}
                       className="text-[11px] font-bold text-[#4834D4] hover:underline"
                     >
-                      다시 찍기
+                      {t('game.scan.retake')}
                     </button>
                   </div>
 
@@ -388,7 +396,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                       const title = titles[candidate.id] ?? '';
                       const isOff = !!excluded[candidate.id];
                       const owned = ownedTitles.has(normalizeTitle(title));
-                      const { text: orientText, Icon: OrientIcon } = ORIENTATION_LABEL[candidate.detection.orientation];
+                      const { key: orientKey, Icon: OrientIcon } = ORIENTATION_LABEL[candidate.detection.orientation];
 
                       return (
                         <div
@@ -400,7 +408,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                           <div className="flex items-start gap-2">
                             <button
                               type="button"
-                              aria-label={isOff ? '등록 포함' : '등록 제외'}
+                              aria-label={isOff ? t('game.scan.include') : t('game.scan.exclude')}
                               onClick={() => setExcluded((prev) => ({ ...prev, [candidate.id]: !prev[candidate.id] }))}
                               className={`w-5 h-5 mt-0.5 rounded-lg flex items-center justify-center shrink-0 border transition-colors ${
                                 isOff ? 'border-[#CED4DA] bg-white' : 'border-[#4834D4] bg-[#4834D4] text-white'
@@ -421,27 +429,27 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                               <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
                                 {candidate.match ? (
                                   <span className="px-2 py-0.5 bg-[#E8F3ED] text-[#1B6B43] rounded-full text-[10px] font-bold">
-                                    시드 매칭 {Math.round(candidate.match.score * 100)}%
+                                    {t('game.scan.seedMatch', { percent: Math.round(candidate.match.score * 100) })}
                                   </span>
                                 ) : (
                                   <span className="px-2 py-0.5 bg-[#FBF3E2] text-[#8A6516] rounded-full text-[10px] font-bold">
-                                    새 게임 · 정보 비어 있음
+                                    {t('game.scan.newGame')}
                                   </span>
                                 )}
                                 <span className="px-2 py-0.5 bg-[#F1F3F5] text-[#636E72] rounded-full text-[10px] font-bold inline-flex items-center gap-1">
                                   <OrientIcon className="w-2.5 h-2.5" />
-                                  {orientText}
+                                  {t(orientKey)}
                                 </span>
                                 {owned && (
                                   <span className="px-2 py-0.5 bg-[#FDECEA] text-[#C0392B] rounded-full text-[10px] font-bold">
-                                    이미 보유 중
+                                    {t('game.scan.alreadyOwned')}
                                   </span>
                                 )}
                               </div>
 
                               {candidate.detection.title !== title && (
                                 <p className="text-[10px] text-[#636E72] mt-1">
-                                  사진에서 읽은 값: {candidate.detection.title}
+                                  {t('game.scan.readValue', { title: candidate.detection.title })}
                                 </p>
                               )}
                             </div>
@@ -463,7 +471,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                   disabled={isSaving}
                   className="px-4 py-3 rounded-full text-xs font-bold text-[#636E72] hover:bg-[#F1F3F5] transition-colors disabled:opacity-50"
                 >
-                  취소
+                  {t('common.cancel')}
                 </button>
                 <button
                   id="scan-register-btn"
@@ -473,7 +481,9 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                   className="flex-1 py-3 bg-[#4834D4] text-white rounded-full text-xs font-bold transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-2"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  <span>{isSaving ? '등록 중…' : `${selected.length}개 등록하기`}</span>
+                  <span>
+                    {isSaving ? t('game.scan.registering') : t('game.scan.registerCount', { count: selected.length })}
+                  </span>
                 </button>
               </div>
             )}

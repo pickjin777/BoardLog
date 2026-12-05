@@ -1,4 +1,6 @@
 import { Component, useEffect, type ErrorInfo, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { translate } from '../i18n/translate';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -9,6 +11,9 @@ interface ErrorBoundaryState {
 }
 
 export function ErrorFallback({ onReload }: { onReload: () => void }) {
+  // The fallback unit test renders this without main.tsx, which is what normally starts i18n.
+  translate('common.loading');
+  const { t } = useTranslation();
   useEffect(() => {
     try {
       sessionStorage.removeItem('boardlog-preview-error');
@@ -19,18 +24,15 @@ export function ErrorFallback({ onReload }: { onReload: () => void }) {
   return (
     <div id="app-error-screen" className="flex min-h-screen items-center justify-center bg-[#0E1628] p-6">
       <div className="w-full max-w-sm rounded-3xl bg-[#F6EBD4] p-6 text-[#1C160E]">
-        <h1 className="text-xl font-medium">화면을 열지 못했습니다</h1>
-        <p className="mt-3 text-sm leading-relaxed">
-          잠시 문제가 생겼습니다. 다시 불러오기를 눌러 주세요. 기록은 이 기기에 있습니다. 기기를 바꾸기 전에는 마이
-          화면의 JSON 백업을 받아 두세요.
-        </p>
+        <h1 className="text-xl font-medium">{t('shell.error.title')}</h1>
+        <p className="mt-3 text-sm leading-relaxed">{t('shell.error.body')}</p>
         <button
           id="app-error-reload"
           type="button"
           onClick={onReload}
           className="btn-gold mt-5 w-full rounded-full px-4 text-sm font-medium"
         >
-          다시 불러오기
+          {t('shell.error.reload')}
         </button>
       </div>
     </div>

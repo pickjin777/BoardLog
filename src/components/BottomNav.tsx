@@ -1,4 +1,5 @@
 import type React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Home, Layers, Plus, Trophy, User } from 'lucide-react';
 import type { TabType } from '../types';
 
@@ -14,6 +15,7 @@ const tabClass = (active: boolean) =>
   }`;
 
 export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, onQuickAddPlay }) => {
+  const { t } = useTranslation();
   return (
     <nav
       id="bottom-navigation-bar"
@@ -28,7 +30,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, o
           className={tabClass(currentTab === 'home')}
         >
           <Home className="mb-0.5 h-4 w-4 lg:mb-0" strokeWidth={1.5} />
-          <span className="text-[12px] lg:text-sm">홈</span>
+          <span className="text-[12px] lg:text-sm">{t('shell.nav.home')}</span>
           <span className={`nav-pip ${currentTab === 'home' ? 'is-on' : ''}`} aria-hidden="true" />
         </button>
 
@@ -40,7 +42,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, o
           className={tabClass(currentTab === 'games')}
         >
           <Layers className="mb-0.5 h-4 w-4 lg:mb-0" strokeWidth={1.5} />
-          <span className="text-[12px] lg:text-sm">내 게임</span>
+          <span className="text-[12px] lg:text-sm">{t('shell.nav.games')}</span>
           <span className={`nav-pip ${currentTab === 'games' ? 'is-on' : ''}`} aria-hidden="true" />
         </button>
 
@@ -49,13 +51,13 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, o
             id="nav-fab-add-play"
             type="button"
             onClick={onQuickAddPlay}
-            aria-label="기록 추가"
+            aria-label={t('shell.nav.addPlay')}
             className="btn-gold flex h-12 w-12 items-center justify-center rounded-full lg:h-11 lg:w-full lg:gap-2 lg:rounded-2xl"
           >
             <Plus className="h-5 w-5 lg:h-4 lg:w-4" strokeWidth={1.5} />
-            <span className="hidden text-sm font-medium lg:inline">기록 추가</span>
+            <span className="hidden text-sm font-medium lg:inline">{t('shell.nav.addPlay')}</span>
           </button>
-          <span className="mt-0.5 text-[12px] font-medium text-[#E2B657] lg:hidden">기록 추가</span>
+          <span className="mt-0.5 text-[12px] font-medium text-[#E2B657] lg:hidden">{t('shell.nav.addPlay')}</span>
         </div>
 
         <button
@@ -66,7 +68,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, o
           className={tabClass(currentTab === 'plays')}
         >
           <Trophy className="mb-0.5 h-4 w-4 lg:mb-0" strokeWidth={1.5} />
-          <span className="text-[12px] lg:text-sm">플레이 기록</span>
+          <span className="text-[12px] lg:text-sm">{t('shell.nav.plays')}</span>
           <span className={`nav-pip ${currentTab === 'plays' ? 'is-on' : ''}`} aria-hidden="true" />
         </button>
 
@@ -78,7 +80,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, o
           className={tabClass(currentTab === 'mypage')}
         >
           <User className="mb-0.5 h-4 w-4 lg:mb-0" strokeWidth={1.5} />
-          <span className="text-[12px] lg:text-sm">마이</span>
+          <span className="text-[12px] lg:text-sm">{t('shell.nav.my')}</span>
           <span className={`nav-pip ${currentTab === 'mypage' ? 'is-on' : ''}`} aria-hidden="true" />
         </button>
       </div>

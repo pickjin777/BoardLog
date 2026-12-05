@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   X,
@@ -17,9 +18,10 @@ import {
 } from 'lucide-react';
 import type { UserGame, SeedGame, GameOwnershipStatus, GameCondition } from '../types';
 import { SEED_GAMES } from '../data/seedGames';
+import { conditionLabel, genreLabel, ownershipLabel } from '../i18n/labels';
 import { seedMatchesQuery } from '../utils/titleMatch';
 import { storage } from '../services/storage';
-import { formatDate } from '../utils/formatters';
+import { formatDate, formatLocaleDate, formatPlayerLabel } from '../utils/formatters';
 import { applyImageFallback } from '../utils/imageFallback';
 import { cleanMemo, cleanTags } from '../utils/shelf';
 import { CoverImage } from './CoverPlaceholder';
@@ -78,6 +80,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
   onOpenScan,
   onPickPhoto
 }) => {
+  const { t } = useTranslation();
   // Search state (when adding a new game)
   const [searchQuery, setSearchQuery] = useState(defaultSearchQuery);
   const [selectedSeed, setSelectedSeed] = useState<SeedGame | null>(null);
@@ -112,7 +115,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
   const [originalPrice, setOriginalPrice] = useState<number | ''>('');
   const [marketPrice, setMarketPrice] = useState<number | ''>('');
   const [purchaseDate, setPurchaseDate] = useState(formatDate());
-  const [priceSource, setPriceSource] = useState('사용자 수동 입력');
+  const [priceSource, setPriceSource] = useState(() => t('game.form.manualSource'));
 
   // UI accordion for optional deep details
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -150,7 +153,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
       setOriginalPrice(initialGame.originalPrice || '');
       setMarketPrice(initialGame.marketPrice || '');
       setPurchaseDate(initialGame.purchaseDate || formatDate());
-      setPriceSource(initialGame.priceMeta?.source || '사용자 수동 입력');
+      setPriceSource(initialGame.priceMeta?.source || t('game.form.manualSource'));
       setSelectedSeed(null);
     } else {
       // Reset
@@ -179,12 +182,12 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
       setOriginalPrice('');
       setMarketPrice('');
       setPurchaseDate(formatDate());
-      setPriceSource('사용자 수동 입력');
+      setPriceSource(t('game.form.manualSource'));
       setSearchQuery(defaultSearchQuery);
       setSelectedSeed(null);
     }
     setFormError(null);
-  }, [initialGame, defaultSearchQuery, isOpen]);
+  }, [initialGame, defaultSearchQuery, isOpen, t]);
 
   // Seed search matching
   const filteredSeeds = searchQuery.trim() ? SEED_GAMES.filter((g) => seedMatchesQuery(g, searchQuery)) : [];
@@ -221,13 +224,20 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
-      setFormError('게임명을 입력해 주세요.');
+      setFormError(t('game.form.nameRequired'));
       return;
     }
     if ((Number(minPlayers) || 1) > (Number(maxPlayers) || 1)) {
-      setFormError('최소 인원이 최대 인원보다 큽니다.');
+      setFormError(t('game.form.playersOrder'));
       return;
     }
+
+    const localeTitleSource =
+      selectedSeed && title.trim() === selectedSeed.title
+        ? selectedSeed
+        : !selectedSeed && initialGame && title.trim() === initialGame.title
+          ? initialGame
+          : null;
 
     setIsSubmitting(true);
     setFormError(null);
@@ -237,6 +247,9 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
         {
           title: title.trim(),
           titleEn: titleEn.trim(),
+          titleDe: localeTitleSource?.titleDe ?? '',
+          titleFr: localeTitleSource?.titleFr ?? '',
+          titleJa: localeTitleSource?.titleJa ?? '',
           imageUrl: imageUrl.trim(),
           ...(imageCredit.trim()
             ? {
@@ -265,7 +278,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
           ownershipStatus,
           playCount: Number(playCount) || 0,
           priceMeta: {
-            source: priceSource.trim() || '사용자 수동 입력',
+            source: priceSource.trim() || t('game.form.manualSource'),
             verifiedDate: formatDate(),
             isManual: true
           }
@@ -274,7 +287,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
       );
       onClose();
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : '저장 중 오류가 발생했습니다.');
+      setFormError(err instanceof Error ? err.message : t('game.form.saveFailed'));
     } finally {
       setIsSubmitting(false);
     }
@@ -310,15 +323,15 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               </div>
               <div>
                 <h2 id="game-form-title" className="text-base font-black text-[#1E272E]">
-                  {initialGame ? '보드게임 정보 수정' : '새 보드게임 등록'}
+                  {initialGame ? t('game.form.editTitle') : t('game.form.addTitle')}
                 </h2>
-                <p className="text-[11px] text-[#636E72]">내 컬렉션에 추가하고 플레이를 기록하세요</p>
+                <p className="text-[11px] text-[#636E72]">{t('game.form.subtitle')}</p>
               </div>
             </div>
             <button
               id="game-form-close-btn"
               type="button"
-              aria-label="닫기"
+              aria-label={t('common.close')}
               onClick={onClose}
               className="p-1.5 text-[#636E72] hover:text-[#1E272E] rounded-full hover:bg-[#F1F3F5] transition-colors"
             >
@@ -341,10 +354,8 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   <Camera className="w-4.5 h-4.5" />
                 </div>
                 <div className="min-w-0">
-                  <span className="block text-xs font-bold">사진으로 여러 개 한 번에 등록</span>
-                  <span className="block text-[11px] text-[#1A1408]/80">
-                    책장을 찍으면 박스 제목을 읽어 목록으로 만들어 줍니다
-                  </span>
+                  <span className="block text-xs font-bold">{t('game.form.scanMany')}</span>
+                  <span className="block text-[11px] text-[#1A1408]/80">{t('game.form.scanManyHint')}</span>
                 </div>
               </button>
             )}
@@ -353,10 +364,8 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 id="game-form-scan-unavailable"
                 className="w-full p-4 bg-[#F8F9FA] border border-[#898B8D] rounded-2xl text-left"
               >
-                <p className="text-xs font-bold text-[#1E272E]">사진 인식이 꺼져 있습니다.</p>
-                <p className="text-[11px] text-[#636E72] mt-1 leading-relaxed">
-                  이름은 읽지 않고, 사진을 서버로 보내지 않습니다. 고른 뒤 직접 입력으로 등록하세요.
-                </p>
+                <p className="text-xs font-bold text-[#1E272E]">{t('scan.disabled')}</p>
+                <p className="text-[11px] text-[#636E72] mt-1 leading-relaxed">{t('game.form.scanOffHint')}</p>
                 {onPickPhoto && (
                   <button
                     id="game-form-pick-photo-btn"
@@ -365,7 +374,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                     className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-2 text-[11px] font-bold text-[#1E272E] border border-[#898B8D] hover:border-[#4834D4]"
                   >
                     <Camera className="w-3.5 h-3.5" />
-                    사진 선택
+                    {t('game.form.pickPhoto')}
                   </button>
                 )}
               </div>
@@ -378,7 +387,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   htmlFor="seed-game-search-input"
                   className="block text-xs font-bold text-[#1E272E] mb-1.5 flex items-center gap-1.5"
                 >
-                  <span>시드 목록에서 찾기</span>
+                  <span>{t('game.form.findSeed')}</span>
                 </label>
                 <div className="relative">
                   <Search
@@ -388,7 +397,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   <input
                     id="seed-game-search-input"
                     type="text"
-                    placeholder="예: 스플렌더, 카탄, 루미큐브, 윙스팬, 테라포밍 마스..."
+                    placeholder={t('game.form.seedPlaceholder')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-9 pr-3 py-2 bg-white border border-[#898B8D] rounded-2xl text-xs text-[#1E272E] focus:outline-hidden focus:border-[#4834D4] transition-colors"
@@ -423,27 +432,29 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                             <p className="text-[10px] text-[#636E72] truncate">
                               {[
                                 seed.genre.join(', '),
-                                seed.minPlayers && seed.maxPlayers ? `${seed.minPlayers}~${seed.maxPlayers}인` : '',
-                                seed.playTime ? `${seed.playTime}분` : ''
+                                seed.minPlayers && seed.maxPlayers
+                                  ? formatPlayerLabel(`${seed.minPlayers}~${seed.maxPlayers}인`)
+                                  : '',
+                                seed.playTime ? t('duration.minutes_other', { count: seed.playTime }) : ''
                               ]
                                 .filter(Boolean)
                                 .join(' • ')}
                             </p>
                           </div>
                           <span className="text-[11px] font-bold text-[#4834D4] shrink-0 bg-[#4834D4]/10 px-2.5 py-1 rounded-full">
-                            선택
+                            {t('game.form.choose')}
                           </span>
                         </button>
                       ))
                     ) : (
                       <div className="p-3 text-center text-xs text-[#636E72]">
-                        '{searchQuery}' 시드 결과가 없습니다.{' '}
+                        {t('game.form.seedEmpty', { query: searchQuery })}{' '}
                         <button
                           type="button"
                           onClick={() => setTitle(searchQuery)}
                           className="text-[#4834D4] font-bold underline ml-1"
                         >
-                          직접 입력으로 등록
+                          {t('game.form.manualEntry')}
                         </button>
                       </div>
                     )}
@@ -465,13 +476,13 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               {/* Game Title */}
               <div>
                 <label htmlFor="game-input-title" className="block text-xs font-bold text-[#1E272E] mb-1">
-                  게임명 (한글) <span className="text-[#EB4D4B]">*</span>
+                  {t('game.form.titleKo')} <span className="text-[#EB4D4B]">*</span>
                 </label>
                 <input
                   id="game-input-title"
                   type="text"
                   required
-                  placeholder="예: 스플렌더"
+                  placeholder={t('game.form.titlePlaceholder')}
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   className="w-full px-4 py-2.5 bg-[#F1F3F5] border border-[#898B8D] rounded-2xl text-xs font-medium text-[#1E272E] focus:bg-white focus:outline-hidden focus:border-[#4834D4] transition-colors"
@@ -482,12 +493,12 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="game-input-title-en" className="block text-xs font-bold text-[#1E272E] mb-1">
-                    영문명
+                    {t('game.form.titleEn')}
                   </label>
                   <input
                     id="game-input-title-en"
                     type="text"
-                    placeholder="예: Splendor"
+                    placeholder={t('game.form.titleEnPlaceholder')}
                     value={titleEn}
                     onChange={(e) => setTitleEn(e.target.value)}
                     className="w-full px-3 py-2 bg-[#F1F3F5] border border-[#898B8D] rounded-2xl text-xs text-[#1E272E] focus:bg-white focus:outline-hidden focus:border-[#4834D4] transition-colors"
@@ -495,12 +506,12 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 </div>
                 <div>
                   <label htmlFor="game-input-publisher" className="block text-xs font-bold text-[#1E272E] mb-1">
-                    제작사 / 유통사
+                    {t('game.form.publisher')}
                   </label>
                   <input
                     id="game-input-publisher"
                     type="text"
-                    placeholder="예: 코리아보드게임즈"
+                    placeholder={t('game.form.publisherPlaceholder')}
                     value={publisher}
                     onChange={(e) => setPublisher(e.target.value)}
                     className="w-full px-3 py-2 bg-[#F1F3F5] border border-[#898B8D] rounded-2xl text-xs text-[#1E272E] focus:bg-white focus:outline-hidden focus:border-[#4834D4] transition-colors"
@@ -514,8 +525,8 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   htmlFor="game-input-image-url"
                   className="block text-xs font-bold text-[#1E272E] mb-1 flex items-center justify-between"
                 >
-                  <span>박스 아트 이미지 URL</span>
-                  <span className="text-[10px] text-[#636E72] font-normal">웹 링크 또는 기본 이미지</span>
+                  <span>{t('game.form.imageUrl')}</span>
+                  <span className="text-[10px] text-[#636E72] font-normal">{t('game.form.imageHint')}</span>
                 </label>
                 <div className="flex gap-2">
                   <div className="relative flex-1">
@@ -532,7 +543,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   {imageUrl && (
                     <img
                       src={imageUrl}
-                      alt="미리보기"
+                      alt={t('game.form.previewAlt')}
                       referrerPolicy="no-referrer"
                       className="w-9 h-9 rounded-xl object-cover border border-[#898B8D] shrink-0"
                       onError={applyImageFallback}
@@ -542,12 +553,12 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               </div>
 
               <label className="block">
-                <span className="mb-1 block text-xs font-bold text-[#1E272E]">내 태그</span>
+                <span className="mb-1 block text-xs font-bold text-[#1E272E]">{t('game.form.myTags')}</span>
                 <input
                   id="game-input-tags"
                   value={tagText}
                   onChange={(event) => setTagText(event.target.value)}
-                  placeholder="쉼표로 구분, 예: 2인, 파티"
+                  placeholder={t('game.form.tagsPlaceholder')}
                   className="w-full rounded-2xl border border-[#898B8D] bg-[#F1F3F5] px-3 py-2 text-xs text-[#1E272E]"
                 />
               </label>
@@ -556,7 +567,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="game-select-ownership" className="block text-xs font-bold text-[#1E272E] mb-1">
-                    보유 상태 <span className="text-[#EB4D4B]">*</span>
+                    {t('game.form.ownership')} <span className="text-[#EB4D4B]">*</span>
                   </label>
                   <select
                     id="game-select-ownership"
@@ -566,14 +577,14 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   >
                     {OWNERSHIP_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt}
+                        {ownershipLabel(opt)}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div>
                   <label htmlFor="game-select-condition" className="block text-xs font-bold text-[#1E272E] mb-1">
-                    구성품 상태
+                    {t('game.form.condition')}
                   </label>
                   <select
                     id="game-select-condition"
@@ -583,7 +594,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   >
                     {CONDITION_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt}
+                        {conditionLabel(opt)}
                       </option>
                     ))}
                   </select>
@@ -599,14 +610,14 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                       className="text-xs font-bold text-[#1E272E] flex items-center gap-1"
                     >
                       <Calendar className="w-3.5 h-3.5 text-[#4834D4]" />
-                      <span>구매 일시 (구매일자)</span>
+                      <span>{t('game.form.purchaseDate')}</span>
                     </label>
                     <button
                       type="button"
                       onClick={() => setPurchaseDate(formatDate())}
                       className="text-[10px] text-[#4834D4] hover:underline font-bold"
                     >
-                      오늘
+                      {t('game.form.today')}
                     </button>
                   </div>
                   <input
@@ -624,7 +635,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                       onClick={() => setPurchaseDate(formatDate())}
                       className="px-2 py-0.5 rounded-md text-[10px] bg-white border border-[#898B8D] hover:bg-[#F1F3F5] text-[#636E72] font-bold shrink-0"
                     >
-                      오늘 ({formatDate()})
+                      {t('game.form.todayDated', { date: formatLocaleDate() })}
                     </button>
                     <button
                       type="button"
@@ -636,7 +647,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                       }}
                       className="px-2 py-0.5 rounded-md text-[10px] bg-white border border-[#898B8D] hover:bg-[#F1F3F5] text-[#636E72] font-medium shrink-0"
                     >
-                      1달 전
+                      {t('game.form.monthAgo')}
                     </button>
                     <button
                       type="button"
@@ -648,24 +659,24 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                       }}
                       className="px-2 py-0.5 rounded-md text-[10px] bg-white border border-[#898B8D] hover:bg-[#F1F3F5] text-[#636E72] font-medium shrink-0"
                     >
-                      1년 전
+                      {t('game.form.yearAgo')}
                     </button>
                   </div>
                 </div>
 
                 <div>
                   <label htmlFor="game-input-storage-location" className="block text-xs font-bold text-[#1E272E] mb-1">
-                    보관 장소 (선택)
+                    {t('game.form.storage')}
                   </label>
                   <input
                     id="game-input-storage-location"
                     type="text"
-                    placeholder="예: 거실 수납장 1열, 서재 책장"
+                    placeholder={t('game.form.storagePlaceholder')}
                     value={storageLocation}
                     onChange={(e) => setStorageLocation(e.target.value)}
                     className="w-full px-3 py-2 bg-white border border-[#898B8D] rounded-2xl text-xs text-[#1E272E] focus:outline-hidden focus:border-[#4834D4] transition-colors"
                   />
-                  <p className="text-[10px] text-[#636E72] mt-1.5">어디에 보관되어 있는지 메모해두세요</p>
+                  <p className="text-[10px] text-[#636E72] mt-1.5">{t('game.form.storageHint')}</p>
                 </div>
               </div>
 
@@ -673,7 +684,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               <fieldset className="border-0 p-0 m-0 min-w-0">
                 <legend className="block text-xs font-bold text-[#1E272E] mb-1 flex items-center gap-1">
                   <Tag className="w-3 h-3 text-[#636E72]" />
-                  <span>장르 선택 (다중 선택 가능)</span>
+                  <span>{t('game.form.genres')}</span>
                 </legend>
                 <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1.5 bg-[#F1F3F5] rounded-2xl border border-[#898B8D]">
                   {GENRE_PRESETS.map((g) => {
@@ -690,7 +701,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                             : 'bg-white text-[#636E72] hover:bg-[#E9ECEF] border border-[#898B8D]'
                         }`}
                       >
-                        {g}
+                        {genreLabel(g)}
                       </button>
                     );
                   })}
@@ -701,7 +712,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               <div className="grid grid-cols-3 gap-2">
                 <div>
                   <label htmlFor="game-input-min-players" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                    최소 인원
+                    {t('game.form.minPlayers')}
                   </label>
                   <input
                     id="game-input-min-players"
@@ -715,7 +726,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 </div>
                 <div>
                   <label htmlFor="game-input-max-players" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                    최대 인원
+                    {t('game.form.maxPlayers')}
                   </label>
                   <input
                     id="game-input-max-players"
@@ -729,7 +740,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 </div>
                 <div>
                   <label htmlFor="game-input-playtime" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                    플레이타임(분)
+                    {t('game.form.playTime')}
                   </label>
                   <input
                     id="game-input-playtime"
@@ -752,7 +763,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 onClick={() => setShowAdvanced(!showAdvanced)}
                 className="w-full flex items-center justify-between py-2 text-xs font-bold text-[#1E272E] hover:text-[#4834D4] transition-colors"
               >
-                <span>상세 정보 & 구매 가격 입력 (선택)</span>
+                <span>{t('game.form.advanced')}</span>
                 {showAdvanced ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
 
@@ -762,7 +773,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label htmlFor="game-input-weight" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                        난이도 (1.0 ~ 5.0)
+                        {t('game.form.weight')}
                       </label>
                       <input
                         id="game-input-weight"
@@ -780,12 +791,12 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                         htmlFor="game-input-best-players"
                         className="block text-[11px] font-bold text-[#1E272E] mb-1"
                       >
-                        권장 인원
+                        {t('game.form.bestPlayers')}
                       </label>
                       <input
                         id="game-input-best-players"
                         type="text"
-                        placeholder="예: 3인, 4인"
+                        placeholder={t('game.form.bestPlayersPlaceholder')}
                         value={bestPlayers}
                         onChange={(e) => setBestPlayers(e.target.value)}
                         className="w-full px-3 py-2 bg-white border border-[#898B8D] rounded-2xl text-xs text-[#1E272E]"
@@ -797,12 +808,9 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   <div className="p-4 bg-white rounded-2xl border border-[#898B8D] space-y-2 shadow-sm">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#1E272E]">
                       <HelpCircle className="w-3.5 h-3.5 text-[#4834D4]" />
-                      <span>가격 데이터 정직성 안내</span>
+                      <span>{t('game.form.priceHonesty')}</span>
                     </div>
-                    <p className="text-[10px] text-[#636E72] leading-relaxed">
-                      보드로그의 모든 가격 정보는 사용자가 직접 수동 입력하며, 실시간 시세가 아닌 기록 당시의
-                      정보입니다.
-                    </p>
+                    <p className="text-[10px] text-[#636E72] leading-relaxed">{t('game.form.priceHonestyBody')}</p>
 
                     <div className="grid grid-cols-3 gap-2 pt-1">
                       <div>
@@ -810,7 +818,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                           htmlFor="game-input-purchase-price"
                           className="block text-[10px] font-bold text-[#1E272E] mb-1"
                         >
-                          구매가 (₩)
+                          {t('game.form.purchasePrice')}
                         </label>
                         <input
                           id="game-input-purchase-price"
@@ -826,7 +834,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                           htmlFor="game-input-original-price"
                           className="block text-[10px] font-bold text-[#1E272E] mb-1"
                         >
-                          정가 (₩)
+                          {t('game.form.listPrice')}
                         </label>
                         <input
                           id="game-input-original-price"
@@ -842,7 +850,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                           htmlFor="game-input-market-price"
                           className="block text-[10px] font-bold text-[#1E272E] mb-1"
                         >
-                          중고 시세 (₩)
+                          {t('game.form.marketPrice')}
                         </label>
                         <input
                           id="game-input-market-price"
@@ -860,12 +868,12 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                         htmlFor="game-input-price-source"
                         className="block text-[10px] font-bold text-[#1E272E] mb-1"
                       >
-                        가격 출처 / 확인일
+                        {t('game.form.priceSource')}
                       </label>
                       <input
                         id="game-input-price-source"
                         type="text"
-                        placeholder="예: 2026 보드게임 콘 현장 구매, 당근마켓"
+                        placeholder={t('game.form.priceSourcePlaceholder')}
                         value={priceSource}
                         onChange={(e) => setPriceSource(e.target.value)}
                         className="w-full px-3 py-1.5 bg-[#F1F3F5] border border-[#898B8D] rounded-xl text-[11px]"
@@ -876,12 +884,12 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   {/* Notes */}
                   <div>
                     <label htmlFor="game-input-notes" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                      메모 / 특이사항
+                      {t('game.form.notes')}
                     </label>
                     <textarea
                       id="game-input-notes"
                       rows={2}
-                      placeholder="프로텍터 슬리브 사이즈, 슬리브 여부, 확장팩 포함 여부 등"
+                      placeholder={t('game.form.notesPlaceholder')}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       className="w-full p-2.5 bg-white border border-[#898B8D] rounded-2xl text-xs text-[#1E272E]"
@@ -901,7 +909,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               onClick={onClose}
               className="px-5 py-3 text-xs font-bold text-[#636E72] hover:bg-[#F1F3F5] rounded-full transition-colors disabled:opacity-50"
             >
-              취소
+              {t('common.cancel')}
             </button>
             <button
               id="game-form-save-btn"
@@ -911,7 +919,13 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               className="inline-flex items-center gap-1.5 px-6 py-3 bg-[#4834D4] hover:bg-[#3c2ab9] active:bg-[#3c2ab9] text-white text-xs font-bold rounded-full transition-colors disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
-              <span>{isSubmitting ? '저장 중...' : initialGame ? '수정 완료' : '내 게임에 등록'}</span>
+              <span>
+                {isSubmitting
+                  ? t('game.form.saving')
+                  : initialGame
+                    ? t('game.form.savedEdit')
+                    : t('game.form.addToMine')}
+              </span>
             </button>
           </div>
         </motion.div>

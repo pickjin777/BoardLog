@@ -34,11 +34,13 @@
     "@vitejs/plugin-react": "^5.0.4",
     "canvas-confetti": "^1.9.4",
     "html2canvas": "^1.4.1",
+    "i18next": "^27.2.11",
     "jspdf": "^4.2.1",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "react": "^19.0.1",
-    "react-dom": "^19.0.1"
+    "react-dom": "^19.0.1",
+    "react-i18next": "^18.0.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

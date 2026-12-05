@@ -1,4 +1,5 @@
 import type { UserGame, PlayRecord, UserProfile } from '../types';
+import { translate } from '../i18n/translate';
 import { formatDate } from '../utils/formatters';
 import { type ParsedBackup, gameDedupKey, playDedupKey } from '../utils/backupImport';
 import { parseCollectorState, remapCollectorIds, type CollectorState } from '../utils/collectorProgress';
@@ -16,6 +17,7 @@ const LS_GUEST_UID = 'boardlog_guest_uid';
 const LS_SHARE_NAME = 'boardlog_share_name';
 const LS_SCAN_ENABLED = 'boardlog_scan_enabled';
 const LS_SCAN_CONSENT = 'boardlog_scan_consent';
+const LS_UI_LOCALE = 'boardlog_ui_locale';
 const LS_LOGIN_FAILURES = 'boardlog_login_failures';
 
 const PBKDF2_ITERATIONS = 210_000;
@@ -23,7 +25,7 @@ const PBKDF2_HASH = 'SHA-256';
 const PBKDF2_KEY_BITS = 256;
 const PBKDF2_SALT_BYTES = 16;
 
-const QUOTA_MESSAGE = '저장 공간이 가득 찼습니다. 사진 수를 줄이거나 오래된 기록을 정리한 뒤 다시 시도해주세요.';
+const quotaMessage = () => translate('errors.quota');
 
 const gamesKey = (uid: string) => `boardlog_games_${uid}`;
 const playsKey = (uid: string) => `boardlog_plays_${uid}`;
@@ -235,7 +237,7 @@ class BoardLogStorage {
 
       const settleFailure = () => {
         if (tx.error && tx.error.name === 'QuotaExceededError') {
-          reject(new Error(QUOTA_MESSAGE));
+          reject(new Error(quotaMessage()));
         } else {
           resolve(false);
         }
@@ -268,7 +270,7 @@ class BoardLogStorage {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (err) {
       if (isQuotaError(err)) {
-        throw new Error(QUOTA_MESSAGE);
+        throw new Error(quotaMessage());
       }
       throw err;
     }
@@ -342,7 +344,7 @@ class BoardLogStorage {
     const users = this.lsGet<Record<string, StoredUser>>(LS_ALL_USERS, {});
     const cleanEmail = email.trim().toLowerCase();
     if (users[cleanEmail]) {
-      throw new Error('이미 등록된 이메일 계정입니다.');
+      throw new Error(translate('errors.emailTaken'));
     }
 
     const uid = randomId('user');
@@ -373,7 +375,7 @@ class BoardLogStorage {
       throw new Error(message);
     };
 
-    if (!record) reject('등록되지 않은 이메일 계정입니다.');
+    if (!record) reject(translate('errors.emailUnknown'));
 
     if (record.password) {
       const candidate = await derivePasswordHash(
@@ -381,14 +383,14 @@ class BoardLogStorage {
         base64ToBytes(record.password.salt),
         record.password.iterations
       );
-      if (candidate !== record.password.hash) reject('비밀번호가 일치하지 않습니다.');
+      if (candidate !== record.password.hash) reject(translate('errors.password'));
     } else if (record.passwordHash && legacyHashMatches(password, record.passwordHash)) {
       record.password = await createPasswordRecord(password);
       delete record.passwordHash;
       users[cleanEmail] = record;
       this.lsSet(LS_ALL_USERS, users);
     } else {
-      reject('비밀번호가 일치하지 않습니다.');
+      reject(translate('errors.password'));
     }
 
     this.lsSetQuiet(LS_LOGIN_FAILURES, 0);
@@ -436,7 +438,7 @@ class BoardLogStorage {
     const guestUser: UserProfile = {
       uid: guestUid,
       email: 'guest@boardlog.app',
-      nickname: '게스트 플레이어',
+      nickname: translate('errors.guest'),
       isAnonymous: true,
       createdAt: formatDate(),
       theme: 'light'
@@ -464,7 +466,7 @@ class BoardLogStorage {
         for (const play of plays) tx.objectStore(STORE_PLAYS).delete(play.id);
       });
       if (!removed) {
-        throw new Error('이 기기의 기록을 지우지 못했습니다.');
+        throw new Error(translate('errors.deleteFailed'));
       }
     }
 
@@ -495,7 +497,7 @@ class BoardLogStorage {
   async updateProfile(uid: string, updates: Partial<UserProfile>): Promise<UserProfile> {
     const current = await this.getActiveSession();
     if (!current || current.uid !== uid) {
-      throw new Error('로그인이 필요합니다.');
+      throw new Error(translate('errors.needLogin'));
     }
     const updated: UserProfile = { ...current, ...updates };
     await this.setActiveSession(updated);
@@ -577,7 +579,7 @@ class BoardLogStorage {
     if ((await this.resolveBackend(uid)) === 'idb') {
       const existing = await this.idbReadOwned<UserGame>(STORE_GAMES, uid, id);
       if (!existing) {
-        throw new Error('수정할 게임을 찾을 수 없습니다.');
+        throw new Error(translate('errors.gameMissing'));
       }
       const merged = { ...existing, ...updates, updatedAt: formatDate() };
       if (await this.idbWrite(STORE_GAMES, (store) => store.put(merged))) {
@@ -589,7 +591,7 @@ class BoardLogStorage {
     const games = this.lsGet<UserGame[]>(gamesKey(uid), []);
     const index = games.findIndex((g) => g.id === id);
     if (index === -1) {
-      throw new Error('수정할 게임을 찾을 수 없습니다.');
+      throw new Error(translate('errors.gameMissing'));
     }
     games[index] = { ...games[index], ...updates, updatedAt: formatDate() };
     this.lsSet(gamesKey(uid), games);
@@ -678,7 +680,7 @@ class BoardLogStorage {
     if ((await this.resolveBackend(uid)) === 'idb') {
       const existing = await this.idbReadOwned<PlayRecord>(STORE_PLAYS, uid, id);
       if (!existing) {
-        throw new Error('수정할 플레이 기록을 찾을 수 없습니다.');
+        throw new Error(translate('errors.playMissing'));
       }
       const merged = { ...existing, ...updates, updatedAt: formatDate() };
       if (await this.idbWrite(STORE_PLAYS, (store) => store.put(merged))) {
@@ -690,7 +692,7 @@ class BoardLogStorage {
     const plays = this.lsGet<PlayRecord[]>(playsKey(uid), []);
     const index = plays.findIndex((p) => p.id === id);
     if (index === -1) {
-      throw new Error('수정할 플레이 기록을 찾을 수 없습니다.');
+      throw new Error(translate('errors.playMissing'));
     }
     plays[index] = { ...plays[index], ...updates, updatedAt: formatDate() };
     this.lsSet(playsKey(uid), plays);
@@ -758,6 +760,17 @@ class BoardLogStorage {
 
   revokePhotoScanConsent(): void {
     this.lsSetQuiet(LS_SCAN_CONSENT, '');
+  }
+
+  /** Saved language choice. Empty means follow the device, then Korean. */
+  getUiLocale(): string {
+    const value = this.lsGet<string>(LS_UI_LOCALE, '');
+    return /^[a-z]{2}$/.test(value) ? value : '';
+  }
+
+  setUiLocale(code: string): void {
+    if (!/^[a-z]{2}$/.test(code)) return;
+    this.lsSetQuiet(LS_UI_LOCALE, code);
   }
 
   // --- Import JSON backup ---
@@ -878,7 +891,7 @@ class BoardLogStorage {
         });
       });
       // Reads stay on IndexedDB for this account, so a LocalStorage fallback here would be invisible.
-      if (!written) throw new Error('복원 데이터를 저장하지 못했습니다. 다시 시도해주세요.');
+      if (!written) throw new Error(translate('errors.restoreFailed'));
       return;
     }
 
