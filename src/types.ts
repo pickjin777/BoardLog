@@ -118,7 +118,7 @@ export interface SeedGame {
   description?: string;
   /** BoardGameGeek thing id, only after the public game record was checked. */
   bggId?: number;
-  /** Publication year from that same BoardGameGeek record. */
+  /** Publication year from a checked public record. */
   year?: number;
   /** Other names that should find this same game (Korean spellings, short titles). */
   aliases?: string[];
