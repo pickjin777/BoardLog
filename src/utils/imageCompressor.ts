@@ -5,6 +5,9 @@ export interface CompressionResult {
   height: number;
 }
 
+/** Longest edge sent to Gemini. A smaller edge dropped titles on a shelf photo. */
+export const SCAN_IMAGE_MAX_EDGE = 1600;
+
 const RASTER_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/jpg'];
 
 export type ImageKind = 'ok' | 'heic' | 'unsupported';
@@ -72,7 +75,7 @@ export async function compressImage(file: File, rotationDeg: number = 0): Promis
   const canvas = document.createElement('canvas');
   try {
     img = await loadImage(url);
-    const maxDim = 1600;
+    const maxDim = SCAN_IMAGE_MAX_EDGE;
     let { width, height } = img;
 
     if (width > maxDim || height > maxDim) {
