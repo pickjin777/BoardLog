@@ -19,6 +19,8 @@ export const StableGameCard = memo(GameCard, sameGame);
 export const StableGameListItem = memo(GameListItem, sameGame);
 export const StablePlayCard = memo(
   PlayCard,
-  (prev: { play: PlayRecord; variant?: string }, next: { play: PlayRecord; variant?: string }) =>
-    prev.play === next.play && prev.variant === next.variant
+  (
+    prev: { play: PlayRecord; variant?: string; games?: unknown },
+    next: { play: PlayRecord; variant?: string; games?: unknown }
+  ) => prev.play === next.play && prev.variant === next.variant && prev.games === next.games
 );
