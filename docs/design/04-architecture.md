@@ -160,6 +160,8 @@ RLS 정책:
 
 Supabase 변수가 없으면 클라우드 모듈은 로드되지 않고, 클라우드 관련 메뉴도 표시하지 않는다. 기기 기록 기능은 그대로 동작한다.
 
+D-061의 관리 기능도 같은 두 공개 변수가 있을 때만 서버로 나간다. 없으면 `/admin`의 카탈로그 작업대(JSON 내보내기)만 기기에서 열리고, 공지·문의·집계는 요청을 만들지 않는다. 서비스 역할 키는 이 기능이 쓰지 않는다. 스키마는 `supabase/migrations/20261205120000_admin_console.sql`이다. 운영 적용은 소유자가 `supabase db push`로 한다(D-034).
+
 ### 8.2 출시 패키지의 광고·결제 (D-048)
 
 `android/gradle.properties`의 `boardlog.monetization`은 환경변수가 아니다. 기본값은 `false`다. 이 값이 `true`가 아니면 디버그·릴리스 안드로이드 패키지에 AdMob·Play Billing 네이티브 플러그인을 넣지 않고, 웹 번들도 두 플러그인 JS를 넣지 않는다. `VITE_*` 플래그는 그 다음에야 각각을 켠다. 매니페스트의 `tools:node="remove"`를 지워야 `AD_ID`와 `BILLING`이 돌아온다. 절차는 [data-safety](../play/data-safety.md).

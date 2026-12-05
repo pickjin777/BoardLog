@@ -25,6 +25,8 @@ import { dayHeading } from './utils/memoryCard';
 import { labelsForGameTitle } from './utils/temporaryCover';
 import { useGameTitle } from './components/useGameTitle';
 import { isOwnerAccount } from './utils/ownerAccount';
+import { supabaseConfigured } from './config/supabasePublic';
+import { HomeNotice } from './components/HomeNotice';
 import { cleanMemo, mostPlayed } from './utils/shelf';
 import {
   didLevelUp,
@@ -99,6 +101,20 @@ const MainApp: React.FC = () => {
   const [plays, setPlays] = useState<PlayRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!supabaseConfigured() || !user || user.isAnonymous || user.authProvider !== 'google') return;
+    if (!storage.allowsOffDeviceCollection()) {
+      void import('./services/cloud/session').then((mod) => mod.closeAdminSession());
+      return;
+    }
+    const playCount = plays.length;
+    const collectionCount = games.length;
+    const handle = window.setTimeout(() => {
+      void import('./services/cloud/publicCloud').then((mod) => mod.recordUsage(playCount, collectionCount));
+    }, 1500);
+    return () => window.clearTimeout(handle);
+  }, [user, plays.length, games.length]);
 
   // Search & Filter States for Games tab
   const [gameSearch, setGameSearch] = useState('');
@@ -552,29 +568,32 @@ const MainApp: React.FC = () => {
           <>
             {/* 1. HOME TAB */}
             {activeTab === 'home' && (
-              <HomeDashboard
-                games={games}
-                plays={plays}
-                xp={xp}
-                questTeaser={questTeaser}
-                onOpenLevel={() => setCollectorSheet('track')}
-                onOpenQuests={() => setCollectorSheet('quests')}
-                onRemoveSampleData={handleRemoveSampleData}
-                onOpenAddPlay={() => {
-                  setEditingPlay(null);
-                  setPreselectedGameForPlay(null);
-                  setIsPlayFormOpen(true);
-                }}
-                onOpenAddGame={() => {
-                  setEditingGame(null);
-                  setIsGameFormOpen(true);
-                }}
-                onOpenCatalog={() => setIsCatalogModalOpen(true)}
-                onOpenKakaoShare={() => setIsKakaoShareOpen(true)}
-                onSelectGame={(game) => setViewingGame(game)}
-                onSelectPlay={(play) => setViewingPlay(play)}
-                onNavigateTab={(tab) => setActiveTab(tab)}
-              />
+              <>
+                <HomeNotice />
+                <HomeDashboard
+                  games={games}
+                  plays={plays}
+                  xp={xp}
+                  questTeaser={questTeaser}
+                  onOpenLevel={() => setCollectorSheet('track')}
+                  onOpenQuests={() => setCollectorSheet('quests')}
+                  onRemoveSampleData={handleRemoveSampleData}
+                  onOpenAddPlay={() => {
+                    setEditingPlay(null);
+                    setPreselectedGameForPlay(null);
+                    setIsPlayFormOpen(true);
+                  }}
+                  onOpenAddGame={() => {
+                    setEditingGame(null);
+                    setIsGameFormOpen(true);
+                  }}
+                  onOpenCatalog={() => setIsCatalogModalOpen(true)}
+                  onOpenKakaoShare={() => setIsKakaoShareOpen(true)}
+                  onSelectGame={(game) => setViewingGame(game)}
+                  onSelectPlay={(play) => setViewingPlay(play)}
+                  onNavigateTab={(tab) => setActiveTab(tab)}
+                />
+              </>
             )}
 
             {/* 2. GAMES TAB (내 보드게임) */}

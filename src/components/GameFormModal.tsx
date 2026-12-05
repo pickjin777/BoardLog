@@ -17,7 +17,7 @@ import {
   Camera
 } from 'lucide-react';
 import type { UserGame, SeedGame, GameOwnershipStatus, GameCondition } from '../types';
-import { SEED_GAMES } from '../data/seedGames';
+import { useCatalogGames } from '../data/useCatalogGames';
 import { conditionLabel, genreLabel, ownershipLabel } from '../i18n/labels';
 import { seedMatchesQuery } from '../utils/titleMatch';
 import { storage } from '../services/storage';
@@ -191,7 +191,8 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
   }, [initialGame, defaultSearchQuery, isOpen, t]);
 
   // Seed search matching
-  const filteredSeeds = searchQuery.trim() ? SEED_GAMES.filter((g) => seedMatchesQuery(g, searchQuery)) : [];
+  const catalog = useCatalogGames();
+  const filteredSeeds = searchQuery.trim() ? catalog.filter((g) => seedMatchesQuery(g, searchQuery)) : [];
 
   const handleSelectSeed = (seed: SeedGame) => {
     setSelectedSeed(seed);

@@ -21,7 +21,7 @@ import {
   Dices
 } from 'lucide-react';
 import type { PlayRecord, PlayParticipant, PlayPhoto, UserGame, MyGameResult } from '../types';
-import { SEED_GAMES } from '../data/seedGames';
+import { useCatalogGames } from '../data/useCatalogGames';
 import { resultLabel } from '../i18n/labels';
 import { getLanguage } from '../i18n/language';
 import { lookup } from '../i18n/messages';
@@ -219,6 +219,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
     setGameSearchQuery('');
   }, [initialPlay, preselectedGame, userGames, isOpen]);
 
+  const catalog = useCatalogGames();
   // Combined Search Catalog (User games + Full DB Seed games)
   const combinedCatalog = useMemo(() => {
     // 1. User owned games
@@ -242,30 +243,34 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
     }));
 
     // 2. Seed Games (marking whether user already owns them)
-    const seedItems = SEED_GAMES.filter(
-      (sg) =>
-        !userGames.some((ug) => {
-          const owned = ug.title.toLowerCase();
-          return owned === sg.title.toLowerCase() || (sg.aliases ?? []).some((alias) => alias.toLowerCase() === owned);
-        })
-    ).map((sg) => ({
-      id: sg.id,
-      isOwned: false,
-      title: sg.title,
-      titleEn: sg.titleEn || '',
-      titleDe: sg.titleDe || '',
-      titleFr: sg.titleFr || '',
-      titleJa: sg.titleJa || '',
-      imageUrl: sg.imageUrl,
-      genre: sg.genre || [],
-      minPlayers: sg.minPlayers,
-      maxPlayers: sg.maxPlayers,
-      playTime: sg.playTime,
-      weight: sg.weight || 2.0,
-      aliases: sg.aliases ?? [],
-      publisher: sg.publisher || '',
-      storageLocation: ''
-    }));
+    const seedItems = catalog
+      .filter(
+        (sg) =>
+          !userGames.some((ug) => {
+            const owned = ug.title.toLowerCase();
+            return (
+              owned === sg.title.toLowerCase() || (sg.aliases ?? []).some((alias) => alias.toLowerCase() === owned)
+            );
+          })
+      )
+      .map((sg) => ({
+        id: sg.id,
+        isOwned: false,
+        title: sg.title,
+        titleEn: sg.titleEn || '',
+        titleDe: sg.titleDe || '',
+        titleFr: sg.titleFr || '',
+        titleJa: sg.titleJa || '',
+        imageUrl: sg.imageUrl,
+        genre: sg.genre || [],
+        minPlayers: sg.minPlayers,
+        maxPlayers: sg.maxPlayers,
+        playTime: sg.playTime,
+        weight: sg.weight || 2.0,
+        aliases: sg.aliases ?? [],
+        publisher: sg.publisher || '',
+        storageLocation: ''
+      }));
 
     // Recently played games first, so re-logging last week's game needs no typing.
     const recencyRank = new Map<string, number>();
@@ -277,7 +282,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
     return [...ownedItems, ...seedItems]
       .map((item) => ({ ...item, recentRank: recencyRank.get(item.title.toLowerCase()) ?? null }))
       .sort((a, b) => (a.recentRank ?? Number.MAX_SAFE_INTEGER) - (b.recentRank ?? Number.MAX_SAFE_INTEGER));
-  }, [userGames, pastPlays]);
+  }, [userGames, pastPlays, catalog]);
 
   // Same group plays together repeatedly; offer their names instead of retyping each time.
   const frequentCompanions = useMemo(() => {
@@ -624,8 +629,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                       title={gameTitle}
                       imageUrl={gameImageUrl}
                       labels={coverLabels(
-                        userGames.find((game) => game.id === gameId) ??
-                          SEED_GAMES.find((game) => game.title === gameTitle)
+                        userGames.find((game) => game.id === gameId) ?? catalog.find((game) => game.title === gameTitle)
                       )}
                       alt=""
                       className="h-12 w-12 shrink-0 rounded-xl border border-[#E9ECEF] object-cover"
@@ -680,7 +684,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                           : 'bg-white text-[#636E72] border border-[#898B8D] hover:bg-[#F1F3F5]'
                       }`}
                     >
-                      {t('play.form.seedList', { n: SEED_GAMES.length })}
+                      {t('play.form.seedList', { n: catalog.length })}
                     </button>
                     {userGames.length > 0 && (
                       <button

@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'supabase/tests/**/*.test.ts'],
     // Production loads English and German on demand. Tests read them up front.
     setupFiles: ['./src/i18n/preloadLocales.ts'],
     coverage: {
@@ -29,7 +29,12 @@ export default defineConfig({
         'src/utils/geminiDirect.ts': { branches: 100 },
         'src/utils/geminiKeyText.ts': { branches: 100 },
         'src/utils/googleIdentity.ts': { branches: 100 },
-        'src/utils/ownerAccount.ts': { branches: 100 }
+        'src/utils/ownerAccount.ts': { branches: 100 },
+        'src/utils/catalogDraft.ts': { branches: 100 },
+        'src/utils/adminGate.ts': { branches: 100 },
+        'src/utils/adminRecords.ts': { branches: 100 },
+        'src/utils/cloudSession.ts': { branches: 100 },
+        'src/utils/subjectHash.ts': { branches: 100 }
       }
     }
   }
