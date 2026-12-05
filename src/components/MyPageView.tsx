@@ -19,6 +19,7 @@ import { localStorageNoticeText, storagePlace } from '../utils/storageNotice';
 import { ConfirmModal } from './ConfirmModal';
 import { LanguagePicker } from './LanguagePicker';
 import { PrivacyNoticeModal } from './PrivacyNoticeModal';
+import { SupportRequestForm } from './SupportRequestForm';
 
 interface MyPageViewProps {
   onOpenAuth: () => void;
@@ -417,6 +418,8 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
           {t('legal.termsButton')}
         </a>
       </div>
+
+      <SupportRequestForm />
 
       {/* Backup / Export Section */}
       <div className="p-4 bg-white rounded-2xl border border-[#E9ECEF] shadow-sm space-y-3">

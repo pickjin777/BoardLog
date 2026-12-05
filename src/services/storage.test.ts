@@ -5,6 +5,7 @@ import { normalizePlay, parseBackup } from '../utils/backupImport';
 import { emptyCollectorState } from '../utils/collectorProgress';
 import type { GoogleIdentity } from '../utils/googleIdentity';
 import { isOwnerAccount } from '../utils/ownerAccount';
+import { sha256Hex, usageSubjectMaterial } from '../utils/subjectHash';
 
 /** Node has no localStorage; the session pointers and the fallback store need one. */
 class MemoryStorage {
@@ -540,5 +541,40 @@ describe('storage: Google sign-in keeps device records and does not unlock by ni
     await expect(
       storage.signInWithGoogle({ ...google(`bad-${stamp}`, 'a@b.co', 'x'), emailVerified: false })
     ).rejects.toThrow('Google');
+  });
+});
+
+describe('storage: admin draft, closed notices, and usage hash', () => {
+  it('keeps a closed notice id and drops one that is not an id', () => {
+    storage.dismissNotice('11111111-1111-4111-8111-111111111111');
+    storage.dismissNotice('../secret');
+    expect(storage.dismissedNoticeIds()).toEqual(['11111111-1111-4111-8111-111111111111']);
+  });
+
+  it('stores the catalog draft and refuses a broken cloud session', () => {
+    storage.setCatalogDraft({ format: 'boardlog-catalog', version: 1, games: [], userId: 'nope' });
+    expect(storage.getCatalogDraft()).toMatchObject({ format: 'boardlog-catalog', games: [] });
+    storage.clearCatalogDraft();
+    expect(storage.getCatalogDraft()).toBeNull();
+    storage.setCloudSession({ accessToken: 'a'.repeat(20), refreshToken: 'b'.repeat(20), expiresAtMs: 5 });
+    expect(storage.getCloudSession()).toEqual({
+      accessToken: 'a'.repeat(20),
+      refreshToken: 'b'.repeat(20),
+      expiresAtMs: 5
+    });
+    localStorage.setItem('boardlog_cloud_session', JSON.stringify({ accessToken: 'short', email: 'a@b.c' }));
+    expect(storage.getCloudSession()).toBeNull();
+    storage.setCloudSession({ accessToken: 'short', refreshToken: 'b'.repeat(20), expiresAtMs: 5 });
+    expect(storage.getCloudSession()).toBeNull();
+    storage.clearCloudSession();
+  });
+
+  it('hashes the active Google subject and nothing for a guest', async () => {
+    const stamp = `${Date.now()}-hash-${++seq}`;
+    await storage.signInWithGoogle(google(`subject-${stamp}`, 'hash@gmail.com', '해시'));
+    const hash = await storage.activeGoogleSubjectHash();
+    expect(hash).toBe(await sha256Hex(usageSubjectMaterial(`subject-${stamp}`)));
+    await storage.signInAnonymously();
+    expect(await storage.activeGoogleSubjectHash()).toBeNull();
   });
 });

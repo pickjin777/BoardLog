@@ -61,6 +61,10 @@
   outline-color: #1c160e !important;
 }
 
+.admin-paper ::placeholder {
+  color: #5c4632;
+}
+
 /* 48px touch target. Icon buttons and chips were under that after the vault restyle. */
 button,
 [role='button'] {
