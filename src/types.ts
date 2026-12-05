@@ -105,6 +105,8 @@ export interface SeedGame {
   id: string;
   title: string;
   titleEn: string;
+  /** Other names a photo may show, such as a short English title. */
+  aliases?: string[];
   imageUrl: string;
   genre: string[];
   /** Omitted when the catalog does not have a checked player count. */
