@@ -42,6 +42,22 @@ export interface SeedMatch {
   score: number;
 }
 
+export function seedNames(game: Pick<SeedGame, 'title' | 'titleEn' | 'aliases'>): string[] {
+  return [game.title, game.titleEn, ...(game.aliases ?? [])].filter(
+    (name): name is string => !!name && name.trim().length > 0
+  );
+}
+
+/** Search box match against the Korean title, original title, aliases, and genre chips. */
+export function seedMatchesQuery(game: SeedGame, rawQuery: string): boolean {
+  const query = rawQuery.trim().toLowerCase();
+  if (!query) return false;
+  return (
+    seedNames(game).some((name) => name.toLowerCase().includes(query)) ||
+    game.genre.some((tag) => tag.toLowerCase().includes(query))
+  );
+}
+
 /**
  * A photographed English name is often the first word of titleEn ("Rummikub" on a box
  * whose list entry is "Rummikub Classic") or a name kept in aliases ("Spot It" for Dobble).
@@ -71,20 +87,16 @@ export function findSeedMatch(rawTitle: string, seeds: SeedGame[]): SeedMatch | 
   // as the start of a longer title, so a short query may only hit an exact normalized title.
   if (query.length < 2) {
     for (const game of seeds) {
-      const title = normalizeTitle(game.title);
-      const titleEn = game.titleEn ? normalizeTitle(game.titleEn) : '';
-      if (title === query || titleEn === query) return { game, score: 1 };
+      if (seedNames(game).some((name) => normalizeTitle(name) === query)) return { game, score: 1 };
     }
     return null;
   }
 
   let best: SeedMatch | null = null;
   for (const game of seeds) {
-    const labels = [game.title, game.titleEn, ...(game.aliases ?? [])];
     let score = 0;
-    for (const label of labels) {
-      if (!label) continue;
-      score = Math.max(score, scoreLabel(query, label));
+    for (const name of seedNames(game)) {
+      score = Math.max(score, scoreLabel(query, name));
     }
     if (!best || score > best.score) best = { game, score };
   }

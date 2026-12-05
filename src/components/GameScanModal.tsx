@@ -274,6 +274,13 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
         title,
         titleEn: seed?.titleEn ?? '',
         imageUrl: seed?.imageUrl ?? '',
+        ...(seed?.imageCredit
+          ? {
+              imageSource: seed.imageSource,
+              imageLicense: seed.imageLicense,
+              imageCredit: seed.imageCredit
+            }
+          : {}),
         genre: seed ? [...seed.genre] : [...UNMATCHED_DEFAULTS.genre],
         minPlayers: seed?.minPlayers ?? UNMATCHED_DEFAULTS.minPlayers,
         maxPlayers: seed?.maxPlayers ?? UNMATCHED_DEFAULTS.maxPlayers,

@@ -52,6 +52,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onClick, dense = false
             title={game.title}
             imageUrl={game.imageUrl}
             labels={coverLabels(game)}
+            credit={game.imageCredit}
             alt=""
             className="h-full w-full object-cover"
           />

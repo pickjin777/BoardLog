@@ -39,6 +39,10 @@ export interface UserGame {
   notes: string;
   /** One-line personal note. Missing on records saved before this field existed. */
   memo?: string;
+  /** Cover credit, only when imageUrl is a reusable licensed image. */
+  imageSource?: string;
+  imageLicense?: string;
+  imageCredit?: string;
   ownershipStatus: GameOwnershipStatus;
   playCount: number;
   priceMeta: PriceMeta;
@@ -101,18 +105,27 @@ export interface SeedGame {
   id: string;
   title: string;
   titleEn: string;
-  /** Other names a photo may show, such as a short English title. */
+  /** Other names a photo or a search may use, such as a short English title or another Korean spelling. */
   aliases?: string[];
   imageUrl: string;
   genre: string[];
-  minPlayers: number;
-  maxPlayers: number;
-  bestPlayers: string;
-  recommendedAge: number;
-  playTime: number;
-  weight: number;
+  /** Omitted when the catalog does not have a checked player count. */
+  minPlayers?: number;
+  maxPlayers?: number;
+  bestPlayers?: string;
+  recommendedAge?: number;
+  playTime?: number;
+  weight?: number;
   publisher: string;
   description?: string;
+  /** BoardGameGeek thing id, only after the public game record was checked. */
+  bggId?: number;
+  /** Publication year from a checked public record. */
+  year?: number;
+  /** Set together when imageUrl is a reusable Commons or press image. */
+  imageSource?: string;
+  imageLicense?: string;
+  imageCredit?: string;
 }
 
 export type TabType = 'home' | 'games' | 'plays' | 'mypage';

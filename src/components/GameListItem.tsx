@@ -30,6 +30,7 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDel
             title={game.title}
             imageUrl={game.imageUrl}
             labels={coverLabels(game)}
+            credit={game.imageCredit}
             alt=""
             className="h-full w-full object-cover"
           />

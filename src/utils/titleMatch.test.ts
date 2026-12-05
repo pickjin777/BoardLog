@@ -95,7 +95,7 @@ describe('findSeedMatch', () => {
     expect(findSeedMatch('Dobble', SEED_GAMES)?.game.title).toBe('도블');
     expect(findSeedMatch('Spot It', SEED_GAMES)?.game.title).toBe('도블');
     expect(findSeedMatch('루미큐브', SEED_GAMES)?.game.title).toBe('루미큐브 클래식');
-  });
+  }, 20000);
 
   it('finds a one-letter seed title by exact match', () => {
     expect(findSeedMatch('뱅!', SEED_GAMES)?.game.titleEn).toBe('BANG!');

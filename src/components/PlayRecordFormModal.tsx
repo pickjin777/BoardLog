@@ -209,13 +209,18 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       maxPlayers: ug.maxPlayers,
       playTime: ug.playTime || 45,
       weight: ug.weight || 2.0,
+      aliases: [] as string[],
       publisher: ug.publisher || '',
       storageLocation: ug.storageLocation || ''
     }));
 
     // 2. Seed Games (marking whether user already owns them)
     const seedItems = SEED_GAMES.filter(
-      (sg) => !userGames.some((ug) => ug.title.toLowerCase() === sg.title.toLowerCase())
+      (sg) =>
+        !userGames.some((ug) => {
+          const owned = ug.title.toLowerCase();
+          return owned === sg.title.toLowerCase() || (sg.aliases ?? []).some((alias) => alias.toLowerCase() === owned);
+        })
     ).map((sg) => ({
       id: sg.id,
       isOwned: false,
@@ -225,8 +230,9 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       genre: sg.genre || [],
       minPlayers: sg.minPlayers,
       maxPlayers: sg.maxPlayers,
-      playTime: sg.playTime || 45,
+      playTime: sg.playTime,
       weight: sg.weight || 2.0,
+      aliases: sg.aliases ?? [],
       publisher: sg.publisher || '',
       storageLocation: ''
     }));
@@ -299,6 +305,7 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
       return (
         g.title.toLowerCase().includes(query) ||
         g.titleEn.toLowerCase().includes(query) ||
+        g.aliases.some((alias) => alias.toLowerCase().includes(query)) ||
         g.publisher.toLowerCase().includes(query) ||
         g.genre.some((gr) => gr.toLowerCase().includes(query))
       );

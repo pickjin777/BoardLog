@@ -504,21 +504,40 @@ interface CoverImageProps {
   labels?: readonly string[] | null;
   className?: string;
   alt?: string;
+  /** Author and license, shown on the cover when the image is reusable. */
+  credit?: string;
 }
 
-export const CoverImage: FC<CoverImageProps> = ({ title, koreanName, imageUrl, labels, className = '', alt = '' }) => {
+export const CoverImage: FC<CoverImageProps> = ({
+  title,
+  koreanName,
+  imageUrl,
+  labels,
+  className = '',
+  alt = '',
+  credit = ''
+}) => {
   const trimmed = imageUrl?.trim() ?? '';
+  const creditText = credit.trim();
   const [failedSrc, setFailedSrc] = useState('');
   if (!trimmed || failedSrc === trimmed) {
     return <CoverPlaceholder title={title} koreanName={koreanName} labels={labels} className={className} />;
   }
   return (
-    <img
-      src={trimmed}
-      alt={alt}
-      referrerPolicy="no-referrer"
-      className={className}
-      onError={() => setFailedSrc(trimmed)}
-    />
+    <span className="relative block h-full w-full">
+      <img
+        src={trimmed}
+        alt={alt}
+        title={creditText || undefined}
+        referrerPolicy="no-referrer"
+        className={className}
+        onError={() => setFailedSrc(trimmed)}
+      />
+      {creditText ? (
+        <span className="absolute inset-x-0 bottom-0 truncate bg-black/60 px-1 py-0.5 text-left text-[8px] leading-tight text-white">
+          {creditText}
+        </span>
+      ) : null}
+    </span>
   );
 };

@@ -282,6 +282,9 @@ describe('optional memo, tags, and wishlist', () => {
             ownershipStatus: '하고 싶음',
             tags: [' 2인 ', '2인', '가족'],
             memo: '  다음에 사자  ',
+            imageSource: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+            imageLicense: 'CC BY-SA 4.0',
+            imageCredit: 'Example / CC BY-SA 4.0',
             userId: 'stolen',
             order: 9
           }
@@ -292,6 +295,9 @@ describe('optional memo, tags, and wishlist', () => {
     expect(next.games[0].data.ownershipStatus).toBe('하고 싶음');
     expect(next.games[0].data.tags).toEqual(['2인', '가족']);
     expect(next.games[0].data.memo).toBe('다음에 사자');
+    expect(next.games[0].data.imageCredit).toBe('Example / CC BY-SA 4.0');
+    expect(next.games[0].data.imageLicense).toBe('CC BY-SA 4.0');
+    expect(old.games[0].data.imageCredit).toBeUndefined();
     expect(next.games[0].data).not.toHaveProperty('userId');
     const unknown = parseBackup(JSON.stringify({ games: [{ title: '뱅', ownershipStatus: '없는상태' }], plays: [] }));
     expect(unknown.games[0].data.ownershipStatus).toBe('보유중');

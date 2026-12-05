@@ -1,4 +1,5 @@
 import type { SeedGame } from '../types';
+import { SEED_GAMES_EXTRA } from './seedGamesExtra';
 
 /**
  * Seed imageUrl stays empty on purpose.
@@ -19,7 +20,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.8,
     publisher: '스페이스 카우보이즈',
-    description: '르네상스 상인이 되어 보석 광산과 운송 수단을 개발하는 엔진 빌딩 게임'
+    description: '르네상스 상인이 되어 보석 광산과 운송 수단을 개발하는 엔진 빌딩 게임',
+    year: 2014,
+    bggId: 148228
   },
   {
     id: 'seed-2',
@@ -34,7 +37,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 75,
     weight: 2.3,
     publisher: '코스모스',
-    description: '무인도 카탄을 개척하며 자원을 교역하고 길과 마을을 건설하는 불후의 명작'
+    description: '무인도 카탄을 개척하며 자원을 교역하고 길과 마을을 건설하는 불후의 명작',
+    year: 1995,
+    bggId: 13
   },
   {
     id: 'seed-3',
@@ -65,7 +70,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.25,
     publisher: '프릭스가메스',
-    description: '화성을 인류가 거주할 수 있는 행성으로 개척하는 초대형 유로 전략 게임'
+    description: '화성을 인류가 거주할 수 있는 행성으로 개척하는 초대형 유로 전략 게임. 관련 확장: 서곡, 프로모.',
+    year: 2016,
+    bggId: 167791
   },
   {
     id: 'seed-5',
@@ -80,13 +87,18 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.45,
     publisher: '스톤마이어 게임즈',
-    description: '아름다운 새들을 자신의 자연 서식지로 유치하는 감성적인 엔진 빌딩 보드게임'
+    description: '아름다운 새들을 자신의 자연 서식지로 유치하는 감성적인 엔진 빌딩 보드게임',
+    year: 2019,
+    bggId: 266192
   },
   {
     id: 'seed-6',
     title: '아줄',
     titleEn: 'Azul',
-    imageUrl: '',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/36/A_four-player_game_of_the_board_game_Azul.jpg',
+    imageSource: 'https://commons.wikimedia.org/wiki/File:A_four-player_game_of_the_board_game_Azul.jpg',
+    imageLicense: 'CC0',
+    imageCredit: 'Gábor Zehetmayer / CC0',
     genre: ['추상전략', '타일배치', '드래프트'],
     minPlayers: 2,
     maxPlayers: 4,
@@ -95,6 +107,8 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 40,
     weight: 1.76,
     publisher: '넥스트 무브 게임즈',
+    year: 2017,
+    bggId: 230802,
     description: '포르투갈 왕궁의 벽면을 매혹적인 무어식 타일로 장식하는 타일 드래프트 명작'
   },
   {
@@ -110,12 +124,14 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 35,
     weight: 1.9,
     publisher: '한스 임 글뤽',
-    description: '중세 프랑스의 남부 성채 도시를 타일을 놓으며 도로와 수도원을 완성해가는 게임'
+    description: '중세 프랑스의 남부 성채 도시를 타일을 놓으며 도로와 수도원을 완성해가는 게임',
+    year: 2000,
+    bggId: 822
   },
   {
     id: 'seed-8',
     title: '다빈치 코드',
-    titleEn: 'Coda / Da Vinci Code',
+    titleEn: 'Da Vinci Code',
     imageUrl: '',
     genre: ['추리', '블러핑', '숫자'],
     minPlayers: 2,
@@ -125,7 +141,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.3,
     publisher: '위닝무브스',
-    description: '상대방의 비밀 숫자 코드를 먼저 모두 밝혀내는 흥미진진한 숫자 추리 게임'
+    description: '상대방의 비밀 숫자 코드를 먼저 모두 밝혀내는 흥미진진한 숫자 추리 게임',
+    year: 2002,
+    aliases: ['Coda', 'Coda / Da Vinci Code'],
+    bggId: 8946
   },
   {
     id: 'seed-9',
@@ -140,12 +159,14 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 40,
     weight: 1.6,
     publisher: 'dV 지오키',
-    description: '보안관, 부관, 무법자, 배신자로 나뉘어 서부의 총격전을 벌이는 정통 블러핑 카드게임'
+    description: '보안관, 부관, 무법자, 배신자로 나뉘어 서부의 총격전을 벌이는 정통 블러핑 카드게임',
+    year: 2002,
+    bggId: 3955
   },
   {
     id: 'seed-10',
     title: '클루',
-    titleEn: 'Clue / Cluedo',
+    titleEn: 'Clue',
     imageUrl: '',
     genre: ['추리', '가족', '고전'],
     minPlayers: 2,
@@ -155,7 +176,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.65,
     publisher: '해즈브로',
-    description: '저택에서 일어난 의문의 살인 사건, 범인과 범행 장소, 흉기를 추리해내는 고전 명작'
+    description: '저택에서 일어난 의문의 살인 사건, 범인과 범행 장소, 흉기를 추리해내는 고전 명작',
+    year: 1949,
+    aliases: ['Cluedo', 'Clue / Cluedo'],
+    bggId: 1294
   },
   {
     id: 'seed-11',
@@ -170,7 +194,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.05,
     publisher: '아미고',
-    description: '같은 과일이 정확히 5개가 모이는 순간 먼저 종을 치는 짜릿한 순발력 파티 게임'
+    description: '같은 과일이 정확히 5개가 모이는 순간 먼저 종을 치는 짜릿한 순발력 파티 게임',
+    year: 1990,
+    bggId: 2944,
+    aliases: ['할리갈리 KAKAO FRIENDS', '할리갈리 미키와 친구들']
   },
   {
     id: 'seed-12',
@@ -185,13 +212,18 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.7,
     publisher: '아미고',
-    description: '카드 순서를 바꿀 수 없는 콩밭에서 치열한 거래와 협상으로 돈을 모으는 카드게임'
+    description: '카드 순서를 바꿀 수 없는 콩밭에서 치열한 거래와 협상으로 돈을 모으는 카드게임',
+    year: 1997,
+    bggId: 11
   },
   {
     id: 'seed-13',
     title: '아그리콜라',
     titleEn: 'Agricola',
-    imageUrl: '',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/End_of_first_game_of_Agricola.jpg',
+    imageSource: 'https://commons.wikimedia.org/wiki/File:End_of_first_game_of_Agricola.jpg',
+    imageLicense: 'CC0',
+    imageCredit: 'Daniel Gómez / CC0',
     genre: ['일꾼배치', '농장경영', '헤비전략'],
     minPlayers: 1,
     maxPlayers: 4,
@@ -200,7 +232,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.65,
     publisher: '룩아웃 게임즈',
-    description: '17세기 농부가 되어 밭을 일구고 가축을 기르며 가족을 부양하는 일꾼 배치의 정점'
+    description: '17세기 농부가 되어 밭을 일구고 가축을 기르며 가족을 부양하는 일꾼 배치의 정점',
+    year: 2007,
+    bggId: 31260
   },
   {
     id: 'seed-14',
@@ -215,7 +249,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 2.23,
     publisher: '레포스 프로덕션',
-    description: '군사, 과학, 문화 승리를 노리는 세계 7대 불가사의 전략 카드게임'
+    description: '군사, 과학, 문화 승리를 노리는 세계 7대 불가사의 전략 카드게임',
+    year: 2015,
+    bggId: 173346
   },
   {
     id: 'seed-15',
@@ -230,13 +266,18 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 2.15,
     publisher: '스페이스 카우보이즈',
-    description: '스플렌더를 더욱 팽팽하고 입체적인 2인 전용 룰로 재해석한 명작'
+    description: '스플렌더를 더욱 팽팽하고 입체적인 2인 전용 룰로 재해석한 명작',
+    year: 2022,
+    bggId: 364073
   },
   {
     id: 'seed-16',
     title: '코드네임',
     titleEn: 'Codenames',
-    imageUrl: '',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/b/b0/Codenames_board_game.jpg',
+    imageSource: 'https://commons.wikimedia.org/wiki/File:Codenames_board_game.jpg',
+    imageLicense: 'CC BY-SA 3.0',
+    imageCredit: 'JIP / CC BY-SA 3.0',
     genre: ['단어', '파티', '팀전', '추리'],
     minPlayers: 2,
     maxPlayers: 8,
@@ -245,13 +286,18 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.28,
     publisher: '체코 게임즈 에디션',
-    description: '스파이마스터의 단서 한 마디로 아군 요원들의 코드네임을 찾아내는 단어 연상 게임'
+    description: '스파이마스터의 단서 한 마디로 아군 요원들의 코드네임을 찾아내는 단어 연상 게임',
+    year: 2015,
+    bggId: 178900
   },
   {
     id: 'seed-17',
     title: '라스베가스',
     titleEn: 'Las Vegas',
-    imageUrl: '',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Las_Vegas_board_game.jpg',
+    imageSource: 'https://commons.wikimedia.org/wiki/File:Las_Vegas_board_game.jpg',
+    imageLicense: 'CC BY-SA 3.0',
+    imageCredit: 'JIP / CC BY-SA 3.0',
     genre: ['주사위', '파티', '눈치', '베팅'],
     minPlayers: 2,
     maxPlayers: 5,
@@ -260,7 +306,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.2,
     publisher: '알레아 / 라벤스부르거',
-    description: '카지노 테이블마다 주사위를 굴려 가장 많은 주사위를 올린 플레이어가 상금을 독식하는 파티 게임'
+    description: '카지노 테이블마다 주사위를 굴려 가장 많은 주사위를 올린 플레이어가 상금을 독식하는 파티 게임',
+    year: 2012,
+    bggId: 117959
   },
   {
     id: 'seed-18',
@@ -275,7 +323,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.9,
     publisher: '록슬리 게임즈',
-    description: '산업혁명기 버밍엄에서 운하와 철도를 연결하며 면직물, 석탄, 양조장을 경영하는 전략 게임'
+    description: '산업혁명기 버밍엄에서 운하와 철도를 연결하며 면직물, 석탄, 양조장을 경영하는 전략 게임',
+    year: 2018,
+    bggId: 224517
   },
   {
     id: 'seed-19',
@@ -290,7 +340,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 40,
     weight: 1.85,
     publisher: '플랫아웃 게임즈',
-    description: '북미 태평양 북서부의 서식지 타일과 야생동물 토큰을 배치해 생태계를 완성하는 힐링 전략 게임'
+    description: '북미 태평양 북서부의 서식지 타일과 야생동물 토큰을 배치해 생태계를 완성하는 힐링 전략 게임',
+    year: 2021,
+    bggId: 295947
   },
   {
     id: 'seed-20',
@@ -300,12 +352,14 @@ export const SEED_GAMES: SeedGame[] = [
     genre: ['헤비전략', '엔진빌딩', '동물원경영'],
     minPlayers: 1,
     maxPlayers: 4,
-    bestPlayers: '2-3인',
+    bestPlayers: '2인',
     recommendedAge: 14,
     playTime: 120,
     weight: 3.75,
     publisher: '포이어란트 슈필레',
-    description: '현대적인 과학 동물원을 설계하고 보존 사업을 펼치는 테마 몰입형 전략 유로게임'
+    year: 2021,
+    bggId: 342942,
+    description: '현대적인 과학 동물원을 설계하고 보존 사업을 펼치는 테마 몰입형 전략 유로게임. 관련 확장: 마리월드.'
   },
   {
     id: 'seed-21',
@@ -320,13 +374,18 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 115,
     weight: 3.44,
     publisher: '스톤마이어 게임즈',
-    description: '1920년대 대체 역사 유럽에서 거대 메카와 일꾼을 이끌고 영토를 확장하는 대서사 전략 게임'
+    description: '1920년대 대체 역사 유럽에서 거대 메카와 일꾼을 이끌고 영토를 확장하는 대서사 전략 게임',
+    year: 2016,
+    bggId: 169786
   },
   {
     id: 'seed-22',
     title: '패치워크',
     titleEn: 'Patchwork',
-    imageUrl: '',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/2/27/Patchwork_board_game.jpg',
+    imageSource: 'https://commons.wikimedia.org/wiki/File:Patchwork_board_game.jpg',
+    imageLicense: 'CC BY-SA 4.0',
+    imageCredit: 'JIP / CC BY-SA 4.0',
     genre: ['2인전용', '타일배치', '퍼즐'],
     minPlayers: 2,
     maxPlayers: 2,
@@ -335,7 +394,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.6,
     publisher: '룩아웃 게임즈',
-    description: '단추와 천 조각 타일을 시간 트랙에 맞춰 가장 빈틈없이 퀼트 이불을 완성하는 2인 명작 퍼즐'
+    description: '단추와 천 조각 타일을 시간 트랙에 맞춰 가장 빈틈없이 퀼트 이불을 완성하는 2인 명작 퍼즐',
+    year: 2014,
+    bggId: 163412,
+    aliases: ['패치워크 10주년 기념판', '패치워크: 크리스마스 에디션']
   },
   {
     id: 'seed-23',
@@ -350,7 +412,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.2,
     publisher: '다이어 울프',
-    description: '소리를 내어 용을 깨우지 않도록 조심하며 던전 깊은 곳의 유물을 훔쳐 탈출하는 덱빌딩 모험 게임'
+    description: '소리를 내어 용을 깨우지 않도록 조심하며 던전 깊은 곳의 유물을 훔쳐 탈출하는 덱빌딩 모험 게임',
+    year: 2016,
+    aliases: ['클랭크!: 덱 빌딩 어드벤처', 'Clank!: A Deck-Building Adventure'],
+    bggId: 201808
   },
   {
     id: 'seed-24',
@@ -365,12 +430,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.12,
     publisher: '스페이스 카우보이즈',
-    description: '꽃과 해골 단 4장의 코스터로 펼쳐지는 순수한 블러핑과 담력 대결'
+    description: '꽃과 해골 단 4장의 코스터로 펼쳐지는 순수한 블러핑과 담력 대결',
+    year: 2011,
+    bggId: 92415
   },
   {
     id: 'seed-25',
     title: '젝스님트',
     titleEn: '6 nimmt!',
+    aliases: ['잭스님트'],
     imageUrl: '',
     genre: ['카드', '눈치', '파티'],
     minPlayers: 2,
@@ -380,6 +448,8 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.2,
     publisher: '아미고',
+    year: 1994,
+    bggId: 432,
     description: '6번째 카드를 놓는 사람이 소머리 벌점을 모두 먹는 파티형 눈치 카드게임'
   },
   {
@@ -395,7 +465,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.15,
     publisher: '위저즈 오브 더 코스트',
-    description: '신분 상승을 노리는 중세 계급 타파 카드게임, 인생은 불공평하다!'
+    description: '신분 상승을 노리는 중세 계급 타파 카드게임, 인생은 불공평하다!',
+    year: 1995,
+    bggId: 929
   },
   {
     id: 'seed-27',
@@ -410,12 +482,14 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.18,
     publisher: 'AEG / Z-Man Games',
-    description: '단 16장의 카드로 공주에게 비밀 편지를 전하는 마이크로 블러핑 카드게임'
+    description: '단 16장의 카드로 공주에게 비밀 편지를 전하는 마이크로 블러핑 카드게임',
+    year: 2012,
+    bggId: 129622
   },
   {
     id: 'seed-28',
     title: '바퀴벌레 포커',
-    titleEn: 'Kakerlakenpoker',
+    titleEn: 'Cockroach Poker',
     imageUrl: '',
     genre: ['블러핑', '심리전', '파티'],
     minPlayers: 2,
@@ -425,7 +499,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.1,
     publisher: '드라이 마기어',
-    description: '이건 바퀴벌레일까요, 거짓말일까요? 포커페이스를 무너뜨리는 꿀잼 블러핑'
+    description: '이건 바퀴벌레일까요, 거짓말일까요? 포커페이스를 무너뜨리는 꿀잼 블러핑',
+    aliases: ['Kakerlakenpoker'],
+    year: 2004,
+    bggId: 11971
   },
   {
     id: 'seed-29',
@@ -440,13 +517,18 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 2.35,
     publisher: '리오 그란데 게임즈',
-    description: '덱빌딩이라는 장르를 최초로 개척한 전설적인 카드 전략 게임의 시초'
+    description: '덱빌딩이라는 장르를 최초로 개척한 전설적인 카드 전략 게임의 시초',
+    year: 2008,
+    bggId: 36218
   },
   {
     id: 'seed-30',
     title: '팬데믹',
     titleEn: 'Pandemic',
-    imageUrl: '',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Pandemic_board_game.jpg',
+    imageSource: 'https://commons.wikimedia.org/wiki/File:Pandemic_board_game.jpg',
+    imageLicense: 'CC BY-SA 4.0',
+    imageCredit: 'Padaguan / CC BY-SA 4.0',
     genre: ['협력', '전략', '의료'],
     minPlayers: 2,
     maxPlayers: 4,
@@ -455,7 +537,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 2.4,
     publisher: 'Z-Man Games',
-    description: '전 세계로 확산되는 4가지 치명적인 전염병을 막기 위해 팀원과 힘을 합치는 정통 협력 게임'
+    description: '전 세계로 확산되는 4가지 치명적인 전염병을 막기 위해 팀원과 힘을 합치는 정통 협력 게임',
+    year: 2008,
+    bggId: 30549
   },
   {
     id: 'seed-31',
@@ -470,7 +554,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 1.9,
     publisher: '데이즈 오브 원더',
-    description: '유럽 전역의 도시들을 철도망으로 연결하며 목적지 티켓을 완성하는 기차 보드게임'
+    description: '유럽 전역의 도시들을 철도망으로 연결하며 목적지 티켓을 완성하는 기차 보드게임',
+    year: 2005,
+    bggId: 14996
   },
   {
     id: 'seed-32',
@@ -485,7 +571,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.6,
     publisher: '그레이 폭스 게임즈',
-    description: '법의학자의 무언의 타일 힌트를 바탕으로 수사관들 사이에 숨은 살인범을 밝혀내는 추리 게임'
+    description: '법의학자의 무언의 타일 힌트를 바탕으로 수사관들 사이에 숨은 살인범을 밝혀내는 추리 게임',
+    year: 2014,
+    bggId: 156129
   },
   {
     id: 'seed-33',
@@ -500,12 +588,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.05,
     publisher: '다이어 울프',
-    description: '아라키스 행성의 스파이스 지배권을 두고 펼치는 덱빌딩과 일꾼배치 융합 명작'
+    description: '아라키스 행성의 스파이스 지배권을 두고 펼치는 덱빌딩과 일꾼배치 융합 명작',
+    year: 2020,
+    bggId: 316554
   },
   {
     id: 'seed-34',
     title: '크베들린부르크의 돌팔이 약장수',
     titleEn: 'The Quacks of Quedlinburg',
+    aliases: ['돌팔이 약장수'],
     imageUrl: '',
     genre: ['백빌딩', '푸시유어럭', '파티'],
     minPlayers: 2,
@@ -515,6 +606,8 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.95,
     publisher: '슈미트 슈필레',
+    year: 2018,
+    bggId: 244521,
     description: '주머니에서 약재 토큰을 뽑아 솥단지에 넣되, 솥이 폭발하지 않게 밀고 당기는 백빌딩 파티 게임'
   },
   {
@@ -530,7 +623,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.0,
     publisher: '알레아 / 라벤스부르거',
-    description: '15세기 프랑스 부르고뉴 지방 영주가 되어 주사위로 장원을 발전시키는 주사위 유로게임의 걸작'
+    description: '15세기 프랑스 부르고뉴 지방 영주가 되어 주사위로 장원을 발전시키는 주사위 유로게임의 걸작',
+    year: 2011,
+    bggId: 84876
   },
   {
     id: 'seed-36',
@@ -545,7 +640,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 150,
     weight: 4.4,
     publisher: '포이어란트 슈필레',
-    description: '14개 고유 외계 종족 중 하나를 이끌고 은하계를 테라포밍하며 문명을 개척하는 초고난도 전략 게임'
+    year: 2017,
+    bggId: 220308,
+    description:
+      '14개 고유 외계 종족 중 하나를 이끌고 은하계를 테라포밍하며 문명을 개척하는 초고난도 전략 게임. 관련 확장: 풀 확장.'
   },
   {
     id: 'seed-37',
@@ -560,13 +658,18 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.85,
     publisher: '룩아웃 게임즈',
-    description: '바이킹이 되어 항해, 사냥, 약탈을 펼치고 획득한 물품으로 보드를 채우는 우베 로젠버그의 대작'
+    description: '바이킹이 되어 항해, 사냥, 약탈을 펼치고 획득한 물품으로 보드를 채우는 우베 로젠버그의 대작',
+    year: 2016,
+    bggId: 177736
   },
   {
     id: 'seed-38',
     title: '에버델',
     titleEn: 'Everdell',
-    imageUrl: '',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/Gamplay_of_board_game_Everdell.jpg',
+    imageSource: 'https://commons.wikimedia.org/wiki/File:Gamplay_of_board_game_Everdell.jpg',
+    imageLicense: 'CC BY-SA 3.0',
+    imageCredit: 'Daniel Mizieliński / CC BY-SA 3.0',
     genre: ['일꾼배치', '태블로빌딩', '동화풍전략'],
     minPlayers: 1,
     maxPlayers: 4,
@@ -575,7 +678,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.8,
     publisher: '스타링 게임즈',
-    description: '동화 같은 에버델 골짜기 큰 나무 아래에서 숲속 동물들과 멋진 마을을 번영시키는 아름다운 게임'
+    description: '동화 같은 에버델 골짜기 큰 나무 아래에서 숲속 동물들과 멋진 마을을 번영시키는 아름다운 게임',
+    year: 2018,
+    bggId: 199792
   },
   {
     id: 'seed-39',
@@ -590,7 +695,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 4.05,
     publisher: '그레이터 댄 게임즈',
-    description: '섬의 원주민 정령이 되어 침략해오는 외세 침략자들을 격퇴하는 깊이 있는 고난이도 협력 전략 게임'
+    description: '섬의 원주민 정령이 되어 침략해오는 외세 침략자들을 격퇴하는 깊이 있는 고난이도 협력 전략 게임',
+    year: 2017,
+    bggId: 162886
   },
   {
     id: 'seed-40',
@@ -605,12 +712,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.9,
     publisher: '시팔로페어 게임즈',
-    description: '방대한 세계관과 독창적인 카드 기반 전술 전투로 완성된 레거시 던전 크롤러의 전설'
+    description: '방대한 세계관과 독창적인 카드 기반 전술 전투로 완성된 레거시 던전 크롤러의 전설',
+    year: 2017,
+    bggId: 174430
   },
   {
     id: 'seed-41',
     title: '루트 (Root)',
     titleEn: 'Root',
+    aliases: ['루트'],
     imageUrl: '',
     genre: ['비대칭전략', '영역전쟁', '동물전쟁'],
     minPlayers: 2,
@@ -621,7 +731,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.8,
     publisher: '레더 게임즈',
     description:
-      '고양이 후작, 이어리 왕조, 우드랜드 동맹, 방랑자 등 완전히 다른 규칙으로 숲의 패권을 다투는 비대칭 전쟁'
+      '고양이 후작, 이어리 왕조, 우드랜드 동맹, 방랑자 등 완전히 다른 규칙으로 숲의 패권을 다투는 비대칭 전쟁. 관련 확장: 언더월드.',
+    year: 2018,
+    bggId: 237182
   },
   {
     id: 'seed-42',
@@ -636,7 +748,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.5,
     publisher: '코스모스',
-    description: '5개의 고대 유적 탐험 루트에 투자하고 카드를 오름차순으로 내려놓는 라이너 크니지아의 2인 명작'
+    description: '5개의 고대 유적 탐험 루트에 투자하고 카드를 오름차순으로 내려놓는 라이너 크니지아의 2인 명작',
+    year: 1999,
+    bggId: 50
   },
   {
     id: 'seed-43',
@@ -651,7 +765,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.7,
     publisher: '이엘로',
-    description: '9개의 경계석을 두고 3장씩 포커 족보를 만들어 돌을 쟁탈하는 팽팽한 두뇌 대결'
+    description: '9개의 경계석을 두고 3장씩 포커 족보를 만들어 돌을 쟁탈하는 팽팽한 두뇌 대결',
+    year: 1999,
+    bggId: 372
   },
   {
     id: 'seed-44',
@@ -661,11 +777,13 @@ export const SEED_GAMES: SeedGame[] = [
     genre: ['트릭테이킹', '예측', '파티', '카드'],
     minPlayers: 2,
     maxPlayers: 8,
-    bestPlayers: '5-6인',
+    bestPlayers: '4-6인',
     recommendedAge: 8,
     playTime: 30,
     weight: 1.75,
     publisher: '그랜파 벡스 게임즈',
+    year: 2013,
+    bggId: 150145,
     description: '요호호! 자신이 따낼 트릭 수를 정확히 예측하여 점수를 얻는 해적 트릭테이킹 카드게임'
   },
   {
@@ -681,7 +799,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.34,
     publisher: '파타모르가나',
-    description: '마주 보는 파트너와 호흡을 맞춰 손패를 털어내는 불후의 2:2 명작 팀전 클라이밍 카드게임'
+    description: '마주 보는 파트너와 호흡을 맞춰 손패를 털어내는 불후의 2:2 명작 팀전 클라이밍 카드게임',
+    year: 1991,
+    bggId: 215
   },
   {
     id: 'seed-46',
@@ -696,7 +816,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.5,
     publisher: '그라운딩',
-    description: '주사위를 굴려 수입을 얻고 랜드마크를 건설해 나만의 번화한 도시를 완성하는 게임'
+    description: '주사위를 굴려 수입을 얻고 랜드마크를 건설해 나만의 번화한 도시를 완성하는 게임',
+    year: 2012,
+    bggId: 143884
   },
   {
     id: 'seed-47',
@@ -711,7 +833,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.9,
     publisher: '라벤스부르거',
-    description: '정글 탐험대 덱을 구성하며 황금 도시 엘도라도를 향해 가장 먼저 도달하는 명품 덱빌딩 레이싱'
+    description: '정글 탐험대 덱을 구성하며 황금 도시 엘도라도를 향해 가장 먼저 도달하는 명품 덱빌딩 레이싱',
+    year: 2017,
+    bggId: 217372
   },
   {
     id: 'seed-48',
@@ -726,7 +850,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.9,
     publisher: '스톤마이어 게임즈',
-    description: '토스카나의 포도밭을 물려받아 포도를 수확하고 숙성시켜 최고급 와인을 양조하는 경영 전략 게임'
+    description: '토스카나의 포도밭을 물려받아 포도를 수확하고 숙성시켜 최고급 와인을 양조하는 경영 전략 게임',
+    year: 2013,
+    bggId: 128621
   },
   {
     id: 'seed-49',
@@ -741,7 +867,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.05,
     publisher: '레포스 프로덕션',
-    description: '각자 하나의 단서 단어를 적되, 겹치는 단서는 모두 지워지는 SDJ 대상 수상 협력 파티 게임'
+    description: '각자 하나의 단서 단어를 적되, 겹치는 단서는 모두 지워지는 SDJ 대상 수상 협력 파티 게임',
+    year: 2018,
+    bggId: 254640
   },
   {
     id: 'seed-50',
@@ -756,13 +884,20 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.95,
     publisher: '플러드게이트 게임즈',
-    description: '사그라다 파밀리아 대성당의 스테인드글라스를 영롱한 색상 주사위로 장식하는 주사위 퍼즐'
+    description:
+      '사그라다 파밀리아 대성당의 스테인드글라스를 영롱한 색상 주사위로 장식하는 주사위 퍼즐. 관련 확장: 파노라마.',
+    year: 2017,
+    bggId: 199561
   },
   {
     id: 'seed-51',
     title: '텔레스트레이션',
     titleEn: 'Telestrations',
-    imageUrl: '',
+    imageUrl:
+      'https://upload.wikimedia.org/wikipedia/commons/5/50/Telestrations_party_game_of_drawing_and_guessing_02.jpg',
+    imageSource: 'https://commons.wikimedia.org/wiki/File:Telestrations_party_game_of_drawing_and_guessing_02.jpg',
+    imageLicense: 'CC BY 4.0',
+    imageCredit: 'Harrison Keely / CC BY 4.0',
     genre: ['그림그리기', '파티', '가족'],
     minPlayers: 4,
     maxPlayers: 8,
@@ -771,7 +906,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.05,
     publisher: 'USA오폴리',
-    description: '단어를 그리고, 그림을 맞추고, 다시 그리는 고요 속의 외침 그림 릴레이 파티 게임'
+    description: '단어를 그리고, 그림을 맞추고, 다시 그리는 고요 속의 외침 그림 릴레이 파티 게임',
+    year: 2009,
+    bggId: 46213
   },
   {
     id: 'seed-52',
@@ -786,7 +923,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 1.85,
     publisher: '스페이스 카우보이즈',
-    description: '카드와 전용 앱의 결합으로 방탈출 카페의 몰입감을 집에서 즐기는 탈출 게임'
+    description: '카드와 전용 앱의 결합으로 방탈출 카페의 몰입감을 집에서 즐기는 탈출 게임',
+    year: 2017,
+    aliases: ['Unlock!: Escape Adventures'],
+    bggId: 213460
   },
   {
     id: 'seed-53',
@@ -801,7 +941,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.7,
     publisher: '플랜B 게임즈',
-    description: '19세기 미국 텍사스에서 소 떼를 몰아 캔자스시티 철도역까지 운송하는 론델 전략 명작'
+    description: '19세기 미국 텍사스에서 소 떼를 몰아 캔자스시티 철도역까지 운송하는 론델 전략 명작',
+    year: 2016,
+    bggId: 193738
   },
   {
     id: 'seed-54',
@@ -816,7 +958,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.8,
     publisher: '르 스콜피온 마스케',
-    description: '아군에게만 3자리 암호 코드를 전달하고 상대 팀의 비밀 코드를 가로채는 지적 암호 전쟁'
+    description: '아군에게만 3자리 암호 코드를 전달하고 상대 팀의 비밀 코드를 가로채는 지적 암호 전쟁',
+    year: 2018,
+    bggId: 225694
   },
   {
     id: 'seed-55',
@@ -831,21 +975,25 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 100,
     weight: 3.0,
     publisher: 'PD-페를라크',
-    description: '고대 로마 지중해 전역에 무역 상단을 파견하고 식민지를 개척하는 수려하고 깔끔한 전략 게임'
+    description: '고대 로마 지중해 전역에 무역 상단을 파견하고 식민지를 개척하는 수려하고 깔끔한 전략 게임',
+    year: 2013,
+    bggId: 124361
   },
   {
     id: 'seed-56',
     title: '꼬치의 달인',
-    titleEn: 'Crazy Kushi',
+    titleEn: 'Kushi Express',
     imageUrl: '',
     genre: ['순발력', '손맛', '파티', '요리'],
     minPlayers: 2,
     maxPlayers: 4,
-    bestPlayers: '3-4인',
+    bestPlayers: '4인',
     recommendedAge: 6,
-    playTime: 15,
-    weight: 1.05,
+    playTime: 20,
+    weight: 1.17,
     publisher: '만두게임즈',
+    year: 2019,
+    bggId: 264797,
     description: '주문서 카드를 보고 누구보다 빠르게 꼬치에 치즈, 토마토, 베이컨을 꽂고 "어서옵쇼!"를 외치는 게임'
   },
   {
@@ -861,7 +1009,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.05,
     publisher: 'dlp 게임즈',
-    description: '주머니에서 기사, 학자, 상인 등 추종자 타일을 뽑아 중세 오를레앙 도시를 발전시키는 백빌딩'
+    description: '주머니에서 기사, 학자, 상인 등 추종자 타일을 뽑아 중세 오를레앙 도시를 발전시키는 백빌딩',
+    year: 2014,
+    bggId: 164928
   },
   {
     id: 'seed-58',
@@ -876,7 +1026,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 40,
     weight: 2.28,
     publisher: '카포마토',
-    description: '워싱턴 포스트 신문사와 닉슨 행정부로 나뉘어 단서 핀을 꽂고 증거를 인멸하는 팽팽한 2인 줄다리기'
+    description: '워싱턴 포스트 신문사와 닉슨 행정부로 나뉘어 단서 핀을 꽂고 증거를 인멸하는 팽팽한 2인 줄다리기',
+    year: 2019,
+    bggId: 274364
   },
   {
     id: 'seed-59',
@@ -891,7 +1043,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.95,
     publisher: '리벨루드',
-    description: '자신의 주사위 눈 면을 직접 떼어내고 더 좋은 황금/영웅 면으로 교체 업그레이드하는 게임'
+    description: '자신의 주사위 눈 면을 직접 떼어내고 더 좋은 황금/영웅 면으로 교체 업그레이드하는 게임',
+    year: 2017,
+    bggId: 194594
   },
   {
     id: 'seed-60',
@@ -906,13 +1060,18 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.0,
     publisher: '해즈브로',
-    description: '손가락 감각으로 나무 블록을 하나씩 빼내어 탑 맨 위에 올리는 긴장감 넘치는 파티 게임'
+    description: '손가락 감각으로 나무 블록을 하나씩 빼내어 탑 맨 위에 올리는 긴장감 넘치는 파티 게임',
+    year: 1983,
+    bggId: 2452
   },
   {
     id: 'seed-61',
     title: '푸에르토리코',
     titleEn: 'Puerto Rico',
-    imageUrl: '',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/07/Puerto_Rico%28board_game%29.jpg',
+    imageSource: 'https://commons.wikimedia.org/wiki/File:Puerto_Rico(board_game).jpg',
+    imageLicense: 'CC BY 2.0',
+    imageCredit: 'Callie Reed / CC BY 2.0',
     genre: ['헤비전략', '경제', '일꾼배치'],
     minPlayers: 2,
     maxPlayers: 5,
@@ -921,7 +1080,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.3,
     publisher: '라벤스부르거',
-    description: '식민지 시대 푸에르토리코에서 농장과 생산 건물을 운영해 가장 번영한 총독이 되는 유로게임의 고전'
+    description: '식민지 시대 푸에르토리코에서 농장과 생산 건물을 운영해 가장 번영한 총독이 되는 유로게임의 고전',
+    year: 2002,
+    bggId: 3076
   },
   {
     id: 'seed-62',
@@ -936,7 +1097,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.2,
     publisher: '2F-스필레',
-    description: '발전소를 경매로 사들이고 연료를 확보해 전국 도시에 전력을 공급하는 경영 전략 게임'
+    description: '발전소를 경매로 사들이고 연료를 확보해 전국 도시에 전력을 공급하는 경영 전략 게임',
+    year: 2004,
+    bggId: 2651,
+    aliases: ['파워그리드 재충전']
   },
   {
     id: 'seed-63',
@@ -951,7 +1115,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.5,
     publisher: '라벤스부르거',
-    description: '선사시대 부족을 이끌고 사냥과 채집으로 자원을 모아 문명을 발전시키는 일꾼 배치의 명작'
+    description: '선사시대 부족을 이끌고 사냥과 채집으로 자원을 모아 문명을 발전시키는 일꾼 배치의 명작',
+    year: 2008,
+    bggId: 34635
   },
   {
     id: 'seed-64',
@@ -966,7 +1132,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 150,
     weight: 3.8,
     publisher: '룩아웃 게임즈',
-    description: '항구 도시 르 아브르에서 원자재를 가공하고 건물을 지어 무역 제국을 일구는 우베 로젠버그의 대작'
+    description: '항구 도시 르 아브르에서 원자재를 가공하고 건물을 지어 무역 제국을 일구는 우베 로젠버그의 대작',
+    year: 2008,
+    bggId: 35677
   },
   {
     id: 'seed-65',
@@ -981,7 +1149,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 150,
     weight: 3.3,
     publisher: '이스타리 게임즈',
-    description: '중세 성채 도시 카일루스를 건설하며 왕의 총애를 두고 다투는 일꾼 배치 장르의 기념비적 작품'
+    description: '중세 성채 도시 카일루스를 건설하며 왕의 총애를 두고 다투는 일꾼 배치 장르의 기념비적 작품',
+    year: 2005,
+    bggId: 18602
   },
   {
     id: 'seed-66',
@@ -996,7 +1166,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 150,
     weight: 3.6,
     publisher: '룩아웃 게임즈',
-    description: '드워프 일족을 이끌고 동굴을 파내 농장과 광산을 개척하는 아그리콜라의 정신적 후속작'
+    description: '드워프 일족을 이끌고 동굴을 파내 농장과 광산을 개척하는 아그리콜라의 정신적 후속작',
+    year: 2013,
+    bggId: 102794
   },
   {
     id: 'seed-67',
@@ -1011,7 +1183,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 240,
     weight: 4.3,
     publisher: '판타지 플라이트 게임즈',
-    description: '은하계 패권을 두고 외교, 전쟁, 무역을 총망라해 펼치는 역대급 스케일의 4X 전략 게임'
+    description: '은하계 패권을 두고 외교, 전쟁, 무역을 총망라해 펼치는 역대급 스케일의 4X 전략 게임',
+    year: 2017,
+    bggId: 233078
   },
   {
     id: 'seed-68',
@@ -1026,7 +1200,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.0,
     publisher: '리오 그란데 게임즈',
-    description: '카드 드래프트로 기사를 배치해 스페인 각 지방의 지배권을 다투는 영역 제어 게임의 고전'
+    description: '카드 드래프트로 기사를 배치해 스페인 각 지방의 지배권을 다투는 영역 제어 게임의 고전',
+    year: 1995,
+    bggId: 93
   },
   {
     id: 'seed-69',
@@ -1041,7 +1217,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 40,
     weight: 2.0,
     publisher: '코스모스',
-    description: '배에 돌 블록을 실어 날라 피라미드, 신전, 무덤 등 5개 건축물을 짓는 고대 이집트 전략 게임'
+    description: '배에 돌 블록을 실어 날라 피라미드, 신전, 무덤 등 5개 건축물을 짓는 고대 이집트 전략 게임',
+    year: 2016,
+    bggId: 191862
   },
   {
     id: 'seed-70',
@@ -1056,7 +1234,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.5,
     publisher: '아미고',
-    description: '경매사가 되어 현대 미술품을 사고팔며 시장을 읽어내는 라이너 크니지아의 경매 게임 명작'
+    description:
+      '경매사가 되어 현대 미술품을 사고팔며 시장을 읽어내는 라이너 크니지아의 경매 게임 명작. 관련 확장: 미니 에디션, 풀 확장.',
+    year: 1992,
+    bggId: 118
   },
   {
     id: 'seed-71',
@@ -1071,7 +1252,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.4,
     publisher: '스톤마이어 게임즈',
-    description: '문명을 발전시키며 과학, 탐험, 군사, 예술 트랙을 오가는 화려한 테크트리 전략 게임'
+    description: '문명을 발전시키며 과학, 탐험, 군사, 예술 트랙을 오가는 화려한 테크트리 전략 게임',
+    year: 2019,
+    bggId: 286096
   },
   {
     id: 'seed-72',
@@ -1086,7 +1269,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.7,
     publisher: '록슬리',
-    description: '그리스 산토리니 섬에 건물을 쌓아 올려 먼저 꼭대기에 도달하는 미니멀한 추상 전략 게임'
+    description: '그리스 산토리니 섬에 건물을 쌓아 올려 먼저 꼭대기에 도달하는 미니멀한 추상 전략 게임',
+    year: 2016,
+    bggId: 194655
   },
   {
     id: 'seed-73',
@@ -1101,7 +1286,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.6,
     publisher: '코스모스',
-    description: '왕국 안도르를 침략하는 괴물로부터 지키기 위해 영웅들이 협력해 전설을 써내려가는 협력 게임'
+    description: '왕국 안도르를 침략하는 괴물로부터 지키기 위해 영웅들이 협력해 전설을 써내려가는 협력 게임',
+    year: 2012,
+    bggId: 127398
   },
   {
     id: 'seed-74',
@@ -1116,7 +1303,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.4,
     publisher: '코스모스',
-    description: '제한 시간 안에 퍼즐 조각을 맞춰 틀을 완성하고 보석을 쟁탈하는 속도감 넘치는 테트리스형 퍼즐'
+    description: '제한 시간 안에 퍼즐 조각을 맞춰 틀을 완성하고 보석을 쟁탈하는 속도감 넘치는 테트리스형 퍼즐',
+    year: 2003,
+    bggId: 16986
   },
   {
     id: 'seed-75',
@@ -1131,7 +1320,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.2,
     publisher: '마텔',
-    description: '테트리스 모양의 블록을 모서리끼리만 맞닿게 배치해 보드를 점유해나가는 추상 전략 게임'
+    description: '테트리스 모양의 블록을 모서리끼리만 맞닿게 배치해 보드를 점유해나가는 추상 전략 게임',
+    year: 2000,
+    bggId: 2453
   },
   {
     id: 'seed-76',
@@ -1146,7 +1337,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.3,
     publisher: '지가믹',
-    description: '벽을 세워 상대의 길은 막고 내 말은 먼저 반대편 끝에 도달시키는 미니멀 추상 전략 게임'
+    description: '벽을 세워 상대의 길은 막고 내 말은 먼저 반대편 끝에 도달시키는 미니멀 추상 전략 게임',
+    year: 1997,
+    bggId: 624
   },
   {
     id: 'seed-77',
@@ -1161,7 +1354,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.3,
     publisher: '세트 엔터프라이즈',
-    description: '색상, 모양, 개수, 음영이 모두 같거나 모두 다른 카드 조합을 가장 빨리 찾아내는 패턴 인식 게임'
+    description: '색상, 모양, 개수, 음영이 모두 같거나 모두 다른 카드 조합을 가장 빨리 찾아내는 패턴 인식 게임',
+    year: 1988,
+    bggId: 1198
   },
   {
     id: 'seed-78',
@@ -1177,7 +1372,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.1,
     publisher: '아스모디',
-    description: '어떤 두 카드를 비교해도 반드시 하나의 공통 그림이 있는, 그걸 먼저 찾아내는 순발력 게임'
+    description: '어떤 두 카드를 비교해도 반드시 하나의 공통 그림이 있는, 그걸 먼저 찾아내는 순발력 게임',
+    year: 2009,
+    bggId: 63268
   },
   {
     id: 'seed-79',
@@ -1192,21 +1389,26 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.1,
     publisher: 'NSV',
-    description: '말 한마디 없이 눈빛과 타이밍만으로 숫자 카드를 오름차순으로 내는 독특한 협력 심리 게임'
+    description: '말 한마디 없이 눈빛과 타이밍만으로 숫자 카드를 오름차순으로 내는 독특한 협력 심리 게임',
+    year: 2018,
+    bggId: 244992
   },
   {
     id: 'seed-80',
-    title: '치킨차차차',
-    titleEn: 'Hick Hack in Gackelwack',
+    title: '치킨차차',
+    titleEn: 'Chicken Cha Cha Cha',
+    aliases: ['치킨차차차'],
     imageUrl: '',
     genre: ['기억력', '순발력', '가족'],
     minPlayers: 2,
     maxPlayers: 4,
     bestPlayers: '4인',
-    recommendedAge: 5,
+    recommendedAge: 4,
     playTime: 20,
-    weight: 1.0,
+    weight: 1.12,
     publisher: '드라이 마기어',
+    year: 1997,
+    bggId: 3570,
     description: '닭 먼저 달걀 먼저! 기억력과 순발력으로 자기 캐릭터 말을 트랙 끝까지 이동시키는 가족 게임'
   },
   {
@@ -1222,12 +1424,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.0,
     publisher: '마텔',
-    description: '같은 색이나 숫자의 카드를 내며 손패를 가장 먼저 털어내는 전 세계적인 국민 카드게임'
+    description: '같은 색이나 숫자의 카드를 내며 손패를 가장 먼저 털어내는 전 세계적인 국민 카드게임',
+    year: 1971,
+    bggId: 2223
   },
   {
     id: 'seed-82',
     title: '아발론',
     titleEn: 'The Resistance: Avalon',
+    aliases: ['레지스탕스 아발론'],
     imageUrl: '',
     genre: ['사회적추리', '팀전', '블러핑'],
     minPlayers: 5,
@@ -1237,7 +1442,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.8,
     publisher: '인디 보드 앤 카드',
-    description: '아서왕의 원탁 기사들 사이에 숨은 모드레드의 하수인을 가려내는 정통 사회적 추리 게임'
+    description: '아서왕의 원탁 기사들 사이에 숨은 모드레드의 하수인을 가려내는 정통 사회적 추리 게임',
+    year: 2012,
+    bggId: 128882
   },
   {
     id: 'seed-83',
@@ -1252,7 +1459,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 10,
     weight: 1.3,
     publisher: '베지터블 게임즈',
-    description: '단 하룻밤, 단 한 판으로 끝나는 초고속 진행의 마피아류 사회적 추리 게임'
+    description: '단 하룻밤, 단 한 판으로 끝나는 초고속 진행의 마피아류 사회적 추리 게임. 관련 확장: 황혼 (Daybreak).',
+    year: 2014,
+    bggId: 147949
   },
   {
     id: 'seed-84',
@@ -1267,7 +1476,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 1.7,
     publisher: '해즈브로',
-    description: '부동산을 사고팔며 상대를 파산시켜 보드 위의 유일한 승자가 되는 세계에서 가장 유명한 보드게임'
+    description: '부동산을 사고팔며 상대를 파산시켜 보드 위의 유일한 승자가 되는 세계에서 가장 유명한 보드게임',
+    year: 1935,
+    bggId: 1406,
+    aliases: ['모노폴리 넘버 원', '모노폴리 클래식']
   },
   {
     id: 'seed-85',
@@ -1282,7 +1494,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 10,
     weight: 1.0,
     publisher: '해즈브로',
-    description: '세로 격자에 칩을 떨어뜨려 가로, 세로, 대각선 중 하나로 4개를 먼저 연결하는 고전 추상 게임'
+    description: '세로 격자에 칩을 떨어뜨려 가로, 세로, 대각선 중 하나로 4개를 먼저 연결하는 고전 추상 게임',
+    year: 2008,
+    bggId: 65262
   },
   {
     id: 'seed-86',
@@ -1297,7 +1511,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.6,
     publisher: '마인드웨어',
-    description: '색상과 모양이 일치하는 타일을 이어 붙여 점수를 쌓는 스크래블 스타일의 패턴 타일 게임'
+    description: '색상과 모양이 일치하는 타일을 이어 붙여 점수를 쌓는 스크래블 스타일의 패턴 타일 게임',
+    year: 2006,
+    bggId: 25669
   },
   {
     id: 'seed-87',
@@ -1312,7 +1528,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.1,
     publisher: '르 스콜피온 마스케',
-    description: '사다리 모양 막대를 달에 걸치며 무너뜨리지 않고 균형을 쌓아가는 짜릿한 밸런스 게임'
+    description: '사다리 모양 막대를 달에 걸치며 무너뜨리지 않고 균형을 쌓아가는 짜릿한 밸런스 게임',
+    year: 2017,
+    bggId: 218129
   },
   {
     id: 'seed-88',
@@ -1327,7 +1545,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.3,
     publisher: '코리아보드게임즈',
-    description: '상대 팀과 얼마나 생각이 통하는지 스펙트럼 다이얼로 가늠해보는 공감력 파티 게임'
+    description: '상대 팀과 얼마나 생각이 통하는지 스펙트럼 다이얼로 가늠해보는 공감력 파티 게임',
+    year: 2019,
+    bggId: 262543
   },
   {
     id: 'seed-89',
@@ -1342,7 +1562,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.2,
     publisher: '리벨루드',
-    description: '몽환적인 그림 카드에 은유적인 한 마디를 붙여 상대가 알듯 모를듯 하게 맞히게 하는 상상력 게임'
+    description: '몽환적인 그림 카드에 은유적인 한 마디를 붙여 상대가 알듯 모를듯 하게 맞히게 하는 상상력 게임',
+    year: 2008,
+    bggId: 39856
   },
   {
     id: 'seed-90',
@@ -1357,7 +1579,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.2,
     publisher: '아스모디',
-    description: '역사적 사건 카드를 연대순으로 정확히 끼워 넣는, 쉽지만 중독성 강한 퀴즈형 카드게임'
+    description: '역사적 사건 카드를 연대순으로 정확히 끼워 넣는, 쉽지만 중독성 강한 퀴즈형 카드게임',
+    year: 2012,
+    bggId: 128664
   },
   {
     id: 'seed-91',
@@ -1372,7 +1596,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.0,
     publisher: '바나나그램',
-    description: '알파벳 타일로 각자 자기만의 단어 격자를 가장 빨리 완성하는 실시간 스크래블형 게임'
+    description: '알파벳 타일로 각자 자기만의 단어 격자를 가장 빨리 완성하는 실시간 스크래블형 게임',
+    year: 2006,
+    bggId: 27225,
+    aliases: ['바나나그램스']
   },
   {
     id: 'seed-92',
@@ -1387,7 +1614,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.4,
     publisher: 'NSV',
-    description: '두 방향으로 오르내리는 네 더미에 1~100 카드를 모두 내려놓는 미니멀 협력 카드게임'
+    description: '두 방향으로 오르내리는 네 더미에 1~100 카드를 모두 내려놓는 미니멀 협력 카드게임',
+    year: 2015,
+    bggId: 173090
   },
   {
     id: 'seed-93',
@@ -1402,7 +1631,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.6,
     publisher: '게임라이트',
-    description: '가라앉는 섬에서 네 개의 성물을 모아 탈출해야 하는 입문용 협력 보드게임'
+    description: '가라앉는 섬에서 네 개의 성물을 모아 탈출해야 하는 입문용 협력 보드게임',
+    year: 2010,
+    bggId: 65244
   },
   {
     id: 'seed-94',
@@ -1417,7 +1648,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.9,
     publisher: '게임라이트',
-    description: '모래 폭풍이 뒤덮는 사막에서 전설의 비행선 부품을 찾아 탈출하는 협력 생존 게임'
+    description: '모래 폭풍이 뒤덮는 사막에서 전설의 비행선 부품을 찾아 탈출하는 협력 생존 게임',
+    year: 2013,
+    bggId: 136063
   },
   {
     id: 'seed-95',
@@ -1432,7 +1665,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 1.9,
     publisher: 'Z맨 게임즈',
-    description: '헌터, 셰이드, 중립 셋으로 나뉜 정체불명의 캐릭터들이 서로를 탐색하는 일본산 사회적 추리 게임'
+    description: '헌터, 셰이드, 중립 셋으로 나뉜 정체불명의 캐릭터들이 서로를 탐색하는 일본산 사회적 추리 게임',
+    year: 2005,
+    bggId: 24068
   },
   {
     id: 'seed-96',
@@ -1447,7 +1682,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.1,
     publisher: '위닝무브스',
-    description: '매 라운드 비밀리에 역할 카드를 골라 도시를 건설하며 암살자를 피해야 하는 정통 명작'
+    description: '매 라운드 비밀리에 역할 카드를 골라 도시를 건설하며 암살자를 피해야 하는 정통 명작',
+    year: 2000,
+    bggId: 478
   },
   {
     id: 'seed-97',
@@ -1462,12 +1699,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 10,
     weight: 1.7,
     publisher: '퀸 게임즈',
-    description: '10분 타이머가 흐르는 동안 실시간으로 주사위를 굴려 무너지는 사원을 탈출하는 협력 게임'
+    description: '10분 타이머가 흐르는 동안 실시간으로 주사위를 굴려 무너지는 사원을 탈출하는 협력 게임',
+    year: 2012,
+    bggId: 113294
   },
   {
     id: 'seed-98',
     title: '쿠프',
     titleEn: 'Coup',
+    aliases: ['쿠'],
     imageUrl: '',
     genre: ['블러핑', '카드', '정치'],
     minPlayers: 2,
@@ -1477,7 +1717,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.3,
     publisher: '인디 보드 앤 카드',
-    description: '단 5종의 역할 카드로 상대를 속이고 영향력을 제거해 마지막까지 살아남는 블러핑 게임'
+    description:
+      '단 5종의 역할 카드로 상대를 속이고 영향력을 제거해 마지막까지 살아남는 블러핑 게임. 관련 확장: 리포메이션 (Coup: Reformation).',
+    year: 2012,
+    bggId: 131357
   },
   {
     id: 'seed-99',
@@ -1492,7 +1735,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.4,
     publisher: '인디 보드 앤 카드',
-    description: '스파이와 레지스탕스로 나뉘어 임무의 성패를 두고 서로를 의심하는 사회적 추리 게임의 원조'
+    description: '스파이와 레지스탕스로 나뉘어 임무의 성패를 두고 서로를 의심하는 사회적 추리 게임의 원조',
+    year: 2009,
+    bggId: 41114
   },
   {
     id: 'seed-100',
@@ -1507,7 +1752,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.4,
     publisher: '고트 울프 앤 캐비지',
-    description: '자유주의자와 파시스트로 나뉘어 비밀 정체를 숨기고 법안을 통과시키는 정치 추리 게임'
+    description: '자유주의자와 파시스트로 나뉘어 비밀 정체를 숨기고 법안을 통과시키는 정치 추리 게임',
+    year: 2016,
+    bggId: 188834
   },
   {
     id: 'seed-101',
@@ -1522,7 +1769,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.1,
     publisher: '브레인 게임즈',
-    description: '펭귄 모양 말을 손가락으로 튕겨 복도를 날아다니며 생선을 모으는 딕스터리티 가족 게임'
+    description: '펭귄 모양 말을 손가락으로 튕겨 복도를 날아다니며 생선을 모으는 딕스터리티 가족 게임',
+    year: 2016,
+    bggId: 177524
   },
   {
     id: 'seed-102',
@@ -1537,7 +1786,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.5,
     publisher: '에거트슈필레',
-    description: '낙타 경주에 돈을 걸고 피라미드 주사위로 결과를 예측하는 유쾌한 베팅 파티 게임'
+    description: '낙타 경주에 돈을 걸고 피라미드 주사위로 결과를 예측하는 유쾌한 베팅 파티 게임',
+    year: 2014,
+    bggId: 153938
   },
   {
     id: 'seed-103',
@@ -1552,7 +1803,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.5,
     publisher: '이엘로',
-    description: '거대 괴수가 되어 도쿄를 파괴하며 명성과 체력을 두고 치고받는 요트지류 주사위 게임'
+    description: '거대 괴수가 되어 도쿄를 파괴하며 명성과 체력을 두고 치고받는 요트지류 주사위 게임',
+    year: 2011,
+    bggId: 70323
   },
   {
     id: 'seed-104',
@@ -1567,7 +1820,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.3,
     publisher: '아미고',
-    description: '광부와 사보타지로 나뉘어 몰래 길을 막거나 뚫으며 금을 찾아가는 타일 배치 블러핑 게임'
+    description: '광부와 사보타지로 나뉘어 몰래 길을 막거나 뚫으며 금을 찾아가는 타일 배치 블러핑 게임',
+    year: 2004,
+    bggId: 9220
   },
   {
     id: 'seed-105',
@@ -1582,7 +1837,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 2.2,
     publisher: '해즈브로',
-    description: '세계 지도 위에서 군대를 배치하고 대륙을 정복해나가는 전쟁 테마의 고전 전략 게임'
+    description: '세계 지도 위에서 군대를 배치하고 대륙을 정복해나가는 전쟁 테마의 고전 전략 게임',
+    year: 1959,
+    bggId: 181
   },
   {
     id: 'seed-106',
@@ -1597,7 +1854,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 42,
     weight: 1.9,
     publisher: '리벨루드',
-    description: '말 못하는 유령이 환영 카드만으로 수사관들에게 단서를 전해 범인을 밝혀내는 협력 추리 게임'
+    description: '말 못하는 유령이 환영 카드만으로 수사관들에게 단서를 전해 범인을 밝혀내는 협력 추리 게임',
+    year: 2015,
+    bggId: 181304
   },
   {
     id: 'seed-107',
@@ -1612,7 +1871,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.1,
     publisher: '마텔',
-    description: '순서대로 카드를 쌓아 손에 쥔 스톡 카드를 가장 먼저 모두 털어내는 가족형 카드게임'
+    description: '순서대로 카드를 쌓아 손에 쥔 스톡 카드를 가장 먼저 모두 털어내는 가족형 카드게임',
+    year: 1967,
+    bggId: 1269
   },
   {
     id: 'seed-108',
@@ -1642,7 +1903,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 2.3,
     publisher: '지가믹',
-    description: '보드도 주사위도 없이 곤충 타일만으로 상대의 여왕벌을 포위하는 체스급 추상 전략 게임'
+    description: '보드도 주사위도 없이 곤충 타일만으로 상대의 여왕벌을 포위하는 체스급 추상 전략 게임',
+    year: 2001,
+    bggId: 2655
   },
   {
     id: 'seed-110',
@@ -1657,7 +1920,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 2.0,
     publisher: '넥스트 무브 게임즈',
-    description: '원형 패턴으로 확장된 아줄 시리즈, 더 다채로운 타일 조합으로 여름 별궁을 장식하는 버전'
+    description: '원형 패턴으로 확장된 아줄 시리즈, 더 다채로운 타일 조합으로 여름 별궁을 장식하는 버전',
+    year: 2019,
+    bggId: 287954
   },
   {
     id: 'seed-111',
@@ -1672,7 +1937,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 2.0,
     publisher: '넥스트 무브 게임즈',
-    description: '양면 유리 타일을 뒤집어가며 신트라 궁전의 스테인드글라스를 완성하는 아줄 시리즈'
+    description: '양면 유리 타일을 뒤집어가며 신트라 궁전의 스테인드글라스를 완성하는 아줄 시리즈',
+    year: 2018,
+    bggId: 256226
   },
   {
     id: 'seed-112',
@@ -1687,7 +1954,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 40,
     weight: 1.8,
     publisher: '루도노트',
-    description: '입체 기차 모형 위를 오가며 동시에 행동 카드를 프로그래밍해 금고를 터는 서부 강도 게임'
+    description: '입체 기차 모형 위를 오가며 동시에 행동 카드를 프로그래밍해 금고를 터는 서부 강도 게임',
+    year: 2014,
+    bggId: 158899
   },
   {
     id: 'seed-113',
@@ -1702,7 +1971,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.8,
     publisher: '인디 보드 앤 카드',
-    description: '불타는 건물에서 화재를 진압하고 인명을 구조하는 소방관 테마의 협력 게임'
+    description: '불타는 건물에서 화재를 진압하고 인명을 구조하는 소방관 테마의 협력 게임',
+    year: 2011,
+    bggId: 100901
   },
   {
     id: 'seed-114',
@@ -1717,7 +1988,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.0,
     publisher: '게임라이트',
-    description: '실제 전선을 연결해 회로를 완성하고 폭풍우 치는 하늘섬에서 로켓을 발사시키는 협력 게임'
+    description: '실제 전선을 연결해 회로를 완성하고 폭풍우 치는 하늘섬에서 로켓을 발사시키는 협력 게임',
+    year: 2018,
+    bggId: 245271
   },
   {
     id: 'seed-115',
@@ -1732,7 +2005,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 2.0,
     publisher: 'AEG',
-    description: '고양이들이 좋아하는 패턴과 색상으로 퀼트 담요를 디자인하는 아기자기한 타일 퍼즐 게임'
+    description: '고양이들이 좋아하는 패턴과 색상으로 퀼트 담요를 디자인하는 아기자기한 타일 퍼즐 게임',
+    year: 2020,
+    bggId: 283155
   },
   {
     id: 'seed-116',
@@ -1742,11 +2017,13 @@ export const SEED_GAMES: SeedGame[] = [
     genre: ['핸드관리', '트레킹', '자연'],
     minPlayers: 1,
     maxPlayers: 5,
-    bestPlayers: '2-4인',
+    bestPlayers: '3인',
     recommendedAge: 10,
     playTime: 40,
-    weight: 1.85,
+    weight: 2.13,
     publisher: '키마스터 게임즈',
+    year: 2019,
+    bggId: 266524,
     description: '사계절 트레일을 따라 미국 국립공원을 탐방하며 아름다운 추억을 사진으로 남기는 가족 전략 게임'
   },
   {
@@ -1762,7 +2039,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 150,
     weight: 3.9,
     publisher: '포이어란트',
-    description: '14종의 서로 다른 종족 중 하나로 지형을 개간하고 신전을 세워 세력을 확장하는 헤비 전략 게임'
+    description: '14종의 서로 다른 종족 중 하나로 지형을 개간하고 신전을 세워 세력을 확장하는 헤비 전략 게임',
+    year: 2012,
+    bggId: 120677
   },
   {
     id: 'seed-118',
@@ -1777,7 +2056,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 100,
     weight: 3.1,
     publisher: '한스 임 글뤽',
-    description: '베니스에서 출발해 실크로드를 여행하며 도시를 방문하고 교역하는 주사위 배치 전략 게임'
+    description: '베니스에서 출발해 실크로드를 여행하며 도시를 방문하고 교역하는 주사위 배치 전략 게임',
+    year: 2015,
+    bggId: 171623,
+    aliases: ['마르코 폴로']
   },
   {
     id: 'seed-119',
@@ -1792,7 +2074,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.8,
     publisher: 'Z맨 게임즈',
-    description: '스티커를 붙이고 카드를 찢으며 12개월에 걸친 전염병과의 싸움을 이어가는 레거시 협력 게임'
+    description: '스티커를 붙이고 카드를 찢으며 12개월에 걸친 전염병과의 싸움을 이어가는 레거시 협력 게임',
+    year: 2015,
+    bggId: 161936
   },
   {
     id: 'seed-120',
@@ -1807,7 +2091,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.3,
     publisher: '크립토조익',
-    description: '한 명만 모르는 장소에서, 질문과 대답만으로 스파이를 색출하거나 장소를 맞혀내는 파티 게임'
+    description: '한 명만 모르는 장소에서, 질문과 대답만으로 스파이를 색출하거나 장소를 맞혀내는 파티 게임',
+    year: 2014,
+    bggId: 166384
   },
   {
     id: 'seed-121',
@@ -1822,7 +2108,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.3,
     publisher: '씽크펀',
-    description: '꽉 막힌 주차장에서 차량을 밀고 당겨 빨간 차를 출구로 빼내는 세계적인 솔로 퍼즐 게임'
+    description: '꽉 막힌 주차장에서 차량을 밀고 당겨 빨간 차를 출구로 빼내는 세계적인 솔로 퍼즐 게임',
+    year: 1981,
+    bggId: 5082
   },
   {
     id: 'seed-122',
@@ -1837,7 +2125,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 10,
     weight: 1.1,
     publisher: '더 해피 퍼즐 컴퍼니',
-    description: '주사위로 정해진 칸을 막은 뒤 남은 공간에 퍼즐 조각을 모두 채워 넣는 공간추론 퍼즐 게임'
+    description: '주사위로 정해진 칸을 막은 뒤 남은 공간에 퍼즐 조각을 모두 채워 넣는 공간추론 퍼즐 게임',
+    aliases: ['Genius Square'],
+    year: 2018,
+    bggId: 273065
   },
   {
     id: 'seed-123',
@@ -1852,7 +2143,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.3,
     publisher: '지가믹',
-    description: '상대에게 건네받은 말을 내가 놓아야 하는 역설적인 규칙의 미니멀 2인 추상 전략 게임'
+    description: '상대에게 건네받은 말을 내가 놓아야 하는 역설적인 규칙의 미니멀 2인 추상 전략 게임',
+    year: 1991,
+    bggId: 681
   },
   {
     id: 'seed-124',
@@ -1867,7 +2160,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.2,
     publisher: '마인드트위스터',
-    description: '구슬을 놓고 회전판을 돌려 판도를 뒤집는, 오목에 변주를 더한 2인 추상 전략 게임'
+    description: '구슬을 놓고 회전판을 돌려 판도를 뒤집는, 오목에 변주를 더한 2인 추상 전략 게임',
+    year: 2005,
+    bggId: 19841
   },
   {
     id: 'seed-125',
@@ -1882,7 +2177,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.3,
     publisher: '지가믹',
-    description: '모로코 시장에서 카펫을 깔아 땅을 넓히고 상인에게 통행료를 받는 가벼운 가족 전략 게임'
+    description: '모로코 시장에서 카펫을 깔아 땅을 넓히고 상인에게 통행료를 받는 가벼운 가족 전략 게임',
+    year: 2007,
+    bggId: 29223
   },
   {
     id: 'seed-126',
@@ -1897,7 +2194,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 2.5,
     publisher: '룩아웃 게임즈',
-    description: '아그리콜라를 2인 전용으로 재해석해, 가축을 기르고 축사를 넓혀나가는 농장 경영 게임'
+    description: '아그리콜라를 2인 전용으로 재해석해, 가축을 기르고 축사를 넓혀나가는 농장 경영 게임',
+    year: 2012,
+    bggId: 119890
   },
   {
     id: 'seed-127',
@@ -1912,12 +2211,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 80,
     weight: 2.3,
     publisher: '데이즈 오브 원더',
-    description: '좁아터진 세상에서 다양한 종족과 특수 능력을 조합해 영토를 확장하고 몰락시키는 전략 게임'
+    description: '좁아터진 세상에서 다양한 종족과 특수 능력을 조합해 영토를 확장하고 몰락시키는 전략 게임',
+    year: 2009,
+    bggId: 40692
   },
   {
     id: 'seed-128',
     title: '티켓 투 라이드',
     titleEn: 'Ticket to Ride',
+    aliases: ['티켓투라이드 15주년'],
     imageUrl: '',
     genre: ['네트워크', '셋컬렉션', '가족전략'],
     minPlayers: 2,
@@ -1927,7 +2229,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 1.8,
     publisher: '데이즈 오브 원더',
-    description: '미국 전역의 도시를 기차 노선으로 연결하며 목적지 티켓을 완성하는 기차 보드게임의 시초'
+    description: '미국 전역의 도시를 기차 노선으로 연결하며 목적지 티켓을 완성하는 기차 보드게임의 시초',
+    year: 2004,
+    bggId: 9209
   },
   {
     id: 'seed-129',
@@ -1942,7 +2246,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.9,
     publisher: '리오 그란데 게임즈',
-    description: '아이콘만으로 행성을 개척하고 문명을 발전시키는, 속도감 넘치는 카드 엔진 빌딩 게임'
+    description: '아이콘만으로 행성을 개척하고 문명을 발전시키는, 속도감 넘치는 카드 엔진 빌딩 게임',
+    year: 2007,
+    bggId: 28143
   },
   {
     id: 'seed-130',
@@ -1957,7 +2263,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.5,
     publisher: '스페이스 카우보이즈',
-    description: '인도 자이푸르 시장에서 상품을 교환하고 낙타를 모아 최고의 상인 칭호를 다투는 2인 명작'
+    description: '인도 자이푸르 시장에서 상품을 교환하고 낙타를 모아 최고의 상인 칭호를 다투는 2인 명작',
+    year: 2009,
+    bggId: 54043
   },
   {
     id: 'seed-131',
@@ -1972,7 +2280,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.7,
     publisher: '알레아',
-    description: '숲과 점토밭을 관리해 유리와 벽돌을 생산하는 우베 로젠버그의 자원 변환 전략 게임'
+    description: '숲과 점토밭을 관리해 유리와 벽돌을 생산하는 우베 로젠버그의 자원 변환 전략 게임',
+    year: 2013,
+    bggId: 143693
   },
   {
     id: 'seed-132',
@@ -1987,12 +2297,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.2,
     publisher: '초흐',
-    description: '카드에 그려진 색과 모양의 불일치를 보고 올바른 피규어를 가장 먼저 잡아내는 순발력 게임'
+    description: '카드에 그려진 색과 모양의 불일치를 보고 올바른 피규어를 가장 먼저 잡아내는 순발력 게임',
+    year: 1991,
+    bggId: 12280
   },
   {
     id: 'seed-133',
     title: '센추리: 스파이스 로드',
     titleEn: 'Century: Spice Road',
+    aliases: ['센추리: 향신료의 길'],
     imageUrl: '',
     genre: ['자원변환', '카드드래프트', '가족전략'],
     minPlayers: 2,
@@ -2002,7 +2315,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 40,
     weight: 1.8,
     publisher: '플랜B 게임즈',
-    description: '향신료를 교역하고 변환해 가치 높은 카드를 수집하는 도미니언식 가족 전략 게임'
+    description: '향신료를 교역하고 변환해 가치 높은 카드를 수집하는 도미니언식 가족 전략 게임',
+    year: 2017,
+    bggId: 209685
   },
   {
     id: 'seed-134',
@@ -2017,7 +2332,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.3,
     publisher: '빅 포테이토 게임즈',
-    description: '단어를 모르는 카멜레온이 들키지 않고 넘어가야 하는, 눈치와 말재주의 파티 게임'
+    description: '단어를 모르는 카멜레온이 들키지 않고 넘어가야 하는, 눈치와 말재주의 파티 게임',
+    year: 2017,
+    bggId: 227072
   },
   {
     id: 'seed-135',
@@ -2032,7 +2349,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.9,
     publisher: '라벤스부르거',
-    description: '런던 지도 위에서 수사관들이 교통수단 단서만으로 도주하는 미스터X를 추적하는 비대칭 게임'
+    description: '런던 지도 위에서 수사관들이 교통수단 단서만으로 도주하는 미스터X를 추적하는 비대칭 게임',
+    year: 1983,
+    bggId: 438
   },
   {
     id: 'seed-136',
@@ -2047,7 +2366,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.3,
     publisher: '라벤스부르거',
-    description: '타일을 밀어 넣어 움직이는 미로를 바꿔가며 보물을 찾아가는 라벤스부르거의 스테디셀러'
+    description: '타일을 밀어 넣어 움직이는 미로를 바꿔가며 보물을 찾아가는 라벤스부르거의 스테디셀러',
+    year: 1986,
+    bggId: 1219
   },
   {
     id: 'seed-137',
@@ -2062,7 +2383,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.5,
     publisher: '메가하우스',
-    description: '상대의 돌을 자신의 색으로 뒤집어가며 판을 장악하는, 배우기 쉽고 마스터하기 어려운 고전 명작'
+    description: '상대의 돌을 자신의 색으로 뒤집어가며 판을 장악하는, 배우기 쉽고 마스터하기 어려운 고전 명작',
+    year: 1883,
+    bggId: 2389
   },
   {
     id: 'seed-138',
@@ -2077,7 +2400,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 1.7,
     publisher: '해즈브로',
-    description: '알파벳 타일로 교차하는 단어를 만들어 점수를 쌓는 세계에서 가장 유명한 단어 게임'
+    description: '알파벳 타일로 교차하는 단어를 만들어 점수를 쌓는 세계에서 가장 유명한 단어 게임',
+    year: 1948,
+    bggId: 320,
+    aliases: ['스크래블 오리지널']
   },
   {
     id: 'seed-139',
@@ -2092,7 +2418,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 1.6,
     publisher: '해즈브로',
-    description: '여섯 분야의 퀴즈를 맞혀가며 피자 조각을 채우는, 상식 대결의 대명사 퀴즈 보드게임'
+    description: '여섯 분야의 퀴즈를 맞혀가며 피자 조각을 채우는, 상식 대결의 대명사 퀴즈 보드게임',
+    year: 1981,
+    bggId: 2952
   },
   {
     id: 'seed-140',
@@ -2107,7 +2435,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.0,
     publisher: '해즈브로',
-    description: '카드로 말을 움직여 상대 말을 잡아 처음으로 돌려보내는 쫓고 쫓기는 가족 고전 게임'
+    description: '카드로 말을 움직여 상대 말을 잡아 처음으로 돌려보내는 쫓고 쫓기는 가족 고전 게임',
+    year: 1929,
+    bggId: 2407
   },
   {
     id: 'seed-141',
@@ -2122,7 +2452,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.0,
     publisher: '해즈브로',
-    description: '예/아니오 질문만으로 상대가 고른 인물 카드를 먼저 맞히는 2인 추리 고전'
+    description: '예/아니오 질문만으로 상대가 고른 인물 카드를 먼저 맞히는 2인 추리 고전',
+    year: 1979,
+    bggId: 4143
   },
   {
     id: 'seed-142',
@@ -2137,7 +2469,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.0,
     publisher: '해즈브로',
-    description: '떨리는 손으로 핀셋을 들어 환자의 장기를 건드리지 않고 집어내는 전자음 딕스터리티 게임'
+    description: '떨리는 손으로 핀셋을 들어 환자의 장기를 건드리지 않고 집어내는 전자음 딕스터리티 게임',
+    year: 1965,
+    bggId: 3737
   },
   {
     id: 'seed-143',
@@ -2152,7 +2486,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.2,
     publisher: '해즈브로',
-    description: '좌표를 부르며 서로 보이지 않는 함대를 격침시키는 세대를 초월한 2인 전략 고전'
+    description: '좌표를 부르며 서로 보이지 않는 함대를 격침시키는 세대를 초월한 2인 전략 고전',
+    year: 1931,
+    bggId: 2425
   },
   {
     id: 'seed-144',
@@ -2167,7 +2503,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.1,
     publisher: '해즈브로',
-    description: '다섯 개 주사위로 다양한 족보를 만들어 점수를 채워나가는 전통적인 주사위 게임'
+    description: '다섯 개 주사위로 다양한 족보를 만들어 점수를 채워나가는 전통적인 주사위 게임',
+    year: 1956,
+    bggId: 2243
   },
   {
     id: 'seed-145',
@@ -2182,7 +2520,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.2,
     publisher: '해즈브로',
-    description: '금지어를 입 밖에 내지 않고 제시어를 설명해 팀원이 맞히게 하는 단어 설명 파티 게임'
+    description: '금지어를 입 밖에 내지 않고 제시어를 설명해 팀원이 맞히게 하는 단어 설명 파티 게임',
+    year: 1989,
+    bggId: 1111
   },
   {
     id: 'seed-146',
@@ -2197,7 +2537,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.1,
     publisher: '마텔',
-    description: '말 없이 그림만으로 제시어를 팀원에게 전달하는 전 세계적으로 사랑받는 그림 파티 게임'
+    description: '말 없이 그림만으로 제시어를 팀원에게 전달하는 전 세계적으로 사랑받는 그림 파티 게임',
+    year: 1985,
+    bggId: 2281,
+    aliases: ['픽셔너리 패밀리']
   },
   {
     id: 'seed-147',
@@ -2212,7 +2555,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.1,
     publisher: '해즈브로',
-    description: '뒤섞인 알파벳 큐브에서 제한 시간 안에 최대한 많은 단어를 찾아내는 단어 순발력 게임'
+    description: '뒤섞인 알파벳 큐브에서 제한 시간 안에 최대한 많은 단어를 찾아내는 단어 순발력 게임',
+    year: 1972,
+    bggId: 1293
   },
   {
     id: 'seed-148',
@@ -2227,12 +2572,14 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.2,
     publisher: '프레스맨',
-    description: '색깔 핀의 비밀 조합을 논리적 추론으로 맞혀나가는 코드 브레이킹 추리 게임의 원조'
+    description: '색깔 핀의 비밀 조합을 논리적 추론으로 맞혀나가는 코드 브레이킹 추리 게임의 원조',
+    year: 1971,
+    bggId: 2392
   },
   {
     id: 'seed-149',
     title: '글렌모어',
-    titleEn: 'Glen More II: Chronicles',
+    titleEn: 'Glen More II',
     imageUrl: '',
     genre: ['타일드래프트', '영토개발', '중급전략'],
     minPlayers: 2,
@@ -2242,12 +2589,16 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.6,
     publisher: '스필브릭스',
-    description: '스코틀랜드 씨족의 영주가 되어 타일을 모아 자신만의 영지를 확장해가는 드래프트 전략 게임'
+    description: '스코틀랜드 씨족의 영주가 되어 타일을 모아 자신만의 영지를 확장해가는 드래프트 전략 게임',
+    year: 2019,
+    bggId: 265188,
+    aliases: ['글렌 모어 연대기', 'Glen More II: Chronicles']
   },
   {
     id: 'seed-150',
     title: '세븐 원더스',
     titleEn: '7 Wonders',
+    aliases: ['7 원더스'],
     imageUrl: '',
     genre: ['카드드래프트', '문명', '전략'],
     minPlayers: 3,
@@ -2257,7 +2608,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 2.3,
     publisher: '레포스 프로덕션',
-    description: '고대 7대 불가사의 문명을 이끌며 군사, 과학, 상업을 발전시키는 카드 드래프트의 명작'
+    description: '고대 7대 불가사의 문명을 이끌며 군사, 과학, 상업을 발전시키는 카드 드래프트의 명작',
+    year: 2010,
+    bggId: 68448
   },
   {
     id: 'seed-151',
@@ -2272,7 +2625,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 2.9,
     publisher: '체코 게임즈 에디션',
-    description: '잃어버린 섬을 탐험하며 덱빌딩과 일꾼배치를 결합해 고대 유물을 발굴하는 모던 전략 게임'
+    description: '잃어버린 섬을 탐험하며 덱빌딩과 일꾼배치를 결합해 고대 유물을 발굴하는 모던 전략 게임',
+    year: 2020,
+    bggId: 312484
   },
   {
     id: 'seed-152',
@@ -2287,7 +2642,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.2,
     publisher: 'AEG',
-    description: '카드를 슬리브에 겹쳐 끼워 직접 업그레이드하는 독창적인 카드 크래프팅 덱빌딩 게임'
+    description: '카드를 슬리브에 겹쳐 끼워 직접 업그레이드하는 독창적인 카드 크래프팅 덱빌딩 게임',
+    year: 2016,
+    bggId: 194607
   },
   {
     id: 'seed-153',
@@ -2302,7 +2659,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.5,
     publisher: '시팔로페어 게임즈',
-    description: '글룸헤이븐보다 가볍게 입문할 수 있도록 설계된 독립형 캠페인 던전 크롤러'
+    description: '글룸헤이븐보다 가볍게 입문할 수 있도록 설계된 독립형 캠페인 던전 크롤러',
+    year: 2020,
+    bggId: 291457
   },
   {
     id: 'seed-154',
@@ -2317,7 +2676,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.1,
     publisher: 'CMON',
-    description: '라그나로크를 앞둔 북유럽 신화 속에서 명예롭게 전사하며 영광을 쟁취하는 영역 전투 게임'
+    description: '라그나로크를 앞둔 북유럽 신화 속에서 명예롭게 전사하며 영광을 쟁취하는 영역 전투 게임',
+    year: 2015,
+    bggId: 170216
   },
   {
     id: 'seed-155',
@@ -2332,7 +2693,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.2,
     publisher: 'CMON',
-    description: '봉건 일본의 씨족들이 동맹과 배신을 거듭하며 패권을 다투는 화려한 미니어처 외교 게임'
+    description: '봉건 일본의 씨족들이 동맹과 배신을 거듭하며 패권을 다투는 화려한 미니어처 외교 게임',
+    year: 2018,
+    bggId: 205896
   },
   {
     id: 'seed-156',
@@ -2347,7 +2710,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 150,
     weight: 4.1,
     publisher: '위즈키즈',
-    description: '카드로 이동, 전투, 마법을 모두 처리하는 극강의 복잡도를 자랑하는 솔로 친화적 판타지 대작'
+    description: '카드로 이동, 전투, 마법을 모두 처리하는 극강의 복잡도를 자랑하는 솔로 친화적 판타지 대작',
+    year: 2011,
+    bggId: 96848
   },
   {
     id: 'seed-157',
@@ -2362,7 +2727,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 180,
     weight: 3.6,
     publisher: 'GMT 게임즈',
-    description: '미국과 소련으로 나뉘어 냉전 시대 전 세계 영향력을 두고 다투는 2인 카드 워게임'
+    description: '미국과 소련으로 나뉘어 냉전 시대 전 세계 영향력을 두고 다투는 2인 카드 워게임',
+    year: 2005,
+    bggId: 12333
   },
   {
     id: 'seed-158',
@@ -2377,7 +2744,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 2.7,
     publisher: '판타지 플라이트 게임즈',
-    description: '전 세계를 돌아다니며 고대 공포가 깨어나기 전 봉인하려는 크툴루 신화 협력 어드벤처'
+    description: '전 세계를 돌아다니며 고대 공포가 깨어나기 전 봉인하려는 크툴루 신화 협력 어드벤처',
+    year: 2013,
+    bggId: 146021
   },
   {
     id: 'seed-159',
@@ -2392,7 +2761,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 3.3,
     publisher: '판타지 플라이트 게임즈',
-    description: '탐사자 덱을 구성해 시나리오를 이어가며 크툴루 신화의 공포를 파헤치는 캠페인 카드게임'
+    description: '탐사자 덱을 구성해 시나리오를 이어가며 크툴루 신화의 공포를 파헤치는 캠페인 카드게임',
+    year: 2016,
+    bggId: 205637
   },
   {
     id: 'seed-160',
@@ -2407,7 +2778,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 2.8,
     publisher: '판타지 플라이트 게임즈',
-    description: '한 명이 던전 마스터가 되어 나머지 영웅 파티와 비대칭으로 맞서는 정통 던전 크롤러'
+    description: '한 명이 던전 마스터가 되어 나머지 영웅 파티와 비대칭으로 맞서는 정통 던전 크롤러',
+    year: 2005,
+    bggId: 17226
   },
   {
     id: 'seed-161',
@@ -2422,7 +2795,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 2.1,
     publisher: '오스프리 게임즈',
-    description: '아마존 정글에서 전설의 잃어버린 도시를 찾아 생존하며 전진하는 긴장감 넘치는 협력 카드게임'
+    description: '아마존 정글에서 전설의 잃어버린 도시를 찾아 생존하며 전진하는 긴장감 넘치는 협력 카드게임',
+    year: 2017,
+    bggId: 216459
   },
   {
     id: 'seed-162',
@@ -2437,7 +2812,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.5,
     publisher: '포탈 게임즈',
-    description: '무인도에 조난당한 생존자가 되어 식량과 쉼터를 확보하며 섬의 미스터리를 풀어가는 협력 생존 게임'
+    description: '무인도에 조난당한 생존자가 되어 식량과 쉼터를 확보하며 섬의 미스터리를 풀어가는 협력 생존 게임',
+    year: 2012,
+    bggId: 121921
   },
   {
     id: 'seed-163',
@@ -2452,7 +2829,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.3,
     publisher: '룩아웃 게임즈',
-    description: '고대 로마 속주에서 타일을 배치해 번성하는 마을을 건설하는 슈테판 펠트의 중급 전략 게임'
+    description: '고대 로마 속주에서 타일을 배치해 번성하는 마을을 건설하는 슈테판 펠트의 중급 전략 게임',
+    year: 2018,
+    bggId: 245934
   },
   {
     id: 'seed-164',
@@ -2467,12 +2846,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.4,
     publisher: '아틀라스 게임즈',
-    description: '손에 쥔 카드 요소를 엮어 함께 동화를 즉흥으로 만들어가는 협동 스토리텔링 게임'
+    description: '손에 쥔 카드 요소를 엮어 함께 동화를 즉흥으로 만들어가는 협동 스토리텔링 게임',
+    year: 1993,
+    bggId: 1234
   },
   {
     id: 'seed-165',
     title: '더 크루: 나인 플래닛 퀘스트',
     titleEn: 'The Crew: The Quest for Planet Nine',
+    aliases: ['스페이스 크루'],
     imageUrl: '',
     genre: ['협력', '트릭테이킹', '캠페인'],
     minPlayers: 2,
@@ -2482,12 +2864,14 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.9,
     publisher: '코스모스',
-    description: '말 없이 눈빛과 추론만으로 임무를 수행하는, 50개 미션으로 구성된 협력 트릭테이킹 게임'
+    description: '말 없이 눈빛과 추론만으로 임무를 수행하는, 50개 미션으로 구성된 협력 트릭테이킹 게임',
+    year: 2019,
+    bggId: 284083
   },
   {
     id: 'seed-166',
     title: '스카이팀',
-    titleEn: 'Skyteam',
+    titleEn: 'Sky Team',
     imageUrl: '',
     genre: ['2인전용', '협력', '주사위'],
     minPlayers: 2,
@@ -2497,7 +2881,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.7,
     publisher: '르 스콜피온 마스케',
-    description: '기장과 부기장이 되어 말 없이 주사위만으로 호흡을 맞춰 비행기를 착륙시키는 실시간 2인 협력 게임'
+    description: '기장과 부기장이 되어 말 없이 주사위만으로 호흡을 맞춰 비행기를 착륙시키는 실시간 2인 협력 게임',
+    year: 2023,
+    bggId: 373106
   },
   {
     id: 'seed-167',
@@ -2512,7 +2898,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.5,
     publisher: '아발론 힐 / 해즈브로',
-    description: '저택을 탐험하다 무작위로 발동되는 50가지 공포 시나리오 중 하나로 전환되는 협력 배신자 게임'
+    description: '저택을 탐험하다 무작위로 발동되는 50가지 공포 시나리오 중 하나로 전환되는 협력 배신자 게임',
+    year: 2004,
+    bggId: 10547
   },
   {
     id: 'seed-168',
@@ -2527,7 +2915,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.2,
     publisher: '블루 오렌지 게임즈',
-    description: '도미노 모양 타일을 이어 붙여 나만의 왕국을 넓혀가는 SDJ 대상 수상 가족 전략 게임'
+    description: '도미노 모양 타일을 이어 붙여 나만의 왕국을 넓혀가는 SDJ 대상 수상 가족 전략 게임',
+    year: 2016,
+    bggId: 204583
   },
   {
     id: 'seed-169',
@@ -2542,7 +2932,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.9,
     publisher: '블루 오렌지 게임즈',
-    description: '킹도미노에 성과 건물 요소를 더해 한층 깊어진 왕국 건설 전략 게임'
+    description: '킹도미노에 성과 건물 요소를 더해 한층 깊어진 왕국 건설 전략 게임',
+    year: 2017,
+    bggId: 232043
   },
   {
     id: 'seed-170',
@@ -2557,7 +2949,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.9,
     publisher: '화이트 위자드 게임즈',
-    description: '함대를 구축하고 상대의 기지를 공격해 권위 점수를 모두 깎아내는 빠른 템포의 2인 덱빌딩'
+    description: '함대를 구축하고 상대의 기지를 공격해 권위 점수를 모두 깎아내는 빠른 템포의 2인 덱빌딩',
+    year: 2014,
+    bggId: 147020
   },
   {
     id: 'seed-171',
@@ -2572,12 +2966,16 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.2,
     publisher: '다이어 울프',
-    description: '클랭크!의 SF 버전, 우주선에 몰래 숨어들어 보물을 훔치고 탈출선에 올라타는 덱빌딩 모험'
+    description: '클랭크!의 SF 버전, 우주선에 몰래 숨어들어 보물을 훔치고 탈출선에 올라타는 덱빌딩 모험',
+    year: 2017,
+    aliases: ['Clank! In! Space!: A Deck-Building Adventure'],
+    bggId: 233371
   },
   {
     id: 'seed-172',
     title: '익스플로딩 키튼즈',
     titleEn: 'Exploding Kittens',
+    aliases: ['익스플로딩 키튼'],
     imageUrl: '',
     genre: ['파티', '카드', '러시안룰렛'],
     minPlayers: 2,
@@ -2587,7 +2985,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.2,
     publisher: '익스플로딩 키튼즈',
-    description: '폭탄고양이 카드를 뽑지 않도록 서로 견제하며 살아남는 러시안룰렛 스타일의 유쾌한 카드게임'
+    description: '폭탄고양이 카드를 뽑지 않도록 서로 견제하며 살아남는 러시안룰렛 스타일의 유쾌한 카드게임',
+    year: 2015,
+    bggId: 172225
   },
   {
     id: 'seed-173',
@@ -2602,7 +3002,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.1,
     publisher: '익스플로딩 키튼즈',
-    description: '카드 매칭에 성공하면 푹신한 부리토 쿠션을 상대에게 집어던지는 몸으로 노는 파티 게임'
+    description: '카드 매칭에 성공하면 푹신한 부리토 쿠션을 상대에게 집어던지는 몸으로 노는 파티 게임',
+    year: 2019,
+    bggId: 274533
   },
   {
     id: 'seed-174',
@@ -2617,7 +3019,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.3,
     publisher: '체코 게임즈 에디션',
-    description: '단어 대신 그림 카드로 즐기는 코드네임, 더 다의적이고 추상적인 단서 연상이 가능한 버전'
+    description: '단어 대신 그림 카드로 즐기는 코드네임, 더 다의적이고 추상적인 단서 연상이 가능한 버전',
+    year: 2016,
+    bggId: 198773
   },
   {
     id: 'seed-175',
@@ -2632,7 +3036,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.4,
     publisher: '아케인 원더스',
-    description: '무술 유파 카드로 말의 이동 방식이 매 수마다 바뀌는 체스 같은 미니멀 2인 추상 전략 게임'
+    description: '무술 유파 카드로 말의 이동 방식이 매 수마다 바뀌는 체스 같은 미니멀 2인 추상 전략 게임',
+    year: 2014,
+    bggId: 160477
   },
   {
     id: 'seed-176',
@@ -2647,7 +3053,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.8,
     publisher: '록슬리 게임즈',
-    description: '브라스 버밍엄의 원조 격인 랭커셔 지방을 배경으로 한 산업혁명 경제 전략 게임'
+    description: '브라스 버밍엄의 원조 격인 랭커셔 지방을 배경으로 한 산업혁명 경제 전략 게임',
+    year: 2007,
+    bggId: 28720
   },
   {
     id: 'seed-177',
@@ -2662,7 +3070,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 4.0,
     publisher: '크라니오 크리에이션즈',
-    description: '경쟁하는 에너지 기업이 되어 댐을 건설하고 수력 발전으로 전력을 생산하는 묵직한 자원 관리 전략 게임'
+    description: '경쟁하는 에너지 기업이 되어 댐을 건설하고 수력 발전으로 전력을 생산하는 묵직한 자원 관리 전략 게임',
+    year: 2019,
+    bggId: 251247
   },
   {
     id: 'seed-178',
@@ -2677,7 +3087,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.1,
     publisher: '라벤스부르거',
-    description: '드라큘라, 프랑켄슈타인 등 고전 괴물들로부터 마을을 지켜내는 가족 친화적 협력 게임'
+    description: '드라큘라, 프랑켄슈타인 등 고전 괴물들로부터 마을을 지켜내는 가족 친화적 협력 게임',
+    year: 2019,
+    bggId: 282524
   },
   {
     id: 'seed-179',
@@ -2692,12 +3104,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 40,
     weight: 1.9,
     publisher: '언스테이블 게임즈',
-    description: '영웅 파티를 모으고 보스 몬스터와 싸우며 상대를 견제하는 컬러풀한 카드 전투 게임'
+    description: '영웅 파티를 모으고 보스 몬스터와 싸우며 상대를 견제하는 컬러풀한 카드 전투 게임',
+    year: 2020,
+    bggId: 299252
   },
   {
     id: 'seed-180',
     title: '스시고!',
     titleEn: 'Sushi Go!',
+    aliases: ['초밥왕'],
     imageUrl: '',
     genre: ['카드드래프트', '가족', '초밥'],
     minPlayers: 2,
@@ -2707,12 +3122,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.2,
     publisher: '게임라이트',
-    description: '빙글빙글 도는 초밥 카드를 골라 최고의 조합을 완성하는 가볍고 귀여운 드래프트 게임'
+    description: '빙글빙글 도는 초밥 카드를 골라 최고의 조합을 완성하는 가볍고 귀여운 드래프트 게임',
+    year: 2013,
+    bggId: 133473
   },
   {
     id: 'seed-181',
     title: '하나비',
     titleEn: 'Hanabi',
+    aliases: ['하나비 미니'],
     imageUrl: '',
     genre: ['협력', '불완전정보', '카드'],
     minPlayers: 2,
@@ -2722,7 +3140,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 25,
     weight: 1.8,
     publisher: 'R&R 게임즈',
-    description: '자기 카드는 못 보고 남의 카드만 보이는 역발상 설정으로 함께 불꽃놀이를 완성하는 협력 게임'
+    description: '자기 카드는 못 보고 남의 카드만 보이는 역발상 설정으로 함께 불꽃놀이를 완성하는 협력 게임',
+    year: 2010,
+    bggId: 98778
   },
   {
     id: 'seed-182',
@@ -2737,12 +3157,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 25,
     weight: 1.6,
     publisher: '딥 워터 그린',
-    description: '모두가 같은 숫자 카드를 보고 각자의 종이에 동네를 설계해나가는 플립앤라이트 게임'
+    description: '모두가 같은 숫자 카드를 보고 각자의 종이에 동네를 설계해나가는 플립앤라이트 게임',
+    year: 2018,
+    bggId: 233867
   },
   {
     id: 'seed-183',
     title: '카토그래퍼스',
     titleEn: 'Cartographers',
+    aliases: ['지도 제작자들'],
     imageUrl: '',
     genre: ['플립앤라이트', '지도그리기', '실시간'],
     minPlayers: 1,
@@ -2752,7 +3175,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.6,
     publisher: '썬더웍스 게임즈',
-    description: '여왕의 지시에 따라 각자 지도에 지형을 채워나가며 왕국을 설계하는 실시간 플립앤라이트 게임'
+    description:
+      '여왕의 지시에 따라 각자 지도에 지형을 채워나가며 왕국을 설계하는 실시간 플립앤라이트 게임. 관련 확장: 풀 확장.',
+    year: 2019,
+    bggId: 263918
   },
   {
     id: 'seed-184',
@@ -2767,12 +3193,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.5,
     publisher: '호러블 게임즈',
-    description: '주사위 눈대로 철도와 도로를 그려 최대한 많은 노선을 연결하는 지우고 다시 쓰는 퍼즐 게임'
+    description: '주사위 눈대로 철도와 도로를 그려 최대한 많은 노선을 연결하는 지우고 다시 쓰는 퍼즐 게임',
+    year: 2018,
+    bggId: 245654,
+    aliases: ['레일로드 잉크: 딥 블루 에디션', 'Railroad Ink: Deep Blue Edition']
   },
   {
     id: 'seed-185',
     title: '갠츠쇤클레버',
-    titleEn: "Ganz schön clever (That's Pretty Clever)",
+    titleEn: "That's Pretty Clever!",
     imageUrl: '',
     genre: ['플립앤라이트', '주사위', '솔로친화'],
     minPlayers: 1,
@@ -2782,7 +3211,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.9,
     publisher: '슈미트 슈필레',
-    description: '6색 주사위를 전략적으로 골라 점수판을 채워나가는, 가볍지만 묘수가 숨어있는 주사위 게임'
+    description: '6색 주사위를 전략적으로 골라 점수판을 채워나가는, 가볍지만 묘수가 숨어있는 주사위 게임',
+    aliases: ["Ganz schön clever (That's Pretty Clever)"],
+    year: 2018,
+    bggId: 244522
   },
   {
     id: 'seed-186',
@@ -2797,12 +3229,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.3,
     publisher: 'AEG',
-    description: '서로 다른 채점 방식의 채소 카드를 골라 자신만의 득점 조합을 만들어가는 가벼운 드래프트 게임'
+    description: '서로 다른 채점 방식의 채소 카드를 골라 자신만의 득점 조합을 만들어가는 가벼운 드래프트 게임',
+    year: 2019,
+    bggId: 274960,
+    aliases: ['포인트 샐러드: 이브이에디션']
   },
   {
     id: 'seed-187',
     title: '데드 오브 윈터',
-    titleEn: 'Dead of Winter: A Crossroads Game',
+    titleEn: 'Dead of Winter',
     imageUrl: '',
     genre: ['협력', '배신자', '좀비', '생존'],
     minPlayers: 2,
@@ -2812,7 +3247,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.1,
     publisher: '플레이드 햇 게임즈',
-    description: '좀비 아포칼립스 생존 캠프에서 숨은 배신자를 경계하며 각자의 비밀 목표를 수행하는 협력 게임'
+    description: '좀비 아포칼립스 생존 캠프에서 숨은 배신자를 경계하며 각자의 비밀 목표를 수행하는 협력 게임',
+    year: 2014,
+    bggId: 150376,
+    aliases: ['데드 오브 윈터: 크로스로드 게임', 'Dead of Winter: A Crossroads Game']
   },
   {
     id: 'seed-188',
@@ -2827,7 +3265,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.9,
     publisher: '베지어 게임즈',
-    description: '기괴하고 화려한 성을 직접 설계하며 방을 사고팔아 수익을 올리는 타일 건축 전략 게임'
+    description: '기괴하고 화려한 성을 직접 설계하며 방을 사고팔아 수익을 올리는 타일 건축 전략 게임',
+    aliases: ['Castles of Mad King Ludwig'],
+    year: 2014,
+    bggId: 155426
   },
   {
     id: 'seed-189',
@@ -2842,7 +3283,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.6,
     publisher: '퀸 게임즈',
-    description: '화가들을 깨우는 시간을 조절하며 물감을 조색해 대성당 천장화를 복원하는 중급 전략 게임'
+    description: '화가들을 깨우는 시간을 조절하며 물감을 조색해 대성당 천장화를 복원하는 중급 전략 게임',
+    year: 2010,
+    bggId: 66188
   },
   {
     id: 'seed-190',
@@ -2857,7 +3300,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 50,
     weight: 2.5,
     publisher: '페가수스 슈필레',
-    description: '이스탄불 시장의 16개 구역을 오가며 상품과 루비를 모으는 SDJ 대상 수상 이동 최적화 게임'
+    description: '이스탄불 시장의 16개 구역을 오가며 상품과 루비를 모으는 SDJ 대상 수상 이동 최적화 게임',
+    year: 2014,
+    bggId: 148949
   },
   {
     id: 'seed-191',
@@ -2872,7 +3317,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 80,
     weight: 2.8,
     publisher: '데이즈 오브 원더',
-    description: '천일야화 세계관의 사막 도시에서 일꾼 말을 이동시켜 정령을 포섭하는 만칼라식 전략 게임'
+    description: '천일야화 세계관의 사막 도시에서 일꾼 말을 이동시켜 정령을 포섭하는 만칼라식 전략 게임',
+    year: 2014,
+    aliases: ['Five Tribes: The Djinns of Naqala'],
+    bggId: 157354
   },
   {
     id: 'seed-192',
@@ -2887,7 +3335,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 180,
     weight: 4.4,
     publisher: '체코 게임즈 에디션',
-    description: '선사시대부터 현대까지 문명을 발전시키며 정치, 군사, 과학을 총망라하는 전설적인 문명 전략 게임'
+    description: '선사시대부터 현대까지 문명을 발전시키며 정치, 군사, 과학을 총망라하는 전설적인 문명 전략 게임',
+    year: 2015,
+    bggId: 182028
   },
   {
     id: 'seed-193',
@@ -2902,7 +3352,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.3,
     publisher: '체코 게임즈 에디션',
-    description: '쓰루 디 에이지스보다 접근성을 높인 문명 발전 전략 게임, 기근과 인구 관리가 핵심'
+    description: '쓰루 디 에이지스보다 접근성을 높인 문명 발전 전략 게임, 기근과 인구 관리가 핵심',
+    year: 2013,
+    bggId: 126042
   },
   {
     id: 'seed-194',
@@ -2917,7 +3369,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.4,
     publisher: '체코 게임즈 에디션',
-    description: '맞물려 돌아가는 톱니바퀴 보드 위에 일꾼을 배치해 마야 문명을 발전시키는 독창적인 전략 게임'
+    description: '맞물려 돌아가는 톱니바퀴 보드 위에 일꾼을 배치해 마야 문명을 발전시키는 독창적인 전략 게임',
+    year: 2012,
+    bggId: 126163
   },
   {
     id: 'seed-195',
@@ -2932,7 +3386,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.4,
     publisher: '위저즈 오브 더 코스트',
-    description: '던전 앤 드래곤 세계관의 워터딥 도시에서 모험가를 고용해 퀘스트를 수행하는 일꾼 배치 게임'
+    description: '던전 앤 드래곤 세계관의 워터딥 도시에서 모험가를 고용해 퀘스트를 수행하는 일꾼 배치 게임',
+    year: 2012,
+    bggId: 110327
   },
   {
     id: 'seed-196',
@@ -2947,7 +3403,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.3,
     publisher: 'R&D 게임즈',
-    description: '사계절에 걸쳐 타일 마을에 일꾼을 입찰하고 배치해 마을을 발전시키는 경매 일꾼배치 게임'
+    description: '사계절에 걸쳐 타일 마을에 일꾼을 입찰하고 배치해 마을을 발전시키는 경매 일꾼배치 게임',
+    year: 2012,
+    bggId: 122515
   },
   {
     id: 'seed-197',
@@ -2962,7 +3420,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.8,
     publisher: '아스마디 게임즈',
-    description: '기술 카드를 쌓고 효과를 연쇄시켜 선사시대부터 미래까지 문명을 폭발적으로 발전시키는 콤보 게임'
+    description: '기술 카드를 쌓고 효과를 연쇄시켜 선사시대부터 미래까지 문명을 폭발적으로 발전시키는 콤보 게임',
+    year: 2010,
+    bggId: 63888
   },
   {
     id: 'seed-198',
@@ -2977,7 +3437,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.3,
     publisher: '라벤스부르거',
-    description: '부동산을 경매로 사들인 뒤 되팔아 차익을 남기는 두 단계 구성의 짧고 영리한 경매 게임'
+    description: '부동산을 경매로 사들인 뒤 되팔아 차익을 남기는 두 단계 구성의 짧고 영리한 경매 게임',
+    year: 1997,
+    bggId: 172
   },
   {
     id: 'seed-199',
@@ -2992,7 +3454,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.4,
     publisher: '마타고',
-    description: '고대 이집트 신들의 힘을 빌려 군대를 확장하고 전투를 벌이는 화려한 영역 전투 게임'
+    description: '고대 이집트 신들의 힘을 빌려 군대를 확장하고 전투를 벌이는 화려한 영역 전투 게임',
+    year: 2012,
+    bggId: 127023
   },
   {
     id: 'seed-200',
@@ -3007,7 +3471,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 40,
     weight: 2.8,
     publisher: '샌드 캐슬 게임즈',
-    description: '마법사가 되어 유물과 장소 카드를 조합해 강력한 마나 엔진을 구축하는 간결하고 깊은 전략 게임'
+    description: '마법사가 되어 유물과 장소 카드를 조합해 강력한 마나 엔진을 구축하는 간결하고 깊은 전략 게임',
+    year: 2019,
+    bggId: 262712
   },
   {
     id: 'seed-201',
@@ -3022,7 +3488,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 150,
     weight: 4.0,
     publisher: '마인드클래시 게임즈',
-    description: '종말 이후 미래에서 과거의 자신에게 자원을 보내는 독특한 타임루프 메커니즘의 헤비 전략 게임'
+    description: '종말 이후 미래에서 과거의 자신에게 자원을 보내는 독특한 타임루프 메커니즘의 헤비 전략 게임',
+    year: 2017,
+    bggId: 185343
   },
   {
     id: 'seed-202',
@@ -3037,7 +3505,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.1,
     publisher: '펄 게임즈',
-    description: '중세 트루아 지방에서 주사위를 자원 삼아 시민, 성직자, 기사를 운용하는 주사위 배치 전략 게임'
+    description: '중세 트루아 지방에서 주사위를 자원 삼아 시민, 성직자, 기사를 운용하는 주사위 배치 전략 게임',
+    year: 2010,
+    bggId: 73439
   },
   {
     id: 'seed-203',
@@ -3052,7 +3522,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.4,
     publisher: '리오 그란데 게임즈',
-    description: '미국 전역의 다섯 도시를 철도로 가장 빨리 연결하는 사람이 승리하는 가벼운 네트워크 게임'
+    description: '미국 전역의 다섯 도시를 철도로 가장 빨리 연결하는 사람이 승리하는 가벼운 네트워크 게임',
+    year: 2001,
+    bggId: 2842
   },
   {
     id: 'seed-204',
@@ -3067,7 +3539,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.1,
     publisher: '돌핀 햇 게임즈',
-    description: '단어를 외치며 카드를 내다가 그림과 말이 일치하면 가장 빨리 손을 올리는 순발력 카드게임'
+    description: '단어를 외치며 카드를 내다가 그림과 말이 일치하면 가장 빨리 손을 올리는 순발력 카드게임',
+    year: 2018,
+    bggId: 253664
   },
   {
     id: 'seed-205',
@@ -3082,7 +3556,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.3,
     publisher: '데이즈 오브 원더',
-    description: '중세 수도원에서 질문을 주고받으며 숨은 살인범 수도사를 추리해내는 클루 스타일의 추리 게임'
+    description: '중세 수도원에서 질문을 주고받으며 숨은 살인범 수도사를 추리해내는 클루 스타일의 추리 게임',
+    year: 1995,
+    bggId: 915
   },
   {
     id: 'seed-206',
@@ -3097,7 +3573,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.4,
     publisher: '모제스 베를라크',
-    description: '예/아니오 질문만으로 기괴한 사건의 진상을 추리해내는 블랙 유머 가득한 수수께끼 카드게임'
+    description: '예/아니오 질문만으로 기괴한 사건의 진상을 추리해내는 블랙 유머 가득한 수수께끼 카드게임',
+    year: 2004,
+    bggId: 18803
   },
   {
     id: 'seed-207',
@@ -3112,7 +3590,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.0,
     publisher: 'HABA',
-    description: '나무 동물 피규어를 무너지지 않게 쌓아 올리는 독일 HABA의 대표 유아용 균형 게임'
+    description: '나무 동물 피규어를 무너지지 않게 쌓아 올리는 독일 HABA의 대표 유아용 균형 게임',
+    year: 2005,
+    bggId: 17329
   },
   {
     id: 'seed-208',
@@ -3127,7 +3607,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 10,
     weight: 1.0,
     publisher: 'HABA',
-    description: '까마귀가 과일을 다 먹기 전에 함께 과수원의 열매를 수확하는 협력형 유아 보드게임'
+    description: '까마귀가 과일을 다 먹기 전에 함께 과수원의 열매를 수확하는 협력형 유아 보드게임',
+    aliases: ['First Orchard'],
+    year: 2009,
+    bggId: 41302
   },
   {
     id: 'seed-209',
@@ -3142,7 +3625,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.2,
     publisher: '아미고',
-    description: '손에 쥔 카드를 최대한 빨리, 적은 점수로 털어내는 라이너 크니지아의 간결한 카드게임'
+    description: '손에 쥔 카드를 최대한 빨리, 적은 점수로 털어내는 라이너 크니지아의 간결한 카드게임',
+    aliases: ['L.L.A.M.A.'],
+    year: 2019,
+    bggId: 266083
   },
   {
     id: 'seed-210',
@@ -3157,7 +3643,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.9,
     publisher: '라우타펠리트',
-    description: '스프린터와 루뢰어 두 선수의 체력 카드를 관리하며 결승선을 다투는 사이클 레이싱 게임'
+    description: '스프린터와 루뢰어 두 선수의 체력 카드를 관리하며 결승선을 다투는 사이클 레이싱 게임',
+    year: 2016,
+    bggId: 199478
   },
   {
     id: 'seed-211',
@@ -3172,7 +3660,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.6,
     publisher: '시티 오브 게임즈',
-    description: '섬에 흩어진 고양이를 최대한 많이 배에 태워 탈출시키는 아기자기한 타일 배치 퍼즐 게임'
+    description: '섬에 흩어진 고양이를 최대한 많이 배에 태워 탈출시키는 아기자기한 타일 배치 퍼즐 게임',
+    year: 2019,
+    bggId: 281259
   },
   {
     id: 'seed-212',
@@ -3187,7 +3677,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.6,
     publisher: '그레이 폭스 게임즈',
-    description: '바이킹 족장이 되어 괴물을 사냥하고 명성을 쌓아 최고의 족장이 되는 일꾼배치 전투 게임'
+    description: '바이킹 족장이 되어 괴물을 사냥하고 명성을 쌓아 최고의 족장이 되는 일꾼배치 전투 게임',
+    year: 2015,
+    bggId: 172287
   },
   {
     id: 'seed-213',
@@ -3202,7 +3694,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 10,
     weight: 1.0,
     publisher: '블루 오렌지 게임즈',
-    description: '더 큰 말로 작은 말을 덮어 씌울 수 있는 변형 틱택토, 어린이도 쉽게 배우는 입문 추상 게임'
+    description: '더 큰 말로 작은 말을 덮어 씌울 수 있는 변형 틱택토, 어린이도 쉽게 배우는 입문 추상 게임',
+    aliases: ['Gobblers'],
+    year: 2003,
+    bggId: 13230
   },
   {
     id: 'seed-214',
@@ -3217,7 +3712,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 75,
     weight: 2.7,
     publisher: 'AEG',
-    description: '마을에서 영웅과 장비를 모으고 던전으로 들어가 괴물을 처치하는 초기 덱빌딩 장르의 대표작'
+    description: '마을에서 영웅과 장비를 모으고 던전으로 들어가 괴물을 처치하는 초기 덱빌딩 장르의 대표작',
+    year: 2018,
+    bggId: 215341
   },
   {
     id: 'seed-215',
@@ -3232,7 +3729,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 80,
     weight: 2.6,
     publisher: '레네게이드 게임 스튜디오',
-    description: '바이킹 전사를 고용해 마을을 습격하고 전리품을 쌓는 일꾼배치 전략 게임'
+    description: '바이킹 전사를 고용해 마을을 습격하고 전리품을 쌓는 일꾼배치 전략 게임',
+    year: 2015,
+    bggId: 170042
   },
   {
     id: 'seed-216',
@@ -3247,7 +3746,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.3,
     publisher: '플라잉 프로그 프로덕션즈',
-    description: 'B급 좀비 영화 테마로, 생존자와 좀비 양측이 서로 다른 목표로 맞서는 비대칭 보드게임'
+    description: 'B급 좀비 영화 테마로, 생존자와 좀비 양측이 서로 다른 목표로 맞서는 비대칭 보드게임',
+    year: 2007,
+    aliases: ['Last Night on Earth: The Zombie Game'],
+    bggId: 29368
   },
   {
     id: 'seed-217',
@@ -3262,7 +3764,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.6,
     publisher: 'CMON',
-    description: '밀려드는 좀비 무리로부터 생존자들과 함께 미션을 수행하는 미니어처 협력 서바이벌 게임'
+    description: '밀려드는 좀비 무리로부터 생존자들과 함께 미션을 수행하는 미니어처 협력 서바이벌 게임',
+    year: 2012,
+    bggId: 113924
   },
   {
     id: 'seed-218',
@@ -3277,7 +3781,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.3,
     publisher: '노스 스타 게임즈',
-    description: '정답을 몰라도 다른 사람의 추측에 베팅해서 점수를 얻을 수 있는 숫자 퀴즈 베팅 게임'
+    description: '정답을 몰라도 다른 사람의 추측에 베팅해서 점수를 얻을 수 있는 숫자 퀴즈 베팅 게임',
+    year: 2005,
+    bggId: 20100
   },
   {
     id: 'seed-219',
@@ -3292,7 +3798,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.1,
     publisher: '퀸 게임즈',
-    description: '서로 다른 화폐로 타일을 구매해 알함브라 궁전을 가장 아름답게 건축하는 SDJ 대상 수상작'
+    description: '서로 다른 화폐로 타일을 구매해 알함브라 궁전을 가장 아름답게 건축하는 SDJ 대상 수상작',
+    year: 2003,
+    bggId: 6249
   },
   {
     id: 'seed-220',
@@ -3307,7 +3815,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.2,
     publisher: '스필웍스',
-    description: '스페인 마요르카 섬의 농장을 운영하며 작물을 수확하고 시장에 내다파는 카드 드리븐 경영 게임'
+    description: '스페인 마요르카 섬의 농장을 운영하며 작물을 수확하고 시장에 내다파는 카드 드리븐 경영 게임',
+    year: 2014,
+    bggId: 146886
   },
   {
     id: 'seed-221',
@@ -3322,7 +3832,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.1,
     publisher: '위닝 무브스',
-    description: '모두가 동시에 외치며 같은 곡물 카드를 모으려 거래하는 떠들썩한 실시간 거래 카드게임'
+    description: '모두가 동시에 외치며 같은 곡물 카드를 모으려 거래하는 떠들썩한 실시간 거래 카드게임',
+    year: 1903,
+    bggId: 140
   },
   {
     id: 'seed-222',
@@ -3337,7 +3849,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.4,
     publisher: '리오 그란데 게임즈',
-    description: '고대 이집트 문명과 유물을 두고 태양신 라의 상징을 걸고 경매를 벌이는 크니지아의 명작'
+    description: '고대 이집트 문명과 유물을 두고 태양신 라의 상징을 걸고 경매를 벌이는 크니지아의 명작',
+    year: 1999,
+    bggId: 12
   },
   {
     id: 'seed-223',
@@ -3352,7 +3866,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.8,
     publisher: '메이페어 게임즈',
-    description: '메소포타미아 문명의 네 가지 세력을 균형 있게 발전시켜야 하는 카드 게임'
+    description: '메소포타미아 문명의 네 가지 세력을 균형 있게 발전시켜야 하는 카드 게임',
+    year: 1997,
+    bggId: 42
   },
   {
     id: 'seed-224',
@@ -3367,7 +3883,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.1,
     publisher: '판타지 플라이트 게임즈',
-    description: '봉건 일본에서 무사, 승려, 농민의 지지를 모으기 위해 타일을 배치하는 크니지아의 추상 전략 게임'
+    description: '봉건 일본에서 무사, 승려, 농민의 지지를 모으기 위해 타일을 배치하는 크니지아의 추상 전략 게임',
+    year: 1998,
+    bggId: 3
   },
   {
     id: 'seed-225',
@@ -3382,7 +3900,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.1,
     publisher: '판타지 플라이트 게임즈',
-    description: '무굴 제국 각지의 영주들에게 영향력을 행사하며 경쟁하는 라이너 크니지아의 대표 경매 게임'
+    description: '무굴 제국 각지의 영주들에게 영향력을 행사하며 경쟁하는 라이너 크니지아의 대표 경매 게임',
+    year: 2000,
+    bggId: 475
   },
   {
     id: 'seed-226',
@@ -3397,7 +3917,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.9,
     publisher: '판타지 플라이트 게임즈',
-    description: '판타지 도시를 재건하는 데 자원을 기여해 보석을 모으는 라이너 크니지아의 건축 게임'
+    description: '판타지 도시를 재건하는 데 자원을 기여해 보석을 모으는 라이너 크니지아의 건축 게임',
+    year: 2006,
+    bggId: 21882
   },
   {
     id: 'seed-227',
@@ -3412,7 +3934,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.9,
     publisher: '리오 그란데 게임즈',
-    description: '고대 이집트 영지를 경매로 사들여 피라미드를 세우고 신에게 공물을 바치는 경매 전략 게임'
+    description: '고대 이집트 영지를 경매로 사들여 피라미드를 세우고 신에게 공물을 바치는 경매 전략 게임',
+    year: 2003,
+    bggId: 5404
   },
   {
     id: 'seed-228',
@@ -3427,7 +3951,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.9,
     publisher: '에디션 슈필비제',
-    description: '우베 로젠버그의 패치워크 스타일을 정원 테마로 재해석한 테트리스형 타일 퍼즐 게임'
+    description: '우베 로젠버그의 패치워크 스타일을 정원 테마로 재해석한 테트리스형 타일 퍼즐 게임',
+    year: 2016,
+    bggId: 204027
   },
   {
     id: 'seed-229',
@@ -3442,7 +3968,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.6,
     publisher: '체코 게임즈 에디션',
-    description: '실시간으로 우주선 부품을 조립한 뒤, 그 엉성한 우주선을 몰고 위험한 항로를 비행하는 혼돈의 게임'
+    description: '실시간으로 우주선 부품을 조립한 뒤, 그 엉성한 우주선을 몰고 위험한 항로를 비행하는 혼돈의 게임',
+    year: 2007,
+    bggId: 31481
   },
   {
     id: 'seed-230',
@@ -3457,12 +3985,15 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.1,
     publisher: '체코 게임즈 에디션',
-    description: '귀여운 몬스터 애완동물을 사육하고 경매에 내다 파는, 블라다 흐바틸의 기상천외한 일꾼배치 게임'
+    description: '귀여운 몬스터 애완동물을 사육하고 경매에 내다 파는, 블라다 흐바틸의 기상천외한 일꾼배치 게임',
+    year: 2011,
+    bggId: 97207
   },
   {
     id: 'seed-231',
     title: '디아망',
-    titleEn: 'Diamant (Incan Gold)',
+    titleEn: 'Diamant',
+    aliases: ['잉카의 황금', 'Diamant (Incan Gold)'],
     imageUrl: '',
     genre: ['푸시유어럭', '탐험', '파티'],
     minPlayers: 3,
@@ -3472,12 +4003,14 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.3,
     publisher: '그리폰 게임즈',
-    description: '동굴 깊이 들어갈수록 보물은 늘지만 위험도 커지는, 멈출 때를 아는 것이 핵심인 푸시유어럭 게임'
+    description: '동굴 깊이 들어갈수록 보물은 늘지만 위험도 커지는, 멈출 때를 아는 것이 핵심인 푸시유어럭 게임',
+    year: 2005,
+    bggId: 15512
   },
   {
     id: 'seed-232',
     title: '디스 워 오브 마인',
-    titleEn: 'This War of Mine: The Board Game',
+    titleEn: 'This War of Mine',
     imageUrl: '',
     genre: ['협력', '생존', '전쟁비극'],
     minPlayers: 1,
@@ -3487,7 +4020,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 150,
     weight: 3.5,
     publisher: '어웨이큰 리얼름즈',
-    description: '전쟁 속 민간인 생존자가 되어 도덕적 딜레마와 생존의 무게를 체험하는 묵직한 협력 생존 게임'
+    description: '전쟁 속 민간인 생존자가 되어 도덕적 딜레마와 생존의 무게를 체험하는 묵직한 협력 생존 게임',
+    year: 2017,
+    bggId: 188920,
+    aliases: ['디스 워 오브 마인: 보드 게임', 'This War of Mine: The Board Game']
   },
   {
     id: 'seed-233',
@@ -3502,7 +4038,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.6,
     publisher: '판타지 플라이트 게임즈',
-    description: '각기 다른 특수 능력을 지닌 외계 종족이 되어 협상과 동맹으로 행성을 점령하는 전설적인 고전'
+    description: '각기 다른 특수 능력을 지닌 외계 종족이 되어 협상과 동맹으로 행성을 점령하는 전설적인 고전',
+    year: 2008,
+    bggId: 39463
   },
   {
     id: 'seed-234',
@@ -3517,7 +4055,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 150,
     weight: 3.0,
     publisher: '판타지 플라이트 게임즈',
-    description: '아캄 시내를 탐사하며 고대 공포가 현현하기 전에 막아야 하는 크툴루 신화 보드게임의 원조'
+    description: '아캄 시내를 탐사하며 고대 공포가 현현하기 전에 막아야 하는 크툴루 신화 보드게임의 원조',
+    year: 2018,
+    bggId: 257499
   },
   {
     id: 'seed-235',
@@ -3532,7 +4072,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 2.0,
     publisher: '이엘로',
-    description: '킹 오브 도쿄의 뉴욕 버전, 군대의 공격을 받으면서도 랜드마크를 파괴하며 명성을 쌓는 괴수 게임'
+    description: '킹 오브 도쿄의 뉴욕 버전, 군대의 공격을 받으면서도 랜드마크를 파괴하며 명성을 쌓는 괴수 게임',
+    year: 2014,
+    bggId: 160499
   },
   {
     id: 'seed-236',
@@ -3547,7 +4089,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.3,
     publisher: '프레스맨',
-    description: '삼각형 숫자 타일을 변끼리 맞춰 이어나가는, 도미노를 확장한 숫자 타일 게임'
+    description: '삼각형 숫자 타일을 변끼리 맞춰 이어나가는, 도미노를 확장한 숫자 타일 게임',
+    aliases: ['Tri-Ominos'],
+    year: 1965,
+    bggId: 4040
   },
   {
     id: 'seed-237',
@@ -3562,7 +4107,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.8,
     publisher: '아바론 게임즈',
-    description: '구슬을 밀어붙여 상대 구슬 6개를 먼저 보드 밖으로 밀어내는 간결하고 심오한 추상 전략 게임'
+    description: '구슬을 밀어붙여 상대 구슬 6개를 먼저 보드 밖으로 밀어내는 간결하고 심오한 추상 전략 게임',
+    year: 1987,
+    bggId: 526
   },
   {
     id: 'seed-238',
@@ -3577,7 +4124,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 2.4,
     publisher: '어퍼덱',
-    description: '마블 히어로 덱을 구성해 빌런과 마스터마인드에 맞서는 협력형 덱빌딩 게임'
+    description: '마블 히어로 덱을 구성해 빌런과 마스터마인드에 맞서는 협력형 덱빌딩 게임',
+    year: 2012,
+    bggId: 129437
   },
   {
     id: 'seed-239',
@@ -3592,7 +4141,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.6,
     publisher: '시리어스 풀프',
-    description: '저주받은 대륙을 카드 지도로 탐험하며 생존과 저주 해제의 실마리를 찾아가는 방대한 어드벤처 게임'
+    description: '저주받은 대륙을 카드 지도로 탐험하며 생존과 저주 해제의 실마리를 찾아가는 방대한 어드벤처 게임',
+    year: 2017,
+    bggId: 180263
   },
   {
     id: 'seed-240',
@@ -3607,7 +4158,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.8,
     publisher: '알레아',
-    description: '전염병이 창궐하는 파리에서 영향력을 확보하고 명성을 쌓는 슈테판 펠트의 데뷔 전략작'
+    description: '전염병이 창궐하는 파리에서 영향력을 확보하고 명성을 쌓는 슈테판 펠트의 데뷔 전략작',
+    year: 2007,
+    bggId: 25554
   },
   {
     id: 'seed-241',
@@ -3622,7 +4175,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.4,
     publisher: '그리폰 게임즈',
-    description: '돈을 가장 많이 쓴 사람이 오히려 탈락할 수도 있는 역설적인 규칙의 사치품 경매 게임'
+    description: '돈을 가장 많이 쓴 사람이 오히려 탈락할 수도 있는 역설적인 규칙의 사치품 경매 게임',
+    year: 1995,
+    bggId: 220
   },
   {
     id: 'seed-242',
@@ -3637,7 +4192,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 60,
     weight: 2.1,
     publisher: '리오 그란데 게임즈',
-    description: '상품을 가득 실은 배를 경매로 낙찰받아 가장 성공한 상인이 되는 라이너 크니지아의 경매 고전'
+    description: '상품을 가득 실은 배를 경매로 낙찰받아 가장 성공한 상인이 되는 라이너 크니지아의 경매 고전',
+    year: 1995,
+    bggId: 46
   },
   {
     id: 'seed-243',
@@ -3652,7 +4209,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 2.0,
     publisher: 'GMT 게임즈',
-    description: '9개의 전선에 부대를 배치해 전술 조합을 겨루는 라이너 크니지아의 2인 전술 대결 게임'
+    description: '9개의 전선에 부대를 배치해 전술 조합을 겨루는 라이너 크니지아의 2인 전술 대결 게임',
+    year: 2000,
+    bggId: 760
   },
   {
     id: 'seed-244',
@@ -3667,7 +4226,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.6,
     publisher: '이글 그리폰 게임즈',
-    description: '왕국을 침략하는 악당 군대와 보스를 영웅들이 협력해 물리치는 판타지 협력 게임'
+    description: '왕국을 침략하는 악당 군대와 보스를 영웅들이 협력해 물리치는 판타지 협력 게임',
+    year: 2010,
+    bggId: 65532
   },
   {
     id: 'seed-245',
@@ -3682,7 +4243,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.5,
     publisher: '해즈브로',
-    description: '호텔 체인을 합병하고 주식을 사고팔아 최대 자산가가 되는 1960년대 경제 보드게임의 고전'
+    description: '호텔 체인을 합병하고 주식을 사고팔아 최대 자산가가 되는 1960년대 경제 보드게임의 고전',
+    year: 1963,
+    bggId: 5
   },
   {
     id: 'seed-246',
@@ -3697,7 +4260,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.4,
     publisher: '리오 그란데 게임즈',
-    description: '지하철 노선 타일을 이어 붙여 자신의 역에서 최대한 긴 노선을 완성하는 타일 네트워크 게임'
+    description: '지하철 노선 타일을 이어 붙여 자신의 역에서 최대한 긴 노선을 완성하는 타일 네트워크 게임',
+    year: 1997,
+    bggId: 559
   },
   {
     id: 'seed-247',
@@ -3712,7 +4277,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.0,
     publisher: '그레이터 댄 게임즈',
-    description: '합스부르크 시대 빈의 호텔을 운영하며 손님을 접대하고 황실의 총애를 받는 일꾼배치 경영 게임'
+    description: '합스부르크 시대 빈의 호텔을 운영하며 손님을 접대하고 황실의 총애를 받는 일꾼배치 경영 게임',
+    year: 2015,
+    bggId: 182874
   },
   {
     id: 'seed-248',
@@ -3727,7 +4294,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.44,
     publisher: '코리아보드게임즈',
-    description: '외계 생명체가 침투한 우주선에서 살아남으며 각자의 은밀한 목표를 달성해야 하는 반협력 게임입니다.'
+    description: '외계 생명체가 침투한 우주선에서 살아남으며 각자의 은밀한 목표를 달성해야 하는 반협력 게임입니다.',
+    year: 2018,
+    bggId: 167355
   },
   {
     id: 'seed-249',
@@ -3743,7 +4312,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.63,
     publisher: '별빛바다',
     description:
-      '우주 문명을 이끌며 새로운 성계를 탐험하고, 기술을 연구하며 우주 함대를 이끌어 패권을 다투는 서사적인 4X 게임입니다.'
+      '우주 문명을 이끌며 새로운 성계를 탐험하고, 기술을 연구하며 우주 함대를 이끌어 패권을 다투는 서사적인 4X 게임입니다.',
+    year: 2020,
+    bggId: 246900
   },
   {
     id: 'seed-250',
@@ -3759,7 +4330,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.75,
     publisher: '코리아보드게임즈',
     description:
-      '은하 제국과 반란 연합으로 나뉘어 스타워즈 은하계를 무대로 숨막히는 술래잡기와 대규모 전쟁을 펼치는 게임입니다.'
+      '은하 제국과 반란 연합으로 나뉘어 스타워즈 은하계를 무대로 숨막히는 술래잡기와 대규모 전쟁을 펼치는 게임입니다.',
+    year: 2016,
+    bggId: 187645
   },
   {
     id: 'seed-251',
@@ -3774,7 +4347,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 180,
     weight: 4.21,
     publisher: '코리아보드게임즈',
-    description: '자유민족과 암흑군단이 되어 반지원정대의 여정과 가운데땅의 장대한 전쟁을 재현하는 비대칭 워게임입니다.'
+    description:
+      '자유민족과 암흑군단이 되어 반지원정대의 여정과 가운데땅의 장대한 전쟁을 재현하는 비대칭 워게임입니다.',
+    year: 2011,
+    bggId: 115746
   },
   {
     id: 'seed-252',
@@ -3790,7 +4366,10 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.7,
     publisher: '코리아보드게임즈',
     description:
-      '전용 앱과 연동하여 크툴루 신화 속의 기괴한 저택을 탐험하고 미스터리를 풀어내는 앱 구동형 협력 게임입니다.'
+      '전용 앱과 연동하여 크툴루 신화 속의 기괴한 저택을 탐험하고 미스터리를 풀어내는 앱 구동형 협력 게임입니다.',
+    year: 2016,
+    bggId: 205059,
+    aliases: ['광기의 저택']
   },
   {
     id: 'seed-253',
@@ -3806,7 +4385,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.9,
     publisher: '로터스프로그게임즈',
     description:
-      '17세기 카리브해를 항해하며 교역과 탐험을 통해 영향력을 넓히고 부를 축적하는 론델 방식의 유로 게임입니다.'
+      '17세기 카리브해를 항해하며 교역과 탐험을 통해 영향력을 넓히고 부를 축적하는 론델 방식의 유로 게임입니다.',
+    year: 2019,
+    bggId: 276025
   },
   {
     id: 'seed-254',
@@ -3822,7 +4403,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.76,
     publisher: '별빛바다',
     description:
-      '주사위를 일꾼으로 사용하여 고대 문명의 피라미드를 건설하고 기술을 발전시키며 신들의 영광을 얻는 게임입니다.'
+      '주사위를 일꾼으로 사용하여 고대 문명의 피라미드를 건설하고 기술을 발전시키며 신들의 영광을 얻는 게임입니다.',
+    year: 2018,
+    bggId: 229853
   },
   {
     id: 'seed-255',
@@ -3838,7 +4421,10 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.84,
     publisher: '로터스프로그게임즈',
     description:
-      '19세기 아프가니스탄의 부족장이 되어 외세 제국들의 세력 다툼 속에서 줄타기를 하며 권력을 쥐어야 하는 게임입니다.'
+      '19세기 아프가니스탄의 부족장이 되어 외세 제국들의 세력 다툼 속에서 줄타기를 하며 권력을 쥐어야 하는 게임입니다.',
+    year: 2019,
+    bggId: 256960,
+    aliases: ['팍스 파미르']
   },
   {
     id: 'seed-256',
@@ -3854,7 +4440,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.27,
     publisher: '더 판도라 샵',
     description:
-      '게임 마스터의 진행 하에 죽은 플레이어도 계속 게임에 참여할 수 있는 발전된 형태의 소셜 디덕션 게임입니다.'
+      '게임 마스터의 진행 하에 죽은 플레이어도 계속 게임에 참여할 수 있는 발전된 형태의 소셜 디덕션 게임입니다.',
+    year: 2022,
+    bggId: 240980
   },
   {
     id: 'seed-257',
@@ -3869,7 +4457,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 120,
     weight: 3.12,
     publisher: '별빛바다',
-    description: '거대한 기술 계통도를 연구하고 개척하여 우주의 새로운 시대를 이끌어갈 팩션을 성장시키는 게임입니다.'
+    description: '거대한 기술 계통도를 연구하고 개척하여 우주의 새로운 시대를 이끌어갈 팩션을 성장시키는 게임입니다.',
+    year: 2020,
+    bggId: 317985
   },
   {
     id: 'seed-258',
@@ -3885,7 +4475,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.39,
     publisher: '코리아보드게임즈',
     description:
-      '앱이 제공하는 천문학적 단서를 모아 태양계 외곽에 숨겨진 플래닛 X의 위치를 가장 먼저 알아내는 논리 추론 게임입니다.'
+      '앱이 제공하는 천문학적 단서를 모아 태양계 외곽에 숨겨진 플래닛 X의 위치를 가장 먼저 알아내는 논리 추론 게임입니다.',
+    year: 2020,
+    bggId: 279537
   },
   {
     id: 'seed-259',
@@ -3901,7 +4493,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.89,
     publisher: '보드엠팩토리',
     description:
-      '켈트 신화를 배경으로 드래프트한 카드를 활용해 영토를 지배하고 고대 아일랜드의 왕이 되는 영향력 게임입니다.'
+      '켈트 신화를 배경으로 드래프트한 카드를 활용해 영토를 지배하고 고대 아일랜드의 왕이 되는 영향력 게임입니다.',
+    year: 2016,
+    bggId: 155821
   },
   {
     id: 'seed-260',
@@ -3917,7 +4511,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.14,
     publisher: '하비게임몰',
     description:
-      '빅토리아 시대 영국의 몰락한 가문이 되어 저택을 복구하고 귀족들을 초청하여 가문의 명예를 되찾는 게임입니다.'
+      '빅토리아 시대 영국의 몰락한 가문이 되어 저택을 복구하고 귀족들을 초청하여 가문의 명예를 되찾는 게임입니다.',
+    year: 2018,
+    bggId: 231733
   },
   {
     id: 'seed-261',
@@ -3933,7 +4529,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.76,
     publisher: '코리아보드게임즈',
     description:
-      '일꾼을 여러 명 배치하여 자원을 모으되, 상대방의 일꾼을 포획해 이득을 취할 수 있는 독특한 일꾼 놓기 게임입니다.'
+      '일꾼을 여러 명 배치하여 자원을 모으되, 상대방의 일꾼을 포획해 이득을 취할 수 있는 독특한 일꾼 놓기 게임입니다.',
+    year: 2018,
+    bggId: 236457
   },
   {
     id: 'seed-262',
@@ -3949,7 +4547,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.72,
     publisher: '코리아보드게임즈',
     description:
-      '매 라운드 성기사를 고용하여 특수한 능력의 일꾼들을 받고, 신앙과 국방을 강화하여 왕국을 방어하는 게임입니다.'
+      '매 라운드 성기사를 고용하여 특수한 능력의 일꾼들을 받고, 신앙과 국방을 강화하여 왕국을 방어하는 게임입니다.',
+    year: 2019,
+    bggId: 266810
   },
   {
     id: 'seed-263',
@@ -3964,7 +4564,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 3.44,
     publisher: '코리아보드게임즈',
-    description: '쇠락해가는 왕국의 자작이 되어 론델을 순환하며 사람들을 고용하고 성에 영향력을 행사하는 게임입니다.'
+    description: '쇠락해가는 왕국의 자작이 되어 론델을 순환하며 사람들을 고용하고 성에 영향력을 행사하는 게임입니다.',
+    year: 2020,
+    bggId: 296151
   },
   {
     id: 'seed-264',
@@ -3974,11 +4576,13 @@ export const SEED_GAMES: SeedGame[] = [
     genre: ['전략', '경제', '경로만들기'],
     minPlayers: 2,
     maxPlayers: 4,
-    bestPlayers: '3-4인',
+    bestPlayers: '3인',
     recommendedAge: 12,
     playTime: 90,
     weight: 3.29,
     publisher: '별빛바다',
+    year: 2016,
+    bggId: 196340,
     description:
       '메이지 시대 요코하마의 상인이 되어 사장을 이동시키고 상점과 교역소를 건설하며 명성을 얻는 유로 게임입니다.'
   },
@@ -3996,7 +4600,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.35,
     publisher: '코리아보드게임즈',
     description:
-      '사하라 사막의 투아레그 족장이 되어 카드 그리드 외곽에 일꾼을 배치해 교차점의 혜택을 얻는 2인 전용 수작입니다.'
+      '사하라 사막의 투아레그 족장이 되어 카드 그리드 외곽에 일꾼을 배치해 교차점의 혜택을 얻는 2인 전용 수작입니다.',
+    year: 2012,
+    bggId: 118048
   },
   {
     id: 'seed-266',
@@ -4012,7 +4618,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.11,
     publisher: '코리아보드게임즈',
     description:
-      '스마트폰 앱과 QR 코드를 활용해 증거를 수집하고 용의자를 심문하며 런던의 범죄 사건을 해결하는 게임입니다.'
+      '스마트폰 앱과 QR 코드를 활용해 증거를 수집하고 용의자를 심문하며 런던의 범죄 사건을 해결하는 게임입니다.',
+    year: 2018,
+    bggId: 239188
   },
   {
     id: 'seed-267',
@@ -4028,7 +4636,13 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.68,
     publisher: '코리아보드게임즈',
     description:
-      '신문 기사와 런던 지도를 단서로 삼아 홈즈보다 먼저 미스터리한 살인 사건을 풀어나가는 스토리텔링 추리 게임입니다.'
+      '신문 기사와 런던 지도를 단서로 삼아 홈즈보다 먼저 미스터리한 살인 사건을 풀어나가는 스토리텔링 추리 게임입니다.',
+    year: 1981,
+    bggId: 2511,
+    aliases: [
+      '셜록 홈즈 컨설팅 디텍티브: 템스 강의 살인 & 그 밖의 사건들',
+      'Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases'
+    ]
   },
   {
     id: 'seed-268',
@@ -4044,7 +4658,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.42,
     publisher: '라이엇게임즈',
     description:
-      '리그 오브 레전드 세계관에서 요들들이 메크를 조종하여 쏟아지는 미니언들을 막아내는 액션 프로그래밍 게임입니다.'
+      '리그 오브 레전드 세계관에서 요들들이 메크를 조종하여 쏟아지는 미니언들을 막아내는 액션 프로그래밍 게임입니다.',
+    year: 2016,
+    bggId: 209010
   },
   {
     id: 'seed-269',
@@ -4060,7 +4676,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.13,
     publisher: '보드엠팩토리',
     description:
-      '자신의 턴뿐만 아니라 상대방의 턴에도 주사위 결과에 따라 자원을 얻어 우주 정거장을 업그레이드하는 게임입니다.'
+      '자신의 턴뿐만 아니라 상대방의 턴에도 주사위 결과에 따라 자원을 얻어 우주 정거장을 업그레이드하는 게임입니다.',
+    year: 2018,
+    bggId: 242302
   },
   {
     id: 'seed-270',
@@ -4076,7 +4694,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.12,
     publisher: '코리아보드게임즈',
     description:
-      '중세 독일의 한자 동맹을 배경으로 도시와 도시 사이의 교역로를 장악하여 자신의 상권 능력을 해금하는 게임입니다.'
+      '중세 독일의 한자 동맹을 배경으로 도시와 도시 사이의 교역로를 장악하여 자신의 상권 능력을 해금하는 게임입니다.',
+    year: 2009,
+    bggId: 43015
   },
   {
     id: 'seed-271',
@@ -4092,7 +4712,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 4.34,
     publisher: '보드엠팩토리',
     description:
-      '깐깐한 매니저 산드라의 감시를 피해 전기자동차 공장의 부서들을 오가며 효율적으로 생산 라인을 관리하는 게임입니다.'
+      '깐깐한 매니저 산드라의 감시를 피해 전기자동차 공장의 부서들을 오가며 효율적으로 생산 라인을 관리하는 게임입니다.',
+    year: 2020,
+    bggId: 284378
   },
   {
     id: 'seed-272',
@@ -4108,7 +4730,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 4.28,
     publisher: '별빛바다',
     description:
-      '미술관 관장이 되어 무명 작가를 발굴하고 작품을 전시, 매매하여 갤러리의 명성과 부를 높이는 고전략 유로 게임입니다.'
+      '미술관 관장이 되어 무명 작가를 발굴하고 작품을 전시, 매매하여 갤러리의 명성과 부를 높이는 고전략 유로 게임입니다.',
+    year: 2015,
+    bggId: 125153
   },
   {
     id: 'seed-273',
@@ -4124,7 +4748,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 4.07,
     publisher: '별빛바다',
     description:
-      '포르투갈의 와인 생산자가 되어 포도밭을 가꾸고 품질 좋은 와인을 만들어 품평회와 수출을 통해 수익을 내는 게임입니다.'
+      '포르투갈의 와인 생산자가 되어 포도밭을 가꾸고 품질 좋은 와인을 만들어 품평회와 수출을 통해 수익을 내는 게임입니다.',
+    year: 2016,
+    bggId: 175640
   },
   {
     id: 'seed-274',
@@ -4140,7 +4766,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 4.58,
     publisher: '별빛바다',
     description:
-      '1755년 대지진으로 파괴된 리스본을 왕실과 주요 귀족들의 힘을 빌려 재건해 나가는 복합적인 전략 게임입니다.'
+      '1755년 대지진으로 파괴된 리스본을 왕실과 주요 귀족들의 힘을 빌려 재건해 나가는 복합적인 전략 게임입니다.',
+    year: 2017,
+    bggId: 161533
   },
   {
     id: 'seed-275',
@@ -4156,7 +4784,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 4.67,
     publisher: '코리아보드게임즈',
     description:
-      '우주 정거장과 화성 표면을 오가며 인류의 첫 화성 식민지 개척을 성공적으로 이끌어야 하는 초고난이도 전략 게임입니다.'
+      '우주 정거장과 화성 표면을 오가며 인류의 첫 화성 식민지 개척을 성공적으로 이끌어야 하는 초고난이도 전략 게임입니다.',
+    year: 2020,
+    bggId: 184267
   },
   {
     id: 'seed-276',
@@ -4172,7 +4802,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.66,
     publisher: '보드엠팩토리',
     description:
-      '은행을 털고 흩어졌던 도둑들이 되어, 포위망이 좁혀오는 도시 곳곳에 숨겨둔 돈을 챙겨 경찰을 피해 탈출하는 게임입니다.'
+      '은행을 털고 흩어졌던 도둑들이 되어, 포위망이 좁혀오는 도시 곳곳에 숨겨둔 돈을 챙겨 경찰을 피해 탈출하는 게임입니다.',
+    year: 2019,
+    bggId: 142379
   },
   {
     id: 'seed-277',
@@ -4188,7 +4820,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.91,
     publisher: '코리아보드게임즈',
     description:
-      '스마트폰 앱으로 재료를 섞어 물약을 만들고 그 조합의 원리를 추론하여 논문을 발표해 명성을 다투는 게임입니다.'
+      '스마트폰 앱으로 재료를 섞어 물약을 만들고 그 조합의 원리를 추론하여 논문을 발표해 명성을 다투는 게임입니다.',
+    year: 2014,
+    bggId: 161970
   },
   {
     id: 'seed-278',
@@ -4204,7 +4838,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 4.2,
     publisher: '스플로터 스펠른',
     description:
-      '1950년대 패스트푸드 체인점의 CEO가 되어 직원을 고용하고 공격적인 마케팅으로 상권을 장악하는 무자비한 경제 게임입니다.'
+      '1950년대 패스트푸드 체인점의 CEO가 되어 직원을 고용하고 공격적인 마케팅으로 상권을 장악하는 무자비한 경제 게임입니다.',
+    year: 2015,
+    bggId: 175914
   },
   {
     id: 'seed-279',
@@ -4220,7 +4856,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.21,
     publisher: '코리아보드게임즈',
     description:
-      '왕국의 고위 관료들이 되어 매 턴 닥쳐오는 국가적 안건에 투표하며 자신들 가문의 이익을 챙기는 레거시 정치 게임입니다.'
+      '왕국의 고위 관료들이 되어 매 턴 닥쳐오는 국가적 안건에 투표하며 자신들 가문의 이익을 챙기는 레거시 정치 게임입니다.',
+    year: 2019,
+    bggId: 245655
   },
   {
     id: 'seed-280',
@@ -4236,7 +4874,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.76,
     publisher: '별빛바다',
     description:
-      '실제 인터넷 검색과 전용 데이터베이스 앱을 넘나들며 현대 범죄 사건의 실마리를 찾아 수사하는 현실적인 추리 게임입니다.'
+      '실제 인터넷 검색과 전용 데이터베이스 앱을 넘나들며 현대 범죄 사건의 실마리를 찾아 수사하는 현실적인 추리 게임입니다.',
+    year: 2018,
+    bggId: 223321
   },
   {
     id: 'seed-281',
@@ -4252,7 +4892,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.16,
     publisher: '팝콘에듀',
     description:
-      '각자 가지고 있는 미확인 생명체 서식지에 대한 단편적인 단서들을 조합해 육각 타일 지도에서 그 정확한 위치를 찾아내는 게임입니다.'
+      '각자 가지고 있는 미확인 생명체 서식지에 대한 단편적인 단서들을 조합해 육각 타일 지도에서 그 정확한 위치를 찾아내는 게임입니다.',
+    year: 2018,
+    bggId: 246784
   },
   {
     id: 'seed-282',
@@ -4268,7 +4910,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 1.54,
     publisher: '만두게임즈',
     description:
-      '경주차를 경매로 낙찰받고, 카드를 통해 자동차들을 움직이며 가장 빨리 결승선을 통과할 차에 베팅하여 돈을 버는 게임입니다.'
+      '경주차를 경매로 낙찰받고, 카드를 통해 자동차들을 움직이며 가장 빨리 결승선을 통과할 차에 베팅하여 돈을 버는 게임입니다.',
+    year: 2017,
+    bggId: 215311
   },
   {
     id: 'seed-283',
@@ -4284,7 +4928,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.82,
     publisher: '아스모디',
     description:
-      '고대 그리스 신들의 축복을 경매로 쟁취하여 군대와 함대를 양성하고, 몬스터들을 소환해 키클라데스 제도를 정복하는 게임입니다.'
+      '고대 그리스 신들의 축복을 경매로 쟁취하여 군대와 함대를 양성하고, 몬스터들을 소환해 키클라데스 제도를 정복하는 게임입니다.',
+    year: 2009,
+    bggId: 54998
   },
   {
     id: 'seed-284',
@@ -4300,7 +4946,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 1.14,
     publisher: '아미고',
     description:
-      '벌점 카드를 먹지 않기 위해 칩을 내거나, 칩을 모으기 위해 과감하게 벌점 카드를 가져와야 하는 심리 카드 게임입니다.'
+      '벌점 카드를 먹지 않기 위해 칩을 내거나, 칩을 모으기 위해 과감하게 벌점 카드를 가져와야 하는 심리 카드 게임입니다.',
+    year: 2004,
+    bggId: 12942
   },
   {
     id: 'seed-285',
@@ -4316,7 +4964,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 1.7,
     publisher: '보드엠팩토리',
     description:
-      '가라앉는 섬 아틀란티스에서 내 미플들을 바다 괴물과 상어의 위협을 피해 안전한 육지로 대피시켜야 하는 우정 파괴 게임입니다.'
+      '가라앉는 섬 아틀란티스에서 내 미플들을 바다 괴물과 상어의 위협을 피해 안전한 육지로 대피시켜야 하는 우정 파괴 게임입니다.',
+    year: 1982,
+    bggId: 2653
   },
   {
     id: 'seed-286',
@@ -4332,7 +4982,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.17,
     publisher: '코리아보드게임즈',
     description:
-      '과열 카드를 관리하며 기어를 변속하고 슬립스트림을 이용해 코너를 완벽하게 공략하는 1960년대 모터스포츠 레이싱 게임입니다.'
+      '과열 카드를 관리하며 기어를 변속하고 슬립스트림을 이용해 코너를 완벽하게 공략하는 1960년대 모터스포츠 레이싱 게임입니다.',
+    year: 2022,
+    bggId: 366013
   },
   {
     id: 'seed-287',
@@ -4348,7 +5000,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.58,
     publisher: '팝콘에듀',
     description:
-      '거대하고 기믹이 가득한 전동 타워와 앱을 중심에 두고 타락한 왕국을 정화하며 최후의 악당을 물리치는 협력 모험 게임입니다.'
+      '거대하고 기믹이 가득한 전동 타워와 앱을 중심에 두고 타락한 왕국을 정화하며 최후의 악당을 물리치는 협력 모험 게임입니다.',
+    year: 2022,
+    bggId: 256680
   },
   {
     id: 'seed-288',
@@ -4364,7 +5018,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.04,
     publisher: '코리아보드게임즈',
     description:
-      '매 에피소드마다 규칙이 진화하고 보드판에 스티커가 붙는 폴리오미노 타일 배치 기반의 경쟁 도시 건설 레거시 게임입니다.'
+      '매 에피소드마다 규칙이 진화하고 보드판에 스티커가 붙는 폴리오미노 타일 배치 기반의 경쟁 도시 건설 레거시 게임입니다.',
+    year: 2020,
+    bggId: 295486
   },
   {
     id: 'seed-289',
@@ -4380,7 +5036,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 1.13,
     publisher: '코리아보드게임즈',
     description:
-      '거대한 한 장의 흑백 도시 지도 속에서 캐릭터들의 시간적 동선을 따라가며 숨겨진 범죄 사건을 해결하는 숨은그림찾기 수사 게임입니다.'
+      '거대한 한 장의 흑백 도시 지도 속에서 캐릭터들의 시간적 동선을 따라가며 숨겨진 범죄 사건을 해결하는 숨은그림찾기 수사 게임입니다.',
+    year: 2020,
+    bggId: 318977
   },
   {
     id: 'seed-290',
@@ -4396,7 +5054,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.68,
     publisher: '코리아보드게임즈',
     description:
-      '덱에서 손님과 직원을 뽑아 선술집을 운영하고, 주사위를 드래프트하여 맥주를 팔거나 시설을 업그레이드하는 게임입니다.'
+      '덱에서 손님과 직원을 뽑아 선술집을 운영하고, 주사위를 드래프트하여 맥주를 팔거나 시설을 업그레이드하는 게임입니다.',
+    year: 2019,
+    bggId: 269207
   },
   {
     id: 'seed-291',
@@ -4412,7 +5072,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.07,
     publisher: '코리아보드게임즈',
     description:
-      '마을에서의 활동으로 가문의 일꾼들이 시간을 소비하고, 죽음을 맞이하여 연대기에 기록되며 점수를 내는 독특한 시스템의 게임입니다.'
+      '마을에서의 활동으로 가문의 일꾼들이 시간을 소비하고, 죽음을 맞이하여 연대기에 기록되며 점수를 내는 독특한 시스템의 게임입니다.',
+    year: 2011,
+    bggId: 104006
   },
   {
     id: 'seed-292',
@@ -4428,7 +5090,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.91,
     publisher: '별빛바다',
     description:
-      '태블릿 타일을 겹치는 프로그래밍 방식으로 스마트폰 생산량을 조절하고 전 세계 시장에 폰을 판매하는 기업 경영 게임입니다.'
+      '태블릿 타일을 겹치는 프로그래밍 방식으로 스마트폰 생산량을 조절하고 전 세계 시장에 폰을 판매하는 기업 경영 게임입니다.',
+    year: 2018,
+    bggId: 246684
   },
   {
     id: 'seed-293',
@@ -4444,7 +5108,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.61,
     publisher: '별빛바다',
     description:
-      '행동 칸의 색상과 플레이하는 카드의 색상을 맞춰 시너지를 내며 심해에 인류의 해저 도시들을 건설하고 발전시키는 게임입니다.'
+      '행동 칸의 색상과 플레이하는 카드의 색상을 맞춰 시너지를 내며 심해에 인류의 해저 도시들을 건설하고 발전시키는 게임입니다.',
+    year: 2018,
+    bggId: 247763
   },
   {
     id: 'seed-294',
@@ -4460,7 +5126,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.63,
     publisher: '별빛바다',
     description:
-      '중세 프라하의 부유한 시민이 되어, 톱니바퀴 론델 시스템을 통해 행동을 선택하며 대성당과 다리를 건축해 왕의 총애를 받는 게임입니다.'
+      '중세 프라하의 부유한 시민이 되어, 톱니바퀴 론델 시스템을 통해 행동을 선택하며 대성당과 다리를 건축해 왕의 총애를 받는 게임입니다.',
+    year: 2020,
+    bggId: 308765
   },
   {
     id: 'seed-295',
@@ -4476,7 +5144,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.84,
     publisher: '팝콘에듀',
     description:
-      '숲 속의 목수가 되어 나무 역할을 하는 주사위를 쪼개고, 자르고, 접합하여 고객의 의뢰에 맞는 가구를 제작하는 게임입니다.'
+      '숲 속의 목수가 되어 나무 역할을 하는 주사위를 쪼개고, 자르고, 접합하여 고객의 의뢰에 맞는 가구를 제작하는 게임입니다.',
+    year: 2022,
+    bggId: 355093
   },
   {
     id: 'seed-296',
@@ -4492,7 +5162,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.39,
     publisher: '별빛바다',
     description:
-      '18세기 유럽의 젊은 학자가 되어 유럽 각지를 여행하고 책을 연구하며 역사적인 과학적 발견을 이룩하는 핸드 관리 유로 게임입니다.'
+      '18세기 유럽의 젊은 학자가 되어 유럽 각지를 여행하고 책을 연구하며 역사적인 과학적 발견을 이룩하는 핸드 관리 유로 게임입니다.',
+    year: 2018,
+    bggId: 244711
   },
   {
     id: 'seed-297',
@@ -4508,7 +5180,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 3.3,
     publisher: '코리아보드게임즈',
     description:
-      '공용 주사위에 의해 일꾼들의 가치가 매겨지며, 가문의 일원들을 탑에 배치하여 카드를 얻고 신앙과 자원을 관리하는 르네상스 배경의 게임입니다.'
+      '공용 주사위에 의해 일꾼들의 가치가 매겨지며, 가문의 일원들을 탑에 배치하여 카드를 얻고 신앙과 자원을 관리하는 르네상스 배경의 게임입니다.',
+    year: 2016,
+    bggId: 203993
   },
   {
     id: 'seed-298',
@@ -4524,7 +5198,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 2.0,
     publisher: '코스모스',
     description:
-      '섬에 정착촌과 길을 늘려가며 영역을 넓히는, 초반 정착과 후반 확장 두 단계로 나뉜 크니지아의 가족용 전략 게임'
+      '섬에 정착촌과 길을 늘려가며 영역을 넓히는, 초반 정착과 후반 확장 두 단계로 나뉜 크니지아의 가족용 전략 게임',
+    year: 2018,
+    bggId: 244331
   },
   {
     id: 'seed-299',
@@ -4539,7 +5215,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 50,
     weight: 1.9,
     publisher: '룩아웃 게임즈',
-    description: '다양한 모양의 동물 우리 타일을 자신의 동물원 부지에 빈틈없이 배치해나가는 테트리스 스타일의 퍼즐 게임'
+    description:
+      '다양한 모양의 동물 우리 타일을 자신의 동물원 부지에 빈틈없이 배치해나가는 테트리스 스타일의 퍼즐 게임',
+    year: 2017,
+    bggId: 219513
   },
   {
     id: 'seed-300',
@@ -4555,6 +5234,9 @@ export const SEED_GAMES: SeedGame[] = [
     weight: 1.3,
     publisher: '아바쿠스슈필레',
     description:
-      '카드를 마차에 쌓거나 가져가며 같은 색을 모으되, 색이 너무 많아지면 오히려 손해를 보는 크니지아의 간결한 수집 카드게임'
-  }
+      '카드를 마차에 쌓거나 가져가며 같은 색을 모으되, 색이 너무 많아지면 오히려 손해를 보는 크니지아의 간결한 수집 카드게임',
+    year: 2003,
+    bggId: 5782
+  },
+  ...SEED_GAMES_EXTRA
 ];

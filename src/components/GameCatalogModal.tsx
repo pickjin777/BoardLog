@@ -559,6 +559,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                                 title={game.title}
                                 imageUrl={game.imageUrl}
                                 labels={coverLabels(game)}
+                                credit={game.imageCredit}
                                 className="mx-auto h-9 w-9 rounded-lg border border-[#E9ECEF] object-cover"
                               />
                             </td>
@@ -655,6 +656,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                         title={game.title}
                         imageUrl={game.imageUrl}
                         labels={coverLabels(game)}
+                        credit={game.imageCredit}
                         className="h-20 w-20 shrink-0 rounded-xl border border-[#E9ECEF] object-cover shadow-xs sm:h-24 sm:w-24"
                       />
                     )}
