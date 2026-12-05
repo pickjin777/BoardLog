@@ -1,20 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { isOwnerAccount, OWNER_PROFILE_NAME } from './ownerAccount';
+import { isOwnerAccount, OWNER_ACCOUNT_EMAIL } from './ownerAccount';
+
+const owner = {
+  email: OWNER_ACCOUNT_EMAIL,
+  isAnonymous: false,
+  authProvider: 'google',
+  emailVerified: true
+};
 
 describe('isOwnerAccount', () => {
-  it('matches the signed-in profile whose nickname is exactly 픽진', () => {
-    expect(isOwnerAccount({ nickname: OWNER_PROFILE_NAME, isAnonymous: false })).toBe(true);
-    expect(isOwnerAccount({ nickname: '  픽진  ', isAnonymous: false })).toBe(true);
-    expect(isOwnerAccount({ nickname: '픽진'.normalize('NFD'), isAnonymous: false })).toBe(true);
+  it('matches only the verified Google mailbox', () => {
+    expect(isOwnerAccount(owner)).toBe(true);
+    expect(isOwnerAccount({ ...owner, email: '  Pickjin777@gmail.com  ' })).toBe(true);
+    expect(isOwnerAccount({ ...owner, email: OWNER_ACCOUNT_EMAIL.normalize('NFD') })).toBe(true);
   });
 
-  it('does not unlock guests or any other nickname', () => {
+  it('does not match a nickname, a guest, a legacy password, or another Google account', () => {
     expect(isOwnerAccount(null)).toBe(false);
     expect(isOwnerAccount(undefined)).toBe(false);
-    expect(isOwnerAccount({ nickname: '픽진', isAnonymous: true })).toBe(false);
-    expect(isOwnerAccount({ nickname: '픽진님', isAnonymous: false })).toBe(false);
-    expect(isOwnerAccount({ nickname: 'pickjin', isAnonymous: false })).toBe(false);
-    expect(isOwnerAccount({ nickname: '', isAnonymous: false })).toBe(false);
-    expect(isOwnerAccount({ isAnonymous: false })).toBe(false);
+    expect(isOwnerAccount({ ...owner, isAnonymous: true })).toBe(false);
+    expect(isOwnerAccount({ ...owner, authProvider: 'legacy' })).toBe(false);
+    expect(isOwnerAccount({ ...owner, authProvider: undefined })).toBe(false);
+    expect(isOwnerAccount({ nickname: '픽진', isAnonymous: false })).toBe(false);
+    expect(isOwnerAccount({ ...owner, emailVerified: false })).toBe(false);
+    expect(isOwnerAccount({ ...owner, emailVerified: undefined })).toBe(false);
+    expect(isOwnerAccount({ ...owner, email: 'pickjin777@googlemail.com' })).toBe(false);
+    expect(isOwnerAccount({ ...owner, email: undefined })).toBe(false);
+    expect(isOwnerAccount({ ...owner, email: '' })).toBe(false);
   });
 });

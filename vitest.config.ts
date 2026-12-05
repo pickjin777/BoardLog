@@ -27,7 +27,9 @@ export default defineConfig({
         'src/utils/termsNotice.ts': { branches: 100 },
         'src/utils/scanRecognition.ts': { branches: 100 },
         'src/utils/geminiDirect.ts': { branches: 100 },
-        'src/utils/geminiKeyText.ts': { branches: 100 }
+        'src/utils/geminiKeyText.ts': { branches: 100 },
+        'src/utils/googleIdentity.ts': { branches: 100 },
+        'src/utils/ownerAccount.ts': { branches: 100 }
       }
     }
   }

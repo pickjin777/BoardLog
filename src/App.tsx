@@ -1097,6 +1097,7 @@ const MainApp: React.FC = () => {
             state={progress}
             now={now}
             onClose={() => setCollectorSheet(null)}
+            allChests={isOwnerAccount(user)}
             onSelectVariant={chooseVariant}
           />
         </Suspense>

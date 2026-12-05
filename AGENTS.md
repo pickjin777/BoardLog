@@ -60,6 +60,9 @@ until `boardlog.monetization=true` (D-048). It is not what Vercel serves.
    The page address is reported without its `#fragment`, because a shared play travels there (FR-MEAS-03).
 10. **The Play package id and the native API origin live in `src/config/appIdentity.ts`.** The WebView
     loads bundled `dist`. Do not set a remote server address. Native `/api` calls go to that origin.
+11. **Owner chest skins follow the verified Google email** `pickjin777@gmail.com`
+    (`isOwnerAccount`, D-060). A nickname, a guest, or an unverified address does not unlock them.
+    The web client id is `VITE_GOOGLE_WEB_CLIENT_ID`. Empty leaves the Google button off.
 
 Coding standards (naming, async loading/error states, comments): [05-engineering-standards](docs/design/05-engineering-standards.md).
 

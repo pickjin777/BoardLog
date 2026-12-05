@@ -3,6 +3,8 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { PlayRecord, UserGame } from '../types';
 import { normalizePlay, parseBackup } from '../utils/backupImport';
 import { emptyCollectorState } from '../utils/collectorProgress';
+import type { GoogleIdentity } from '../utils/googleIdentity';
+import { isOwnerAccount } from '../utils/ownerAccount';
 
 /** Node has no localStorage; the session pointers and the fallback store need one. */
 class MemoryStorage {
@@ -430,5 +432,113 @@ describe('storage: photo recognition prefs and login delay', () => {
     const reset = Date.now();
     await expect(storage.signIn(email, 'wrong')).rejects.toThrow('비밀번호');
     expect(Date.now() - reset).toBeLessThan(200);
+  });
+});
+
+const google = (sub: string, email: string, name: string, picture: string | null = null): GoogleIdentity => ({
+  sub,
+  email,
+  emailVerified: true,
+  name,
+  picture
+});
+
+describe('storage: Google sign-in keeps device records and does not unlock by nickname', () => {
+  it('moves a legacy nickname account onto the Google id and drops the password', async () => {
+    const stamp = `${Date.now()}-${++seq}`;
+    const legacy = await storage.signUp(`legacy-${stamp}@example.com`, 'secret12', '픽진');
+    const saved = await storage.addUserGame(legacy.uid, game('스플렌더'));
+    const savedPlay = await storage.addPlayRecord(legacy.uid, play('스플렌더', saved.id));
+    storage.saveCollectorProgress(legacy.uid, { ...emptyCollectorState(), sharedPlayIds: ['moved'] });
+    storage.setLastBackupAt(legacy.uid, '2026-01-02T00:00:00.000Z');
+
+    const profile = await storage.signInWithGoogle(google(`sub-${stamp}`, 'other@gmail.com', '다른사람'));
+    expect(profile.authProvider).toBe('google');
+    expect(profile.emailVerified).toBe(true);
+    expect(profile.nickname).toBe('픽진');
+    expect(isOwnerAccount(profile)).toBe(false);
+    expect((await storage.getUserGames(profile.uid)).map((item) => item.id)).toEqual([saved.id]);
+    expect((await storage.getUserPlays(profile.uid)).map((item) => item.id)).toEqual([savedPlay.id]);
+    expect(await storage.getUserGames(legacy.uid)).toEqual([]);
+    expect(storage.getCollectorProgress(profile.uid)?.sharedPlayIds).toEqual(['moved']);
+    expect(storage.getLastBackupAt(profile.uid)).toBe('2026-01-02T00:00:00.000Z');
+    await expect(storage.signIn(`legacy-${stamp}@example.com`, 'secret12')).rejects.toThrow('등록되지 않은');
+  });
+
+  it('moves a signed-out legacy account when it is the only one, and uses the Google name for a guest', async () => {
+    localStorage.removeItem('boardlog_all_users');
+    const stamp = `${Date.now()}-solo-${++seq}`;
+    const legacy = await storage.signUp(`solo-${stamp}@example.com`, 'secret12', '혼자');
+    await storage.addUserGame(legacy.uid, game('윙스팬'));
+    await storage.signOut();
+    const guest = await storage.signInAnonymously();
+    await storage.addUserGame(guest.uid, game('게스트게임'));
+
+    const profile = await storage.signInWithGoogle(google(`solo-${stamp}`, 'solo@gmail.com', '진상두'));
+    expect(profile.nickname).toBe('혼자');
+    expect((await storage.getUserGames(profile.uid)).map((item) => item.title).sort()).toEqual([
+      '게스트게임',
+      '윙스팬'
+    ]);
+    expect(await storage.getUserGames(guest.uid)).toEqual([]);
+    expect(await storage.getUserGames(legacy.uid)).toEqual([]);
+  });
+
+  it('does not guess when two legacy accounts exist, and does not take another Google account', async () => {
+    const stamp = `${Date.now()}-two-${++seq}`;
+    const first = await storage.signUp(`a-${stamp}@example.com`, 'secret12', '에이');
+    const aGame = await storage.addUserGame(first.uid, game('A게임'));
+    await storage.signOut();
+    const second = await storage.signUp(`b-${stamp}@example.com`, 'secret12', '비');
+    await storage.addUserGame(second.uid, game('B게임'));
+    await storage.signOut();
+    const guest = await storage.signInAnonymously();
+    await storage.addUserGame(guest.uid, game('손님'));
+
+    const profile = await storage.signInWithGoogle(google(`guest-${stamp}`, 'guest@gmail.com', '구글'));
+    expect(profile.nickname).toBe('구글');
+    expect((await storage.getUserGames(profile.uid)).map((item) => item.title)).toEqual(['손님']);
+    expect((await storage.getUserGames(first.uid)).map((item) => item.id)).toEqual([aGame.id]);
+    expect((await storage.getUserGames(second.uid)).map((item) => item.title)).toEqual(['B게임']);
+
+    const other = await storage.signInWithGoogle(
+      google(`other-${stamp}`, 'pickjin777@gmail.com', '진상두', 'https://lh3.googleusercontent.com/a/photo')
+    );
+    expect(isOwnerAccount(other)).toBe(true);
+    expect(other.photoUrl).toBe('https://lh3.googleusercontent.com/a/photo');
+    expect(await storage.getUserGames(other.uid)).toEqual([]);
+    expect((await storage.getUserGames(profile.uid)).map((item) => item.title)).toEqual(['손님']);
+  });
+
+  it('keeps an edited nickname and ignores a caller trying to set the owner email', async () => {
+    const stamp = `${Date.now()}-edit-${++seq}`;
+    const profile = await storage.signInWithGoogle(
+      google(`edit-${stamp}`, 'other@gmail.com', '오', 'javascript:alert(1)')
+    );
+    expect(profile.photoUrl).toBeNull();
+    expect(
+      isOwnerAccount({
+        email: profile.email,
+        nickname: '픽진',
+        isAnonymous: false,
+        authProvider: 'google',
+        emailVerified: true
+      })
+    ).toBe(false);
+    const updated = await storage.updateProfile(profile.uid, {
+      nickname: '내이름',
+      email: 'pickjin777@gmail.com',
+      emailVerified: true,
+      authProvider: 'legacy'
+    });
+    expect(updated.nickname).toBe('내이름');
+    expect(updated.email).toBe('other@gmail.com');
+    expect(updated.authProvider).toBe('google');
+    expect(isOwnerAccount(updated)).toBe(false);
+    const again = await storage.signInWithGoogle(google(`edit-${stamp}`, 'other@gmail.com', '오'));
+    expect(again.nickname).toBe('내이름');
+    await expect(
+      storage.signInWithGoogle({ ...google(`bad-${stamp}`, 'a@b.co', 'x'), emailVerified: false })
+    ).rejects.toThrow('Google');
   });
 });

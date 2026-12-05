@@ -139,6 +139,7 @@ RLS 정책:
 |---|---|---|
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | 클라이언트(공개 가능) | Supabase 연결. RLS가 보호 |
 | `VITE_GA_MEASUREMENT_ID` | 클라이언트 | GA4. 없으면 측정 안 함 |
+| `VITE_GOOGLE_WEB_CLIENT_ID` | 클라이언트(공개) | Google 로그인 웹 클라이언트 ID (D-060). 없으면 버튼이 꺼지고 게스트만 된다. 비밀이 아니다. 안드로이드 클라이언트 ID는 넣지 않는다 |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel 서버 전용 | `api/delete-account.ts`만 사용 |
 | `SUPABASE_URL` | Vercel 서버 | 위 함수용 |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Vercel 서버(기존) | 사진 인식 |
@@ -154,6 +155,7 @@ RLS 정책:
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | 프로덕션 프로젝트 | **없음** | 로컬 Supabase |
 | `VITE_CLOUD_PUBLIC` | 점검 전 `false`, 점검 후 `true` | 없음 | 선택 |
 | `VITE_GA_MEASUREMENT_ID` | 있음 | 없음(미리보기 방문이 지표를 오염시키지 않도록) | 없음 |
+| `VITE_GOOGLE_WEB_CLIENT_ID` | 소유자가 OAuth 클라이언트를 만든 뒤 | 없음(미리보기 도메인을 등록하기 전) | 로컬 확인용으로 둘 수 있음. 비우면 버튼이 꺼짐 |
 | `GEMINI_API_KEY` | 있음 | **없음**(D-037, 사진 인식 꺼짐) | 있음 |
 
 Supabase 변수가 없으면 클라우드 모듈은 로드되지 않고, 클라우드 관련 메뉴도 표시하지 않는다. 기기 기록 기능은 그대로 동작한다.

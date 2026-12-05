@@ -11,6 +11,7 @@ import {
   readStores,
   requireUid,
   type Row,
+  signInWithGoogleMock,
   visible
 } from './helpers';
 
@@ -178,21 +179,36 @@ test('share sheet after saving, backup export/restore, restore never crosses acc
     `${exBefore?.playCount} → ${exAfter?.playCount}`
   );
 
-  // ════════ Part C: restore A's backup into account B ════════
-  const aSnapshot = JSON.stringify({ g: owned(after.games, uidA), p: owned(after.plays, uidA) });
+  // ════════ Part C: restore A's backup into a different Google account ════════
+  await signInWithGoogleMock(page, {
+    sub: 'acct-a',
+    email: 'a@example.com',
+    emailVerified: true,
+    name: '계정A'
+  });
+  const uidGoogleA = await activeUid(page);
+  check('게스트 기록이 구글 계정 A로 옮겨짐', uidGoogleA && uidGoogleA !== uidA, uidGoogleA);
+  const moved = await readStores(page);
+  const aSnapshot = JSON.stringify({
+    g: owned(moved.games, uidGoogleA ?? ''),
+    p: owned(moved.plays, uidGoogleA ?? '')
+  });
+  check('옮긴 뒤 A의 게임이 남아 있음', owned(moved.games, uidGoogleA ?? '').length > 0);
+
   await page.locator('#header-user-profile-btn').click();
-  await page.locator('#auth-modal-backdrop').getByText('회원가입', { exact: true }).click();
-  await page.locator('#auth-input-nickname').fill('계정B');
-  await page.locator('#auth-input-email').fill(`b${Date.now()}@test.com`);
-  await page.locator('#auth-input-password').fill('password123');
-  await page.locator('#auth-submit-btn').click();
+  await page.locator('#auth-signout-btn').click();
   await page.waitForFunction(
-    (a) => JSON.parse(localStorage.getItem('boardlog_active_user') ?? 'null')?.uid !== a,
-    uidA,
-    { timeout: 15_000 }
+    () => JSON.parse(localStorage.getItem('boardlog_active_user') ?? 'null')?.isAnonymous === true
   );
+
+  await signInWithGoogleMock(page, {
+    sub: 'acct-b',
+    email: 'b@example.com',
+    emailVerified: true,
+    name: '계정B'
+  });
   const uidB = await activeUid(page);
-  check('계정 B로 전환', uidB && uidB !== uidA, uidB);
+  check('계정 B로 전환', uidB && uidB !== uidGoogleA, uidB);
 
   await page.locator('#nav-tab-mypage').click();
   // The crafted file has a game no seed contains, so a skipped-as-duplicate restore cannot pass this.
@@ -201,9 +217,14 @@ test('share sheet after saving, backup export/restore, restore never crosses acc
   await expect(toast('를 복원했습니다')).toBeVisible();
 
   const final = await readStores(page);
-  const aFinal = JSON.stringify({ g: owned(final.games, uidA), p: owned(final.plays, uidA) });
+  const aFinal = JSON.stringify({
+    g: owned(final.games, uidGoogleA ?? ''),
+    p: owned(final.plays, uidGoogleA ?? '')
+  });
   check('계정 A 데이터 변동 없음 (전 레코드 동일)', aFinal === aSnapshot);
-  const aIds = new Set([...owned(final.games, uidA), ...owned(final.plays, uidA)].map((r) => r.id));
+  const aIds = new Set(
+    [...owned(final.games, uidGoogleA ?? ''), ...owned(final.plays, uidGoogleA ?? '')].map((r) => r.id)
+  );
   const bRows = [...owned(final.games, uidB ?? ''), ...owned(final.plays, uidB ?? '')];
   check(
     '계정 B 레코드 id가 A와 하나도 안 겹침',
