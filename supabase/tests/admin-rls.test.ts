@@ -6,6 +6,10 @@ const SQL = readFileSync(
   new URL('../../supabase/migrations/20261205120000_admin_console.sql', import.meta.url),
   'utf8'
 );
+const GRANTS = readFileSync(
+  new URL('../../supabase/migrations/20261205180000_admin_function_grants.sql', import.meta.url),
+  'utf8'
+);
 
 const ADMIN = '11111111-1111-4111-8111-111111111111';
 const OTHER = '22222222-2222-4222-8222-222222222222';
@@ -29,10 +33,11 @@ function tableRows(result: { rows: unknown[] }): Record<string, unknown>[] {
 
 describe('admin RLS', () => {
   it('rejects destructive migration text', () => {
-    const text = stripped(SQL);
-    expect(text).not.toMatch(/\bDROP\b/i);
-    expect(text).not.toMatch(/\bRENAME\b/i);
-    expect(text).not.toMatch(/\bALTER\b[^;]*\bTYPE\b/i);
+    for (const text of [stripped(SQL), stripped(GRANTS)]) {
+      expect(text).not.toMatch(/\bDROP\b/i);
+      expect(text).not.toMatch(/\bRENAME\b/i);
+      expect(text).not.toMatch(/\bALTER\b[^;]*\bTYPE\b/i);
+    }
   });
 
   it('lets only the confirmed Google owner change admin rows', async () => {
@@ -57,6 +62,19 @@ describe('admin RLS', () => {
         grant execute on function auth.uid() to anon, authenticated;
       `);
     await db.exec(SQL);
+    // Supabase default privileges grant EXECUTE to anon directly. PUBLIC revoke does not remove it.
+    await db.exec(`
+        grant execute on function public.is_boardlog_admin() to public, anon, authenticated;
+        grant execute on function public.admin_probe() to public, anon, authenticated;
+        grant execute on function public.record_usage(text, integer, integer) to public, anon, authenticated;
+        grant execute on function public.admin_usage_summary() to public, anon, authenticated;
+      `);
+    expect(
+      tableRows(
+        await db.query(`select has_function_privilege('anon', 'public.admin_usage_summary()', 'execute') as ok`)
+      )[0]
+    ).toMatchObject({ ok: true });
+    await db.exec(GRANTS);
     await db.exec(`
         insert into auth.users (id, email, email_confirmed_at) values
           ('${ADMIN}', 'pickjin777@gmail.com', now()),
@@ -146,8 +164,12 @@ describe('admin RLS', () => {
     await fails(() => db.exec(`select public.record_usage('zz', 1, 1)`));
     await fails(() => db.exec(`select public.record_usage('${HASH_A}', -1, 1)`));
     await fails(() => db.query(`select subject_hash from usage_accounts`));
+    await fails(() => db.query(`select public.admin_probe()`));
+    await fails(() => db.query(`select public.admin_usage_summary()`));
+    await fails(() => db.query(`select public.is_boardlog_admin()`));
 
     await asRole('authenticated', OTHER);
+    await fails(() => db.exec(`select public.record_usage('${HASH_A}', 1, 1)`));
     expect((await db.query(`select public.admin_probe() as ok`)).rows[0]).toMatchObject({ ok: false });
     await fails(() => db.query(`select public.admin_usage_summary()`));
     await fails(() =>
@@ -188,6 +210,36 @@ describe('admin RLS', () => {
     const kept = await db.query(`select count(*)::int as n from support_requests`);
     expect(Number(tableRows(kept)[0]?.n)).toBe(1);
     await asOwner();
+    const privileges = tableRows(
+      await db.query(`
+        select
+          has_function_privilege('anon', 'public.record_usage(text, integer, integer)', 'execute') as anon_usage,
+          has_function_privilege('authenticated', 'public.record_usage(text, integer, integer)', 'execute') as auth_usage,
+          has_function_privilege('anon', 'public.admin_probe()', 'execute') as anon_probe,
+          has_function_privilege('authenticated', 'public.admin_probe()', 'execute') as auth_probe,
+          has_function_privilege('anon', 'public.admin_usage_summary()', 'execute') as anon_summary,
+          has_function_privilege('authenticated', 'public.admin_usage_summary()', 'execute') as auth_summary,
+          has_function_privilege('anon', 'public.is_boardlog_admin()', 'execute') as anon_helper,
+          has_function_privilege('authenticated', 'public.is_boardlog_admin()', 'execute') as auth_helper,
+          (
+            select p.prosecdef
+            from pg_proc p
+            join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and p.proname = 'admin_probe'
+          ) as probe_definer
+      `)
+    )[0];
+    expect(privileges).toMatchObject({
+      anon_usage: true,
+      auth_usage: false,
+      anon_probe: false,
+      auth_probe: true,
+      anon_summary: false,
+      auth_summary: true,
+      anon_helper: false,
+      auth_helper: true,
+      probe_definer: false
+    });
     await db.close();
   }, 120_000);
 });

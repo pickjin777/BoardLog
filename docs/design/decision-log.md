@@ -493,6 +493,7 @@
 - **집계:** 일반 이용자의 구글 ID 토큰은 보내지 않는다. 만 14세 이상이고 Google로 로그인한 경우만, 계정 식별자에 `boardlog-usage-v1:`를 붙인 SHA-256과 기록 건수, 소장 건수, 당일 방문만 남긴다. public 테이블에 이메일, 이름, 게임 이름, 점수, 장소, 사진을 복사하지 않는다. 이 수는 구글이 서명한 가입자 수라고 말하지 않는다. 익명 키를 가진 클라이언트가 해시를 부풀릴 수 있다
 - **문의:** 이용자가 적은 이메일과 내용만 저장한다. 상태는 접수, 처리중, 완료. 답장 메일은 앱이 보내지 않는다
 - **설정값이 없을 때:** `VITE_SUPABASE_URL` 또는 `VITE_SUPABASE_ANON_KEY`가 비면 공지, 문의, 집계, 서버 카탈로그는 요청을 만들지 않는다. 기록은 지금처럼 기기에만 남는다
+- **함수 실행 (2026-12-05 후속):** `20261205180000_admin_function_grants.sql`이 PUBLIC·anon·authenticated의 EXECUTE를 걷고 다시 최소만 준다. `record_usage`는 anon만(앱이 세션 없이 anon 키로 호출). `admin_probe`, `admin_usage_summary`, `is_boardlog_admin`은 authenticated만. `admin_probe`는 security invoker다. `is_boardlog_admin`은 정책이 호출하고 `auth.users`를 읽으므로 public에 security definer로 둔다
 - **하지 않음:** Supabase 프로젝트 생성, 키 커밋, 마이그레이션의 프로덕션 적용, 병합, 배포, 메일 발송, 서비스 역할 키를 쓰는 함수
 - **Impacted:** `supabase/migrations/20261205120000_admin_console.sql`, `src/admin/`, `src/services/cloud/`, `public/privacy/`, `public/account-deletion/`, `docs/play/data-safety.md`, AGENTS.md
 
