@@ -138,7 +138,7 @@ export const SEED_GAMES: SeedGame[] = [
     publisher: '위닝무브스',
     description: '상대방의 비밀 숫자 코드를 먼저 모두 밝혀내는 흥미진진한 숫자 추리 게임',
     year: 2002,
-    aliases: ['Coda / Da Vinci Code'],
+    aliases: ['Coda', 'Coda / Da Vinci Code'],
     bggId: 8946
   },
   {
@@ -173,7 +173,7 @@ export const SEED_GAMES: SeedGame[] = [
     publisher: '해즈브로',
     description: '저택에서 일어난 의문의 살인 사건, 범인과 범행 장소, 흉기를 추리해내는 고전 명작',
     year: 1949,
-    aliases: ['Clue / Cluedo'],
+    aliases: ['Cluedo', 'Clue / Cluedo'],
     bggId: 1294
   },
   {
@@ -396,8 +396,8 @@ export const SEED_GAMES: SeedGame[] = [
   },
   {
     id: 'seed-23',
-    title: '클랭크!: 덱 빌딩 어드벤처',
-    titleEn: 'Clank!: A Deck-Building Adventure',
+    title: '클랭크!',
+    titleEn: 'Clank!',
     imageUrl: '',
     genre: ['덱빌딩', '던전탐험', '푸시유어럭'],
     minPlayers: 2,
@@ -409,7 +409,7 @@ export const SEED_GAMES: SeedGame[] = [
     publisher: '다이어 울프',
     description: '소리를 내어 용을 깨우지 않도록 조심하며 던전 깊은 곳의 유물을 훔쳐 탈출하는 덱빌딩 모험 게임',
     year: 2016,
-    aliases: ['클랭크!', 'Clank!'],
+    aliases: ['클랭크!: 덱 빌딩 어드벤처', 'Clank!: A Deck-Building Adventure'],
     bggId: 201808
   },
   {
@@ -905,7 +905,7 @@ export const SEED_GAMES: SeedGame[] = [
   {
     id: 'seed-52',
     title: '언락!',
-    titleEn: 'Unlock!: Escape Adventures',
+    titleEn: 'Unlock!',
     imageUrl: '',
     genre: ['방탈출', '협력', '앱연동', '퍼즐'],
     minPlayers: 1,
@@ -917,7 +917,7 @@ export const SEED_GAMES: SeedGame[] = [
     publisher: '스페이스 카우보이즈',
     description: '카드와 전용 앱의 결합으로 방탈출 카페의 몰입감을 집에서 즐기는 탈출 게임',
     year: 2017,
-    aliases: ['Unlock!'],
+    aliases: ['Unlock!: Escape Adventures'],
     bggId: 213460
   },
   {
@@ -2377,7 +2377,7 @@ export const SEED_GAMES: SeedGame[] = [
   },
   {
     id: 'seed-138',
-    title: '스크래블 오리지널',
+    title: '스크래블',
     titleEn: 'Scrabble',
     imageUrl: '',
     genre: ['단어', '고전', '보드'],
@@ -2391,7 +2391,7 @@ export const SEED_GAMES: SeedGame[] = [
     description: '알파벳 타일로 교차하는 단어를 만들어 점수를 쌓는 세계에서 가장 유명한 단어 게임',
     year: 1948,
     bggId: 320,
-    aliases: ['스크래블']
+    aliases: ['스크래블 오리지널']
   },
   {
     id: 'seed-139',
@@ -2514,7 +2514,7 @@ export const SEED_GAMES: SeedGame[] = [
   },
   {
     id: 'seed-146',
-    title: '픽셔너리 패밀리',
+    title: '픽셔너리',
     titleEn: 'Pictionary',
     imageUrl: '',
     genre: ['그림그리기', '파티', '팀전'],
@@ -2528,7 +2528,7 @@ export const SEED_GAMES: SeedGame[] = [
     description: '말 없이 그림만으로 제시어를 팀원에게 전달하는 전 세계적으로 사랑받는 그림 파티 게임',
     year: 1985,
     bggId: 2281,
-    aliases: ['픽셔너리']
+    aliases: ['픽셔너리 패밀리']
   },
   {
     id: 'seed-147',
@@ -2566,8 +2566,8 @@ export const SEED_GAMES: SeedGame[] = [
   },
   {
     id: 'seed-149',
-    title: '글렌 모어 연대기',
-    titleEn: 'Glen More II: Chronicles',
+    title: '글렌모어',
+    titleEn: 'Glen More II',
     imageUrl: '',
     genre: ['타일드래프트', '영토개발', '중급전략'],
     minPlayers: 2,
@@ -2580,7 +2580,7 @@ export const SEED_GAMES: SeedGame[] = [
     description: '스코틀랜드 씨족의 영주가 되어 타일을 모아 자신만의 영지를 확장해가는 드래프트 전략 게임',
     year: 2019,
     bggId: 265188,
-    aliases: ['글렌모어']
+    aliases: ['글렌 모어 연대기', 'Glen More II: Chronicles']
   },
   {
     id: 'seed-150',
@@ -2942,7 +2942,7 @@ export const SEED_GAMES: SeedGame[] = [
   {
     id: 'seed-171',
     title: '클랭크! 인 스페이스',
-    titleEn: 'Clank! In! Space!: A Deck-Building Adventure',
+    titleEn: 'Clank! In! Space!',
     imageUrl: '',
     genre: ['덱빌딩', 'SF', '푸시유어럭'],
     minPlayers: 2,
@@ -2954,7 +2954,7 @@ export const SEED_GAMES: SeedGame[] = [
     publisher: '다이어 울프',
     description: '클랭크!의 SF 버전, 우주선에 몰래 숨어들어 보물을 훔치고 탈출선에 올라타는 덱빌딩 모험',
     year: 2017,
-    aliases: ['Clank! In! Space!'],
+    aliases: ['Clank! In! Space!: A Deck-Building Adventure'],
     bggId: 233371
   },
   {
@@ -3168,7 +3168,7 @@ export const SEED_GAMES: SeedGame[] = [
   },
   {
     id: 'seed-184',
-    title: '레일로드 잉크: 딥 블루 에디션',
+    title: '레일로드 잉크',
     titleEn: 'Railroad Ink',
     imageUrl: '',
     genre: ['플립앤라이트', '네트워크', '퍼즐'],
@@ -3182,7 +3182,7 @@ export const SEED_GAMES: SeedGame[] = [
     description: '주사위 눈대로 철도와 도로를 그려 최대한 많은 노선을 연결하는 지우고 다시 쓰는 퍼즐 게임',
     year: 2018,
     bggId: 245654,
-    aliases: ['레일로드 잉크']
+    aliases: ['레일로드 잉크: 딥 블루 에디션', 'Railroad Ink: Deep Blue Edition']
   },
   {
     id: 'seed-185',
@@ -3219,8 +3219,8 @@ export const SEED_GAMES: SeedGame[] = [
   },
   {
     id: 'seed-187',
-    title: '데드 오브 윈터: 크로스로드 게임',
-    titleEn: 'Dead of Winter: A Crossroads Game',
+    title: '데드 오브 윈터',
+    titleEn: 'Dead of Winter',
     imageUrl: '',
     genre: ['협력', '배신자', '좀비', '생존'],
     minPlayers: 2,
@@ -3233,7 +3233,7 @@ export const SEED_GAMES: SeedGame[] = [
     description: '좀비 아포칼립스 생존 캠프에서 숨은 배신자를 경계하며 각자의 비밀 목표를 수행하는 협력 게임',
     year: 2014,
     bggId: 150376,
-    aliases: ['데드 오브 윈터']
+    aliases: ['데드 오브 윈터: 크로스로드 게임', 'Dead of Winter: A Crossroads Game']
   },
   {
     id: 'seed-188',
@@ -3287,7 +3287,7 @@ export const SEED_GAMES: SeedGame[] = [
   {
     id: 'seed-191',
     title: '파이브 트라이브즈',
-    titleEn: 'Five Tribes: The Djinns of Naqala',
+    titleEn: 'Five Tribes',
     imageUrl: '',
     genre: ['만칼라', '경매', '중급전략'],
     minPlayers: 2,
@@ -3299,7 +3299,7 @@ export const SEED_GAMES: SeedGame[] = [
     publisher: '데이즈 오브 원더',
     description: '천일야화 세계관의 사막 도시에서 일꾼 말을 이동시켜 정령을 포섭하는 만칼라식 전략 게임',
     year: 2014,
-    aliases: ['Five Tribes'],
+    aliases: ['Five Tribes: The Djinns of Naqala'],
     bggId: 157354
   },
   {
@@ -3707,7 +3707,7 @@ export const SEED_GAMES: SeedGame[] = [
   {
     id: 'seed-216',
     title: '라스트 나이트 온 어스',
-    titleEn: 'Last Night on Earth: The Zombie Game',
+    titleEn: 'Last Night on Earth',
     imageUrl: '',
     genre: ['비대칭', '좀비', '생존'],
     minPlayers: 2,
@@ -3719,7 +3719,7 @@ export const SEED_GAMES: SeedGame[] = [
     publisher: '플라잉 프로그 프로덕션즈',
     description: 'B급 좀비 영화 테마로, 생존자와 좀비 양측이 서로 다른 목표로 맞서는 비대칭 보드게임',
     year: 2007,
-    aliases: ['Last Night on Earth'],
+    aliases: ['Last Night on Earth: The Zombie Game'],
     bggId: 29368
   },
   {
@@ -3978,8 +3978,8 @@ export const SEED_GAMES: SeedGame[] = [
   },
   {
     id: 'seed-232',
-    title: '디스 워 오브 마인: 보드 게임',
-    titleEn: 'This War of Mine: The Board Game',
+    title: '디스 워 오브 마인',
+    titleEn: 'This War of Mine',
     imageUrl: '',
     genre: ['협력', '생존', '전쟁비극'],
     minPlayers: 1,
@@ -3992,7 +3992,7 @@ export const SEED_GAMES: SeedGame[] = [
     description: '전쟁 속 민간인 생존자가 되어 도덕적 딜레마와 생존의 무게를 체험하는 묵직한 협력 생존 게임',
     year: 2017,
     bggId: 188920,
-    aliases: ['디스 워 오브 마인']
+    aliases: ['디스 워 오브 마인: 보드 게임', 'This War of Mine: The Board Game']
   },
   {
     id: 'seed-233',
@@ -4590,7 +4590,7 @@ export const SEED_GAMES: SeedGame[] = [
   },
   {
     id: 'seed-267',
-    title: '셜록 홈즈 컨설팅 디텍티브: 템스 강의 살인 & 그 밖의 사건들',
+    title: '셜록 홈즈 컨설팅 디텍티브',
     titleEn: 'Sherlock Holmes Consulting Detective',
     imageUrl: '',
     genre: ['테마', '추리', '협력'],
@@ -4605,7 +4605,10 @@ export const SEED_GAMES: SeedGame[] = [
       '신문 기사와 런던 지도를 단서로 삼아 홈즈보다 먼저 미스터리한 살인 사건을 풀어나가는 스토리텔링 추리 게임입니다.',
     year: 1981,
     bggId: 2511,
-    aliases: ['셜록 홈즈 컨설팅 디텍티브']
+    aliases: [
+      '셜록 홈즈 컨설팅 디텍티브: 템스 강의 살인 & 그 밖의 사건들',
+      'Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases'
+    ]
   },
   {
     id: 'seed-268',

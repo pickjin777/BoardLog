@@ -34,7 +34,8 @@ describe('seed catalog', () => {
   });
 
   it('finds alternate names and keeps corrected editions apart', () => {
-    expect(findSeedMatch('지도 제작자들', SEED_GAMES)?.game.title).toBe('카토그래퍼스');
+    expect(findSeedMatch('레일로드 잉크', SEED_GAMES)?.game.title).toBe('레일로드 잉크');
+    expect(findSeedMatch('레일로드 잉크: 딥 블루 에디션', SEED_GAMES)?.game.titleEn).toBe('Railroad Ink');
     expect(findSeedMatch('뱅 다이스', SEED_GAMES)?.game.titleEn).toBe('BANG! The Dice Game');
     expect(findSeedMatch('플립 7', SEED_GAMES)?.game.bggId).toBe(420087);
     expect(findSeedMatch('플립 7 매운맛', SEED_GAMES)?.game.bggId).toBe(463441);
