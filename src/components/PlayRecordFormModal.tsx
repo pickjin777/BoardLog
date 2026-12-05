@@ -1239,7 +1239,9 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                       />
                     </button>
                   ))}
-                  <span className="text-xs font-bold text-[#E2B657] ml-2">{t('play.form.ratingOutOf', { rating })}</span>
+                  <span className="text-xs font-bold text-[#E2B657] ml-2">
+                    {t('play.form.ratingOutOf', { rating })}
+                  </span>
                 </div>
               </fieldset>
 

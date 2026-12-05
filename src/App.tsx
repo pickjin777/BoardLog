@@ -134,6 +134,7 @@ const MainApp: React.FC = () => {
   const [treasure, setTreasure] = useState<TreasureMoment | null>('enter');
   const [progress, setProgress] = useState<CollectorState | null>(null);
   const [collectorSheet, setCollectorSheet] = useState<Exclude<CollectorMode, 'badges'> | null>(null);
+  const deletingGameNames = useGameTitle(deletingGame ?? { title: '' });
 
   const overlay = topOverlay({
     treasure: treasure !== null,
@@ -503,7 +504,6 @@ const MainApp: React.FC = () => {
   const weekQuests = questSnapshots(sourceGames, sourcePlays, now).filter((quest) => weekIds.has(quest.id));
   const questTeaser = weekQuests.find((quest) => !quest.done) ?? weekQuests[0] ?? null;
   const xp = progress ? totalXp(progress) : 0;
-  const deletingGameNames = useGameTitle(deletingGame ?? { title: '' });
   const chooseVariant = (variantId: string) => {
     if (!user || !progress) return;
     const done = new Set(
