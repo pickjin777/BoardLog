@@ -1,10 +1,13 @@
 /**
- * The owner set the public name and deletion mailbox on 2026-12-05.
+ * Public contact for the settings screen and the public legal routes.
+ * The street address and email stay here and in docs/legal, not in other features.
  * These pages are part of the web build. They answer on the live site only after that build is deployed.
  */
 export const CONTACT = {
   developerName: '진상두',
+  businessName: '픽진',
   email: 'pickjin777@gmail.com',
+  address: '경기도 군포시 번영로 314 4층 공유오피스1호',
   privacyPolicyUrl: 'https://board-log.vercel.app/privacy',
   termsUrl: 'https://board-log.vercel.app/terms',
   accountDeletionUrl: 'https://board-log.vercel.app/account-deletion',
@@ -13,7 +16,9 @@ export const CONTACT = {
 
 export interface ContactChannel {
   developerName: string;
+  businessName: string;
   email: string;
+  address: string;
   privacyPolicyUrl: string;
   termsUrl: string;
   accountDeletionUrl: string;

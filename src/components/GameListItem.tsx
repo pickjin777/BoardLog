@@ -5,6 +5,7 @@ import type { UserGame } from '../types';
 import { ownershipLabel } from '../i18n/labels';
 import { formatPlayerLabel } from '../utils/formatters';
 import { getOwnershipBadgeColor } from './GameCard';
+import { coverLabels } from '../utils/temporaryCover';
 import { CoverImage } from './CoverPlaceholder';
 import { useGameTitle } from './useGameTitle';
 
@@ -16,7 +17,7 @@ interface GameListItemProps {
 
 export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDelete }) => {
   const { t } = useTranslation();
-  const { primary, secondary } = useGameTitle(game);
+  const { primary } = useGameTitle(game);
   const players =
     game.minPlayers === game.maxPlayers
       ? formatPlayerLabel(`${game.minPlayers}인`)
@@ -24,7 +25,7 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDel
   return (
     <div
       id={`game-list-item-${game.id}`}
-      className="group relative bg-white rounded-2xl border border-[#E9ECEF] p-4 shadow-sm hover:border-[#4834D4]/30 transition-colors flex items-center gap-4"
+      className="group relative bg-white rounded-2xl border border-[#E9ECEF] p-4 shadow-sm hover:border-[#E2B657]/30 transition-colors flex items-center gap-4"
     >
       <button
         type="button"
@@ -38,6 +39,7 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDel
           <CoverImage
             title={primary}
             imageUrl={game.imageUrl}
+            labels={coverLabels(game)}
             credit={game.imageCredit}
             alt={primary}
             className="h-full w-full object-cover"
@@ -54,9 +56,8 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDel
             >
               {ownershipLabel(game.ownershipStatus)}
             </span>
-            <h4 className="text-xs font-black text-[#1E272E] truncate group-hover:text-[#4834D4] transition-colors">
+            <h4 className="text-xs font-black text-[#1E272E] truncate group-hover:text-[#E2B657] transition-colors">
               {primary}
-              {secondary ? <span className="truncate text-[10px] font-medium text-[#636E72]">{secondary}</span> : null}
             </h4>
           </div>
 
@@ -73,7 +74,7 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDel
             {game.weight > 0 && (
               <>
                 <span>•</span>
-                <span className="flex items-center gap-0.5 text-[#4834D4] font-bold">
+                <span className="flex items-center gap-0.5 text-[#E2B657] font-bold">
                   <Flame className="w-3 h-3" />
                   {game.weight.toFixed(1)}
                 </span>
@@ -87,7 +88,7 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onClick, onDel
         {/* Right stats & Actions */}
         <div className="text-right shrink-0 flex items-center gap-2">
           <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#636E72] bg-[#F1F3F5] px-2.5 py-1 rounded-full border border-[#E9ECEF]">
-            <CheckSquare className="w-3 h-3 text-[#4834D4]" />
+            <CheckSquare className="w-3 h-3 text-[#E2B657]" />
             {t('game.plays', { count: game.playCount || 0 })}
           </span>
 

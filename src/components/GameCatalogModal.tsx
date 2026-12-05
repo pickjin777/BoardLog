@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -20,6 +20,7 @@ import type { UserGame, GameOwnershipStatus } from '../types';
 import { genreLabel, ownershipLabel } from '../i18n/labels';
 import { formatLocaleDate, formatPlayerLabel } from '../utils/formatters';
 import { matchesAnyTitle } from '../utils/titleMatch';
+import { coverLabels } from '../utils/temporaryCover';
 import { CoverImage } from './CoverPlaceholder';
 import { useDialogA11y } from './useDialogA11y';
 import { getGameIndexKey, KOREAN_INDEX_KEYS } from '../utils/koreanIndex';
@@ -184,9 +185,18 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
   };
 
   // Browser print fallback handler
+  const printTimer = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (printTimer.current != null) window.clearTimeout(printTimer.current);
+    },
+    []
+  );
+
   const handlePrint = () => {
     showToast(t('game.catalog.printHint'), 'info');
-    setTimeout(() => {
+    if (printTimer.current != null) window.clearTimeout(printTimer.current);
+    printTimer.current = window.setTimeout(() => {
       window.print();
     }, 250);
   };
@@ -304,7 +314,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 type="button"
                 disabled={isGeneratingPdf}
                 onClick={handleSavePdf}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#4834D4] hover:bg-[#3c2ab9] text-white text-xs font-bold rounded-full transition-colors disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#E2B657] hover:bg-[#C9A24A] text-white text-xs font-bold rounded-full transition-colors disabled:opacity-60"
               >
                 {isGeneratingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                 <span>{isGeneratingPdf ? t('game.catalog.savingPdf') : t('game.catalog.savePdf')}</span>
@@ -331,7 +341,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   type="button"
                   onClick={() => setViewMode('table')}
                   className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-xl font-bold transition-colors ${
-                    viewMode === 'table' ? 'bg-[#4834D4] text-white shadow-xs' : 'text-[#636E72] hover:text-[#1E272E]'
+                    viewMode === 'table' ? 'bg-[#E2B657] text-white shadow-xs' : 'text-[#636E72] hover:text-[#1E272E]'
                   }`}
                 >
                   <List className="w-3.5 h-3.5" />
@@ -342,7 +352,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   aria-pressed={viewMode === 'cards'}
                   onClick={() => setViewMode('cards')}
                   className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-xl font-bold transition-colors ${
-                    viewMode === 'cards' ? 'bg-[#4834D4] text-white shadow-xs' : 'text-[#636E72] hover:text-[#1E272E]'
+                    viewMode === 'cards' ? 'bg-[#E2B657] text-white shadow-xs' : 'text-[#636E72] hover:text-[#1E272E]'
                   }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
@@ -353,7 +363,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   aria-pressed={viewMode === 'index'}
                   onClick={() => setViewMode('index')}
                   className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-xl font-bold transition-colors ${
-                    viewMode === 'index' ? 'bg-[#4834D4] text-white shadow-xs' : 'text-[#636E72] hover:text-[#1E272E]'
+                    viewMode === 'index' ? 'bg-[#E2B657] text-white shadow-xs' : 'text-[#636E72] hover:text-[#1E272E]'
                   }`}
                 >
                   <BookOpen className="w-3.5 h-3.5" />
@@ -377,7 +387,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                     placeholder={t('common.search')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 bg-white border border-[#E9ECEF] rounded-full text-xs text-[#1E272E] focus:outline-hidden focus:border-[#4834D4]"
+                    className="w-full pl-8 pr-3 py-1.5 bg-white border border-[#E9ECEF] rounded-full text-xs text-[#1E272E] focus:outline-hidden focus:border-[#E2B657]"
                   />
                 </div>
 
@@ -388,7 +398,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   id="catalog-status-filter"
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value as GameOwnershipStatus | '전체')}
-                  className="px-2.5 py-1.5 bg-white border border-[#E9ECEF] rounded-full text-xs font-bold text-[#1E272E] focus:outline-hidden focus:border-[#4834D4]"
+                  className="px-2.5 py-1.5 bg-white border border-[#E9ECEF] rounded-full text-xs font-bold text-[#1E272E] focus:outline-hidden focus:border-[#E2B657]"
                 >
                   <option value="전체">{t('game.catalog.statusAll')}</option>
                   <option value="보유중">{t('game.catalog.ownedOnly')}</option>
@@ -428,7 +438,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                     type="checkbox"
                     checked={showImages}
                     onChange={(e) => setShowImages(e.target.checked)}
-                    className="rounded text-[#4834D4]"
+                    className="rounded text-[#E2B657]"
                   />
                   <span>{t('game.catalog.showPhotos')}</span>
                 </label>
@@ -437,7 +447,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                     type="checkbox"
                     checked={showLocations}
                     onChange={(e) => setShowLocations(e.target.checked)}
-                    className="rounded text-[#4834D4]"
+                    className="rounded text-[#E2B657]"
                   />
                   <span>{t('game.catalog.emphasizeLocation')}</span>
                 </label>
@@ -446,7 +456,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                     type="checkbox"
                     checked={showStatsCover}
                     onChange={(e) => setShowStatsCover(e.target.checked)}
-                    className="rounded text-[#4834D4]"
+                    className="rounded text-[#E2B657]"
                   />
                   <span>{t('game.catalog.includeCover')}</span>
                 </label>
@@ -492,7 +502,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   </div>
                   <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
                     <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statPlays')}</span>
-                    <span className="text-xl font-black text-[#4834D4]">{stats.totalPlays}</span>
+                    <span className="text-xl font-black text-[#E2B657]">{stats.totalPlays}</span>
                     <span className="text-[10px] text-[#636E72] font-semibold"> {t('game.catalog.unitPlays')}</span>
                   </div>
                   <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
@@ -555,6 +565,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                               <CoverImage
                                 title={game.title}
                                 imageUrl={game.imageUrl}
+                                labels={coverLabels(game)}
                                 credit={game.imageCredit}
                                 className="mx-auto h-9 w-9 rounded-lg border border-[#E9ECEF] object-cover"
                               />
@@ -595,7 +606,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                           {showLocations && (
                             <td className="p-2.5">
                               {game.storageLocation ? (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4834D4] bg-[#4834D4]/10 px-2 py-0.5 rounded-md">
+                                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E2B657] bg-[#E2B657]/10 px-2 py-0.5 rounded-md">
                                   <MapPin className="w-3 h-3 shrink-0" />
                                   <span>{game.storageLocation}</span>
                                 </span>
@@ -647,6 +658,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                       <CoverImage
                         title={game.title}
                         imageUrl={game.imageUrl}
+                        labels={coverLabels(game)}
                         credit={game.imageCredit}
                         className="h-20 w-20 shrink-0 rounded-xl border border-[#E9ECEF] object-cover shadow-xs sm:h-24 sm:w-24"
                       />
@@ -664,7 +676,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                           {ownershipLabel(game.ownershipStatus)}
                         </span>
                         {game.storageLocation && showLocations && (
-                          <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#4834D4] bg-[#4834D4]/10 px-2 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#E2B657] bg-[#E2B657]/10 px-2 py-0.5 rounded-full">
                             <MapPin className="w-2.5 h-2.5" />
                             <span>{game.storageLocation}</span>
                           </span>
@@ -688,7 +700,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                         </div>
                         <div>
                           <span className="text-[#636E72] block text-[9px]">{t('game.catalog.colWeight')}</span>
-                          <span className="font-bold text-[#4834D4]">{game.weight.toFixed(1)}</span>
+                          <span className="font-bold text-[#E2B657]">{game.weight.toFixed(1)}</span>
                         </div>
                       </div>
 
@@ -750,13 +762,13 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                                 {game.storageLocation && (
                                   <>
                                     <span>•</span>
-                                    <span className="text-[#4834D4] font-bold">{game.storageLocation}</span>
+                                    <span className="text-[#E2B657] font-bold">{game.storageLocation}</span>
                                   </>
                                 )}
                               </div>
                             </div>
 
-                            <span className="text-[10px] font-black text-[#4834D4] px-2 py-0.5 rounded-md bg-white border border-[#E9ECEF] shrink-0">
+                            <span className="text-[10px] font-black text-[#E2B657] px-2 py-0.5 rounded-md bg-white border border-[#E9ECEF] shrink-0">
                               {game.weight.toFixed(1)}
                             </span>
                           </div>
@@ -780,7 +792,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
           {/* Interactive Modal Bottom Bar (Hidden on Print) */}
           <div className="no-print p-4 border-t border-[#E9ECEF] bg-[#F8F9FA] flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs text-[#636E72]">
-              <Info className="w-4 h-4 text-[#4834D4] shrink-0" />
+              <Info className="w-4 h-4 text-[#E2B657] shrink-0" />
               <span>
                 {[
                   <strong key="save">{t('game.catalog.savePdfQuoted')}</strong>,
@@ -812,7 +824,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                 type="button"
                 disabled={isGeneratingPdf}
                 onClick={handleSavePdf}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4834D4] hover:bg-[#3c2ab9] text-white text-xs font-bold rounded-full transition-colors disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#E2B657] hover:bg-[#C9A24A] text-white text-xs font-bold rounded-full transition-colors disabled:opacity-60"
               >
                 {isGeneratingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                 <span>{isGeneratingPdf ? t('game.catalog.savingPdf') : t('game.catalog.savePdf')}</span>

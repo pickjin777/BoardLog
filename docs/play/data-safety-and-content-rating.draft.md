@@ -1,5 +1,8 @@
 # Data safety 답변 초안과 콘텐츠 등급 설문 예상
 
+> 2026-11-24: 만 14세 게이트가 반영된 답은 [docs/store/play-listing-ko.md](../store/play-listing-ko.md)이다. 이 파일은 그 이전 작업 기록이다.
+
+
 작성일: 2026-11-10. 고친 날: 2026-11-12. 플레이 콘솔에 입력하지 않았다. 콘솔의 질문 문장은 이 세션에서 열지 못했다. 아래 질문 이름은 도움말에 나오는 구분을 따라 적은 것이고, 화면의 현재 문구와 다르면 미확인이다. 선언이 앱과 다르면 조치될 수 있으므로 소유자가 콘솔에서 고친다.
 
 2026-11-12에 [data-safety.md](data-safety.md)와 어긋나던 칸을 고쳤다. 지금 패키지에는 광고와 인앱 결제가 없다. 포장은 Capacitor(`com.pickjin.boardlog`)다. 계정 삭제는 앱 안에 있다. 안드로이드 앱은 Vercel 방문 통계를 보내지 않는다.
@@ -14,7 +17,7 @@
 
 | 데이터 | 수집 | 공유 | 코드 근거 | 목적 | 선택 여부 |
 |---|---|---|---|---|---|
-| 사진 | 예, 조건부 | 예. Vercel 함수를 거쳐 Google Gemini | 설정의 사진 인식이 켜져 있고, 사용자가 확인란을 직접 체크해 동의한 뒤에만 `src/services/gameScanner.ts`가 POST `/api/scan-games`로 줄인 이미지(최대 4장, 긴 변 1600, JPEG, EXIF 제거)를 보낸다. 끄거나 동의 전에는 GET도 POST도 하지 않는다. `api/scan-games.ts`가 Gemini `generateContent`에 넣는다. 키 `GEMINI_API_KEY`가 없으면 503이고 사진을 넘기지 않는다. 함수는 이미지를 DB에 쓰지 않는다. 화면에는 제공자 원문과 모델 목록을 보여 주지 않는다 | 앱 기능 (상자 이름 읽기) | 선택. 기본 스위치는 켜짐이지만 동의는 미리 체크되지 않는다. 설정에서 끄거나 동의를 철회하면 그 경로는 닫힌다 |
+| 사진 | 예, 조건부 | 예. 서버 키가 있으면 Vercel 함수를 거쳐 Google Gemini. 없으면 기기에 저장한 본인 키로 Google Gemini에 직접 | 설정의 사진 인식이 켜져 있고, 사용자가 확인란을 직접 체크해 동의한 뒤에만 `src/services/gameScanner.ts`가 줄인 이미지 1장(긴 변 1600, JPEG, EXIF 제거)을 보낸다. 서버 키가 있으면 POST `/api/scan-games`이고, 없으면 기기의 본인 키다. 본인 키는 서버와 백업에 없다. Gemini API는 만 18세 이상 이용 조건이 있다. 끄거나 동의 전에는 GET도 POST도 하지 않는다. `api/scan-games.ts`가 서버 경로에서 Gemini `generateContent`에 넣는다. 함수는 이미지를 DB에 쓰지 않는다. 화면에는 제공자 원문과 모델 목록을 보여 주지 않는다 | 앱 기능 (상자 이름 읽기) | 선택. 기본 스위치는 켜짐이지만 동의는 미리 체크되지 않는다. 설정에서 끄거나 동의를 철회하면 그 경로는 닫힌다 |
 | 앱 상호작용 (방문) | 이 안드로이드 앱은 아니오. 웹사이트는 예 | 웹만 Vercel Web Analytics. 광고 회사로 넘기는 코드는 없다 | `src/components/VercelAnalytics.tsx`. localhost에서는 렌더하지 않음. 앱 WebView 출처는 `https://localhost`. 주소의 `#` 제거 | 분석 | 앱 패키지에 대해서는 수집 아니오. 웹을 양식에 넣을지는 사용자 확인 필요 |
 | 앱 상호작용 (기능 횟수) | 측정 ID가 있을 때만 | Google Analytics | `src/services/analytics.ts`, 허용 목록 `src/utils/analyticsEvents.ts`. 이름·제목·장소·점수·사진·공유 조각은 거절. `allow_google_signals`와 `allow_ad_personalization_signals`는 false | 분석 | 프로덕션 묶음에 ID가 없으면 스크립트를 넣지 않는다. 2026-11-10 공개 묶음에서 `G-` 측정 ID는 찾지 못했다 |
 

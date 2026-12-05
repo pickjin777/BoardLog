@@ -26,11 +26,11 @@ interface NoticeSection {
 export const buildPrivacySections = (googleAnalytics: boolean, place: StoragePlace): NoticeSection[] => [
   {
     heading: translate('legal.storageHeading'),
-    lines: [recordStorageSentence(place), recordLossSentence(place)]
+    lines: [recordStorageSentence(place), translate('legal.storagePrivate'), recordLossSentence(place)]
   },
   {
     heading: translate('legal.photoHeading'),
-    lines: [translate('legal.photoBody')]
+    lines: [translate('legal.photoBody'), translate('legal.photoOwn')]
   },
   {
     heading: translate('legal.statsHeading'),
@@ -61,6 +61,13 @@ export const buildTermsSections = (): NoticeSection[] => [
       translate('legal.termsSupport'),
       translate('legal.termsLaw')
     ]
+  },
+  {
+    heading: '만 14세 미만',
+    lines: [
+      '만 14세 미만은 기록을 이 기기에만 남깁니다. 사진 인식과 이용 통계는 켜지지 않고, 그 정보는 서버로 나가지 않습니다.',
+      '나이 선택은 이 기기에만 저장됩니다. 만 14세 미만으로 둔 뒤 만 14세 이상으로 바꾸려면 한 번 더 확인합니다.'
+    ]
   }
 ];
 
@@ -87,7 +94,7 @@ export const PrivacyNoticeModal: React.FC<PrivacyNoticeModalProps> = ({ isOpen, 
       <div className="w-full max-w-sm max-h-[85vh] overflow-y-auto bg-white rounded-2xl p-6 shadow-2xl border border-[#E9ECEF]">
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-2xl bg-[#4834D4]/10 text-[#4834D4] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[#E2B657]/10 text-[#E2B657] flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h3 id="privacy-notice-title" className="text-base font-black text-[#1E272E]">
@@ -116,6 +123,20 @@ export const PrivacyNoticeModal: React.FC<PrivacyNoticeModalProps> = ({ isOpen, 
               ))}
             </section>
           ))}
+          <a
+            id="privacy-policy-link"
+            href="/privacy.html"
+            className="btn-cream flex min-h-12 items-center justify-center px-3 text-xs"
+          >
+            개인정보처리방침
+          </a>
+          <a
+            id="terms-link"
+            href="/terms.html"
+            className="btn-cream flex min-h-12 items-center justify-center px-3 text-xs"
+          >
+            이용약관
+          </a>
         </div>
       </div>
     </div>

@@ -109,6 +109,8 @@ export interface SeedGame {
   id: string;
   title: string;
   titleEn: string;
+  /** Other names a photo or a search may use, such as a short English title or another Korean spelling. */
+  aliases?: string[];
   /** Short common name in that language, only when a public source clearly names this game that way. */
   titleDe?: string;
   titleFr?: string;
@@ -128,8 +130,6 @@ export interface SeedGame {
   bggId?: number;
   /** Publication year from a checked public record. */
   year?: number;
-  /** Other names that should find this same game (Korean spellings, short titles). */
-  aliases?: string[];
   /** Set together when imageUrl is a reusable Commons or press image. */
   imageSource?: string;
   imageLicense?: string;

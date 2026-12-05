@@ -23,6 +23,7 @@ import { formatDuration, formatLocaleDate, formatPlayerLabel, formatWon } from '
 import { conditionLabel, genreLabel, ownershipLabel, resultLabelOrRaw } from '../i18n/labels';
 import { getOwnershipBadgeColor } from './GameCard';
 import { useToast } from '../context/ToastContext';
+import { coverLabels } from '../utils/temporaryCover';
 import { CoverImage } from './CoverPlaceholder';
 import { useGameTitle } from './useGameTitle';
 import { useDialogA11y } from './useDialogA11y';
@@ -73,7 +74,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
 
   const handleShareSingleGame = async () => {
     const text = t('game.share.body', {
-      title: game.title,
+      title: primary,
       players: formatPlayerLabel(`${game.minPlayers}~${game.maxPlayers}인`),
       best: game.bestPlayers ? t('game.share.best', { players: formatPlayerLabel(game.bestPlayers) }) : '',
       time: t('duration.minutes_other', { count: game.playTime }),
@@ -84,7 +85,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: game.title,
+          title: primary,
           text: text,
           url: window.location.href
         });
@@ -134,11 +135,11 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
             <CoverImage
               title={primary}
               imageUrl={game.imageUrl}
+              labels={coverLabels(game)}
               credit={game.imageCredit}
               alt={primary}
               className="h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
             {/* Top Close & Actions */}
             <div className="absolute top-4 right-3.5 flex items-center gap-1.5">
@@ -154,7 +155,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               <button
                 type="button"
                 onClick={() => onEdit(game)}
-                className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-[#4834D4] flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-black/40 text-white hover:bg-[#E2B657] flex items-center justify-center transition-colors"
                 aria-label={t('game.detail.edit')}
                 title={t('game.detail.edit')}
               >
@@ -203,6 +204,29 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
 
           {/* Details Scroll Area */}
           <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="text-xl font-black text-[#1E272E] leading-tight">{primary}</h2>
+                {secondary && <p className="text-xs text-[#636E72]">{secondary}</p>}
+              </div>
+              <span className="shrink-0 text-xs font-bold text-[#5C4632]">
+                {t('game.plays', { count: game.playCount || 0 })}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${getOwnershipBadgeColor(
+                  game.ownershipStatus
+                )}`}
+              >
+                {ownershipLabel(game.ownershipStatus)}
+              </span>
+              {game.condition && (
+                <span className="px-2 py-0.5 rounded-full bg-[#F1F3F5] text-[#636E72] text-[10px] font-bold">
+                  {t('game.conditionLine', { condition: conditionLabel(game.condition) })}
+                </span>
+              )}
+            </div>
             {/* Quick Meta Grid */}
             <div className="grid grid-cols-3 gap-2 p-4 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF] text-center">
               <div>
@@ -212,7 +236,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                 </div>
                 <p className="text-xs font-black text-[#1E272E]">{players}</p>
                 {game.bestPlayers && (
-                  <span className="text-[9px] text-[#4834D4] font-bold">
+                  <span className="text-[9px] text-[#E2B657] font-bold">
                     {t('game.detail.best', { players: formatPlayerLabel(game.bestPlayers) })}
                   </span>
                 )}
@@ -231,7 +255,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
 
               <div>
                 <div className="flex items-center justify-center gap-1 text-[#636E72] mb-0.5">
-                  <Flame className="w-3.5 h-3.5 text-[#4834D4]" />
+                  <Flame className="w-3.5 h-3.5 text-[#E2B657]" />
                   <span className="text-[10px] font-bold">{t('game.detail.weight')}</span>
                 </div>
                 <p className="text-xs font-black text-[#1E272E]">{game.weight.toFixed(1)} / 5.0</p>
@@ -304,7 +328,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
             {/* Play Count Banner */}
             <div className="p-4 bg-white rounded-2xl border border-[#E9ECEF] shadow-sm flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-[#4834D4] text-white flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[#E2B657] text-white flex items-center justify-center">
                   <CheckSquare className="w-4.5 h-4.5" />
                 </div>
                 <div>
@@ -319,7 +343,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                 id="game-detail-record-cta"
                 type="button"
                 onClick={() => onStartPlay(game)}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#4834D4] hover:bg-[#3c2ab9] text-white rounded-full text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#E2B657] hover:bg-[#C9A24A] text-white rounded-full text-xs font-bold transition-colors"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>{t('game.detail.addRecord')}</span>
@@ -352,7 +376,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                               : ''}
                           </span>
                         </span>
-                        <span className="shrink-0 text-[10px] font-bold text-[#4834D4]">
+                        <span className="shrink-0 text-[10px] font-bold text-[#E2B657]">
                           {resultLabelOrRaw(play.myResult)}
                         </span>
                       </button>
@@ -387,7 +411,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               <div className="p-3 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF]">
                 <span className="text-[10px] text-[#636E72] block mb-0.5">{t('game.detail.purchased')}</span>
                 <span className="font-bold text-[#1E272E] flex items-center gap-1 text-[11px]">
-                  <Calendar className="w-3 h-3 text-[#4834D4] shrink-0" />
+                  <Calendar className="w-3 h-3 text-[#E2B657] shrink-0" />
                   <span className="truncate">
                     {game.purchaseDate ? formatLocaleDate(game.purchaseDate) : t('game.unspecified')}
                   </span>
@@ -396,7 +420,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               <div className="p-3 bg-[#F8F9FA] rounded-2xl border border-[#E9ECEF]">
                 <span className="text-[10px] text-[#636E72] block mb-0.5">{t('game.detail.storage')}</span>
                 <span className="font-bold text-[#1E272E] flex items-center gap-1 text-[11px]">
-                  <MapPin className="w-3 h-3 text-[#4834D4] shrink-0" />
+                  <MapPin className="w-3 h-3 text-[#E2B657] shrink-0" />
                   <span className="truncate">{game.storageLocation || t('game.unspecified')}</span>
                 </span>
               </div>
@@ -413,7 +437,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               <div className="p-4 bg-white rounded-2xl border border-[#E9ECEF] shadow-sm space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold text-[#1E272E]">
                   <span>{t('game.detail.price')}</span>
-                  <span className="text-[10px] font-bold text-[#4834D4] bg-[#4834D4]/10 px-2 py-0.5 rounded-full flex items-center gap-0.5">
+                  <span className="text-[10px] font-bold text-[#E2B657] bg-[#E2B657]/10 px-2 py-0.5 rounded-full flex items-center gap-0.5">
                     <HelpCircle className="w-2.5 h-2.5" />
                     {t('game.detail.manualPrice', {
                       date: verifiedPriceDate ? formatLocaleDate(verifiedPriceDate) : ''
@@ -460,6 +484,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               type="button"
               onClick={() => onDelete(game)}
               className="px-4 py-3 bg-[#FEEBEC] hover:bg-[#FCD7D7] text-[#EB4D4B] text-xs font-bold rounded-full transition-colors flex items-center justify-center gap-1 shrink-0"
+              aria-label={t('game.detail.remove')}
               title={t('game.delete')}
             >
               <Trash2 className="w-4 h-4" />
@@ -476,7 +501,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               id="game-detail-start-play-btn"
               type="button"
               onClick={() => onStartPlay(game)}
-              className="flex-2 py-3 bg-[#4834D4] hover:bg-[#3c2ab9] active:bg-[#3c2ab9] text-white text-xs font-bold rounded-full transition-colors text-center flex items-center justify-center gap-1.5"
+              className="flex-2 py-3 bg-[#E2B657] hover:bg-[#C9A24A] active:bg-[#C9A24A] text-white text-xs font-bold rounded-full transition-colors text-center flex items-center justify-center gap-1.5"
             >
               <PlusCircle className="w-4 h-4" />
               <span>{t('game.detail.logPlay')}</span>

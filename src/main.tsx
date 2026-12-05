@@ -1,14 +1,27 @@
-import { StrictMode } from 'react';
+import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { ErrorBoundary, PreviewCrash } from './components/ErrorBoundary.tsx';
-import { VercelAnalytics } from './components/VercelAnalytics.tsx';
 import './index.css';
 import { installLocaleTitles } from './data/installLocaleTitles.ts';
 import { deviceLanguages, initI18n } from './i18n/index.ts';
 import { initAnalytics } from './services/analytics.ts';
 import { storage } from './services/storage.ts';
+import { isLocalHost } from './utils/analyticsEvents.ts';
 import { isNativeShell, shouldRegisterOfflineShell } from './utils/nativeShell.ts';
+
+const VercelAnalytics = lazy(() =>
+  import('./components/VercelAnalytics.tsx').then((mod) => ({ default: mod.VercelAnalytics }))
+);
+
+function VisitAnalytics() {
+  if (isLocalHost(window.location.hostname)) return null;
+  return (
+    <Suspense fallback={null}>
+      <VercelAnalytics />
+    </Suspense>
+  );
+}
 
 initAnalytics();
 startShell();
@@ -80,7 +93,7 @@ async function boot(): Promise<void> {
       <ErrorBoundary>
         <PreviewCrash />
         <App />
-        <VercelAnalytics />
+        <VisitAnalytics />
       </ErrorBoundary>
     </StrictMode>
   );

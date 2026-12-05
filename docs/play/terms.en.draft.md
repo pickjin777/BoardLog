@@ -18,7 +18,7 @@ Games, play records, names, scores, places, notes, and photos stay on that devic
 
 ## Photos and Gemini
 
-Photo recognition is off the network until you turn it on and agree. A photo you then send is reduced on the device and passed to Google Gemini to read a box name. BoardLog does not store that photo. Gemini's processing is third-party processing. The current build uses the operator's server key (`GEMINI_API_KEY`). It does not yet ask you for your own key. Do not describe this build as bring-your-own-key until the code does that.
+Photo recognition is off the network until you choose 14 or older, turn it on, and agree. A photo you then send is reduced on the device. If `GEMINI_API_KEY` is set on the server, the photo goes to Google Gemini through `/api/scan-games`. If it is not, the photo goes directly to Google Gemini with the key saved on this device. That key is not sent to the BoardLog server and is not written into a backup file. BoardLog does not store the photo. Gemini's processing is third-party processing. The Gemini API terms require age 18 or older.
 
 ## Ads and payments
 
