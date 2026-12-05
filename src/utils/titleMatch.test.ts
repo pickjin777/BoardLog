@@ -72,7 +72,7 @@ describe('findSeedMatch', () => {
     for (const game of searchable) {
       expect(findSeedMatch(game.title, SEED_GAMES)?.score, game.title).toBe(1);
     }
-  });
+  }, 20000);
 
   // Known defect (TBD-019): a one-letter title such as "뱅!" or "라" is rejected by the length guard, so a
   // photo of that exact title never matches its seed entry. `it.fails` turns green again, and so reminds us

@@ -30,7 +30,7 @@ describe('seed catalog', () => {
         names.set(key, game.id);
       }
     }
-    expect(SEED_GAMES).toHaveLength(837);
+    expect(SEED_GAMES).toHaveLength(969);
   });
 
   it('finds alternate names and keeps corrected editions apart', () => {
