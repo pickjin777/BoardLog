@@ -27,6 +27,8 @@ interface CollectorBoardProps {
   onClose?: () => void;
   onSelectVariant: (variantId: string) => void;
   showcase?: { mostPlayedTitle: string | null; mostPlayedCount: number; photos: string[] };
+  /** Owner preview: every chest skin is selectable. Badges stay as earned. */
+  allChests?: boolean;
 }
 
 function QuestRow({ quest }: { quest: QuestSnapshot }) {
@@ -63,7 +65,8 @@ function BoardBody({
   state,
   now,
   onSelectVariant,
-  showcase
+  showcase,
+  allChests = false
 }: Omit<CollectorBoardProps, 'sheet' | 'onClose'>) {
   const { t } = useTranslation();
   const xp = totalXp(state);
@@ -171,11 +174,13 @@ function BoardBody({
           </li>
         ))}
       </ul>
-      <h3 className="mt-4 text-sm font-medium text-[#1C160E]">{t('shell.collector.chestLock')}</h3>
+      <h3 id="chest-lock-heading" className="mt-4 text-sm font-medium text-[#1C160E]">
+        {t('shell.collector.chestLock')}
+      </h3>
       <p className="mt-1 text-xs leading-relaxed text-[#5C4632]">{t('shell.collector.chestHint')}</p>
-      <div className="mt-2 flex flex-col gap-2">
+      <div id="chest-lock-list" className="mt-2 flex flex-col gap-2">
         {CHEST_VARIANTS.map((variant) => {
-          const unlocked = chestVariantUnlocked(variant.id, doneIds);
+          const unlocked = chestVariantUnlocked(variant.id, doneIds, { allVariants: allChests });
           const selected = state.chestVariant === variant.id;
           return (
             <button

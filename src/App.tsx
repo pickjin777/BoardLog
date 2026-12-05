@@ -16,7 +16,6 @@ import { MountAfterOpen } from './components/MountAfterOpen';
 import { type SharedPlay, decodeSharedPlay, sharedHashPresent, toRecipientRecord } from './utils/sharedPlay';
 import { normalizePlay } from './utils/backupImport';
 import { gameMatchesFilters, playMatchesFilters } from './utils/collectionQuery';
-import { LocalStorageNotice } from './components/LocalStorageNotice';
 import { TermsChangeNotice } from './components/TermsChangeNotice';
 import { LoadingState, EmptyState, ErrorState } from './components/StateViews';
 import { TreasureReveal, type TreasureMoment } from './components/TreasureReveal';
@@ -25,6 +24,7 @@ import { formatLocaleDate } from './utils/formatters';
 import { dayHeading } from './utils/memoryCard';
 import { labelsForGameTitle } from './utils/temporaryCover';
 import { useGameTitle } from './components/useGameTitle';
+import { isOwnerAccount } from './utils/ownerAccount';
 import { cleanMemo, mostPlayed } from './utils/shelf';
 import {
   didLevelUp,
@@ -209,7 +209,8 @@ const MainApp: React.FC = () => {
         games: progressGames(nextGames),
         plays: progressPlays(nextPlays),
         now,
-        nowIso: now.toISOString()
+        nowIso: now.toISOString(),
+        keepAllChests: isOwnerAccount(user)
       });
       const xp = totalXp(reconciled);
       const level = levelFromXp(xp).level;
@@ -511,7 +512,7 @@ const MainApp: React.FC = () => {
         .filter((quest) => quest.done)
         .map((quest) => quest.id)
     );
-    const next = selectChestVariant(progress, variantId, done);
+    const next = selectChestVariant(progress, variantId, done, { allVariants: isOwnerAccount(user) });
     try {
       storage.saveCollectorProgress(user.uid, next);
     } catch {
@@ -534,14 +535,6 @@ const MainApp: React.FC = () => {
         id="app-shell-main"
         className="flex-1 w-full min-w-0 max-w-xl md:max-w-3xl lg:max-w-6xl mx-auto px-4 md:px-6 pt-4 lg:pb-12"
       >
-        <LocalStorageNotice
-          onBackup={() => {
-            setActiveTab('mypage');
-            window.setTimeout(() => {
-              document.getElementById('export-json-btn')?.scrollIntoView({ block: 'center' });
-            }, 50);
-          }}
-        />
         {isLoading ? (
           <LoadingState message={t('shell.state.loadingBoardlog')} />
         ) : loadError ? (
@@ -915,6 +908,7 @@ const MainApp: React.FC = () => {
                   plays={sourcePlays}
                   state={progress}
                   now={now}
+                  allChests={isOwnerAccount(user)}
                   onSelectVariant={chooseVariant}
                   showcase={{
                     mostPlayedTitle: mostPlayed(games, plays)?.title ?? null,

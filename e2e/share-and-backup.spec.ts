@@ -83,6 +83,7 @@ test('share sheet after saving, backup export/restore, restore never crosses acc
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#export-json-btn').click()]);
   const backupPath = testInfo.outputPath('backup-A.json');
   await download.saveAs(backupPath);
+  await expect(page.locator('#mypage-last-backup')).toContainText('마지막 백업: 오늘');
   const backup = JSON.parse(fs.readFileSync(backupPath, 'utf-8')) as Backup;
   check(
     '백업 내보내기',

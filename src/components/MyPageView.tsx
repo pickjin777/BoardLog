@@ -12,8 +12,9 @@ import { GeminiKeyFaq, GeminiKeyForm } from './GeminiKeyForm';
 import { CONTACT, contactHref } from '../config/contact';
 import { ageBandLabel } from '../utils/ageGate';
 import { parseBackup, MAX_BACKUP_BYTES } from '../utils/backupImport';
+import { lastBackupLabel } from '../utils/lastBackup';
 import { isNativeShell } from '../utils/nativeShell';
-import { storagePlace } from '../utils/storageNotice';
+import { localStorageNoticeText, storagePlace } from '../utils/storageNotice';
 import { ConfirmModal } from './ConfirmModal';
 import { LanguagePicker } from './LanguagePicker';
 import { PrivacyNoticeModal } from './PrivacyNoticeModal';
@@ -46,10 +47,16 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
   const [geminiEditing, setGeminiEditing] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const place = storagePlace(isNativeShell(), navigator.userAgent);
+  const [lastBackupAt, setLastBackupAt] = useState<string | null>(null);
+  const storageNotice = localStorageNoticeText(place);
 
   useEffect(() => {
     void readUserGeminiKey().then((key) => setGeminiOn(key.length > 0));
   }, []);
+
+  useEffect(() => {
+    setLastBackupAt(user ? storage.getLastBackupAt(user.uid) : null);
+  }, [user]);
   const contactLink = contactHref(CONTACT);
   const under14 = ageBand === 'under_14';
 
@@ -154,6 +161,13 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       track('backup_exported');
+      const savedAt = new Date().toISOString();
+      try {
+        storage.setLastBackupAt(user.uid, savedAt);
+        setLastBackupAt(savedAt);
+      } catch {
+        // The file already downloaded. A full disk must not hide that.
+      }
       showToast(t('mypage.backupDownloaded'), 'success');
     } catch {
       showToast(t('mypage.exportFailed'), 'error');
@@ -396,6 +410,14 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
           <Download className="w-4 h-4 text-[#E2B657]" />
           <span>{t('mypage.backupAndCatalog')}</span>
         </h3>
+        <p id="mypage-backup-notice" className="text-[11px] leading-relaxed text-[#636E72]">
+          {t('shell.notice.recordsPrefix')}
+          <strong>{storageNotice.lead}</strong>
+          {storageNotice.rest}
+        </p>
+        <p id="mypage-last-backup" className="text-[11px] font-medium leading-relaxed text-[#E2B657]">
+          {lastBackupLabel(lastBackupAt, new Date())}
+        </p>
         <p className="text-[11px] text-[#636E72] leading-relaxed">{t('mypage.backupHelp')}</p>
 
         <div className="space-y-2">
