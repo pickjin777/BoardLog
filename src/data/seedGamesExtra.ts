@@ -202,10 +202,17 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-313',
     title: '프레지던트 메이커',
-    titleEn: '',
+    titleEn: 'President Maker',
     imageUrl: '',
     genre: ['전략'],
-    publisher: ''
+    publisher: 'Pluto Games',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '4인',
+    recommendedAge: 14,
+    playTime: 40,
+    year: 2026,
+    bggId: 458532
   },
   {
     id: 'seed-314',
@@ -248,15 +255,29 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'The Good, the Bad and the Goat',
     imageUrl: '',
     genre: ['마피아·블러핑'],
-    publisher: ''
+    publisher: 'Mandoo Games',
+    minPlayers: 2,
+    maxPlayers: 5,
+    bestPlayers: '4-5인',
+    recommendedAge: 12,
+    playTime: 40,
+    year: 2024,
+    bggId: 417561
   },
   {
     id: 'seed-317',
     title: '룸 쉐어',
-    titleEn: '',
+    titleEn: 'Room Share',
     imageUrl: '',
     genre: ['가족', '퍼즐·타일'],
-    publisher: ''
+    publisher: 'RMBC',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '4인',
+    recommendedAge: 10,
+    playTime: 25,
+    year: 2022,
+    bggId: 375406
   },
   {
     id: 'seed-318',
@@ -289,7 +310,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Symbiose',
     imageUrl: '',
     genre: ['가족', '카드', '퍼즐·타일'],
-    publisher: ''
+    publisher: 'Mandoo Games',
+    aliases: ['Symbiosis'],
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '3인',
+    recommendedAge: 8,
+    playTime: 15,
+    weight: 1.09,
+    year: 2025,
+    bggId: 432451
   },
   {
     id: 'seed-321',
@@ -414,7 +444,14 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Coffee Rush: Winter',
     imageUrl: '',
     genre: ['가족'],
-    publisher: ''
+    publisher: 'Korea Boardgames',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '3인',
+    recommendedAge: 8,
+    playTime: 35,
+    year: 2026,
+    bggId: 462564
   },
   {
     id: 'seed-331',
@@ -422,7 +459,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Indigo',
     imageUrl: '',
     genre: ['가족', '퍼즐·타일'],
-    publisher: ''
+    publisher: 'Korea Boardgames',
+    aliases: ['Butterfly Garden'],
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '4인',
+    recommendedAge: 8,
+    playTime: 30,
+    weight: 1.46,
+    year: 2012,
+    bggId: 116954
   },
   {
     id: 'seed-332',
@@ -717,7 +763,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'The Art Society',
     imageUrl: '',
     genre: ['가족', '경매·협상', '퍼즐·타일'],
-    publisher: ''
+    publisher: 'Mighty Boards',
+    aliases: ['Art Society'],
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '4인',
+    recommendedAge: 10,
+    playTime: 45,
+    weight: 1.85,
+    year: 2023,
+    bggId: 395375
   },
   {
     id: 'seed-352',
@@ -760,7 +815,15 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Rikka',
     imageUrl: '',
     genre: ['가족', '카드'],
-    publisher: ''
+    publisher: 'Korea Boardgames',
+    minPlayers: 2,
+    maxPlayers: 5,
+    bestPlayers: '4인',
+    recommendedAge: 8,
+    playTime: 15,
+    weight: 1.33,
+    year: 2023,
+    bggId: 410338
   },
   {
     id: 'seed-355',
@@ -1006,7 +1069,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Sticheln',
     imageUrl: '',
     genre: ['다인용', '가족', '카드'],
-    publisher: ''
+    publisher: 'Popcorn Games',
+    aliases: ["Stick 'Em"],
+    minPlayers: 3,
+    maxPlayers: 6,
+    bestPlayers: '4인',
+    recommendedAge: 10,
+    playTime: 45,
+    weight: 1.9,
+    year: 1993,
+    bggId: 354
   },
   {
     id: 'seed-370',
@@ -1066,7 +1138,11 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Ninety-Nine (Pokémon edition)',
     imageUrl: '',
     genre: ['다인용', '파티', '주사위·복불복', '카드'],
-    publisher: ''
+    publisher: '코리아보드게임즈',
+    minPlayers: 2,
+    maxPlayers: 10,
+    recommendedAge: 8,
+    playTime: 5
   },
   {
     id: 'seed-374',
@@ -1141,7 +1217,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Krakel Orakel',
     imageUrl: '',
     genre: ['다인용', '파티', '단어·연상', '협력'],
-    publisher: ''
+    publisher: 'Popcorn Games',
+    aliases: ['Mind the Lines'],
+    minPlayers: 2,
+    maxPlayers: 6,
+    bestPlayers: '4-6인',
+    recommendedAge: 10,
+    playTime: 30,
+    weight: 1.09,
+    year: 2024,
+    bggId: 419639
   },
   {
     id: 'seed-380',
@@ -1200,7 +1285,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'La Morada Maldita',
     imageUrl: '',
     genre: ['다인용', '파티', '순발력·기억력'],
-    publisher: ''
+    publisher: 'Mercurio',
+    aliases: ['The Curse of the Maldita Diamond'],
+    minPlayers: 2,
+    maxPlayers: 6,
+    bestPlayers: '4인',
+    recommendedAge: 7,
+    playTime: 20,
+    weight: 1.33,
+    year: 2021,
+    bggId: 326908
   },
   {
     id: 'seed-384',
@@ -1276,7 +1370,15 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Texas Bingo',
     imageUrl: '',
     genre: ['가족', '퍼즐·타일'],
-    publisher: ''
+    publisher: 'Ludibox',
+    minPlayers: 1,
+    maxPlayers: 4,
+    bestPlayers: '1-2인',
+    recommendedAge: 10,
+    playTime: 20,
+    weight: 1.29,
+    year: 2026,
+    bggId: 464695
   },
   {
     id: 'seed-389',
@@ -1426,10 +1528,19 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-398',
     title: '쿠한델',
-    titleEn: "Kuhhandel (You're Bluffing!)",
+    titleEn: 'Kuhhandel',
     imageUrl: '',
     genre: ['가족', '카드', '경매·협상'],
-    publisher: ''
+    publisher: 'asmodee',
+    aliases: ["Kuhhandel (You're Bluffing!)", "You're Bluffing!"],
+    minPlayers: 3,
+    maxPlayers: 5,
+    bestPlayers: '5인',
+    recommendedAge: 10,
+    playTime: 45,
+    weight: 1.63,
+    year: 1985,
+    bggId: 1117
   },
   {
     id: 'seed-399',
@@ -1592,7 +1703,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Presages',
     imageUrl: '',
     genre: ['다인용', '가족', '카드'],
-    publisher: ''
+    publisher: 'Happy Baobab',
+    aliases: ['Omens'],
+    minPlayers: 4,
+    maxPlayers: 6,
+    bestPlayers: '6인',
+    recommendedAge: 8,
+    playTime: 25,
+    weight: 1.83,
+    year: 2025,
+    bggId: 428787
   },
   {
     id: 'seed-409',
@@ -1829,7 +1949,13 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Murder Mystery Mini: The Moonstone Murder Case',
     imageUrl: '',
     genre: ['머미'],
-    publisher: ''
+    publisher: 'cosaic',
+    minPlayers: 4,
+    maxPlayers: 4,
+    recommendedAge: 15,
+    playTime: 90,
+    year: 2022,
+    bggId: 415627
   },
   {
     id: 'seed-425',
@@ -1860,7 +1986,13 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Murder Mystery Mini: Shinofuchi Rewrite',
     imageUrl: '',
     genre: ['2인용', '머미'],
-    publisher: ''
+    publisher: 'cosaic',
+    minPlayers: 2,
+    maxPlayers: 2,
+    recommendedAge: 15,
+    playTime: 60,
+    year: 2021,
+    bggId: 379873
   },
   {
     id: 'seed-428',
@@ -2481,10 +2613,19 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-477',
     title: '1%의 기적',
-    titleEn: '1%: One Percent – A Game of Strategic Chance',
+    titleEn: '1%',
     imageUrl: '',
     genre: ['다인용', '파티', '마피아·블러핑'],
-    publisher: ''
+    publisher: 'Korea Boardgames',
+    aliases: ['1%: One Percent – A Game of Strategic Chance', '1%: A Game of Strategic Chance'],
+    minPlayers: 2,
+    maxPlayers: 6,
+    bestPlayers: '5-6인',
+    recommendedAge: 8,
+    playTime: 20,
+    weight: 1.5,
+    year: 2022,
+    bggId: 378040
   },
   {
     id: 'seed-478',
@@ -2616,10 +2757,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-487',
     title: '나의 최애 명대사',
-    titleEn: '',
+    titleEn: 'My Best Lines',
     imageUrl: '',
     genre: ['다인용', '파티', '순발력·기억력'],
-    publisher: ''
+    publisher: 'BoardM Factory',
+    minPlayers: 2,
+    maxPlayers: 6,
+    recommendedAge: 7,
+    playTime: 15,
+    year: 2024,
+    bggId: 427325
   },
   {
     id: 'seed-488',
@@ -2686,7 +2833,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Fünf Gurken',
     imageUrl: '',
     genre: ['다인용', '가족', '카드'],
-    publisher: ''
+    publisher: 'Mandoo Games',
+    aliases: ['Five Cucumbers'],
+    minPlayers: 2,
+    maxPlayers: 6,
+    bestPlayers: '4-5인',
+    recommendedAge: 8,
+    playTime: 25,
+    weight: 1.31,
+    year: 2013,
+    bggId: 147768
   },
   {
     id: 'seed-493',
@@ -2735,7 +2891,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Polterfass',
     imageUrl: '',
     genre: ['다인용', '파티', '주사위·복불복'],
-    publisher: ''
+    publisher: 'Popcorn Games',
+    aliases: ['Beer Mug Dice'],
+    minPlayers: 3,
+    maxPlayers: 6,
+    bestPlayers: '4-6인',
+    recommendedAge: 8,
+    playTime: 20,
+    weight: 1.54,
+    year: 2013,
+    bggId: 148531
   },
   {
     id: 'seed-497',
@@ -2800,7 +2965,15 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Splendor: Pokémon',
     imageUrl: '',
     genre: ['가족', '카드'],
-    publisher: ''
+    publisher: 'Korea Boardgames',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '3인',
+    recommendedAge: 10,
+    playTime: 30,
+    weight: 1.85,
+    year: 2023,
+    bggId: 406291
   },
   {
     id: 'seed-502',
@@ -2997,7 +3170,15 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Embalming Girl',
     imageUrl: '',
     genre: ['다인용', '파티', '마피아·블러핑', '카드'],
-    publisher: ''
+    publisher: 'こっち屋 (Kocchiya)',
+    minPlayers: 3,
+    maxPlayers: 6,
+    bestPlayers: '5인',
+    recommendedAge: 14,
+    playTime: 10,
+    weight: 1.64,
+    year: 2020,
+    bggId: 326054
   },
   {
     id: 'seed-516',
@@ -3013,7 +3194,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'TAGIRON',
     imageUrl: '',
     genre: ['가족', '추리·미스터리'],
-    publisher: ''
+    publisher: 'JELLY JELLY GAMES',
+    aliases: ['Break the Code'],
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '2인',
+    recommendedAge: 10,
+    playTime: 15,
+    weight: 1.7,
+    year: 2017,
+    bggId: 227466
   },
   {
     id: 'seed-518',
@@ -3686,7 +3876,11 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Rummikub Voyager',
     imageUrl: '',
     genre: ['다인용', '가족', '퍼즐·타일'],
-    publisher: ''
+    publisher: '코리아보드게임즈',
+    minPlayers: 2,
+    maxPlayers: 4,
+    recommendedAge: 8,
+    playTime: 20
   },
   {
     id: 'seed-564',
@@ -3879,7 +4073,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'No Touch Kraken Deluxe',
     imageUrl: '',
     genre: ['다인용', '파티', '마피아·블러핑'],
-    publisher: ''
+    publisher: 'Popcorn Games',
+    aliases: ["Don't Mess with Cthulhu Deluxe"],
+    minPlayers: 4,
+    maxPlayers: 8,
+    bestPlayers: '7인',
+    recommendedAge: 10,
+    playTime: 15,
+    weight: 1.4,
+    year: 2018,
+    bggId: 253786
   },
   {
     id: 'seed-576',
@@ -3996,7 +4199,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Störrische Mulis',
     imageUrl: '',
     genre: ['가족', '주사위·복불복'],
-    publisher: ''
+    publisher: 'Playte',
+    aliases: ['Stubborn Mules'],
+    minPlayers: 2,
+    maxPlayers: 5,
+    bestPlayers: '2인',
+    recommendedAge: 8,
+    playTime: 20,
+    weight: 1.0,
+    year: 2022,
+    bggId: 367558
   },
   {
     id: 'seed-584',
@@ -4132,7 +4344,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
     titleEn: 'Mit List und Tücke',
     imageUrl: '',
     genre: ['다인용', '가족', '카드'],
-    publisher: ''
+    publisher: 'BoardM Factory',
+    aliases: ['Plotters, Inc.'],
+    minPlayers: 4,
+    maxPlayers: 6,
+    bestPlayers: '4인',
+    recommendedAge: 10,
+    playTime: 60,
+    weight: 1.85,
+    year: 1999,
+    bggId: 113
   },
   {
     id: 'seed-593',
@@ -4482,18 +4703,33 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-618',
     title: '윷놀이',
-    titleEn: '',
+    titleEn: 'Yut Nori',
     imageUrl: '',
     genre: ['다인용', '파티', '주사위·복불복'],
-    publisher: ''
+    publisher: '',
+    minPlayers: 2,
+    maxPlayers: 8,
+    bestPlayers: '4인',
+    recommendedAge: 6,
+    playTime: 30,
+    weight: 1.29,
+    year: 500,
+    bggId: 13654
   },
   {
     id: 'seed-619',
     title: '나초가 큰일나초',
-    titleEn: '',
+    titleEn: 'Nacho Stack!',
     imageUrl: '',
     genre: ['다인용', '파티', '주사위·복불복'],
-    publisher: ''
+    publisher: 'Korea Boardgames',
+    minPlayers: 2,
+    maxPlayers: 6,
+    bestPlayers: '1인',
+    recommendedAge: 8,
+    playTime: 20,
+    year: 2022,
+    bggId: 365473
   },
   {
     id: 'seed-620',
@@ -4524,34 +4760,66 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-622',
     title: '카르텔',
-    titleEn: '',
+    titleEn: 'Kartel',
     imageUrl: '',
     genre: ['다인용', '가족', '주사위·복불복'],
-    publisher: ''
+    publisher: 'Mandoo Games',
+    minPlayers: 2,
+    maxPlayers: 6,
+    bestPlayers: '4인',
+    recommendedAge: 6,
+    playTime: 15,
+    weight: 1.22,
+    year: 2018,
+    bggId: 244584
   },
   {
     id: 'seed-623',
     title: '아브라카왓',
-    titleEn: '',
+    titleEn: 'Abracada...What?',
     imageUrl: '',
     genre: ['가족', '추리·미스터리'],
-    publisher: ''
+    publisher: 'Korea Boardgames',
+    minPlayers: 2,
+    maxPlayers: 5,
+    bestPlayers: '4인',
+    recommendedAge: 7,
+    playTime: 30,
+    weight: 1.65,
+    year: 2014,
+    bggId: 163930
   },
   {
     id: 'seed-624',
     title: '서퍼사우르스맥스',
-    titleEn: '',
+    titleEn: 'Surfosaurus MAX',
     imageUrl: '',
     genre: ['다인용', '가족', '카드'],
-    publisher: ''
+    publisher: 'Loosey Goosey Games',
+    minPlayers: 2,
+    maxPlayers: 6,
+    bestPlayers: '3인',
+    recommendedAge: 10,
+    playTime: 20,
+    weight: 1.23,
+    year: 2023,
+    bggId: 394887
   },
   {
     id: 'seed-625',
     title: '오딘',
-    titleEn: '',
+    titleEn: 'Odin',
     imageUrl: '',
     genre: ['다인용', '가족', '카드'],
-    publisher: ''
+    publisher: 'Helvetiq',
+    minPlayers: 2,
+    maxPlayers: 6,
+    bestPlayers: '4인',
+    recommendedAge: 7,
+    playTime: 15,
+    weight: 1.22,
+    year: 2024,
+    bggId: 406854
   },
   {
     id: 'seed-626',
@@ -4580,18 +4848,34 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-629',
     title: '플립타운',
-    titleEn: '',
+    titleEn: 'Fliptown',
     imageUrl: '',
     genre: ['전략'],
-    publisher: ''
+    publisher: 'Write Stuff Games',
+    minPlayers: 1,
+    maxPlayers: 4,
+    bestPlayers: '1인',
+    recommendedAge: 12,
+    playTime: 40,
+    weight: 2.33,
+    year: 2023,
+    bggId: 352418
   },
   {
     id: 'seed-630',
     title: '갱스터스 딜레마',
-    titleEn: '',
+    titleEn: "Gangster's Dilemma",
     imageUrl: '',
     genre: ['다인용', '파티', '마피아·블러핑', '카드'],
-    publisher: ''
+    publisher: 'Eagle-Gryphon Games',
+    minPlayers: 3,
+    maxPlayers: 7,
+    bestPlayers: '5-6인',
+    recommendedAge: 9,
+    playTime: 40,
+    weight: 1.83,
+    year: 2020,
+    bggId: 294231
   },
   {
     id: 'seed-631',
@@ -4620,18 +4904,34 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-634',
     title: '머핀타임',
-    titleEn: '',
+    titleEn: 'Muffin Time',
     imageUrl: '',
     genre: ['다인용', '파티', '카드'],
-    publisher: ''
+    publisher: 'Big Potato Games',
+    minPlayers: 2,
+    maxPlayers: 8,
+    bestPlayers: '4-5인',
+    recommendedAge: 13,
+    playTime: 30,
+    weight: 1.03,
+    year: 2021,
+    bggId: 286735
   },
   {
     id: 'seed-635',
     title: '피드더크라켄',
-    titleEn: '',
+    titleEn: 'Feed the Kraken',
     imageUrl: '',
     genre: ['다인용', '파티', '마피아·블러핑'],
-    publisher: ''
+    publisher: 'Popcorn Games',
+    minPlayers: 5,
+    maxPlayers: 11,
+    bestPlayers: '8-11인',
+    recommendedAge: 12,
+    playTime: 70,
+    weight: 2.16,
+    year: 2022,
+    bggId: 271601
   },
   {
     id: 'seed-636',
@@ -4653,10 +4953,18 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-638',
     title: '버니킹덤',
-    titleEn: '',
+    titleEn: 'Bunny Kingdom',
     imageUrl: '',
     genre: ['전략', '카드'],
-    publisher: ''
+    publisher: 'IELLO',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '3-4인',
+    recommendedAge: 12,
+    playTime: 50,
+    weight: 2.3,
+    year: 2017,
+    bggId: 184921
   },
   {
     id: 'seed-639',
@@ -4669,10 +4977,18 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-640',
     title: '살아 남아라! 포션파티',
-    titleEn: '',
+    titleEn: 'Risky Mixes',
     imageUrl: '',
     genre: ['다인용', '파티', '주사위·복불복'],
-    publisher: ''
+    publisher: 'Korea Boardgames',
+    minPlayers: 4,
+    maxPlayers: 10,
+    bestPlayers: '6-7인',
+    recommendedAge: 8,
+    playTime: 20,
+    weight: 1.0,
+    year: 2019,
+    bggId: 287228
   },
   {
     id: 'seed-641',
@@ -4685,18 +5001,34 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-642',
     title: '시티즈',
-    titleEn: '',
+    titleEn: 'Cities',
     imageUrl: '',
     genre: ['가족'],
-    publisher: ''
+    publisher: 'Devir',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '4인',
+    recommendedAge: 14,
+    playTime: 45,
+    weight: 1.91,
+    year: 2024,
+    bggId: 402676
   },
   {
     id: 'seed-643',
     title: '수상한 생선들',
-    titleEn: '',
+    titleEn: 'Sounds Fishy',
     imageUrl: '',
     genre: ['다인용', '파티', '마피아·블러핑'],
-    publisher: ''
+    publisher: 'Big Potato Games',
+    minPlayers: 4,
+    maxPlayers: 10,
+    bestPlayers: '6-8인',
+    recommendedAge: 10,
+    playTime: 30,
+    weight: 1.0,
+    year: 2022,
+    bggId: 359893
   },
   {
     id: 'seed-644',
@@ -4718,18 +5050,34 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-645',
     title: '이블교수의 타임시타델',
-    titleEn: '',
+    titleEn: 'Professor Evil and The Citadel of Time',
     imageUrl: '',
     genre: ['가족', '협력'],
-    publisher: ''
+    publisher: 'Mandoo Games',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '2, 4인',
+    recommendedAge: 8,
+    playTime: 40,
+    weight: 1.95,
+    year: 2017,
+    bggId: 219708
   },
   {
     id: 'seed-646',
     title: 'FACELESS',
-    titleEn: '',
+    titleEn: 'The Faceless',
     imageUrl: '',
     genre: ['다인용', '가족', '파티', '전략', '협력'],
-    publisher: ''
+    publisher: 'Alter Ego Games (II)',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '2인',
+    recommendedAge: 14,
+    playTime: 40,
+    weight: 2.29,
+    year: 2018,
+    bggId: 238164
   },
   {
     id: 'seed-647',
@@ -4920,26 +5268,50 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-659',
     title: '적룡객잔',
-    titleEn: '',
+    titleEn: 'The Red Dragon Inn',
     imageUrl: '',
     genre: ['다인용', '파티', '테마', '카드'],
-    publisher: ''
+    publisher: 'SlugFest Games',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '4인',
+    recommendedAge: 13,
+    playTime: 45,
+    weight: 1.66,
+    year: 2007,
+    bggId: 24310
   },
   {
     id: 'seed-660',
     title: '죄악의카니발',
-    titleEn: '',
+    titleEn: 'Carnival of Sins',
     imageUrl: '',
     genre: ['파티', '주사위·복불복', '카드'],
-    publisher: ''
+    publisher: 'Across the Board',
+    minPlayers: 2,
+    maxPlayers: 5,
+    bestPlayers: '4-5인',
+    recommendedAge: 10,
+    playTime: 15,
+    weight: 1.56,
+    year: 2025,
+    bggId: 447379
   },
   {
     id: 'seed-661',
     title: '냠냠냠',
-    titleEn: '',
+    titleEn: 'Miams',
     imageUrl: '',
     genre: ['다인용', '가족', '주사위·복불복', '카드'],
-    publisher: ''
+    publisher: 'Mandoo Games',
+    minPlayers: 1,
+    maxPlayers: 5,
+    bestPlayers: '2인',
+    recommendedAge: 10,
+    playTime: 30,
+    weight: 1.5,
+    year: 2025,
+    bggId: 446519
   },
   {
     id: 'seed-662',
@@ -4952,18 +5324,34 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-663',
     title: '레디셋벳',
-    titleEn: '',
+    titleEn: 'Ready Set Bet',
     imageUrl: '',
     genre: ['다인용', '파티', '주사위·복불복', '경매·협상'],
-    publisher: ''
+    publisher: 'Alderac Entertainment Group',
+    minPlayers: 2,
+    maxPlayers: 9,
+    bestPlayers: '6-8인',
+    recommendedAge: 10,
+    playTime: 50,
+    weight: 1.34,
+    year: 2022,
+    bggId: 351040
   },
   {
     id: 'seed-664',
     title: '듄 : 외교',
-    titleEn: '',
+    titleEn: 'Dune: A Game of Conquest and Diplomacy',
     imageUrl: '',
     genre: ['다인용', '전략'],
-    publisher: ''
+    publisher: 'Gale Force Nine, LLC',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '4인',
+    recommendedAge: 12,
+    playTime: 40,
+    weight: 2.62,
+    year: 2021,
+    bggId: 341165
   },
   {
     id: 'seed-665',
@@ -4976,10 +5364,16 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-666',
     title: '비버는건축중',
-    titleEn: '',
+    titleEn: 'Beaver House',
     imageUrl: '',
     genre: ['가족', '순발력·기억력', '퍼즐·타일'],
-    publisher: ''
+    publisher: 'Korea Boardgames',
+    minPlayers: 2,
+    maxPlayers: 4,
+    recommendedAge: 8,
+    playTime: 20,
+    year: 2025,
+    bggId: 435759
   },
   {
     id: 'seed-667',
@@ -5000,10 +5394,17 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-669',
     title: '반쯤합법의레이스',
-    titleEn: '',
+    titleEn: 'Too Sloth To Win',
     imageUrl: '',
     genre: ['가족', '카드'],
-    publisher: ''
+    publisher: 'Jupiters Club',
+    minPlayers: 3,
+    maxPlayers: 5,
+    bestPlayers: '3인',
+    recommendedAge: 12,
+    playTime: 20,
+    year: 2025,
+    bggId: 445918
   },
   {
     id: 'seed-670',
@@ -5051,34 +5452,66 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-673',
     title: '니폰',
-    titleEn: '',
+    titleEn: 'Nippon',
     imageUrl: '',
     genre: ['전략'],
-    publisher: ''
+    publisher: "What's Your Game?",
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '4인',
+    recommendedAge: 12,
+    playTime: 90,
+    weight: 3.76,
+    year: 2015,
+    bggId: 154809
   },
   {
     id: 'seed-674',
     title: '캔트스탑',
-    titleEn: '',
+    titleEn: "Can't Stop",
     imageUrl: '',
     genre: ['가족', '주사위·복불복'],
-    publisher: ''
+    publisher: 'Popcorn Games',
+    minPlayers: 2,
+    maxPlayers: 4,
+    bestPlayers: '3인',
+    recommendedAge: 9,
+    playTime: 30,
+    weight: 1.14,
+    year: 1980,
+    bggId: 41
   },
   {
     id: 'seed-675',
     title: '팜핸드',
-    titleEn: '',
+    titleEn: 'Farm Hand',
     imageUrl: '',
     genre: ['다인용', '카드'],
-    publisher: ''
+    publisher: 'Gémklub',
+    minPlayers: 1,
+    maxPlayers: 5,
+    bestPlayers: '4인',
+    recommendedAge: 10,
+    playTime: 20,
+    weight: 1.17,
+    year: 2025,
+    bggId: 386860
   },
   {
     id: 'seed-676',
     title: '아브라냥다브라',
-    titleEn: '',
+    titleEn: 'Abra Chadabra',
     imageUrl: '',
     genre: ['다인용'],
-    publisher: ''
+    publisher: 'Subverti',
+    minPlayers: 2,
+    maxPlayers: 5,
+    bestPlayers: '4인',
+    recommendedAge: 7,
+    playTime: 15,
+    weight: 1.0,
+    year: 2025,
+    bggId: 436400
   },
   {
     id: 'seed-677',
@@ -5140,10 +5573,17 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-683',
     title: '체스',
-    titleEn: '',
+    titleEn: 'Chess',
     imageUrl: '',
     genre: ['전략'],
-    publisher: ''
+    publisher: '',
+    minPlayers: 2,
+    maxPlayers: 2,
+    bestPlayers: '2인',
+    recommendedAge: 6,
+    weight: 3.64,
+    year: 1475,
+    bggId: 171
   },
   {
     id: 'seed-684',
@@ -5164,10 +5604,18 @@ export const SEED_GAMES_EXTRA: SeedGame[] = [
   {
     id: 'seed-686',
     title: '오버파킹',
-    titleEn: '',
+    titleEn: 'Overparked',
     imageUrl: '',
     genre: ['전략'],
-    publisher: ''
+    publisher: 'Maldito Games',
+    minPlayers: 1,
+    maxPlayers: 5,
+    bestPlayers: '3인',
+    recommendedAge: 10,
+    playTime: 25,
+    weight: 1.86,
+    year: 2025,
+    bggId: 426229
   },
   {
     id: 'seed-687',

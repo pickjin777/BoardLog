@@ -484,7 +484,7 @@ export const SEED_GAMES: SeedGame[] = [
   {
     id: 'seed-28',
     title: '바퀴벌레 포커',
-    titleEn: 'Kakerlakenpoker',
+    titleEn: 'Cockroach Poker',
     imageUrl: '',
     genre: ['블러핑', '심리전', '파티'],
     minPlayers: 2,
@@ -494,7 +494,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 20,
     weight: 1.1,
     publisher: '드라이 마기어',
-    description: '이건 바퀴벌레일까요, 거짓말일까요? 포커페이스를 무너뜨리는 꿀잼 블러핑'
+    description: '이건 바퀴벌레일까요, 거짓말일까요? 포커페이스를 무너뜨리는 꿀잼 블러핑',
+    aliases: ['Kakerlakenpoker'],
+    year: 2004,
+    bggId: 11971
   },
   {
     id: 'seed-29',
@@ -2116,7 +2119,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 10,
     weight: 1.1,
     publisher: '더 해피 퍼즐 컴퍼니',
-    description: '주사위로 정해진 칸을 막은 뒤 남은 공간에 퍼즐 조각을 모두 채워 넣는 공간추론 퍼즐 게임'
+    description: '주사위로 정해진 칸을 막은 뒤 남은 공간에 퍼즐 조각을 모두 채워 넣는 공간추론 퍼즐 게임',
+    aliases: ['Genius Square'],
+    year: 2018,
+    bggId: 273065
   },
   {
     id: 'seed-123',
@@ -2859,7 +2865,7 @@ export const SEED_GAMES: SeedGame[] = [
   {
     id: 'seed-166',
     title: '스카이팀',
-    titleEn: 'Skyteam',
+    titleEn: 'Sky Team',
     imageUrl: '',
     genre: ['2인전용', '협력', '주사위'],
     minPlayers: 2,
@@ -2869,7 +2875,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.7,
     publisher: '르 스콜피온 마스케',
-    description: '기장과 부기장이 되어 말 없이 주사위만으로 호흡을 맞춰 비행기를 착륙시키는 실시간 2인 협력 게임'
+    description: '기장과 부기장이 되어 말 없이 주사위만으로 호흡을 맞춰 비행기를 착륙시키는 실시간 2인 협력 게임',
+    year: 2023,
+    bggId: 373106
   },
   {
     id: 'seed-167',
@@ -3187,7 +3195,7 @@ export const SEED_GAMES: SeedGame[] = [
   {
     id: 'seed-185',
     title: '갠츠쇤클레버',
-    titleEn: "Ganz schön clever (That's Pretty Clever)",
+    titleEn: "That's Pretty Clever!",
     imageUrl: '',
     genre: ['플립앤라이트', '주사위', '솔로친화'],
     minPlayers: 1,
@@ -3197,7 +3205,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.9,
     publisher: '슈미트 슈필레',
-    description: '6색 주사위를 전략적으로 골라 점수판을 채워나가는, 가볍지만 묘수가 숨어있는 주사위 게임'
+    description: '6색 주사위를 전략적으로 골라 점수판을 채워나가는, 가볍지만 묘수가 숨어있는 주사위 게임',
+    aliases: ["Ganz schön clever (That's Pretty Clever)"],
+    year: 2018,
+    bggId: 244522
   },
   {
     id: 'seed-186',
@@ -3248,7 +3259,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 90,
     weight: 2.9,
     publisher: '베지어 게임즈',
-    description: '기괴하고 화려한 성을 직접 설계하며 방을 사고팔아 수익을 올리는 타일 건축 전략 게임'
+    description: '기괴하고 화려한 성을 직접 설계하며 방을 사고팔아 수익을 올리는 타일 건축 전략 게임',
+    aliases: ['Castles of Mad King Ludwig'],
+    year: 2014,
+    bggId: 155426
   },
   {
     id: 'seed-189',
@@ -3587,7 +3601,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 10,
     weight: 1.0,
     publisher: 'HABA',
-    description: '까마귀가 과일을 다 먹기 전에 함께 과수원의 열매를 수확하는 협력형 유아 보드게임'
+    description: '까마귀가 과일을 다 먹기 전에 함께 과수원의 열매를 수확하는 협력형 유아 보드게임',
+    aliases: ['First Orchard'],
+    year: 2009,
+    bggId: 41302
   },
   {
     id: 'seed-209',
@@ -3602,7 +3619,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 15,
     weight: 1.2,
     publisher: '아미고',
-    description: '손에 쥔 카드를 최대한 빨리, 적은 점수로 털어내는 라이너 크니지아의 간결한 카드게임'
+    description: '손에 쥔 카드를 최대한 빨리, 적은 점수로 털어내는 라이너 크니지아의 간결한 카드게임',
+    aliases: ['L.L.A.M.A.'],
+    year: 2019,
+    bggId: 266083
   },
   {
     id: 'seed-210',
@@ -3668,7 +3688,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 10,
     weight: 1.0,
     publisher: '블루 오렌지 게임즈',
-    description: '더 큰 말로 작은 말을 덮어 씌울 수 있는 변형 틱택토, 어린이도 쉽게 배우는 입문 추상 게임'
+    description: '더 큰 말로 작은 말을 덮어 씌울 수 있는 변형 틱택토, 어린이도 쉽게 배우는 입문 추상 게임',
+    aliases: ['Gobblers'],
+    year: 2003,
+    bggId: 13230
   },
   {
     id: 'seed-214',
@@ -3963,8 +3986,8 @@ export const SEED_GAMES: SeedGame[] = [
   {
     id: 'seed-231',
     title: '디아망',
-    titleEn: 'Diamant (Incan Gold)',
-    aliases: ['잉카의 황금'],
+    titleEn: 'Diamant',
+    aliases: ['잉카의 황금', 'Diamant (Incan Gold)'],
     imageUrl: '',
     genre: ['푸시유어럭', '탐험', '파티'],
     minPlayers: 3,
@@ -3974,7 +3997,9 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 30,
     weight: 1.3,
     publisher: '그리폰 게임즈',
-    description: '동굴 깊이 들어갈수록 보물은 늘지만 위험도 커지는, 멈출 때를 아는 것이 핵심인 푸시유어럭 게임'
+    description: '동굴 깊이 들어갈수록 보물은 늘지만 위험도 커지는, 멈출 때를 아는 것이 핵심인 푸시유어럭 게임',
+    year: 2005,
+    bggId: 15512
   },
   {
     id: 'seed-232',
@@ -4058,7 +4083,10 @@ export const SEED_GAMES: SeedGame[] = [
     playTime: 45,
     weight: 1.3,
     publisher: '프레스맨',
-    description: '삼각형 숫자 타일을 변끼리 맞춰 이어나가는, 도미노를 확장한 숫자 타일 게임'
+    description: '삼각형 숫자 타일을 변끼리 맞춰 이어나가는, 도미노를 확장한 숫자 타일 게임',
+    aliases: ['Tri-Ominos'],
+    year: 1965,
+    bggId: 4040
   },
   {
     id: 'seed-237',
