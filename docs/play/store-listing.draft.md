@@ -6,6 +6,12 @@
 
 개발자는 진상두다. 문의와 삭제 요청은 pickjin777@gmail.com 으로 한다. 답장은 한국어와 영어만 한다.
 
+개인정보처리방침: https://board-log.vercel.app/privacy
+이용약관: https://board-log.vercel.app/terms
+계정 삭제: https://board-log.vercel.app/account-deletion
+
+이 주소는 웹 빌드가 제공한다. 머지하고 배포한 뒤에만 열린다.
+
 앱 이름은 매니페스트의 `short_name`과 같다. 짧은 설명과 자세한 설명은 이 브랜치의 화면과 코드에 있는 동작만 말한다.
 
 ## 앱 이름

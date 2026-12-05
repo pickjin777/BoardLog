@@ -6,7 +6,7 @@ A separate Korean terms document was not in the repository. This English draft i
 
 Support is offered in Korean and English only.
 
-Developer: Sangdu Jin (진상두). Contact and deletion email: pickjin777@gmail.com. This draft is not yet posted as its own public page.
+Developer: Sangdu Jin (진상두). Contact and deletion email: pickjin777@gmail.com. Public page: https://board-log.vercel.app/terms. It answers only after this build is merged and deployed.
 
 ## The service
 
@@ -46,4 +46,4 @@ Questions and deletion requests: pickjin777@gmail.com. The developer is Sangdu J
 
 ## Changes and status
 
-This is a draft for legal review. It has no legal effect until Sangdu Jin (진상두) publishes it on a public page and dates that page. Until then, contact is pickjin777@gmail.com.
+This is a draft for legal review. Its public page is https://board-log.vercel.app/terms, which answers only after this build is merged and deployed. Contact is pickjin777@gmail.com.

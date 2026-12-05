@@ -5,10 +5,10 @@ describe('contact placeholders', () => {
   it('ships the owner name and deletion mailbox, and leaves page URLs empty', () => {
     expect(CONTACT.developerName).toBe('진상두');
     expect(CONTACT.email).toBe('pickjin777@gmail.com');
-    expect(CONTACT.privacyPolicyUrl).toBe('');
-    expect(CONTACT.termsUrl).toBe('');
-    expect(CONTACT.accountDeletionUrl).toBe('');
-    expect(CONTACT.websiteUrl).toBe('');
+    expect(CONTACT.privacyPolicyUrl).toBe('https://board-log.vercel.app/privacy');
+    expect(CONTACT.termsUrl).toBe('https://board-log.vercel.app/terms');
+    expect(CONTACT.accountDeletionUrl).toBe('https://board-log.vercel.app/account-deletion');
+    expect(CONTACT.websiteUrl).toBe('https://board-log.vercel.app');
     expect(contactHref()).toBe('mailto:pickjin777@gmail.com');
   });
 

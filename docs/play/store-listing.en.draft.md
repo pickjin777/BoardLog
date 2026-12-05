@@ -12,7 +12,11 @@ Sangdu Jin (진상두)
 
 pickjin777@gmail.com
 
-This address is for support and deletion requests. Replies are in Korean or English only.
+Privacy policy: https://board-log.vercel.app/privacy
+Terms: https://board-log.vercel.app/terms
+Account deletion: https://board-log.vercel.app/account-deletion
+
+These addresses are served by the web build. They answer only after that build is merged and deployed. Replies are in Korean or English only.
 
 ## Title
 

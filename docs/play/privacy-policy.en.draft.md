@@ -8,7 +8,8 @@ Scope matched to this repository: the screen theme is the treasure vault (base c
 
 - Developer name: Sangdu Jin (진상두)
 - Contact email: pickjin777@gmail.com
-- This draft is not yet posted as its own public page. Questions and deletion requests go to pickjin777@gmail.com.
+- Public page: https://board-log.vercel.app/privacy
+- This address is served by the web build. It answers only after that build is merged and deployed.
 
 When a public page exists, Play Console and the app should link to that page as a normal web page. A PDF, a login wall, or a region block does not meet the store requirement.
 
@@ -84,4 +85,4 @@ No feature aimed at a specific age was found in the code. Whether that meets chi
 
 ## Changes
 
-This document is a draft. It is not yet posted as its own public page. After it is posted, a change should be dated on that page. Until then, contact is pickjin777@gmail.com.
+This document is a draft. Its public page is https://board-log.vercel.app/privacy, which answers only after this build is merged and deployed. A later change should be dated on that page. Contact is pickjin777@gmail.com.

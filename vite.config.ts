@@ -37,6 +37,25 @@ function readNativePackageEnabled(): boolean {
   return nativePackageEnabled(readFileSync('android/gradle.properties', 'utf8'));
 }
 
+/** Static policy pages live in public/. Accept the path with or without a trailing slash. */
+function legalPageRoutes(): Plugin {
+  const pages = new Set(['/privacy', '/terms', '/account-deletion']);
+  const redirect = (req: { url?: string }, _res: unknown, next: () => void) => {
+    const path = req.url?.split('?')[0];
+    if (path && pages.has(path)) req.url = `${path}/${req.url?.includes('?') ? `?${req.url.split('?')[1]}` : ''}`;
+    next();
+  };
+  return {
+    name: 'legal-page-routes',
+    configureServer(server) {
+      server.middlewares.use(redirect);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(redirect);
+    }
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const fileEnv = loadEnv(mode, process.cwd(), '');
   const packageOn = readNativePackageEnabled();
@@ -47,6 +66,7 @@ export default defineConfig(({ mode }) => {
       __BOARDLOG_MONETIZATION_PACKAGE__: packageOn ? 'true' : 'false'
     },
     plugins: [
+      legalPageRoutes(),
       localeTitlePlugin(),
       react(),
       tailwindcss(),

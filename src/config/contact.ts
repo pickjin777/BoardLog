@@ -1,14 +1,14 @@
 /**
  * The owner set the public name and deletion mailbox on 2026-12-05.
- * A public page for the privacy policy and terms is not posted yet, so those URLs stay empty.
+ * These pages are part of the web build. They answer on the live site only after that build is deployed.
  */
 export const CONTACT = {
   developerName: '진상두',
   email: 'pickjin777@gmail.com',
-  privacyPolicyUrl: '',
-  termsUrl: '',
-  accountDeletionUrl: '',
-  websiteUrl: ''
+  privacyPolicyUrl: 'https://board-log.vercel.app/privacy',
+  termsUrl: 'https://board-log.vercel.app/terms',
+  accountDeletionUrl: 'https://board-log.vercel.app/account-deletion',
+  websiteUrl: 'https://board-log.vercel.app'
 } as const;
 
 export interface ContactChannel {
