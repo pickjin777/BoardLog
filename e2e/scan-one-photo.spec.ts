@@ -65,6 +65,7 @@ async function openScanPicker(page: Page) {
   await page.locator('#nav-tab-games').click();
   await page.locator('#games-add-game-btn').click();
   await page.locator('#game-form-open-scan-btn').click();
+  await page.locator('#age-band-14-or-over').click();
   await page.locator('#scan-consent-check').check();
   await page.locator('#scan-consent-confirm').click();
   await visible('사진 한 장', page.locator('#scan-pick-photos-btn'));

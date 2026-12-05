@@ -51,6 +51,7 @@ test('a 405 availability response opens the connect guide instead of waiting', a
   await page.locator('#nav-tab-games').click();
   await page.locator('#games-add-game-btn').click();
   await page.locator('#game-form-open-scan-btn').click();
+  await page.locator('#age-band-14-or-over').click();
   await page.locator('#scan-consent-check').check();
   await page.locator('#scan-consent-confirm').click();
   await visible('확인 중', page.locator('#scan-route-check'));
@@ -93,6 +94,7 @@ test('a personal gemini key stays on the device and reads one photo', async ({ p
   await page.locator('#nav-tab-games').click();
   await page.locator('#games-add-game-btn').click();
   await page.locator('#game-form-open-scan-btn').click();
+  await page.locator('#age-band-14-or-over').click();
   await page.locator('#scan-consent-check').check();
   await page.locator('#scan-consent-confirm').click();
   await visible('내 제미나이 연결', page.locator('#gemini-key-panel'));
