@@ -43,7 +43,9 @@ export interface SeedMatch {
 }
 
 export function seedNames(game: Pick<SeedGame, 'title' | 'titleEn' | 'aliases'>): string[] {
-  return [game.title, game.titleEn, ...(game.aliases ?? [])].filter((name): name is string => !!name && name.trim().length > 0);
+  return [game.title, game.titleEn, ...(game.aliases ?? [])].filter(
+    (name): name is string => !!name && name.trim().length > 0
+  );
 }
 
 /** Search box match against the Korean title, original title, aliases, and genre chips. */
