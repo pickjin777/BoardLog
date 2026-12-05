@@ -6,7 +6,6 @@ import { resolveApiUrl } from '../utils/apiOrigin';
 import { compressImage } from '../utils/imageCompressor';
 import { isNativeShell } from '../utils/nativeShell';
 import { readGamesWithUserKey, UserGeminiError } from '../utils/geminiDirect';
-import { PUBLIC_SCAN_ERROR } from '../utils/publicScanError';
 import { postJson } from '../utils/scanHttp';
 import { SCAN_CLIENT_TIMEOUT_MS } from '../utils/scanPrompt';
 import { isTimeoutError, withCandidateTimeout } from '../utils/scanTiming';

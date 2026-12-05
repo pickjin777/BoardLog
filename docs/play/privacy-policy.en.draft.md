@@ -4,7 +4,7 @@ Written 2026-12-05. Not published. Legal sufficiency has not been checked (TBD-0
 
 This English text follows the Korean draft in [privacy-policy.draft.md](privacy-policy.draft.md) and the in-app notice in `src/components/PrivacyNoticeModal.tsx`. A separate Korean terms document was not in the repository; terms are in [terms.en.draft.md](terms.en.draft.md).
 
-Scope matched to this repository: the screen theme is the treasure vault (base color `#4834D4`). The package offered on Play does not include AdMob or Play Billing (D-048). The shell is Capacitor and the application id is `com.pickjin.boardlog`. The website from the same repository is described with the app. The two do not share a store.
+Scope matched to this repository: the screen theme is the navy treasure chest (base color `#0E1628`). The package offered on Play does not include AdMob or Play Billing (D-048). The shell is Capacitor and the application id is `com.pickjin.boardlog`. The website from the same repository is described with the app. The two do not share a store.
 
 - Developer name: Sangdu Jin (진상두)
 - Contact email: pickjin777@gmail.com

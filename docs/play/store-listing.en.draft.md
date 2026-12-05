@@ -2,7 +2,7 @@
 
 Written 2026-12-05. Not pasted into Play Console. Not a final listing. It follows the Korean draft in [store-listing.draft.md](store-listing.draft.md) and the behavior in this branch. Unverified counts, ranks, and user numbers are left out.
 
-The screen is the treasure vault (base color `#4834D4`). The package offered on Play has no ads and no in-app purchases (D-048). The application id is `com.pickjin.boardlog`.
+The screen is the navy treasure chest (base color `#0E1628`). The package offered on Play has no ads and no in-app purchases (D-048). The application id is `com.pickjin.boardlog`.
 
 Support is offered in Korean and English only.
 
