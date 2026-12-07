@@ -138,7 +138,7 @@ test('photo scan makes no network call before consent', async ({ page }) => {
   await page.locator('#games-add-game-btn').click();
   await visible('인식이 켜져 있으면 스캔 버튼', page.locator('#game-form-open-scan-btn'));
   await hidden('동의 전에는 꺼짐 안내가 아님', page.locator('#game-form-scan-unavailable'));
-  await hasText('시드 검색은 그대로', page.locator('#game-form-modal-overlay'), '시드 목록에서 찾기');
+  await hasText('목록 검색은 그대로', page.locator('#game-form-modal-overlay'), '목록에서 찾기');
   check('게임 폼을 열어도 인식 요청 없음', calls === 0, String(calls));
   await page.locator('#game-form-open-scan-btn').click();
   await visible('나이 선택', page.locator('#age-band-14-or-over'));
@@ -184,7 +184,7 @@ test('without a scan key, a chosen photo falls back to manual entry and saves', 
     )
   });
   await visible('직접 입력 안내', page.locator('#scan-manual-fallback'));
-  await hasText('사진을 보내지 않음', page.locator('#scan-manual-fallback'), '서버로 보내지 않았습니다');
+  await hasText('사진을 보내지 않음', page.locator('#scan-manual-fallback'), '아직 보내지 않았습니다');
   check('인식 요청 없음', scanPosts === 0, String(scanPosts));
 
   await page.locator('#scan-manual-entry-btn').click();
@@ -233,7 +233,7 @@ test('without a scan key, replacing the one photo stays on the device', async ({
     '바꾼 뒤에는 첫 사진 이름이 없음',
     !(await page.locator('#scan-manual-fallback').textContent())?.includes('shelf-a.png')
   );
-  await hasText('사진을 보내지 않음', page.locator('#scan-manual-fallback'), '서버로 보내지 않았습니다');
+  await hasText('사진을 보내지 않음', page.locator('#scan-manual-fallback'), '아직 보내지 않았습니다');
   check('한 장도 인식 요청 없음', scanPosts === 0, String(scanPosts));
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth

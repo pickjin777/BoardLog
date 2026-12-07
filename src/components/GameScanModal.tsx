@@ -353,7 +353,6 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                   <h2 id="scan-modal-title" className="text-base font-black text-[#F6EBD4]">
                     {t('game.scan.title')}
                   </h2>
-                  <p className="text-[11px] text-[#E4D3B4]">{t('game.scan.subtitle')}</p>
                 </div>
               </div>
               <button
@@ -480,7 +479,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
 
               {path === 'unknown' && hasConsent && recognitionOn && !isScanning && (
                 <div id="scan-route-check" role="status" className="space-y-3">
-                  <p className="text-sm text-[#E4D3B4]">서버 인식을 확인하는 중…</p>
+                  <p className="text-sm text-[#E4D3B4]">확인하는 중…</p>
                   <button
                     id="scan-route-connect"
                     type="button"
@@ -519,11 +518,12 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                   id="scan-manual-fallback"
                   className="rounded-2xl border border-[#C6B48A] bg-[#F6EBD4] p-4 text-[#1C160E]"
                 >
-                  <p className="text-xs font-bold">이 사진은 아직 어디에도 보내지 않았습니다.</p>
-                  <p className="mt-1 break-all text-[11px] leading-relaxed">
-                    서버로 보내지 않았습니다.
-                    {pickedLabel ? t('game.scan.pickedFile', { name: pickedLabel }) : ''}
-                  </p>
+                  <p className="text-xs font-bold">이 사진은 아직 보내지 않았습니다.</p>
+                  {pickedLabel ? (
+                    <p className="mt-1 break-all text-[11px] leading-relaxed">
+                      {t('game.scan.pickedFile', { name: pickedLabel }).trim()}
+                    </p>
+                  ) : null}
                 </div>
               )}
 
@@ -540,9 +540,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                     <Camera className="w-7 h-7 text-[#E2B657]" />
                     <span className="text-xs font-bold">사진 1장 고르기</span>
                     <span className="text-[11px] text-[#E4D3B4]">
-                      {allowRecognition
-                        ? '찍거나 고른 한 장으로 바꿉니다. 박스 여러 개도 됩니다.'
-                        : t('game.scan.stayOnDevice')}
+                      {allowRecognition ? t('game.scan.pickMany') : t('game.scan.stayOnDevice')}
                     </span>
                   </button>
                 )}
@@ -554,7 +552,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
                 >
                   <p className="text-xs font-bold">{t('game.scan.notRead')}</p>
                   <p className="mt-1 break-all text-[11px] leading-relaxed">
-                    {error ? '고른 사진은 서버로 보내지 않았습니다.' : t('game.scan.notSent')}
+                    {t('game.scan.notSent')}
                     {pickedLabel ? t('game.scan.pickedFile', { name: pickedLabel }) : ''}
                   </p>
                   <button

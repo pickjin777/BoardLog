@@ -92,12 +92,12 @@ function StepArt({ kind }: { kind: 1 | 2 | 3 | 4 }) {
 }
 
 const STEPS: { n: 1 | 2 | 3 | 4; title: string; body: string }[] = [
-  { n: 1, title: '키 받으러 가기', body: '아래 큰 버튼을 누르면 새 창이 열려요.' },
+  { n: 1, title: '키 받으러 가기', body: '' },
   { n: 2, title: '구글 계정으로 들어가기', body: '로그인하고, 나오는 동의에 확인을 눌러요.' },
   {
     n: 3,
     title: '글자 만들기',
-    body: '「Create API key」(키 만들기)를 눌러요. 나온 긴 글자를 복사해요. 그 글자는 연결 비밀번호 같은 거예요.'
+    body: '「Create API key」(키 만들기)를 누르고, 나온 긴 글자를 복사해요.'
   },
   { n: 4, title: '여기로 돌아와 붙이기', body: '붙여넣기를 한 번 누르고, 연결하기를 눌러요.' }
 ];
@@ -218,9 +218,7 @@ export const GeminiKeyForm: React.FC<GeminiKeyFormProps> = ({
     <div id={`${idPrefix}-panel`} className="space-y-4 rounded-2xl border border-[#C6A36A] bg-[#0E1628] p-4">
       <div>
         <h3 className="text-lg font-medium text-[#F6EBD4]">내 제미나이 연결</h3>
-        <p className="mt-1 text-sm leading-relaxed text-[#E4D3B4]">
-          네 단계만 따라 하면 돼요. 연결 비밀번호 같은 긴 글자를 이 기기에만 저장해요.
-        </p>
+        <p className="mt-1 text-sm leading-relaxed text-[#E4D3B4]">이 기기에만 저장됩니다.</p>
       </div>
 
       <ol className="space-y-3">
@@ -234,7 +232,7 @@ export const GeminiKeyForm: React.FC<GeminiKeyFormProps> = ({
             </div>
             <div>
               <p className="text-base font-medium text-[#F6EBD4]">{step.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-[#E4D3B4]">{step.body}</p>
+              {step.body ? <p className="mt-1 text-sm leading-relaxed text-[#E4D3B4]">{step.body}</p> : null}
             </div>
           </li>
         ))}

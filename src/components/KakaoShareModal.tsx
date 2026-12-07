@@ -337,7 +337,6 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                     KakaoTalk
                   </span>
                 </div>
-                <p className="text-[11px] text-[#636E72]">{t('play.kakao.hint')}</p>
               </div>
             </div>
             <button
@@ -399,11 +398,10 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                         : 'border-[#E9ECEF] bg-[#F8F9FA] text-[#636E72] hover:bg-[#F1F3F5]'
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center justify-between">
                       <span className="text-xs font-bold">{t('play.kakao.allOwned')}</span>
                       {shareMode === 'all' && <Check className="w-4 h-4 text-[#E2B657]" />}
                     </div>
-                    <p className="text-[11px] text-[#636E72]">{t('play.kakao.allOwnedHelp', { n: games.length })}</p>
                   </button>
 
                   <button
@@ -416,11 +414,10 @@ export const KakaoShareModal: React.FC<KakaoShareModalProps> = ({ isOpen, games,
                         : 'border-[#E9ECEF] bg-[#F8F9FA] text-[#636E72] hover:bg-[#F1F3F5]'
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center justify-between">
                       <span className="text-xs font-bold">{t('play.kakao.pickedOnly')}</span>
                       {shareMode === 'selective' && <Check className="w-4 h-4 text-[#E2B657]" />}
                     </div>
-                    <p className="text-[11px] text-[#636E72]">{t('play.kakao.pickedOnlyHelp')}</p>
                   </button>
                 </div>
 

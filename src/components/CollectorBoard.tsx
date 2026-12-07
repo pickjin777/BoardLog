@@ -46,7 +46,6 @@ function QuestRow({ quest }: { quest: QuestSnapshot }) {
           {quest.done ? t('shell.collector.done') : t('shell.collector.inProgress')}
         </span>
       </div>
-      <p className="text-xs leading-relaxed text-[#E4D3B4]">{t(`quests.${quest.id}.hint`)}</p>
       <p className="mt-2 text-xs text-[#F6EBD4]">
         {shown}/{quest.goal}
         {quest.done ? t('shell.collector.badgeEarned', { badge: t(`quests.${quest.id}.badge`) }) : ''}
@@ -88,7 +87,6 @@ function BoardBody({
         <div className="mt-3">
           <LevelPath level={info.level} count={0} />
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-[#5C4632]">{t('shell.collector.pathHint')}</p>
       </section>
     );
   }
@@ -97,7 +95,6 @@ function BoardBody({
     return (
       <section id="quest-list" aria-label={t('shell.quest.weekly')}>
         <h2 className="text-lg font-medium text-[#1C160E]">{t('shell.quest.weekly')}</h2>
-        <p className="mt-1 text-sm text-[#5C4632]">{t('shell.collector.questsHint')}</p>
         <ul className="mt-3 space-y-2">
           {weekQuests.map((quest) => (
             <QuestRow key={quest.id} quest={quest} />

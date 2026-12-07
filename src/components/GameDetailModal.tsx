@@ -313,7 +313,6 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                   <p className="text-xs font-black text-[#1E272E]">
                     {t('game.detail.recordCount', { count: gamePlays.length })}
                   </p>
-                  <p className="text-[10px] text-[#636E72]">{t('game.detail.recordHint')}</p>
                 </div>
               </div>
 

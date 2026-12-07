@@ -33,7 +33,7 @@ function assertImageKind(file: { type?: string; name?: string }): void {
     throw new Error('이 사진은 HEIC 형식입니다. JPG 또는 PNG로 바꾼 뒤 다시 올려 주세요.');
   }
   if (kind !== 'ok') {
-    throw new Error('지원되지 않는 이미지 형식입니다. (JPG, PNG, WebP 형식만 지원)');
+    throw new Error(translate('image.type'));
   }
 }
 
@@ -41,7 +41,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error('이미지 데이터를 파싱할 수 없습니다.'));
+    img.onerror = () => reject(new Error(translate('image.parse')));
     img.src = src;
   });
 }
