@@ -13,7 +13,6 @@ import { CoverImage } from './CoverPlaceholder';
 export interface QuestTeaser {
   id: string;
   title: string;
-  hint: string;
   current: number;
   goal: number;
 }
@@ -303,7 +302,6 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             <div className="min-w-0">
               <p className="text-xs text-[#5C4632]">{t('shell.quest.weekly')}</p>
               <p className="mt-1 text-sm font-medium text-[#1C160E]">{t(`quests.${questTeaser.id}.title`)}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#5C4632]">{t(`quests.${questTeaser.id}.hint`)}</p>
               <p className="mt-1 text-xs text-[#1C160E]">
                 {Math.min(questTeaser.current, questTeaser.goal)}/{questTeaser.goal}
               </p>

@@ -17,9 +17,8 @@ export const LanguagePicker: React.FC = () => {
   const current = i18n.resolvedLanguage ?? i18n.language;
   return (
     <div id="settings-language" className="space-y-2 rounded-2xl border border-[#E9ECEF] bg-white p-4 shadow-sm">
-      <h3 className="text-xs font-bold text-[#1E272E]">{t('language.label')}</h3>
-      <label className="block text-[11px] text-[#636E72]" htmlFor="settings-language-select">
-        {t('language.help')}
+      <label className="block text-xs font-bold text-[#1E272E]" htmlFor="settings-language-select">
+        {t('language.label')}
       </label>
       <select
         id="settings-language-select"

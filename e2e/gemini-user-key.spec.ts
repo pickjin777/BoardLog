@@ -102,7 +102,7 @@ test('a personal gemini key stays on the device and reads one photo', async ({ p
   await expect(page.locator('#gemini-key-panel')).toContainText('구글 계정으로 들어가기');
   await expect(page.locator('#gemini-key-panel')).toContainText('글자 만들기');
   await expect(page.locator('#gemini-key-panel')).toContainText('여기로 돌아와 붙이기');
-  await expect(page.locator('#gemini-key-panel')).toContainText('연결 비밀번호');
+  await expect(page.locator('#gemini-key-panel')).toContainText('이 기기에만 저장됩니다');
   await expect(page.locator('#gemini-key-panel')).toContainText('만 18세');
   await expect(page.locator('#gemini-key-help')).toHaveAttribute('href', 'https://aistudio.google.com/apikey');
   await expect(page.locator('#gemini-key-help')).toHaveAttribute('target', '_blank');

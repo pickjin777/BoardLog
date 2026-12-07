@@ -804,9 +804,6 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                     ) : (
                       <div className="p-4 text-center text-xs text-[#636E72] bg-white rounded-xl border border-[#E9ECEF]">
                         <p>{t('play.form.noMatch')}</p>
-                        <p className="text-[11px] text-[#636E72] mt-0.5">
-                          {t('play.form.noMatchHint', { query: gameSearchQuery })}
-                        </p>
                       </div>
                     )}
                   </div>

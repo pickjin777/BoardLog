@@ -10,7 +10,6 @@ import {
   ChevronUp,
   Image as ImageIcon,
   Save,
-  HelpCircle,
   Tag,
   AlertCircle,
   Calendar,
@@ -326,7 +325,6 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 <h2 id="game-form-title" className="text-base font-black text-[#1E272E]">
                   {initialGame ? t('game.form.editTitle') : t('game.form.addTitle')}
                 </h2>
-                <p className="text-[11px] text-[#636E72]">{t('game.form.subtitle')}</p>
               </div>
             </div>
             <button
@@ -354,10 +352,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1A1408]/10">
                   <Camera className="w-4.5 h-4.5" />
                 </div>
-                <div className="min-w-0">
-                  <span className="block text-xs font-bold">{t('game.form.scanMany')}</span>
-                  <span className="block text-[11px] text-[#1A1408]/80">{t('game.form.scanManyHint')}</span>
-                </div>
+                <span className="min-w-0 text-xs font-bold">{t('game.form.scanMany')}</span>
               </button>
             )}
             {!initialGame && !recognitionOn && (
@@ -523,12 +518,8 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
 
               {/* Box Art Image URL */}
               <div>
-                <label
-                  htmlFor="game-input-image-url"
-                  className="block text-xs font-bold text-[#1E272E] mb-1 flex items-center justify-between"
-                >
-                  <span>{t('game.form.imageUrl')}</span>
-                  <span className="text-[10px] text-[#636E72] font-normal">{t('game.form.imageHint')}</span>
+                <label htmlFor="game-input-image-url" className="block text-xs font-bold text-[#1E272E] mb-1">
+                  {t('game.form.imageUrl')}
                 </label>
                 <div className="flex gap-2">
                   <div className="relative flex-1">
@@ -678,7 +669,6 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                     onChange={(e) => setStorageLocation(e.target.value)}
                     className="w-full px-3 py-2 bg-white border border-[#898B8D] rounded-2xl text-xs text-[#1E272E] focus:outline-hidden focus:border-[#E2B657] transition-colors"
                   />
-                  <p className="text-[10px] text-[#636E72] mt-1.5">{t('game.form.storageHint')}</p>
                 </div>
               </div>
 
@@ -808,10 +798,6 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
 
                   {/* Price info (manual entry disclaimer) */}
                   <div className="p-4 bg-white rounded-2xl border border-[#898B8D] space-y-2 shadow-sm">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#1E272E]">
-                      <HelpCircle className="w-3.5 h-3.5 text-[#E2B657]" />
-                      <span>{t('game.form.priceHonesty')}</span>
-                    </div>
                     <p className="text-[10px] text-[#636E72] leading-relaxed">{t('game.form.priceHonestyBody')}</p>
 
                     <div className="grid grid-cols-3 gap-2 pt-1">
