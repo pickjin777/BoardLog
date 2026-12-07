@@ -476,6 +476,15 @@
 - **하지 않음:** 병합, 배포, 아이콘·스플래시·표지, 스토어 제출. 법적 충분성은 TBD-005
 - **Impacted:** docs/legal/, docs/store/play-listing-ko.md, public/privacy.html, public/terms.html
 
+### D-060 기기 로그인을 Google로
+- **결정 (2026-12-05, 소유자 요청):** 클라우드 백업(D-012, 카카오·매직링크)은 아직 만들지 않는다. 그 전까지의 기기 로그인은 이메일·비밀번호 칸 대신 Google이다. 웹은 Google Identity Services(페이지를 떠나지 않는 공식 버튼)이고, 안드로이드는 Credential Manager(`@capawesome/capacitor-google-sign-in`)이다. WebView 안에서는 Google이 웹 로그인을 막으므로 네이티브 선택기가 필요하다. 둘 다 ID 토큰을 주고, 서명은 기기에서 Google 공개키로 확인한다. Firebase는 쓰지 않는다. 설계된 백엔드가 Supabase이고, 계정 데이터는 이 기기에만 있으며, Firebase 설정에는 검사에 걸리는 API 키가 들어간다
+- **게스트:** 그대로 둔다. 로그아웃은 게스트로 돌아간다. 표시 이름은 Google 이름이 기본이고, 앱에서 고친 닉네임과 기존 기기 계정의 닉네임은 유지한다
+- **기록:** 서버로 올리지 않는다. Google 로그인 때 현재 게스트의 기록과, 기기 안 레거시 계정이 하나뿐이면 그 계정의 기록을 Google 식별자로 옮긴다. 다른 Google 계정의 기록은 옮기지 않는다. 레거시 계정이 둘 이상이면 게스트 기록만 옮기고 나머지는 기기에 그대로 둔다
+- **상자 잠금:** 닉네임 `픽진`은 더 이상 열지 않는다. `email_verified`인 `pickjin777@gmail.com`만 연다. 프로필의 이메일·인증 플래그는 `updateProfile`로 바꿀 수 없다
+- **설정값이 없을 때:** `VITE_GOOGLE_WEB_CLIENT_ID`가 비어 있으면 버튼이 꺼지고 안내가 보이며 게스트는 된다. 클라이언트 ID와 Firebase 설정은 저장소에 넣지 않는다. 비용 있는 API는 연결하지 않는다
+- **하지 않음:** 병합, 배포, 클라우드 동기화, 운영 OAuth 클라이언트 생성, 클라이언트 비밀
+- **Impacted:** `src/services/googleSignIn.ts`, `src/utils/ownerAccount.ts`, `public/privacy/`, `public/account-deletion/`, AGENTS.md
+
 | ID | 내용 | 해결 조건 / 담당 |
 |---|---|---|
 | TBD-001 | 이름 표기가 달라 갈라진 게임 허브를 합치는 기능 | 실제 문제 보고 시 결정 |

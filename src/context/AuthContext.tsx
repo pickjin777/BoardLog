@@ -2,12 +2,15 @@ import type React from 'react';
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type { UserProfile } from '../types';
 import { storage } from '../services/storage';
+import { identityFromGoogleCredential, requestGoogleIdentity, signOutGoogle } from '../services/googleSignIn';
 
 interface AuthContextValue {
   user: UserProfile | null;
   isLoading: boolean;
   signIn: (email: string, pass: string) => Promise<void>;
   signUp: (email: string, pass: string, nickname: string) => Promise<void>;
+  signInWithGoogle: () => Promise<void>;
+  acceptGoogleCredential: (jwt: string) => Promise<void>;
   signInAnonymously: () => Promise<void>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
@@ -52,20 +55,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(newUser);
   };
 
+  const signInWithGoogle = useCallback(async () => {
+    const identity = await requestGoogleIdentity();
+    setUser(await storage.signInWithGoogle(identity));
+  }, []);
+
+  const acceptGoogleCredential = useCallback(async (jwt: string) => {
+    const identity = await identityFromGoogleCredential(jwt);
+    setUser(await storage.signInWithGoogle(identity));
+  }, []);
+
   const signInAnonymously = async () => {
     const guest = await storage.signInAnonymously();
     setUser(guest);
   };
 
   const signOut = async () => {
+    await signOutGoogle();
     await storage.signOut();
-    // After sign out, create a clean guest session or keep user as null
     const guest = await storage.signInAnonymously();
     setUser(guest);
   };
 
   const deleteAccount = async () => {
     if (!user) return;
+    await signOutGoogle();
     await storage.deleteAccount(user.uid);
     const guest = await storage.signInAnonymously();
     setUser(guest);
@@ -90,6 +104,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         signIn,
         signUp,
+        signInWithGoogle,
+        acceptGoogleCredential,
         signInAnonymously,
         signOut,
         deleteAccount,

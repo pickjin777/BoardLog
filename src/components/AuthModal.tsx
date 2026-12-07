@@ -1,12 +1,17 @@
 import type React from 'react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'motion/react';
-import { X, Mail, Lock, User, LogIn, UserPlus, LogOut, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { CheckCircle2, LogOut, ShieldCheck, X } from 'lucide-react';
+import { googleWebClientId } from '../config/googleAuth';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { GoogleSignInError } from '../services/googleIdToken';
+import { googleMockReady, renderOfficialGoogleButton } from '../services/googleSignIn';
 import { isNativeShell } from '../utils/nativeShell';
 import { storagePlace } from '../utils/storageNotice';
+import { GoogleMark } from './GoogleMark';
+import { applyImageFallback } from '../utils/imageFallback';
 import { useDialogA11y } from './useDialogA11y';
 
 interface AuthModalProps {
@@ -16,47 +21,68 @@ interface AuthModalProps {
 
 export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const { t } = useTranslation();
-  const { user, signIn, signUp, signOut, signInAnonymously } = useAuth();
+  const { user, signInWithGoogle, acceptGoogleCredential, signOut, signInAnonymously } = useAuth();
   const { showToast } = useToast();
-
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [nickname, setNickname] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const officialRef = useRef<HTMLDivElement>(null);
+  const submittingRef = useRef(false);
   const onDevice = storagePlace(isNativeShell(), navigator.userAgent) === 'device';
+  const clientId = googleWebClientId();
+  const mockReady = googleMockReady();
+  const liveWeb = Boolean(clientId) && !isNativeShell();
+  const buttonReady = Boolean(clientId) || mockReady;
   useDialogA11y(isOpen, onClose, dialogRef);
+
+  useEffect(() => {
+    if (!isOpen || !liveWeb) return;
+    const parent = officialRef.current;
+    if (!parent) return;
+    let canceled = false;
+    void renderOfficialGoogleButton(parent, (jwt) => {
+      if (canceled || submittingRef.current) return;
+      submittingRef.current = true;
+      setIsSubmitting(true);
+      setErrorMessage(null);
+      void acceptGoogleCredential(jwt)
+        .then(() => {
+          showToast(t('mypage.auth.signedInGoogle'), 'success');
+          onClose();
+        })
+        .catch((err: unknown) => {
+          setErrorMessage(messageFor(err, t));
+        })
+        .finally(() => {
+          submittingRef.current = false;
+          if (!canceled) setIsSubmitting(false);
+        });
+    }).catch((err: unknown) => {
+      if (!canceled) setErrorMessage(messageFor(err, t));
+    });
+    return () => {
+      canceled = true;
+    };
+  }, [isOpen, liveWeb, acceptGoogleCredential, onClose, showToast, t]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const googleUser = Boolean(user && !user.isAnonymous && user.authProvider === 'google');
+  const legacyUser = Boolean(user && !user.isAnonymous && user.authProvider !== 'google');
+
+  const fail = (err: unknown, fallback: string) => {
+    setErrorMessage(err instanceof GoogleSignInError ? messageFor(err, t) : fallback);
+  };
+
+  const handleGoogle = async () => {
     setErrorMessage(null);
-
-    if (!email.trim() || !password.trim()) {
-      setErrorMessage(t('mypage.auth.emailPasswordRequired'));
-      return;
-    }
-
-    if (mode === 'signup' && password.length < 6) {
-      setErrorMessage(t('mypage.auth.passwordMin'));
-      return;
-    }
-
     setIsSubmitting(true);
     try {
-      if (mode === 'login') {
-        await signIn(email, password);
-        showToast(t('mypage.auth.signedIn'), 'success');
-      } else {
-        await signUp(email, password, nickname);
-        showToast(t('mypage.auth.signedUp'), 'success');
-      }
+      await signInWithGoogle();
+      showToast(t('mypage.auth.signedInGoogle'), 'success');
       onClose();
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : t('mypage.auth.authFailed'));
+      fail(err, t('mypage.auth.googleFailed'));
     } finally {
       setIsSubmitting(false);
     }
@@ -95,27 +121,22 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         aria-modal="true"
         aria-labelledby="auth-modal-title"
         tabIndex={-1}
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       >
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           exit={{ opacity: 0, y: 8 }}
-          className="w-full max-w-sm bg-white rounded-2xl p-6 shadow-2xl border border-[#E9ECEF]"
+          className="w-full max-w-sm rounded-3xl bg-[#F6EBD4] p-6 text-[#1C160E]"
         >
-          {/* Header */}
-          <div className="flex items-center justify-between mb-4">
+          <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-[#E2B657]/10 text-[#E2B657] flex items-center justify-center">
-                <ShieldCheck className="w-4.5 h-4.5" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0E1628] text-[#E2B657]">
+                <ShieldCheck className="h-5 w-5" />
               </div>
-              <h2 id="auth-modal-title" className="text-base font-black text-[#1E272E]">
-                {user && !user.isAnonymous
-                  ? t('mypage.auth.accountInfo')
-                  : mode === 'login'
-                    ? t('mypage.auth.signIn')
-                    : t('mypage.auth.signUp')}
+              <h2 id="auth-modal-title" className="text-base font-black">
+                {googleUser || legacyUser ? t('mypage.auth.accountInfo') : t('mypage.auth.signIn')}
               </h2>
             </div>
             <button
@@ -123,179 +144,85 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               type="button"
               aria-label={t('common.close')}
               onClick={onClose}
-              className="p-1.5 text-[#636E72] hover:text-[#1E272E] rounded-full hover:bg-[#F1F3F5] transition-colors"
+              className="flex h-12 w-12 items-center justify-center rounded-xl text-[#1C160E]"
             >
-              <X className="w-4 h-4" />
+              <X className="h-4 w-4" />
             </button>
           </div>
 
-          {/* If already logged in with permanent account */}
-          {user && !user.isAnonymous ? (
+          {googleUser && user ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E9ECEF]">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-full bg-[#E2B657] text-white font-black flex items-center justify-center text-sm">
-                    {user.nickname.slice(0, 1).toUpperCase()}
-                  </div>
-                  <div>
-                    <p className="text-sm font-black text-[#1E272E]">{user.nickname}</p>
-                    <p className="text-xs text-[#636E72]">{user.email}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 text-[11px] text-[#1B7A43] pt-2 border-t border-[#E9ECEF] font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>{t('mypage.auth.isolated')}</span>
-                </div>
-              </div>
-
+              <AccountCard user={user} google />
               <button
                 id="auth-signout-btn"
                 type="button"
                 disabled={isSubmitting}
                 onClick={handleSignOut}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#636E72] rounded-full text-xs font-bold transition-colors disabled:opacity-50"
+                className="btn-cream flex min-h-12 w-full items-center justify-center gap-2 px-3 text-xs"
               >
-                <LogOut className="w-4 h-4 text-[#636E72]" />
+                <LogOut className="h-4 w-4" />
                 <span>{t('mypage.auth.signOutToGuestAccount')}</span>
               </button>
             </div>
           ) : (
             <>
               {user?.isAnonymous && (
-                <p className="mb-4 rounded-2xl border border-[#E9ECEF] bg-[#F8F9FA] p-3 text-xs leading-relaxed text-[#F6EBD4]">
+                <p className="mb-4 rounded-2xl bg-[#EFE2C8] p-3 text-xs leading-relaxed text-[#5C4632]">
                   {t('mypage.auth.guestNotice', {
                     place: onDevice ? t('mypage.auth.placeDeviceOnly') : t('mypage.auth.placeBrowserOnly')
                   })}
                 </p>
               )}
-
-              {/* Mode Toggle Tabs */}
-              <div className="flex p-1 bg-[#F1F3F5] rounded-full mb-4 text-xs font-bold">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode('login');
-                    setErrorMessage(null);
-                  }}
-                  className={`flex-1 py-1.5 rounded-full transition-colors ${
-                    mode === 'login' ? 'bg-white text-[#1E272E] shadow-sm' : 'text-[#636E72]'
-                  }`}
-                >
-                  {t('mypage.auth.signIn')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode('signup');
-                    setErrorMessage(null);
-                  }}
-                  className={`flex-1 py-1.5 rounded-full transition-colors ${
-                    mode === 'signup' ? 'bg-white text-[#1E272E] shadow-sm' : 'text-[#636E72]'
-                  }`}
-                >
-                  {t('mypage.auth.signUp')}
-                </button>
-              </div>
-
-              {/* Error box */}
-              {errorMessage && (
-                <div className="mb-3.5 p-2.5 rounded-2xl bg-[#FEEBEC] border border-[#EB4D4B]/30 text-[#EB4D4B] text-xs font-bold">
-                  {errorMessage}
-                </div>
+              {legacyUser && (
+                <p className="mb-4 rounded-2xl bg-[#EFE2C8] p-3 text-xs leading-relaxed text-[#5C4632]">
+                  {t('mypage.auth.legacyHint')}
+                </p>
               )}
-
-              {/* Form */}
-              <form onSubmit={handleSubmit} className="space-y-3">
-                {mode === 'signup' && (
-                  <div>
-                    <label htmlFor="auth-input-nickname" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                      {t('mypage.nickname')}
-                    </label>
-                    <div className="relative">
-                      <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#636E72]" />
-                      <input
-                        id="auth-input-nickname"
-                        type="text"
-                        placeholder={t('mypage.auth.nicknamePlaceholder')}
-                        value={nickname}
-                        onChange={(e) => setNickname(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 bg-[#F1F3F5] border border-[#E9ECEF] rounded-2xl text-xs text-[#1E272E] focus:bg-white focus:outline-hidden focus:border-[#E2B657] transition-colors font-medium"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <label htmlFor="auth-input-email" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                    {t('mypage.auth.email')}
-                  </label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#636E72]" />
-                    <input
-                      id="auth-input-email"
-                      type="email"
-                      required
-                      placeholder="name@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 bg-[#F1F3F5] border border-[#E9ECEF] rounded-2xl text-xs text-[#1E272E] focus:bg-white focus:outline-hidden focus:border-[#E2B657] transition-colors font-medium"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="auth-input-password" className="block text-[11px] font-bold text-[#1E272E] mb-1">
-                    {t('mypage.auth.password')}
-                  </label>
-                  <div className="relative">
-                    <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#636E72]" />
-                    <input
-                      id="auth-input-password"
-                      type="password"
-                      required
-                      placeholder={t('mypage.auth.passwordPlaceholder')}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 bg-[#F1F3F5] border border-[#E9ECEF] rounded-2xl text-xs text-[#1E272E] focus:bg-white focus:outline-hidden focus:border-[#E2B657] transition-colors font-medium"
-                    />
-                  </div>
-                </div>
-
+              {errorMessage && (
+                <p role="alert" className="mb-3 rounded-2xl bg-[#F3D6D2] p-3 text-xs font-bold text-[#6E221C]">
+                  {errorMessage}
+                </p>
+              )}
+              {liveWeb ? (
+                <div ref={officialRef} className="flex min-h-12 w-full justify-center" />
+              ) : (
                 <button
-                  id="auth-submit-btn"
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full mt-2 py-2.5 bg-[#E2B657] hover:bg-[#C9A24A] text-white rounded-full text-xs font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                  id="auth-google-btn"
+                  type="button"
+                  className="google-sign-in-btn"
+                  disabled={!buttonReady || isSubmitting}
+                  aria-describedby="auth-google-note"
+                  onClick={handleGoogle}
                 >
-                  {mode === 'login' ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
-                  <span>
-                    {isSubmitting
-                      ? t('mypage.auth.working')
-                      : mode === 'login'
-                        ? t('mypage.auth.signInAction')
-                        : t('mypage.auth.signUpDone')}
-                  </span>
+                  <GoogleMark />
+                  <span>{isSubmitting ? t('mypage.auth.working') : t('mypage.auth.continueWithGoogle')}</span>
                 </button>
-              </form>
-
-              <div className="relative my-4">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-[#E9ECEF]" />
-                </div>
-                <div className="relative flex justify-center text-xs">
-                  <span className="bg-white px-2 text-[#636E72] font-bold">{t('mypage.auth.or')}</span>
-                </div>
-              </div>
-
-              <button
-                id="auth-guest-btn"
-                type="button"
-                disabled={isSubmitting}
-                onClick={handleGuestLogin}
-                className="w-full py-2.5 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#2D3436] rounded-full text-xs font-bold transition-colors disabled:opacity-50"
-              >
-                {t('mypage.auth.continueAsGuest')}
-              </button>
+              )}
+              <p id="auth-google-note" className="mt-2 text-xs leading-relaxed text-[#5C4632]">
+                {clientId ? t('mypage.auth.googleKeepsLocal') : t('mypage.auth.googleUnavailable')}
+              </p>
+              {legacyUser ? (
+                <button
+                  id="auth-signout-btn"
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={handleSignOut}
+                  className="btn-cream mt-4 flex min-h-12 w-full items-center justify-center gap-2 px-3 text-xs"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>{t('mypage.auth.signOutToGuestAccount')}</span>
+                </button>
+              ) : (
+                <button
+                  id="auth-guest-btn"
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={handleGuestLogin}
+                  className="btn-cream mt-4 min-h-12 w-full px-3 text-xs"
+                >
+                  {t('mypage.auth.continueAsGuest')}
+                </button>
+              )}
             </>
           )}
         </motion.div>
@@ -303,3 +230,49 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
     </AnimatePresence>
   );
 };
+
+function AccountCard({
+  user,
+  google
+}: {
+  user: { nickname: string; email: string; photoUrl?: string | null };
+  google: boolean;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="rounded-2xl bg-[#EFE2C8] p-4">
+      <div className="mb-2 flex items-center gap-3">
+        {user.photoUrl ? (
+          <img
+            src={user.photoUrl}
+            alt=""
+            referrerPolicy="no-referrer"
+            onError={applyImageFallback}
+            className="h-12 w-12 rounded-2xl object-cover"
+          />
+        ) : (
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0E1628] text-sm font-black text-[#F6EBD4]">
+            {user.nickname.slice(0, 1).toUpperCase()}
+          </div>
+        )}
+        <div className="min-w-0">
+          <p className="truncate text-sm font-black">{user.nickname}</p>
+          <p className="truncate text-xs text-[#5C4632]">{user.email}</p>
+        </div>
+      </div>
+      <div className="flex items-center gap-1.5 border-t border-[#E2D2B4] pt-2 text-[11px] font-bold text-[#1B6B43]">
+        <CheckCircle2 className="h-3.5 w-3.5" />
+        <span>{google ? t('mypage.googleAccount') : t('mypage.auth.isolated')}</span>
+      </div>
+    </div>
+  );
+}
+
+function messageFor(err: unknown, t: (key: string) => string): string {
+  if (err instanceof GoogleSignInError) {
+    if (err.reason === 'canceled') return t('mypage.auth.googleCanceled');
+    if (err.reason === 'off') return t('mypage.auth.googleUnavailable');
+    if (err.reason === 'unverified') return t('mypage.auth.googleUnverified');
+  }
+  return t('mypage.auth.googleFailed');
+}
