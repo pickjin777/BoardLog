@@ -2,6 +2,7 @@ import type React from 'react';
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type { UserProfile } from '../types';
 import { storage } from '../services/storage';
+import { supabaseConfigured } from '../config/supabasePublic';
 import { identityFromGoogleCredential, requestGoogleIdentity, signOutGoogle } from '../services/googleSignIn';
 
 interface AuthContextValue {
@@ -70,8 +71,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(guest);
   };
 
+  const endCloudSession = async () => {
+    if (!supabaseConfigured()) return;
+    const { closeAdminSession } = await import('../services/cloud/session');
+    await closeAdminSession();
+  };
+
   const signOut = async () => {
     await signOutGoogle();
+    await endCloudSession();
     await storage.signOut();
     const guest = await storage.signInAnonymously();
     setUser(guest);
@@ -80,6 +88,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const deleteAccount = async () => {
     if (!user) return;
     await signOutGoogle();
+    await endCloudSession();
     await storage.deleteAccount(user.uid);
     const guest = await storage.signInAnonymously();
     setUser(guest);

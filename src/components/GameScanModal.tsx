@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Camera, Loader2, AlertCircle, Check } from 'lucide-react';
 import type { UserGame } from '../types';
-import { SEED_GAMES } from '../data/seedGames';
+import { catalogGames } from '../data/activeCatalog';
 import { formatDate } from '../utils/formatters';
 import { storage } from '../services/storage';
 import { AgeBandChooser } from './AgeBandChooser';
@@ -242,7 +242,7 @@ export const GameScanModal: React.FC<GameScanModalProps> = ({
     setTitles((prev) => ({ ...prev, [id]: value }));
     setCandidates((prev) =>
       prev.map((candidate) =>
-        candidate.id === id ? { ...candidate, match: findSeedMatch(value, SEED_GAMES) } : candidate
+        candidate.id === id ? { ...candidate, match: findSeedMatch(value, catalogGames()) } : candidate
       )
     );
   }, []);

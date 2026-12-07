@@ -12,6 +12,15 @@ interface ImportMetaEnv {
   readonly VITE_ADMOB_ENABLED?: string;
   /** Native shell only. Unset or anything other than "true" keeps Play Billing off. Also needs boardlog.monetization. */
   readonly VITE_PLAY_BILLING_ENABLED?: string;
+  /** Public Supabase URL. Unset leaves notices, requests, and usage counts off (D-061). */
+  readonly VITE_SUPABASE_URL?: string;
+  /** Public Supabase anon key. Not a service key. Unset leaves the server features off (D-061). */
+  readonly VITE_SUPABASE_ANON_KEY?: string;
+}
+
+declare module '*.json' {
+  const value: unknown;
+  export default value;
 }
 
 /** Inlined from android/gradle.properties `boardlog.monetization` (D-048). */

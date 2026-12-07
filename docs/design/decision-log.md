@@ -73,6 +73,7 @@
 | D-057 | (사진 인식) | 상자 사진은 1장. 한 장에서 여러 게임을 읽고, 시드와 맞춘 뒤 고른 것만 한 번에 등록 | Implemented, 소유자 사후 검토 | 2026-11-24 |
 | D-058 | (사진 인식) | 서버 키가 없으면 기기의 본인 Gemini 키로 직접 읽는다. 키는 백업과 서버에 없다 | Implemented, 소유자 사후 검토 | 2026-11-28 |
 | D-059 | (법적 고지) | 개인정보 처리방침·이용약관 초안을 공개 HTML로 둔다. 만 14세 미만은 기기 밖 전송을 끈다. Play 대상 연령은 13세 이상, Designed for Families 제외 (안 A 확정) | Implemented, 법률 검토 전 | 2026-11-24 |
+| D-061 | (관리) | 관리 화면은 Supabase RLS로만 쓴다. 주소가 없으면 로컬 카탈로그 작업대만 열리고 공지·문의·집계는 꺼진다 | Implemented, 소유자 사후 검토 | 2026-12-05 |
 
 ### D-001 두 축 동등
 - **Question:** P1-Q01 보드로그가 가장 먼저 해결해야 할 사람
@@ -484,6 +485,17 @@
 - **설정값이 없을 때:** `VITE_GOOGLE_WEB_CLIENT_ID`가 비어 있으면 버튼이 꺼지고 안내가 보이며 게스트는 된다. 클라이언트 ID와 Firebase 설정은 저장소에 넣지 않는다. 비용 있는 API는 연결하지 않는다
 - **하지 않음:** 병합, 배포, 클라우드 동기화, 운영 OAuth 클라이언트 생성, 클라이언트 비밀
 - **Impacted:** `src/services/googleSignIn.ts`, `src/utils/ownerAccount.ts`, `public/privacy/`, `public/account-deletion/`, AGENTS.md
+
+### D-061 관리 화면
+- **결정 (2026-12-05, 소유자 요청):** `/admin`은 앱 내비게이션에 넣지 않는다. 쓰기는 Postgres RLS가 막는다. `is_boardlog_admin()`은 `auth.users`에서 이메일이 `pickjin777@gmail.com`이고, 이메일이 확인되었고, Google 제공자인 경우만 참이다. 기기 안의 `isOwnerAccount`는 서버 주소가 없을 때의 카탈로그 작업대에만 쓴다. 서버 주소가 있으면 서버 확인이 거짓일 때 화면은 열리지 않는다
+- **백엔드:** Supabase를 유지한다(D-019). 행 단위 보안이 이 화면의 조건이고, Firebase는 D-060에서 이미 제외했다. 직접 만든 인가 코드만으로 막는 안은 D-020과 어긋난다. 클라우드 백업 테이블은 이 결정이 만들지 않는다
+- **카탈로그:** 제목은 짧은 통칭, 긴 이름은 별칭, 영문명은 필수. 한국어판 이름이 없으면 제목은 영문명과 같고 한글을 만들지 않는다. 이미지는 Wikimedia Commons의 CC0, CC BY, CC BY-SA, 퍼블릭 도메인만, 출처와 만든 이를 같이 적는다. 초안은 `catalogOverlay.json`으로 내보내 `src/data/catalogOverlay.json`에 넣을 수 있다. 서버가 있으면 그 행이 id 기준으로 파일을 덮는다
+- **집계:** 일반 이용자의 구글 ID 토큰은 보내지 않는다. 만 14세 이상이고 Google로 로그인한 경우만, 계정 식별자에 `boardlog-usage-v1:`를 붙인 SHA-256과 기록 건수, 소장 건수, 당일 방문만 남긴다. public 테이블에 이메일, 이름, 게임 이름, 점수, 장소, 사진을 복사하지 않는다. 이 수는 구글이 서명한 가입자 수라고 말하지 않는다. 익명 키를 가진 클라이언트가 해시를 부풀릴 수 있다
+- **문의:** 이용자가 적은 이메일과 내용만 저장한다. 상태는 접수, 처리중, 완료. 답장 메일은 앱이 보내지 않는다
+- **설정값이 없을 때:** `VITE_SUPABASE_URL` 또는 `VITE_SUPABASE_ANON_KEY`가 비면 공지, 문의, 집계, 서버 카탈로그는 요청을 만들지 않는다. 기록은 지금처럼 기기에만 남는다
+- **함수 실행 (2026-12-05 후속):** `20261205180000_admin_function_grants.sql`이 PUBLIC·anon·authenticated의 EXECUTE를 걷고 다시 최소만 준다. `record_usage`는 anon만(앱이 세션 없이 anon 키로 호출). `admin_probe`, `admin_usage_summary`, `is_boardlog_admin`은 authenticated만. `admin_probe`는 security invoker다. `is_boardlog_admin`은 정책이 호출하고 `auth.users`를 읽으므로 public에 security definer로 둔다
+- **하지 않음:** Supabase 프로젝트 생성, 키 커밋, 마이그레이션의 프로덕션 적용, 병합, 배포, 메일 발송, 서비스 역할 키를 쓰는 함수
+- **Impacted:** `supabase/migrations/20261205120000_admin_console.sql`, `src/admin/`, `src/services/cloud/`, `public/privacy/`, `public/account-deletion/`, `docs/play/data-safety.md`, AGENTS.md
 
 | ID | 내용 | 해결 조건 / 담당 |
 |---|---|---|

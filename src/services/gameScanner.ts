@@ -1,6 +1,6 @@
 import type { SeedGame } from '../types';
 import { PRODUCTION_ORIGIN } from '../config/appIdentity';
-import { SEED_GAMES } from '../data/seedGames';
+import { catalogGames } from '../data/activeCatalog';
 import { storage } from './storage';
 import { resolveApiUrl } from '../utils/apiOrigin';
 import { compressImage } from '../utils/imageCompressor';
@@ -193,7 +193,7 @@ async function withinClientBudget(
 
 export async function scanGamePhotos(
   files: File[],
-  seeds: SeedGame[] = SEED_GAMES,
+  seeds: SeedGame[] = catalogGames(),
   options?: { clientTimeoutMs?: number }
 ): Promise<ScanCandidate[]> {
   assertScanAllowed();
