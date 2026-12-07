@@ -27,9 +27,9 @@ export type ScanResultKind = 'empty' | 'matched' | 'partial' | 'unmatched';
 
 const SCAN_RESULT_MESSAGE: Record<ScanResultKind, string> = {
   empty: '사진에서 보드게임 이름을 찾지 못했습니다. 제목이 보이게 다시 찍어 주세요.',
-  matched: '읽은 이름이 모두 목록과 맞았습니다. 빼거나 고친 뒤 한 번에 추가하세요.',
-  partial: '일부만 목록과 맞았습니다. 틀린 항목은 끄고, 빠뜨린 게임은 직접 적으세요.',
-  unmatched: '읽은 이름이 목록에 없습니다. 맞는지 확인하고, 빠뜨린 게임은 직접 적으세요.'
+  matched: '읽은 이름이 모두 목록과 맞았습니다.',
+  partial: '일부만 목록과 맞았습니다.',
+  unmatched: '읽은 이름이 목록에 없습니다.'
 };
 
 export function scanResultMessage(kind: ScanResultKind): string {

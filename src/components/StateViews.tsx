@@ -83,8 +83,7 @@ export const NoSearchResultState: React.FC<NoSearchResultStateProps> = ({ query,
           after
         ]}
       </h3>
-      <p className="text-xs text-[#636E72] max-w-xs mb-5 leading-relaxed">{t('shell.state.noResultsHint')}</p>
-      <div className="flex items-center gap-2">
+      <div className="mt-4 flex items-center gap-2">
         {onReset && (
           <button
             type="button"

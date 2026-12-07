@@ -1,6 +1,6 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Database, UserCheck, LogIn } from 'lucide-react';
+import { UserCheck, LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { isNativeShell } from '../utils/nativeShell';
 import { storagePlace } from '../utils/storageNotice';
@@ -36,14 +36,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, chestVariant }) => {
 
         {/* Right action & status */}
         <div className="flex items-center gap-2">
-          <div
-            title={t(onDevice ? 'shell.navbar.savedDevice' : 'shell.navbar.savedBrowser')}
-            className="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F1F3F5] border border-[#E9ECEF] text-[11px] text-[#636E72] font-medium"
-          >
-            <Database className="w-3 h-3 text-[#1B7A43]" />
-            <span>{t('shell.navbar.localDb')}</span>
-          </div>
-
           <button
             id="header-user-profile-btn"
             type="button"

@@ -1,7 +1,7 @@
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Database, Download, LogOut, CheckCircle2, Upload } from 'lucide-react';
+import { Download, LogOut, CheckCircle2, Upload } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { track } from '../services/analytics';
@@ -249,19 +249,6 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
         </div>
       </div>
 
-      {/* External Data Honesty & Database Status Card */}
-      <div className="p-4 bg-white rounded-2xl border border-[#E9ECEF] shadow-sm space-y-2 text-xs">
-        <div className="flex items-center gap-2 font-bold text-[#1E272E]">
-          <Database className="w-4 h-4 text-[#E2B657]" />
-          <span>{t('mypage.storageTitle')}</span>
-        </div>
-        <p className="text-[11px] text-[#636E72] leading-relaxed">
-          {t('mypage.storageBody', {
-            place: place === 'device' ? t('mypage.placeOnDevice') : t('mypage.placeInBrowser')
-          })}
-        </p>
-      </div>
-
       <section id="settings-age-card" className="space-y-3 rounded-2xl bg-[#F6EBD4] p-4 text-[#1C160E]">
         <h3 className="text-xs font-semibold">나이</h3>
         <p id="settings-age-status" className="text-sm leading-relaxed">
@@ -418,7 +405,6 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
         <p id="mypage-last-backup" className="text-[11px] font-medium leading-relaxed text-[#E2B657]">
           {lastBackupLabel(lastBackupAt, new Date())}
         </p>
-        <p className="text-[11px] text-[#636E72] leading-relaxed">{t('mypage.backupHelp')}</p>
 
         <div className="space-y-2">
           {onOpenCatalog && (
