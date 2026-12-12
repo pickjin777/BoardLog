@@ -7,7 +7,6 @@ import {
   BookOpen,
   LayoutGrid,
   List,
-  X,
   MapPin,
   Dices,
   Copy,
@@ -53,6 +52,7 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
   const [showLocations, setShowLocations] = useState(true);
   const [showNotes] = useState(true);
   const [showStatsCover, setShowStatsCover] = useState(true);
+  const [optionsOpen, setOptionsOpen] = useState(false);
 
   // Filter and sort games
   const processedGames = useMemo(() => {
@@ -261,539 +261,520 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
         role="dialog"
         aria-modal="true"
         tabIndex={-1}
-        className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50 overflow-y-auto"
+        className="fixed inset-0 z-50 flex items-stretch justify-center overflow-hidden bg-black/50 sm:items-center"
+        style={{
+          paddingTop: 'max(8px, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))',
+          paddingRight: 'max(8px, var(--safe-area-inset-right, env(safe-area-inset-right, 0px)))',
+          paddingBottom: 'max(8px, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))',
+          paddingLeft: 'max(8px, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)))'
+        }}
       >
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           exit={{ opacity: 0, y: 8 }}
-          className="printable-catalog-root w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-[#E9ECEF] overflow-hidden my-auto max-h-[94vh] flex flex-col"
+          className="printable-catalog-root my-auto flex h-full max-h-full min-h-0 w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#E9ECEF] bg-white shadow-2xl"
         >
-          {/* Top Interactive Toolbar (Hidden on Print) */}
-          <div className="no-print p-4 sm:p-5 border-b border-[#E9ECEF] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-white shrink-0">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1F3F5] text-[#E4D3B4]">
-                <BookOpen className="h-4 w-4" strokeWidth={1.5} />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-base font-medium text-[#F6EBD4]">{t('game.catalog.title')}</h2>
-                  <span className="text-xs text-[#E4D3B4]">
-                    {t('game.catalog.kinds', { count: processedGames.length })}
-                  </span>
-                </div>
-                <p className="text-[11px] text-[#636E72]">{t('game.catalog.subtitle')}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleCopyText}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#1E272E] text-xs font-bold rounded-full transition-colors"
-                title={t('game.catalog.copyTitle')}
-              >
-                <Copy className="w-3.5 h-3.5 text-[#636E72]" />
-                <span>{t('game.catalog.copy')}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#1E272E] text-xs font-bold rounded-full transition-colors"
-                title={t('game.catalog.printTitle')}
-              >
-                <Printer className="w-3.5 h-3.5 text-[#636E72]" />
-                <span>{t('game.catalog.print')}</span>
-              </button>
-
-              {/* Target Focused Button: catalog-print-btn */}
-              <button
-                id="catalog-print-btn"
-                type="button"
-                disabled={isGeneratingPdf}
-                onClick={handleSavePdf}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#E2B657] hover:bg-[#C9A24A] text-white text-xs font-bold rounded-full transition-colors disabled:opacity-60"
-              >
-                {isGeneratingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                <span>{isGeneratingPdf ? t('game.catalog.savingPdf') : t('game.catalog.savePdf')}</span>
-              </button>
-
-              <button
-                type="button"
-                aria-label={t('common.close')}
-                onClick={onClose}
-                className="p-2 text-[#636E72] hover:text-[#1E272E] rounded-full hover:bg-[#F1F3F5] transition-colors ml-1"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Configuration Controls Bar (Hidden on Print) */}
-          <div className="no-print p-3 sm:p-4 bg-[#F8F9FA] border-b border-[#E9ECEF] space-y-3 shrink-0 text-xs">
-            {/* Row 1: View Format & Search */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              {/* View Format Selector */}
-              <div className="flex max-w-full items-center gap-1 overflow-x-auto bg-white p-1 rounded-2xl border border-[#E9ECEF]">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('table')}
-                  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-xl font-bold transition-colors ${
-                    viewMode === 'table' ? 'bg-[#E2B657] text-white shadow-xs' : 'text-[#636E72] hover:text-[#1E272E]'
-                  }`}
-                >
-                  <List className="w-3.5 h-3.5" />
-                  <span>{t('game.catalog.viewTable')}</span>
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={viewMode === 'cards'}
-                  onClick={() => setViewMode('cards')}
-                  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-xl font-bold transition-colors ${
-                    viewMode === 'cards' ? 'bg-[#E2B657] text-white shadow-xs' : 'text-[#636E72] hover:text-[#1E272E]'
-                  }`}
-                >
-                  <LayoutGrid className="w-3.5 h-3.5" />
-                  <span>{t('game.catalog.viewCards')}</span>
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={viewMode === 'index'}
-                  onClick={() => setViewMode('index')}
-                  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-xl font-bold transition-colors ${
-                    viewMode === 'index' ? 'bg-[#E2B657] text-white shadow-xs' : 'text-[#636E72] hover:text-[#1E272E]'
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>{t('game.catalog.viewIndex')}</span>
-                </button>
-              </div>
-
-              {/* Search & Status Filter */}
-              <div className="flex items-center gap-2 flex-1 sm:flex-initial">
-                <div className="relative flex-1 sm:w-48">
-                  <label htmlFor="catalog-search-input" className="sr-only">
-                    {t('game.catalog.searchLabel')}
-                  </label>
-                  <Search
-                    className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#636E72]"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="catalog-search-input"
-                    type="text"
-                    placeholder={t('common.search')}
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 bg-white border border-[#E9ECEF] rounded-full text-xs text-[#1E272E] focus:outline-hidden focus:border-[#E2B657]"
-                  />
-                </div>
-
-                <label htmlFor="catalog-status-filter" className="sr-only">
-                  {t('game.catalog.statusLabel')}
-                </label>
-                <select
-                  id="catalog-status-filter"
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value as GameOwnershipStatus | '전체')}
-                  className="px-2.5 py-1.5 bg-white border border-[#E9ECEF] rounded-full text-xs font-bold text-[#1E272E] focus:outline-hidden focus:border-[#E2B657]"
-                >
-                  <option value="전체">{t('game.catalog.statusAll')}</option>
-                  <option value="보유중">{t('game.catalog.ownedOnly')}</option>
-                  <option value="빌려줌">{ownershipLabel('빌려줌')}</option>
-                  <option value="빌림">{ownershipLabel('빌림')}</option>
-                  <option value="판매예정">{ownershipLabel('판매예정')}</option>
-                  <option value="판매완료">{ownershipLabel('판매완료')}</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Row 2: Sort and Visibility Toggles */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E9ECEF]/70">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold text-[#636E72]">{t('game.catalog.sortBy')}</span>
-                {sortOptions.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={sortOption === opt.id}
-                    onClick={() => setSortOption(opt.id)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors ${
-                      sortOption === opt.id
-                        ? 'bg-[#E2B657] text-[#1A1408]'
-                        : 'bg-white text-[#636E72] border border-[#E9ECEF] hover:bg-[#F1F3F5]'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Toggles */}
-              <div className="flex items-center gap-3 text-[11px] text-[#636E72]">
-                <label className="flex min-h-12 items-center gap-1.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={showImages}
-                    onChange={(e) => setShowImages(e.target.checked)}
-                    className="rounded text-[#E2B657]"
-                  />
-                  <span>{t('game.catalog.showPhotos')}</span>
-                </label>
-                <label className="flex min-h-12 items-center gap-1.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={showLocations}
-                    onChange={(e) => setShowLocations(e.target.checked)}
-                    className="rounded text-[#E2B657]"
-                  />
-                  <span>{t('game.catalog.emphasizeLocation')}</span>
-                </label>
-                <label className="flex min-h-12 items-center gap-1.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={showStatsCover}
-                    onChange={(e) => setShowStatsCover(e.target.checked)}
-                    className="rounded text-[#E2B657]"
-                  />
-                  <span>{t('game.catalog.includeCover')}</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          {/* Printable Document Preview Area */}
-          <section
-            id="printable-catalog-document"
+          <div
+            id="catalog-sheet-scroll"
             // biome-ignore lint/a11y/noNoninteractiveTabindex: axe requires a keyboard stop so this scroll region can move
             tabIndex={0}
-            aria-label={t('game.catalog.previewLabel')}
-            className="printable-catalog-content p-5 sm:p-8 overflow-y-auto flex-1 bg-white space-y-6"
+            className="printable-catalog-content min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain"
           >
-            {/* Document Cover / Header Section */}
-            {showStatsCover && (
-              <div className="print-avoid-break p-6 sm:p-7 rounded-3xl bg-[#F8F9FA] border-2 border-[#1E272E]/10 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#1E272E]/10 pb-4">
-                  <div>
-                    <h1 className="text-2xl font-medium text-[#1E272E] sm:text-3xl">
-                      {t('game.catalog.coverTitle', { name: ownerName })}
-                    </h1>
-                    <p className="text-xs text-[#636E72] mt-0.5 font-medium">{t('game.catalog.printList')}</p>
-                  </div>
-
-                  <div className="text-right text-xs text-[#636E72] shrink-0">
-                    <p className="font-bold text-[#1E272E]">
-                      {t('game.catalog.published', { date: formatLocaleDate() })}
-                    </p>
-                    <p className="text-[11px] text-[#636E72]">
-                      {t('game.catalog.sortBy')} {sortLabel}
-                    </p>
-                  </div>
-                </div>
-
-                {/* KPI Metrics */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                  <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
-                    <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statGames')}</span>
-                    <span className="text-xl font-black text-[#1E272E]">{stats.total}</span>
-                    <span className="text-[10px] text-[#636E72] font-semibold"> {t('game.catalog.unitKind')}</span>
-                  </div>
-                  <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
-                    <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statPlays')}</span>
-                    <span className="text-xl font-black text-[#E2B657]">{stats.totalPlays}</span>
-                    <span className="text-[10px] text-[#636E72] font-semibold"> {t('game.catalog.unitPlays')}</span>
-                  </div>
-                  <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
-                    <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statPlaces')}</span>
-                    <span className="text-xl font-black text-[#1E272E]">{stats.locationCount}</span>
-                    <span className="text-[10px] text-[#636E72] font-semibold"> {t('game.catalog.unitPlaces')}</span>
-                  </div>
-                  <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
-                    <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statGenres')}</span>
-                    <div className="text-[11px] font-black text-[#1E272E] truncate mt-1">
-                      {stats.topGenres.map(([tag]) => genreLabel(tag)).join(', ') || t('game.catalog.variousGenres')}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Empty list alert */}
-            {processedGames.length === 0 ? (
-              <div className="p-12 text-center text-[#636E72] space-y-2 border-2 border-dashed border-[#E9ECEF] rounded-3xl">
-                <Dices className="w-8 h-8 mx-auto text-[#636E72]" />
-                <p className="font-bold text-sm text-[#1E272E]">{t('game.catalog.empty')}</p>
-                <p className="text-xs">{t('game.catalog.emptyHint')}</p>
-              </div>
-            ) : null}
-
-            {/* 1. LIBRARY INDEX TABLE VIEW */}
-            {viewMode === 'table' && processedGames.length > 0 && (
-              <div className="space-y-3">
-                <section
-                  // biome-ignore lint/a11y/noNoninteractiveTabindex: the wide table scrolls sideways and needs a keyboard stop
-                  tabIndex={0}
-                  aria-label={t('game.catalog.tableLabel')}
-                  className="overflow-x-auto rounded-2xl border border-[#E9ECEF]"
+            <div className="no-print border-b border-[#E9ECEF] bg-white">
+              <div className="flex items-center gap-2 px-3 py-1.5">
+                <BookOpen className="h-4 w-4 shrink-0 text-[#E2B657]" aria-hidden="true" />
+                <h2 className="flex min-w-0 flex-1 items-baseline gap-2">
+                  <span className="shrink-0 text-base font-medium leading-5 text-[#F6EBD4]">
+                    {t('game.catalog.title')}
+                  </span>
+                  <span className="shrink-0 text-xs text-[#E4D3B4]">
+                    {t('game.catalog.kinds', { count: processedGames.length })}
+                  </span>
+                  <span className="truncate text-[11px] text-[#636E72]">{t('game.catalog.subtitle')}</span>
+                </h2>
+                <button
+                  type="button"
+                  onClick={handleCopyText}
+                  className="hidden shrink-0 items-center gap-1.5 rounded-full bg-[#F1F3F5] px-3 text-xs font-bold text-[#1E272E] hover:bg-[#E9ECEF] sm:inline-flex"
+                  title={t('game.catalog.copyTitle')}
                 >
-                  <table className="print-table w-full text-left text-xs text-[#1E272E] border-collapse">
-                    <thead>
-                      <tr className="bg-[#F8F9FA] border-b border-[#E9ECEF] text-[11px] font-black text-[#636E72]">
-                        <th className="p-2.5 text-center w-12">No.</th>
-                        {showImages && <th className="p-2.5 w-12 text-center">{t('game.catalog.colCover')}</th>}
-                        <th className="p-2.5 min-w-[140px]">{t('game.catalog.colTitleOriginal')}</th>
-                        <th className="p-2.5 text-center w-20">{t('game.catalog.colPlayers')}</th>
-                        <th className="p-2.5 text-center w-16">{t('game.catalog.colTime')}</th>
-                        <th className="p-2.5 text-center w-16">{t('game.catalog.colWeight')}</th>
-                        <th className="p-2.5 min-w-[100px]">{t('game.catalog.colGenre')}</th>
-                        {showLocations && <th className="p-2.5 min-w-[110px]">{t('game.catalog.colStorage')}</th>}
-                        <th className="p-2.5 text-center w-16">{t('game.catalog.colPlay')}</th>
-                        <th className="p-2.5 text-center w-16">{t('game.catalog.colStatus')}</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#E9ECEF]">
-                      {processedGames.map((game, idx) => (
-                        <tr key={game.id} className="print-avoid-break hover:bg-[#F8F9FA] transition-colors">
-                          <td className="p-2.5 text-center font-bold text-[#636E72] text-[11px]">
-                            {String(idx + 1).padStart(2, '0')}
-                          </td>
-
-                          {showImages && (
-                            <td className="p-2 text-center">
-                              <CoverImage
-                                title={game.title}
-                                imageUrl={game.imageUrl}
-                                labels={coverLabels(game)}
-                                credit={game.imageCredit}
-                                className="mx-auto h-9 w-9 rounded-lg border border-[#E9ECEF] object-cover"
-                              />
-                            </td>
-                          )}
-
-                          <td className="p-2.5">
-                            <div className="font-black text-[#1E272E] text-xs">{game.title}</div>
-                            {game.titleEn && (
-                              <div className="text-[10px] text-[#636E72] font-medium">{game.titleEn}</div>
-                            )}
-                          </td>
-
-                          <td className="p-2.5 text-center font-semibold text-[11px]">{playerChip(game)}</td>
-
-                          <td className="p-2.5 text-center font-semibold text-[11px]">{minutes(game.playTime)}</td>
-
-                          <td className="p-2.5 text-center">
-                            <span className="inline-block px-1.5 py-0.5 rounded-md bg-[#F1F3F5] font-black text-[10px] text-[#1E272E]">
-                              {game.weight.toFixed(1)}
-                            </span>
-                          </td>
-
-                          <td className="p-2.5">
-                            <div className="flex flex-wrap gap-1">
-                              {game.genre.map((gen, gIdx) => (
-                                <span
-                                  // biome-ignore lint/suspicious/noArrayIndexKey: static, never reordered list; no stable id exists
-                                  key={gIdx}
-                                  className="text-[9px] px-1.5 py-0.5 rounded-md bg-[#F1F3F5] text-[#636E72] font-semibold"
-                                >
-                                  {genreLabel(gen)}
-                                </span>
-                              ))}
-                            </div>
-                          </td>
-
-                          {showLocations && (
-                            <td className="p-2.5">
-                              {game.storageLocation ? (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E2B657] bg-[#E2B657]/10 px-2 py-0.5 rounded-md">
-                                  <MapPin className="w-3 h-3 shrink-0" />
-                                  <span>{game.storageLocation}</span>
-                                </span>
-                              ) : (
-                                <span className="text-[#636E72] text-[11px]">-</span>
-                              )}
-                            </td>
-                          )}
-
-                          <td className="p-2.5 text-center font-bold text-[#1E272E] text-[11px]">
-                            {t('game.plays', { count: game.playCount || 0 })}
-                          </td>
-
-                          <td className="p-2.5 text-center">
-                            <span
-                              className={`inline-block text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                                game.ownershipStatus === '보유중'
-                                  ? 'bg-[#1B7A43]/10 text-[#1B7A43]'
-                                  : game.ownershipStatus === '빌려줌'
-                                    ? 'bg-[#E67E22]/10 text-[#E67E22]'
-                                    : 'bg-[#F1F3F5] text-[#636E72]'
-                              }`}
-                            >
-                              {ownershipLabel(game.ownershipStatus)}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </section>
+                  <Copy className="h-3.5 w-3.5 text-[#636E72]" />
+                  <span>{t('game.catalog.copy')}</span>
+                </button>
               </div>
-            )}
 
-            {/* 2. ILLUSTRATED BOOK CATALOGUE CARDS VIEW */}
-            {viewMode === 'cards' && processedGames.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {processedGames.map((game, idx) => (
-                  <div
-                    key={game.id}
-                    className="print-avoid-break p-4 bg-white rounded-2xl border-2 border-[#E9ECEF] flex gap-4 items-start relative"
-                  >
-                    {/* Index call number badge */}
-                    <div className="absolute top-3 right-3 text-[10px] font-black text-[#636E72] bg-[#F1F3F5] px-2 py-0.5 rounded-full">
-                      #{String(idx + 1).padStart(3, '0')}
-                    </div>
+              <div className="space-y-2 bg-[#F8F9FA] px-3 py-2 text-xs">
+                <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-[#E9ECEF] bg-white p-1">
+                  {(
+                    [
+                      ['table', t('game.catalog.viewTable'), List],
+                      ['cards', t('game.catalog.viewCards'), LayoutGrid],
+                      ['index', t('game.catalog.viewIndex'), BookOpen]
+                    ] as const
+                  ).map(([id, label, Icon]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={viewMode === id}
+                      onClick={() => setViewMode(id)}
+                      className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1.5 font-bold transition-colors ${
+                        viewMode === id ? 'bg-[#E2B657] text-white shadow-xs' : 'text-[#636E72] hover:text-[#1E272E]'
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
 
-                    {showImages && (
-                      <CoverImage
-                        title={game.title}
-                        imageUrl={game.imageUrl}
-                        labels={coverLabels(game)}
-                        credit={game.imageCredit}
-                        className="h-20 w-20 shrink-0 rounded-xl border border-[#E9ECEF] object-cover shadow-xs sm:h-24 sm:w-24"
-                      />
-                    )}
-
-                    <div className="flex-1 min-w-0 pr-12">
-                      <div className="flex items-center gap-1.5 flex-wrap mb-1">
-                        <span
-                          className={`text-[9px] px-2 py-0.5 rounded-full font-bold ${
-                            game.ownershipStatus === '보유중'
-                              ? 'bg-[#1B7A43]/10 text-[#1B7A43]'
-                              : 'bg-[#F1F3F5] text-[#636E72]'
-                          }`}
-                        >
-                          {ownershipLabel(game.ownershipStatus)}
-                        </span>
-                        {game.storageLocation && showLocations && (
-                          <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#E2B657] bg-[#E2B657]/10 px-2 py-0.5 rounded-full">
-                            <MapPin className="w-2.5 h-2.5" />
-                            <span>{game.storageLocation}</span>
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="text-sm font-black text-[#1E272E] leading-snug">{game.title}</h3>
-                      {game.titleEn && (
-                        <p className="text-[10px] text-[#636E72] font-medium truncate mb-2">{game.titleEn}</p>
-                      )}
-
-                      {/* Specs */}
-                      <div className="grid grid-cols-3 gap-1 py-1.5 my-1.5 border-y border-[#E9ECEF] text-[10px] text-center">
-                        <div>
-                          <span className="text-[#636E72] block text-[9px]">{t('game.catalog.colPlayers')}</span>
-                          <span className="font-bold text-[#1E272E]">{playerChip(game)}</span>
-                        </div>
-                        <div>
-                          <span className="text-[#636E72] block text-[9px]">{t('game.catalog.colTime')}</span>
-                          <span className="font-bold text-[#1E272E]">{minutes(game.playTime)}</span>
-                        </div>
-                        <div>
-                          <span className="text-[#636E72] block text-[9px]">{t('game.catalog.colWeight')}</span>
-                          <span className="font-bold text-[#E2B657]">{game.weight.toFixed(1)}</span>
-                        </div>
-                      </div>
-
-                      {/* Genres */}
-                      <div className="flex flex-wrap gap-1 mt-1.5">
-                        {game.genre.map((gen, gIdx) => (
-                          <span
-                            // biome-ignore lint/suspicious/noArrayIndexKey: static, never reordered list; no stable id exists
-                            key={gIdx}
-                            className="text-[9px] px-1.5 py-0.5 rounded-md bg-[#F1F3F5] text-[#636E72] font-semibold"
-                          >
-                            {genreLabel(gen)}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Notes / Rules summary */}
-                      {showNotes && game.notes && (
-                        <p className="text-[10px] text-[#636E72] mt-2 line-clamp-2 bg-[#F8F9FA] p-2 rounded-xl border border-[#E9ECEF]">
-                          {game.notes}
-                        </p>
-                      )}
-                    </div>
+                <div className="flex min-w-0 items-center gap-2">
+                  <div className="relative min-w-0 flex-1">
+                    <label htmlFor="catalog-search-input" className="sr-only">
+                      {t('game.catalog.searchLabel')}
+                    </label>
+                    <Search
+                      className="absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#636E72]"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="catalog-search-input"
+                      type="text"
+                      placeholder={t('common.search')}
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="w-full rounded-full border border-[#E9ECEF] bg-white py-1.5 pr-3 pl-8 text-xs text-[#1E272E] focus:border-[#E2B657] focus:outline-hidden"
+                    />
                   </div>
-                ))}
-              </div>
-            )}
 
-            {/* 3. KOREAN / ALPHABET SYLLABARY INDEX VIEW (가나다 목차형) */}
-            {viewMode === 'index' && processedGames.length > 0 && (
-              <div className="space-y-6">
-                {KOREAN_INDEX_KEYS.map((key) => {
-                  const items = groupedByIndex.get(key);
-                  if (!items || items.length === 0) return null;
+                  <label htmlFor="catalog-status-filter" className="sr-only">
+                    {t('game.catalog.statusLabel')}
+                  </label>
+                  <select
+                    id="catalog-status-filter"
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value as GameOwnershipStatus | '전체')}
+                    className="max-w-[42%] shrink rounded-full border border-[#E9ECEF] bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E272E] focus:border-[#E2B657] focus:outline-hidden"
+                  >
+                    <option value="전체">{t('game.catalog.statusAll')}</option>
+                    <option value="보유중">{t('game.catalog.ownedOnly')}</option>
+                    <option value="빌려줌">{ownershipLabel('빌려줌')}</option>
+                    <option value="빌림">{ownershipLabel('빌림')}</option>
+                    <option value="판매예정">{ownershipLabel('판매예정')}</option>
+                    <option value="판매완료">{ownershipLabel('판매완료')}</option>
+                  </select>
 
-                  return (
-                    <div key={key} className="print-avoid-break space-y-2">
-                      <div className="flex items-center gap-2 pb-1.5 border-b-2 border-[#1E272E]">
-                        <span className="w-8 h-8 rounded-xl bg-[#E2B657] text-[#1A1408] flex items-center justify-center font-black text-sm">
-                          {key}
-                        </span>
-                        <h4 className="text-sm font-black text-[#1E272E]">
-                          {t('game.catalog.indexSection', { key, count: items.length })}
-                        </h4>
-                      </div>
+                  <button
+                    type="button"
+                    aria-pressed={optionsOpen}
+                    aria-expanded={optionsOpen}
+                    aria-controls="catalog-options-panel"
+                    onClick={() => setOptionsOpen((open) => !open)}
+                    className={`shrink-0 rounded-full px-3 text-xs font-bold ${
+                      optionsOpen
+                        ? 'bg-[#E2B657] text-[#1A1408] shadow-xs'
+                        : 'border border-[#E9ECEF] bg-white text-[#636E72] hover:bg-[#F1F3F5]'
+                    }`}
+                  >
+                    {t('game.catalog.options')}
+                  </button>
+                </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {items.map((game) => (
-                          <div
-                            key={game.id}
-                            className="p-3 bg-[#F8F9FA] rounded-xl border border-[#E9ECEF] flex items-center justify-between gap-2 text-xs"
-                          >
-                            <div className="min-w-0">
-                              <div className="font-bold text-[#1E272E] truncate">{game.title}</div>
-                              <div className="text-[10px] text-[#636E72] flex items-center gap-2 mt-0.5">
-                                <span>{formatPlayerLabel(`${game.minPlayers}~${game.maxPlayers}인`)}</span>
-                                <span>•</span>
-                                <span>{minutes(game.playTime)}</span>
-                                {game.storageLocation && (
-                                  <>
-                                    <span>•</span>
-                                    <span className="text-[#E2B657] font-bold">{game.storageLocation}</span>
-                                  </>
-                                )}
-                              </div>
-                            </div>
+                <div
+                  id="catalog-options-panel"
+                  hidden={!optionsOpen}
+                  className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#636E72]"
+                >
+                  <label className="flex min-h-12 cursor-pointer items-center gap-1.5 select-none">
+                    <input
+                      type="checkbox"
+                      checked={showImages}
+                      onChange={(e) => setShowImages(e.target.checked)}
+                      className="rounded text-[#E2B657]"
+                    />
+                    <span>{t('game.catalog.showPhotos')}</span>
+                  </label>
+                  <label className="flex min-h-12 cursor-pointer items-center gap-1.5 select-none">
+                    <input
+                      type="checkbox"
+                      checked={showLocations}
+                      onChange={(e) => setShowLocations(e.target.checked)}
+                      className="rounded text-[#E2B657]"
+                    />
+                    <span>{t('game.catalog.emphasizeLocation')}</span>
+                  </label>
+                  <label className="flex min-h-12 cursor-pointer items-center gap-1.5 select-none">
+                    <input
+                      type="checkbox"
+                      checked={showStatsCover}
+                      onChange={(e) => setShowStatsCover(e.target.checked)}
+                      className="rounded text-[#E2B657]"
+                    />
+                    <span>{t('game.catalog.includeCover')}</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleCopyText}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F3F5] px-3 text-xs font-bold text-[#1E272E] hover:bg-[#E9ECEF] sm:hidden"
+                    title={t('game.catalog.copyTitle')}
+                  >
+                    <Copy className="h-3.5 w-3.5 text-[#636E72]" />
+                    <span>{t('game.catalog.copy')}</span>
+                  </button>
+                </div>
 
-                            <span className="text-[10px] font-black text-[#E2B657] px-2 py-0.5 rounded-md bg-white border border-[#E9ECEF] shrink-0">
-                              {game.weight.toFixed(1)}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* Document Bottom Footer */}
-            <div className="print-avoid-break pt-6 border-t border-[#E9ECEF] flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#636E72]">
-              <div>{t('game.catalog.footerIndex', { name: ownerName })}</div>
-              <div className="mt-1 sm:mt-0 font-medium">
-                {t('game.catalog.printedAt', { date: formatLocaleDate(), count: processedGames.length })}
+                <div className="flex items-center gap-1.5 overflow-x-auto">
+                  <span className="sr-only">{t('game.catalog.sortBy')}</span>
+                  {sortOptions.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={sortOption === opt.id}
+                      onClick={() => setSortOption(opt.id)}
+                      className={`shrink-0 rounded-full px-2 py-1 text-[11px] font-bold whitespace-nowrap transition-colors ${
+                        sortOption === opt.id
+                          ? 'bg-[#E2B657] text-[#1A1408] shadow-xs'
+                          : 'border border-[#E9ECEF] bg-white text-[#636E72] hover:bg-[#F1F3F5]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
-          </section>
 
-          {/* Interactive Modal Bottom Bar (Hidden on Print) */}
-          <div className="no-print p-4 border-t border-[#E9ECEF] bg-[#F8F9FA] flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs text-[#636E72]">
-              <Info className="w-4 h-4 text-[#E2B657] shrink-0" />
-              <span>
+            <section
+              id="printable-catalog-document"
+              aria-label={t('game.catalog.previewLabel')}
+              className="printable-catalog-content min-w-0 space-y-6 bg-white p-5 sm:p-8"
+            >
+              {/* Document Cover / Header Section */}
+              {showStatsCover && (
+                <div className="print-avoid-break p-6 sm:p-7 rounded-3xl bg-[#F8F9FA] border-2 border-[#1E272E]/10 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#1E272E]/10 pb-4">
+                    <div>
+                      <h1 className="text-2xl font-medium text-[#1E272E] sm:text-3xl">
+                        {t('game.catalog.coverTitle', { name: ownerName })}
+                      </h1>
+                      <p className="text-xs text-[#636E72] mt-0.5 font-medium">{t('game.catalog.printList')}</p>
+                    </div>
+
+                    <div className="text-right text-xs text-[#636E72] shrink-0">
+                      <p className="font-bold text-[#1E272E]">
+                        {t('game.catalog.published', { date: formatLocaleDate() })}
+                      </p>
+                      <p className="text-[11px] text-[#636E72]">
+                        {t('game.catalog.sortBy')} {sortLabel}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* KPI Metrics */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
+                      <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statGames')}</span>
+                      <span className="text-xl font-black text-[#1E272E]">{stats.total}</span>
+                      <span className="text-[10px] text-[#636E72] font-semibold"> {t('game.catalog.unitKind')}</span>
+                    </div>
+                    <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
+                      <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statPlays')}</span>
+                      <span className="text-xl font-black text-[#E2B657]">{stats.totalPlays}</span>
+                      <span className="text-[10px] text-[#636E72] font-semibold"> {t('game.catalog.unitPlays')}</span>
+                    </div>
+                    <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
+                      <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statPlaces')}</span>
+                      <span className="text-xl font-black text-[#1E272E]">{stats.locationCount}</span>
+                      <span className="text-[10px] text-[#636E72] font-semibold"> {t('game.catalog.unitPlaces')}</span>
+                    </div>
+                    <div className="p-3 bg-white rounded-2xl border border-[#E9ECEF] text-center">
+                      <span className="text-[10px] text-[#636E72] font-bold block">{t('game.catalog.statGenres')}</span>
+                      <div className="text-[11px] font-black text-[#1E272E] truncate mt-1">
+                        {stats.topGenres.map(([tag]) => genreLabel(tag)).join(', ') || t('game.catalog.variousGenres')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Empty list alert */}
+              {processedGames.length === 0 ? (
+                <div className="p-12 text-center text-[#636E72] space-y-2 border-2 border-dashed border-[#E9ECEF] rounded-3xl">
+                  <Dices className="w-8 h-8 mx-auto text-[#636E72]" />
+                  <p className="font-bold text-sm text-[#1E272E]">{t('game.catalog.empty')}</p>
+                  <p className="text-xs">{t('game.catalog.emptyHint')}</p>
+                </div>
+              ) : null}
+
+              {/* 1. LIBRARY INDEX TABLE VIEW */}
+              {viewMode === 'table' && processedGames.length > 0 && (
+                <div className="space-y-3">
+                  <section
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: the wide table scrolls sideways and needs a keyboard stop
+                    tabIndex={0}
+                    aria-label={t('game.catalog.tableLabel')}
+                    className="max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-[#E9ECEF]"
+                  >
+                    <table className="print-table w-max min-w-full border-collapse text-left text-xs text-[#1E272E]">
+                      <thead>
+                        <tr className="bg-[#F8F9FA] border-b border-[#E9ECEF] text-[11px] font-black text-[#636E72]">
+                          <th className="p-2.5 text-center w-12">No.</th>
+                          {showImages && <th className="p-2.5 w-12 text-center">{t('game.catalog.colCover')}</th>}
+                          <th className="p-2.5 min-w-[140px]">{t('game.catalog.colTitleOriginal')}</th>
+                          <th className="p-2.5 text-center w-20">{t('game.catalog.colPlayers')}</th>
+                          <th className="p-2.5 text-center w-16">{t('game.catalog.colTime')}</th>
+                          <th className="p-2.5 text-center w-16">{t('game.catalog.colWeight')}</th>
+                          <th className="p-2.5 min-w-[100px]">{t('game.catalog.colGenre')}</th>
+                          {showLocations && <th className="p-2.5 min-w-[110px]">{t('game.catalog.colStorage')}</th>}
+                          <th className="p-2.5 text-center w-16">{t('game.catalog.colPlay')}</th>
+                          <th className="p-2.5 text-center w-16">{t('game.catalog.colStatus')}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#E9ECEF]">
+                        {processedGames.map((game, idx) => (
+                          <tr key={game.id} className="print-avoid-break hover:bg-[#F8F9FA] transition-colors">
+                            <td className="p-2.5 text-center font-bold text-[#636E72] text-[11px]">
+                              {String(idx + 1).padStart(2, '0')}
+                            </td>
+
+                            {showImages && (
+                              <td className="p-2 text-center">
+                                <CoverImage
+                                  title={game.title}
+                                  imageUrl={game.imageUrl}
+                                  labels={coverLabels(game)}
+                                  credit={game.imageCredit}
+                                  className="mx-auto h-9 w-9 rounded-lg border border-[#E9ECEF] object-cover"
+                                />
+                              </td>
+                            )}
+
+                            <td className="p-2.5">
+                              <div className="font-black text-[#1E272E] text-xs">{game.title}</div>
+                              {game.titleEn && (
+                                <div className="text-[10px] text-[#636E72] font-medium">{game.titleEn}</div>
+                              )}
+                            </td>
+
+                            <td className="p-2.5 text-center font-semibold text-[11px]">{playerChip(game)}</td>
+
+                            <td className="p-2.5 text-center font-semibold text-[11px]">{minutes(game.playTime)}</td>
+
+                            <td className="p-2.5 text-center">
+                              <span className="inline-block px-1.5 py-0.5 rounded-md bg-[#F1F3F5] font-black text-[10px] text-[#1E272E]">
+                                {game.weight.toFixed(1)}
+                              </span>
+                            </td>
+
+                            <td className="p-2.5">
+                              <div className="flex flex-wrap gap-1">
+                                {game.genre.map((gen, gIdx) => (
+                                  <span
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: static, never reordered list; no stable id exists
+                                    key={gIdx}
+                                    className="text-[9px] px-1.5 py-0.5 rounded-md bg-[#F1F3F5] text-[#636E72] font-semibold"
+                                  >
+                                    {genreLabel(gen)}
+                                  </span>
+                                ))}
+                              </div>
+                            </td>
+
+                            {showLocations && (
+                              <td className="p-2.5">
+                                {game.storageLocation ? (
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E2B657] bg-[#E2B657]/10 px-2 py-0.5 rounded-md">
+                                    <MapPin className="w-3 h-3 shrink-0" />
+                                    <span>{game.storageLocation}</span>
+                                  </span>
+                                ) : (
+                                  <span className="text-[#636E72] text-[11px]">-</span>
+                                )}
+                              </td>
+                            )}
+
+                            <td className="p-2.5 text-center font-bold text-[#1E272E] text-[11px]">
+                              {t('game.plays', { count: game.playCount || 0 })}
+                            </td>
+
+                            <td className="p-2.5 text-center">
+                              <span
+                                className={`inline-block text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                                  game.ownershipStatus === '보유중'
+                                    ? 'bg-[#1B7A43]/10 text-[#1B7A43]'
+                                    : game.ownershipStatus === '빌려줌'
+                                      ? 'bg-[#E67E22]/10 text-[#E67E22]'
+                                      : 'bg-[#F1F3F5] text-[#636E72]'
+                                }`}
+                              >
+                                {ownershipLabel(game.ownershipStatus)}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </section>
+                </div>
+              )}
+
+              {/* 2. ILLUSTRATED BOOK CATALOGUE CARDS VIEW */}
+              {viewMode === 'cards' && processedGames.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {processedGames.map((game, idx) => (
+                    <div
+                      key={game.id}
+                      className="print-avoid-break p-4 bg-white rounded-2xl border-2 border-[#E9ECEF] flex gap-4 items-start relative"
+                    >
+                      {/* Index call number badge */}
+                      <div className="absolute top-3 right-3 text-[10px] font-black text-[#636E72] bg-[#F1F3F5] px-2 py-0.5 rounded-full">
+                        #{String(idx + 1).padStart(3, '0')}
+                      </div>
+
+                      {showImages && (
+                        <CoverImage
+                          title={game.title}
+                          imageUrl={game.imageUrl}
+                          labels={coverLabels(game)}
+                          credit={game.imageCredit}
+                          className="h-20 w-20 shrink-0 rounded-xl border border-[#E9ECEF] object-cover shadow-xs sm:h-24 sm:w-24"
+                        />
+                      )}
+
+                      <div className="flex-1 min-w-0 pr-12">
+                        <div className="flex items-center gap-1.5 flex-wrap mb-1">
+                          <span
+                            className={`text-[9px] px-2 py-0.5 rounded-full font-bold ${
+                              game.ownershipStatus === '보유중'
+                                ? 'bg-[#1B7A43]/10 text-[#1B7A43]'
+                                : 'bg-[#F1F3F5] text-[#636E72]'
+                            }`}
+                          >
+                            {ownershipLabel(game.ownershipStatus)}
+                          </span>
+                          {game.storageLocation && showLocations && (
+                            <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#E2B657] bg-[#E2B657]/10 px-2 py-0.5 rounded-full">
+                              <MapPin className="w-2.5 h-2.5" />
+                              <span>{game.storageLocation}</span>
+                            </span>
+                          )}
+                        </div>
+
+                        <h3 className="text-sm font-black text-[#1E272E] leading-snug">{game.title}</h3>
+                        {game.titleEn && (
+                          <p className="text-[10px] text-[#636E72] font-medium truncate mb-2">{game.titleEn}</p>
+                        )}
+
+                        {/* Specs */}
+                        <div className="grid grid-cols-3 gap-1 py-1.5 my-1.5 border-y border-[#E9ECEF] text-[10px] text-center">
+                          <div>
+                            <span className="text-[#636E72] block text-[9px]">{t('game.catalog.colPlayers')}</span>
+                            <span className="font-bold text-[#1E272E]">{playerChip(game)}</span>
+                          </div>
+                          <div>
+                            <span className="text-[#636E72] block text-[9px]">{t('game.catalog.colTime')}</span>
+                            <span className="font-bold text-[#1E272E]">{minutes(game.playTime)}</span>
+                          </div>
+                          <div>
+                            <span className="text-[#636E72] block text-[9px]">{t('game.catalog.colWeight')}</span>
+                            <span className="font-bold text-[#E2B657]">{game.weight.toFixed(1)}</span>
+                          </div>
+                        </div>
+
+                        {/* Genres */}
+                        <div className="flex flex-wrap gap-1 mt-1.5">
+                          {game.genre.map((gen, gIdx) => (
+                            <span
+                              // biome-ignore lint/suspicious/noArrayIndexKey: static, never reordered list; no stable id exists
+                              key={gIdx}
+                              className="text-[9px] px-1.5 py-0.5 rounded-md bg-[#F1F3F5] text-[#636E72] font-semibold"
+                            >
+                              {genreLabel(gen)}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* Notes / Rules summary */}
+                        {showNotes && game.notes && (
+                          <p className="text-[10px] text-[#636E72] mt-2 line-clamp-2 bg-[#F8F9FA] p-2 rounded-xl border border-[#E9ECEF]">
+                            {game.notes}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* 3. KOREAN / ALPHABET SYLLABARY INDEX VIEW (가나다 목차형) */}
+              {viewMode === 'index' && processedGames.length > 0 && (
+                <div className="space-y-6">
+                  {KOREAN_INDEX_KEYS.map((key) => {
+                    const items = groupedByIndex.get(key);
+                    if (!items || items.length === 0) return null;
+
+                    return (
+                      <div key={key} className="print-avoid-break space-y-2">
+                        <div className="flex items-center gap-2 pb-1.5 border-b-2 border-[#1E272E]">
+                          <span className="w-8 h-8 rounded-xl bg-[#E2B657] text-[#1A1408] flex items-center justify-center font-black text-sm">
+                            {key}
+                          </span>
+                          <h4 className="text-sm font-black text-[#1E272E]">
+                            {t('game.catalog.indexSection', { key, count: items.length })}
+                          </h4>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {items.map((game) => (
+                            <div
+                              key={game.id}
+                              className="p-3 bg-[#F8F9FA] rounded-xl border border-[#E9ECEF] flex items-center justify-between gap-2 text-xs"
+                            >
+                              <div className="min-w-0">
+                                <div className="font-bold text-[#1E272E] truncate">{game.title}</div>
+                                <div className="text-[10px] text-[#636E72] flex items-center gap-2 mt-0.5">
+                                  <span>{formatPlayerLabel(`${game.minPlayers}~${game.maxPlayers}인`)}</span>
+                                  <span>•</span>
+                                  <span>{minutes(game.playTime)}</span>
+                                  {game.storageLocation && (
+                                    <>
+                                      <span>•</span>
+                                      <span className="text-[#E2B657] font-bold">{game.storageLocation}</span>
+                                    </>
+                                  )}
+                                </div>
+                              </div>
+
+                              <span className="text-[10px] font-black text-[#E2B657] px-2 py-0.5 rounded-md bg-white border border-[#E9ECEF] shrink-0">
+                                {game.weight.toFixed(1)}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Document Bottom Footer */}
+              <div className="print-avoid-break pt-6 border-t border-[#E9ECEF] flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#636E72]">
+                <div>{t('game.catalog.footerIndex', { name: ownerName })}</div>
+                <div className="mt-1 sm:mt-0 font-medium">
+                  {t('game.catalog.printedAt', { date: formatLocaleDate(), count: processedGames.length })}
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div
+            id="catalog-sheet-actions"
+            className="no-print flex shrink-0 flex-col gap-1 border-t border-[#E9ECEF] bg-[#F8F9FA] px-3 py-2"
+          >
+            <p id="catalog-export-hint" className="flex items-center gap-1.5 text-[11px] leading-4 text-[#636E72]">
+              <Info className="h-3.5 w-3.5 shrink-0 text-[#E2B657]" aria-hidden="true" />
+              <span className="line-clamp-1">
                 {[
                   <strong key="save">{t('game.catalog.savePdfQuoted')}</strong>,
                   t('game.catalog.hintAfterSave'),
@@ -801,30 +782,33 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                   t('game.catalog.hintAfterPrint')
                 ]}
               </span>
-            </div>
+            </p>
 
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <div className="flex w-full items-center justify-end gap-1.5">
               <button
                 type="button"
+                aria-label={t('common.close')}
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-bold text-[#636E72] hover:bg-[#E9ECEF] rounded-full transition-colors"
+                className="rounded-full px-4 py-2 text-xs font-bold text-[#636E72] transition-colors hover:bg-[#E9ECEF]"
               >
                 {t('common.close')}
               </button>
               <button
                 type="button"
+                aria-describedby="catalog-export-hint"
                 onClick={handlePrint}
-                className="px-4 py-2.5 bg-white hover:bg-[#F1F3F5] text-[#1E272E] border border-[#E9ECEF] text-xs font-bold rounded-full transition-colors inline-flex items-center gap-1.5"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E9ECEF] bg-white px-3 py-2.5 text-xs font-bold text-[#1E272E] transition-colors hover:bg-[#F1F3F5]"
               >
-                <Printer className="w-3.5 h-3.5 text-[#636E72]" />
+                <Printer className="h-3.5 w-3.5 text-[#636E72]" />
                 <span>{t('game.catalog.printDialog')}</span>
               </button>
               <button
-                id="catalog-bottom-save-pdf-btn"
+                id="catalog-print-btn"
                 type="button"
+                aria-describedby="catalog-export-hint"
                 disabled={isGeneratingPdf}
                 onClick={handleSavePdf}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#E2B657] hover:bg-[#C9A24A] text-white text-xs font-bold rounded-full transition-colors disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-[#E2B657] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#C9A24A] disabled:opacity-60"
               >
                 {isGeneratingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                 <span>{isGeneratingPdf ? t('game.catalog.savingPdf') : t('game.catalog.savePdf')}</span>
