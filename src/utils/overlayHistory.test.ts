@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { topOverlay } from './overlayHistory';
+import { backAction, topOverlay } from './overlayHistory';
 
 describe('topOverlay', () => {
   it('is empty when nothing is open', () => {
@@ -13,5 +13,20 @@ describe('topOverlay', () => {
     expect(topOverlay({ game: true, deleteGame: true })).toBe('deleteGame');
     expect(topOverlay({ play: true, deletePlay: true, deleteGame: true })).toBe('deletePlay');
     expect(topOverlay({ gameForm: true, scan: true })).toBe('scan');
+  });
+});
+
+describe('backAction', () => {
+  it('closes the top overlay before anything else', () => {
+    expect(backAction('gameForm', true)).toBe('closeOverlay');
+    expect(backAction('deletePlay', false)).toBe('closeOverlay');
+  });
+
+  it('returns to the home tab from another tab', () => {
+    expect(backAction(null, false)).toBe('homeTab');
+  });
+
+  it('leaves the app only from the home tab with nothing open', () => {
+    expect(backAction(null, true)).toBe('leaveApp');
   });
 });
