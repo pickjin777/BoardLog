@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { signInWithGoogleMock, visible } from './helpers';
+import { shotPath, signInWithGoogleMock, visible } from './helpers';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -17,7 +17,7 @@ test('Google sign-in is off without a client id, and chest skins follow the veri
   await expect(page.locator('#auth-google-note')).toContainText('아직 설정하지 않았어요');
   await expect(page.locator('#auth-guest-btn')).toBeEnabled();
   await expect(page.locator('#auth-modal-backdrop > div')).toHaveCSS('opacity', '1');
-  await page.screenshot({ path: '/opt/cursor/artifacts/google-login-390.png' });
+  await page.screenshot({ path: shotPath('google-login-390.png') });
   await page.locator('#auth-modal-close-btn').click();
 
   await page.locator('#nav-tab-mypage').click();
@@ -54,5 +54,5 @@ test('Google sign-in is off without a client id, and chest skins follow the veri
   await expect(ownerCream).toBeEnabled();
   await expect(page.getByText('Google 계정으로 로그인했습니다')).toBeHidden({ timeout: 6000 });
   await page.locator('#mypage-storage-status').scrollIntoViewIfNeeded();
-  await page.screenshot({ path: '/opt/cursor/artifacts/google-mypage-390.png' });
+  await page.screenshot({ path: shotPath('google-mypage-390.png') });
 });

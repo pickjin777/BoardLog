@@ -1,9 +1,5 @@
-import { mkdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { signInWithGoogleMock } from './helpers';
-
-const shots = '/opt/cursor/artifacts';
-mkdirSync(shots, { recursive: true });
+import { shotPath, signInWithGoogleMock } from './helpers';
 
 test('admin stays closed for a guest and a nickname, and opens a catalog workshop for the owner', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -68,7 +64,7 @@ test('admin stays closed for a guest and a nickname, and opens a catalog worksho
   ] as const) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: `${shots}/${name}.png` });
+    await page.screenshot({ path: shotPath(`${name}.png`) });
   }
 
   await page.locator('#admin-nav-notices').click();

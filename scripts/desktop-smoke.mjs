@@ -6,7 +6,7 @@ import { _electron as electron } from '@playwright/test';
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const electronPath = require('electron');
-const shot = process.env.BOARDLOG_SMOKE_SHOT ?? '/opt/cursor/artifacts/desktop-smoke.png';
+const shot = process.env.BOARDLOG_SMOKE_SHOT ?? path.join(root, 'test-results', 'desktop-smoke.png');
 
 const app = await electron.launch({
   executablePath: electronPath,
