@@ -3,7 +3,7 @@ import { hasText, visible } from './helpers';
 
 test('public policy pages need no login and switch between Korean and English', async ({ page }) => {
   await page.goto('/privacy', { waitUntil: 'networkidle' });
-  await visible('개인정보 제목', page.getByRole('heading', { name: '개인정보처리방침' }));
+  await visible('개인정보 제목', page.getByRole('heading', { name: '개인정보 처리방침' }));
   await hasText('개발자', page.locator('main'), '진상두');
   await page.getByRole('button', { name: 'English' }).click();
   await visible('영어 제목', page.getByRole('heading', { name: 'Privacy policy' }));

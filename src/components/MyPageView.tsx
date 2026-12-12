@@ -392,14 +392,14 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
         )}
         <a
           id="mypage-privacy-policy-link"
-          href="/privacy"
+          href="/privacy.html"
           className="btn-cream flex min-h-12 items-center justify-center px-3 text-xs"
         >
           {t('legal.privacyButton')}
         </a>
         <a
           id="mypage-terms-link"
-          href="/terms"
+          href="/terms.html"
           className="btn-cream flex min-h-12 items-center justify-center px-3 text-xs"
         >
           {t('legal.termsButton')}
@@ -497,7 +497,7 @@ export const MyPageView: React.FC<MyPageViewProps> = ({ onOpenAuth, onOpenCatalo
       </button>
       <a
         id="mypage-account-deletion-link"
-        href="/account-deletion/"
+        href="/account-deletion/index.html"
         className="flex min-h-12 items-center justify-center text-center text-[11px] font-bold text-[#636E72] underline underline-offset-2"
       >
         {t('mypage.deletionPage')}

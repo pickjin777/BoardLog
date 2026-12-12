@@ -37,12 +37,17 @@ function readNativePackageEnabled(): boolean {
   return nativePackageEnabled(readFileSync('android/gradle.properties', 'utf8'));
 }
 
-/** Static policy pages live in public/. Accept the path with or without a trailing slash. */
+/** Static policy pages live in public/. Serve the short addresses the way vercel.json does. */
 function legalPageRoutes(): Plugin {
-  const pages = new Set(['/privacy', '/terms', '/account-deletion']);
+  const pages = new Map([
+    ['/privacy', '/privacy.html'],
+    ['/terms', '/terms.html'],
+    ['/account-deletion', '/account-deletion/']
+  ]);
   const redirect = (req: { url?: string }, _res: unknown, next: () => void) => {
-    const path = req.url?.split('?')[0];
-    if (path && pages.has(path)) req.url = `${path}/${req.url?.includes('?') ? `?${req.url.split('?')[1]}` : ''}`;
+    const [path, query] = (req.url ?? '').split('?');
+    const target = pages.get(path);
+    if (target) req.url = query === undefined ? target : `${target}?${query}`;
     next();
   };
   return {
