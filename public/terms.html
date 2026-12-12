@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>보드로그 이용약관</title>
     <meta name="description" content="보드로그 이용약관. 시행일 2026-11-24." />
-    <link rel="canonical" href="https://board-log.vercel.app/terms.html" />
+    <link rel="canonical" href="https://board-log.vercel.app/terms" />
     <style>
       :root { color-scheme: dark; }
       body {
@@ -22,10 +22,20 @@
       a { color: #e2b657; }
       .card { background: #f6ebd4; color: #1c160e; border-radius: 16px; padding: 1rem 1.1rem; }
       .card a { color: #6b4423; }
+      .switch { display: flex; gap: 0.5rem; margin: 0 0 1.25rem; }
+      .switch button { min-height: 2.75rem; border: 0; border-radius: 999px; padding: 0 1rem; background: #2c3c56; color: #f6ebd4; font-weight: 700; }
+      .switch button[aria-pressed="true"] { background: #e2b657; color: #1a1408; }
+      .note { color: #e4d3b4; font-size: 0.9rem; }
+      [hidden] { display: none !important; }
     </style>
   </head>
   <body>
     <main>
+      <div class="switch">
+        <button type="button" data-set-lang="ko">한국어</button>
+        <button type="button" data-set-lang="en">English</button>
+      </div>
+      <section data-lang="ko">
       <h1>보드로그 이용약관</h1>
       <p>시행일: 2026-11-24</p>
 
@@ -80,7 +90,22 @@
         <p>진상두 (픽진)<br />이메일: <a href="mailto:pickjin777@gmail.com">pickjin777@gmail.com</a><br />주소: 경기도 군포시 번영로 314 4층 공유오피스1호</p>
       </div>
       <p>시행일: 2026-11-24</p>
+      </section>
+      <section data-lang="en" hidden>
+        <p class="note">This English text is a summary. The Korean terms above are the full terms, and the Korean text applies if the two differ.</p>
+        <h1>Terms of use</h1>
+        <p>BoardLog keeps a board-game collection and a play log on this device. The developer is Sangdu Jin (진상두). Contact is pickjin777@gmail.com.</p>
+        <h2>Records</h2>
+        <p>Games, records, names, scores, places, notes, and photos stay on this device. Continuing with Google also keeps the verified email, name, profile photo address, and account id on this device. The website and the Android app do not sync. There is no server account.</p>
+        <h2>Photos</h2>
+        <p>A photo is sent only after you choose 14 or older, turn photo recognition on, and check the consent box. If the server has a key, the photo goes to Google Gemini through the BoardLog server. If it does not, the photo goes directly to Google Gemini with the key saved on this device. That key is not on the server and not in a backup. BoardLog does not store the photo.</p>
+        <h2>Ads and sharing</h2>
+        <p>The version offered on Play has no ads and no in-app purchases. A share link contains the game, date, place, and the names and scores of the people who played. You choose who receives it.</p>
+        <h2>Support</h2>
+        <p>Support is offered in Korean and English only. Screens in other languages are for reference, and replies are sent only in Korean or English. Deletion is described on the <a href="/account-deletion/index.html">account deletion</a> page and on My page in the app.</p>
+      </section>
       <p><a href="/privacy.html">개인정보 처리방침</a> · <a href="/">보드로그로 돌아가기</a></p>
     </main>
+    <script src="/legal.js"></script>
   </body>
 </html>

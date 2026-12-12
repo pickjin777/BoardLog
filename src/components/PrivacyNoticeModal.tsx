@@ -128,14 +128,14 @@ export const PrivacyNoticeModal: React.FC<PrivacyNoticeModalProps> = ({ isOpen, 
             href="/privacy.html"
             className="btn-cream flex min-h-12 items-center justify-center px-3 text-xs"
           >
-            개인정보처리방침
+            {t('legal.policyLink')}
           </a>
           <a
             id="terms-link"
             href="/terms.html"
             className="btn-cream flex min-h-12 items-center justify-center px-3 text-xs"
           >
-            이용약관
+            {t('legal.termsButton')}
           </a>
         </div>
       </div>
