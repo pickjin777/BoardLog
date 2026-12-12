@@ -76,23 +76,59 @@ export function seedMatchesQuery(game: SeedGame, rawQuery: string): boolean {
   return matchesAnyTitle(game, query) || game.genre.some((tag) => tag.toLowerCase().includes(query));
 }
 
+interface PreparedLabel {
+  full: string;
+  tokens: string[];
+}
+
+/**
+ * Seed names reduced once per game. Normalizing every name of about 300 games for every
+ * photographed title made one lookup take tens of milliseconds and the full seed test time out.
+ */
+const preparedLabels = new WeakMap<TitleFields, PreparedLabel[]>();
+
+function labelsFor(game: TitleFields): PreparedLabel[] {
+  const cached = preparedLabels.get(game);
+  if (cached) return cached;
+  const labels = seedNames(game).map((raw) => ({
+    full: normalizeTitle(raw),
+    tokens: raw
+      .split(/[\s/,:()[\]]+/)
+      .map(normalizeTitle)
+      .filter((token) => token.length >= 4)
+  }));
+  preparedLabels.set(game, labels);
+  return labels;
+}
+
+/** No edit distance can score two strings higher than their length gap allows. */
+function similarityCeiling(a: string, b: string): number {
+  const longest = Math.max(a.length, b.length);
+  if (longest === 0) return 1;
+  return 1 - Math.abs(a.length - b.length) / longest;
+}
+
 /**
  * A photographed English name is often the first word of titleEn ("Rummikub" on a box
  * whose list entry is "Rummikub Classic") or a name kept in aliases ("Spot It" for Dobble).
  * A whole-word hit scores just under an exact full-title hit, so the base game still wins
  * when the query is that game's own title.
+ *
+ * `floor` is a score that cannot change the outcome; candidates that cannot beat it skip
+ * the edit-distance work.
  */
-function scoreLabel(query: string, raw: string): number {
-  const full = normalizeTitle(raw);
-  if (full.length === 0) return 0;
-  const direct = similarity(query, full);
-  if (direct === 1) return 1;
+function scoreLabel(query: string, label: PreparedLabel, floor: number): number {
+  if (label.full.length === 0) return 0;
+  if (label.full === query) return 1;
 
-  let score = direct;
-  for (const part of raw.split(/[\s/,:()[\]]+/)) {
-    const token = normalizeTitle(part);
-    if (token.length < 4) continue;
-    score = Math.max(score, token === query ? 0.99 : similarity(query, token));
+  let score = 0;
+  if (similarityCeiling(query, label.full) > floor) score = similarity(query, label.full);
+  for (const token of label.tokens) {
+    if (token === query) {
+      score = Math.max(score, 0.99);
+      continue;
+    }
+    if (similarityCeiling(query, token) > Math.max(floor, score)) score = Math.max(score, similarity(query, token));
   }
   return score;
 }
@@ -105,16 +141,20 @@ export function findSeedMatch(rawTitle: string, seeds: SeedGame[]): SeedMatch | 
   // as the start of a longer title, so a short query may only hit an exact normalized title.
   if (query.length < 2) {
     for (const game of seeds) {
-      if (seedNames(game).some((name) => normalizeTitle(name) === query)) return { game, score: 1 };
+      if (labelsFor(game).some((label) => label.full === query)) return { game, score: 1 };
     }
     return null;
   }
 
+  // A game only replaces the current best with a strictly higher score, and nothing under
+  // the threshold is ever returned, so scores at or below this floor change nothing.
   let best: SeedMatch | null = null;
   for (const game of seeds) {
+    const floor = Math.max(best?.score ?? 0, MATCH_THRESHOLD - Number.EPSILON);
     let score = 0;
-    for (const name of seedNames(game)) {
-      score = Math.max(score, scoreLabel(query, name));
+    for (const label of labelsFor(game)) {
+      score = Math.max(score, scoreLabel(query, label, Math.max(floor, score)));
+      if (score === 1) break;
     }
     if (!best || score > best.score) best = { game, score };
   }

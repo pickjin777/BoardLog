@@ -1,7 +1,17 @@
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, type Locator, type Page } from '@playwright/test';
 
 export const BASE_URL = 'http://localhost:4173';
 export const MOBILE = { width: 420, height: 900 };
+
+/** Screenshots for review. Set BOARDLOG_SHOTS_DIR to collect them elsewhere. */
+export const SHOTS_DIR = process.env.BOARDLOG_SHOTS_DIR ?? join('test-results', 'screenshots');
+
+export function shotPath(name: string): string {
+  mkdirSync(SHOTS_DIR, { recursive: true });
+  return join(SHOTS_DIR, name);
+}
 
 /** Only the fields the specs read; the app stores more. */
 export interface Row {
