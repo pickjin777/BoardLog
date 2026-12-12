@@ -25,3 +25,15 @@ export function topOverlay(open: Partial<Record<OverlayName, boolean>>): Overlay
   }
   return null;
 }
+
+export type BackAction = 'closeOverlay' | 'homeTab' | 'leaveApp';
+
+/**
+ * What the Android back button does. It closes the top overlay first,
+ * then returns to the home tab, and only then leaves the app.
+ */
+export function backAction(overlay: OverlayName | null, onHomeTab: boolean): BackAction {
+  if (overlay) return 'closeOverlay';
+  if (!onHomeTab) return 'homeTab';
+  return 'leaveApp';
+}

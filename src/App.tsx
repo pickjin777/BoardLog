@@ -6,7 +6,8 @@ import type { UserGame, PlayRecord, GameOwnershipStatus, MyGameResult, TabType }
 import { ToastProvider, useToast } from './context/ToastContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { track } from './services/analytics';
-import { topOverlay, type OverlayName } from './utils/overlayHistory';
+import { backAction, topOverlay, type OverlayName } from './utils/overlayHistory';
+import { isNativeShell } from './utils/nativeShell';
 import { storage } from './services/storage';
 import { Navbar } from './components/Navbar';
 import { BottomNav } from './components/BottomNav';
@@ -213,6 +214,38 @@ const MainApp: React.FC = () => {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, [overlay, closeOverlay]);
+
+  const activeTabRef = useRef(activeTab);
+  activeTabRef.current = activeTab;
+
+  // Android back: without a listener the activity finishes and the app closes
+  // even when a sheet is open. Close the sheet, then go home, then leave.
+  useEffect(() => {
+    if (!isNativeShell()) return;
+    let removed = false;
+    let remove: (() => void) | undefined;
+    void import('@capacitor/app').then(({ App: NativeApp }) =>
+      NativeApp.addListener('backButton', () => {
+        const action = backAction(overlayRef.current, activeTabRef.current === 'home');
+        if (action === 'closeOverlay') {
+          const current = overlayRef.current;
+          if (pushedOverlay.current) history.back();
+          else if (current) closeOverlay(current);
+        } else if (action === 'homeTab') {
+          setActiveTab('home');
+        } else {
+          void NativeApp.minimizeApp();
+        }
+      }).then((handle) => {
+        if (removed) void handle.remove();
+        else remove = () => void handle.remove();
+      })
+    );
+    return () => {
+      removed = true;
+      remove?.();
+    };
+  }, [closeOverlay]);
 
   const syncProgress = useCallback(
     (nextGames: UserGame[], nextPlays: PlayRecord[], patch?: (state: CollectorState) => CollectorState) => {
