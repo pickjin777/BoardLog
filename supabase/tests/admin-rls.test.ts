@@ -10,6 +10,10 @@ const GRANTS = readFileSync(
   new URL('../../supabase/migrations/20261205180000_admin_function_grants.sql', import.meta.url),
   'utf8'
 );
+const HIDDEN = readFileSync(
+  new URL('../../supabase/migrations/20261215120000_catalog_hidden_read.sql', import.meta.url),
+  'utf8'
+);
 
 const ADMIN = '11111111-1111-4111-8111-111111111111';
 const OTHER = '22222222-2222-4222-8222-222222222222';
@@ -33,7 +37,7 @@ function tableRows(result: { rows: unknown[] }): Record<string, unknown>[] {
 
 describe('admin RLS', () => {
   it('rejects destructive migration text', () => {
-    for (const text of [stripped(SQL), stripped(GRANTS)]) {
+    for (const text of [stripped(SQL), stripped(GRANTS), stripped(HIDDEN)]) {
       expect(text).not.toMatch(/\bDROP\b/i);
       expect(text).not.toMatch(/\bRENAME\b/i);
       expect(text).not.toMatch(/\bALTER\b[^;]*\bTYPE\b/i);
@@ -75,6 +79,7 @@ describe('admin RLS', () => {
       )[0]
     ).toMatchObject({ ok: true });
     await db.exec(GRANTS);
+    await db.exec(HIDDEN);
     await db.exec(`
         insert into auth.users (id, email, email_confirmed_at) values
           ('${ADMIN}', 'pickjin777@gmail.com', now()),
@@ -136,10 +141,33 @@ describe('admin RLS', () => {
         insert into announcements (title, body, starts_at, published)
         values ('공개', '지금', now(), true)
       `);
+    await db.exec(`
+        insert into catalog_entries (id, title_mode, title, title_en, hidden)
+        values ('cat-hidden00001', 'en', 'Secret', 'Secret', true)
+      `);
+    await fails(() =>
+      db.exec(`
+          insert into catalog_entries (id, title_mode, title, title_en, min_players, max_players)
+          values ('cat-neg00000001', 'en', 'Nope', 'Nope', -1, 2)
+        `)
+    );
+    await fails(() =>
+      db.exec(`
+          insert into catalog_entries (id, title_mode, title, title_en, play_time)
+          values ('cat-time0000001', 'en', 'Nope', 'Nope', 0)
+        `)
+    );
+    await fails(() =>
+      db.exec(`
+          insert into catalog_entries (id, title_mode, title, title_en, play_time)
+          values ('cat-time0000002', 'en', 'Nope', 'Nope', 9999)
+        `)
+    );
 
     await asRole('anon', null);
     const catalog = await db.query(`select id from catalog_entries order by id`);
     expect(tableRows(catalog).map((row) => row.id)).toEqual(['cat-azul000001', 'cat-img00000002']);
+    expect(tableRows(catalog).map((row) => row.id)).not.toContain('cat-hidden00001');
     await fails(() =>
       db.exec(
         `insert into catalog_entries (id, title_mode, title, title_en) values ('cat-anon0000001', 'en', 'Nope', 'Nope')`
@@ -169,6 +197,7 @@ describe('admin RLS', () => {
     await fails(() => db.query(`select public.is_boardlog_admin()`));
 
     await asRole('authenticated', OTHER);
+    expect(tableRows(await db.query(`select id from catalog_entries where id = 'cat-hidden00001'`))).toEqual([]);
     await fails(() => db.exec(`select public.record_usage('${HASH_A}', 1, 1)`));
     expect((await db.query(`select public.admin_probe() as ok`)).rows[0]).toMatchObject({ ok: false });
     await fails(() => db.query(`select public.admin_usage_summary()`));
@@ -196,6 +225,9 @@ describe('admin RLS', () => {
     expect((await db.query(`select status from support_requests`)).rows).toEqual([{ status: 'in_progress' }]);
     const drafts = await db.query(`select title from announcements order by title`);
     expect(tableRows(drafts).map((row) => row.title)).toEqual(['공개', '초안']);
+    expect(
+      tableRows(await db.query(`select id from catalog_entries where hidden = true`)).map((row) => row.id)
+    ).toEqual(['cat-hidden00001']);
 
     await asRole('authenticated', UNCONFIRMED);
     expect((await db.query(`select public.admin_probe() as ok`)).rows[0]).toMatchObject({ ok: false });

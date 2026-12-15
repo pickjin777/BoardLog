@@ -7,7 +7,7 @@ import {
   usageSummaryFromRow
 } from '../../utils/adminRecords';
 import type { Announcement, SupportRequest, SupportStatus, UsageSummary } from '../../utils/adminRecords';
-import type { CatalogEntry } from '../../utils/catalogDraft';
+import { catalogDeleteFilter, type CatalogEntry } from '../../utils/catalogDraft';
 import { adminAccessToken, cloudCall, cloudGet, cloudSend } from './session';
 
 async function token(): Promise<string | null> {
@@ -35,6 +35,8 @@ export async function fetchAdminCatalog(): Promise<CatalogEntry[] | null> {
 export async function publishCatalog(entries: readonly CatalogEntry[]): Promise<boolean> {
   const access = await token();
   if (!access) return false;
+  const filter = catalogDeleteFilter(entries.map((entry) => entry.id));
+  if (!filter) return false;
   if (entries.length > 0) {
     const saved = await cloudSend(
       '/rest/v1/catalog_entries?on_conflict=id',
@@ -45,8 +47,6 @@ export async function publishCatalog(entries: readonly CatalogEntry[]): Promise<
     );
     if (!saved) return false;
   }
-  const keep = entries.map((entry) => entry.id).join(',');
-  const filter = keep.length > 0 ? `id=not.in.(${keep})` : 'id=not.is.null';
   return cloudSend(`/rest/v1/catalog_entries?${filter}`, 'DELETE', access, null);
 }
 

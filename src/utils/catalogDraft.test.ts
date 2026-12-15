@@ -3,6 +3,7 @@ import type { SeedGame } from '../types';
 import {
   applyCatalogOverlay,
   blankCatalogEntry,
+  catalogDeleteFilter,
   catalogIssues,
   CATALOG_FORMAT,
   CATALOG_VERSION,
@@ -35,6 +36,17 @@ function file(games: CatalogEntry[]) {
 function messages(games: CatalogEntry[], seeds: { id: string; labels: string[] }[] = []) {
   return catalogIssues(file(games), seeds).map((item) => item.message);
 }
+
+describe('catalog delete filter', () => {
+  it('builds an id list only from catalog ids', () => {
+    expect(catalogDeleteFilter([])).toBe('id=not.is.null');
+    expect(catalogDeleteFilter(['cat-azul000001', 'a'])).toBe('id=not.in.(cat-azul000001,a)');
+    expect(catalogDeleteFilter(['cat-azul000001', 'id),or'])).toBeNull();
+    expect(catalogDeleteFilter(['Ab'])).toBeNull();
+    expect(catalogDeleteFilter(['a,b'])).toBeNull();
+    expect(catalogDeleteFilter([''])).toBeNull();
+  });
+});
 
 describe('catalog draft', () => {
   it('accepts an english title and strips extra fields', () => {
