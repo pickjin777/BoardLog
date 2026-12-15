@@ -10,6 +10,7 @@ import {
   SCAN_THINKING_CONFIG
 } from '../src/utils/scanPrompt';
 import { isThinkingRejection, scanWithDeadline } from '../src/utils/scanTiming';
+import { takeScanQuota, type QuotaDecision, type ScanQuotaRequest } from './scanQuota';
 
 /**
  * Model ids retire while still appearing in the account's model list, so a single
@@ -88,10 +89,13 @@ interface IncomingImage {
   mimeType: string;
 }
 
-interface HandlerRequest {
+interface HandlerRequest extends ScanQuotaRequest {
   method?: string;
   body?: unknown;
-  headers?: { origin?: string | string[] };
+}
+
+export interface ScanHandlerDeps {
+  takeQuota?: (req: HandlerRequest) => Promise<QuotaDecision>;
 }
 
 interface HandlerResponse {
@@ -116,7 +120,7 @@ function applyNativeShellCors(req: HandlerRequest, res: HandlerResponse): void {
   res.setHeader('Access-Control-Allow-Origin', allow);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 }
 
 function readImages(body: unknown): IncomingImage[] | string {
@@ -149,7 +153,11 @@ export function isScanConfigured(apiKey: string | undefined): apiKey is string {
   return typeof apiKey === 'string' && apiKey.trim().length > 0;
 }
 
-export default async function handler(req: HandlerRequest, res: HandlerResponse): Promise<void> {
+export default async function handler(
+  req: HandlerRequest,
+  res: HandlerResponse,
+  deps?: ScanHandlerDeps
+): Promise<void> {
   applyNativeShellCors(req, res);
   if (req.method === 'OPTIONS') {
     if (nativeShellAllowOrigin(req.headers?.origin)) {
@@ -182,6 +190,26 @@ export default async function handler(req: HandlerRequest, res: HandlerResponse)
   const images = readImages(req.body);
   if (typeof images === 'string') {
     res.status(400).json({ error: images, code: 'VALIDATION' });
+    return;
+  }
+
+  // The shared counter is checked before any provider call. A store outage refuses
+  // the scan: letting it through would remove the daily cap whenever the store is down.
+  let decision: QuotaDecision;
+  try {
+    decision = await (deps?.takeQuota ?? takeScanQuota)(req);
+  } catch {
+    decision = 'unavailable';
+  }
+  if (decision === 'limit') {
+    res.status(429).json({ error: '오늘 사진 인식을 모두 썼어요.', code: 'DAILY_LIMIT' });
+    return;
+  }
+  if (decision !== 'allow') {
+    res.status(503).json({
+      error: '지금은 사진 인식을 쓸 수 없어요. 잠시 후 다시 시도해 주세요.',
+      code: 'QUOTA_UNAVAILABLE'
+    });
     return;
   }
 

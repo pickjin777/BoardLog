@@ -34,7 +34,8 @@ export default defineConfig({
         'src/utils/adminGate.ts': { branches: 100 },
         'src/utils/adminRecords.ts': { branches: 100 },
         'src/utils/cloudSession.ts': { branches: 100 },
-        'src/utils/subjectHash.ts': { branches: 100 }
+        'src/utils/subjectHash.ts': { branches: 100 },
+        'src/utils/scanQuota.ts': { branches: 100 }
       }
     }
   }

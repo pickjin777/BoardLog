@@ -131,7 +131,8 @@ RLS 정책:
 | `src/services/analytics.ts` | GA4 불러오기와 이벤트 전송(`initAnalytics`, `track`). 허용 목록 검사는 `src/utils/analyticsEvents.ts`(순수 함수, 분기 100% 게이트). `backup_upload_result`, `app_error`는 해당 기능을 만들 때 추가(D-036) | ID 없으면 무동작 |
 | `src/utils/thumbnail.ts` | 400px 축소본 생성 | 기존 `imageCompressor` 재사용 |
 | `src/utils/apiOrigin.ts` | 네이티브 껍데기의 `/api`를 운영 출처로 바꿈(D-046). 웹은 상대 경로 유지 | 순수 함수 |
-| `api/delete-account.ts` | 계정 삭제(관리자 권한) | 서비스 역할 키 보유 유일 지점 |
+| `api/delete-account.ts` | 계정 삭제(관리자 권한) | 서비스 역할 키를 쓰는 곳 |
+| `api/scanQuota.ts` | 서버 사진 인식 하루 10회(D-062). HMAC만 `scan_quota`에 증가 | 서비스 역할 키. 클라이언트에 없음 |
 
 ## 8. 환경변수
 
@@ -140,8 +141,8 @@ RLS 정책:
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | 클라이언트(공개 가능) | Supabase 연결. RLS가 보호 |
 | `VITE_GA_MEASUREMENT_ID` | 클라이언트 | GA4. 없으면 측정 안 함 |
 | `VITE_GOOGLE_WEB_CLIENT_ID` | 클라이언트(공개) | Google 로그인 웹 클라이언트 ID (D-060). 없으면 버튼이 꺼지고 게스트만 된다. 비밀이 아니다. 안드로이드 클라이언트 ID는 넣지 않는다 |
-| `SUPABASE_SERVICE_ROLE_KEY` | Vercel 서버 전용 | `api/delete-account.ts`만 사용 |
-| `SUPABASE_URL` | Vercel 서버 | 위 함수용 |
+| `SUPABASE_SERVICE_ROLE_KEY` | Vercel 서버 전용 | `api/delete-account.ts`, `api/scanQuota.ts`(D-062). 클라이언트에 없음 |
+| `SUPABASE_URL` | Vercel 서버 | 위 함수용. 사진 인식 한도는 이 값이 없으면 Gemini를 호출하지 않는다 |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Vercel 서버(기존) | 사진 인식 |
 | `VITE_CLOUD_PUBLIC` | 클라이언트 | `true`일 때만 클라우드 기능을 모든 사용자에게 표시(D-032) |
 | `VITE_ADMOB_ENABLED` | 클라이언트 | 문자열 `true`이고 `boardlog.monetization=true`일 때만 네이티브 껍데기에서 AdMob 샘플 초기화. 기본 빌드는 플러그인 JS를 넣지 않음(D-046, D-048) |
@@ -161,6 +162,8 @@ RLS 정책:
 Supabase 변수가 없으면 클라우드 모듈은 로드되지 않고, 클라우드 관련 메뉴도 표시하지 않는다. 기기 기록 기능은 그대로 동작한다.
 
 D-061의 관리 기능도 같은 두 공개 변수가 있을 때만 서버로 나간다. 없으면 `/admin`의 카탈로그 작업대(JSON 내보내기)만 기기에서 열리고, 공지·문의·집계는 요청을 만들지 않는다. 서비스 역할 키는 이 기능이 쓰지 않는다. 스키마는 `supabase/migrations/20261205120000_admin_console.sql`이다. 운영 적용은 소유자가 `supabase db push`로 한다(D-034).
+
+D-062의 사진 인식 한도는 서버 변수 `SUPABASE_URL`과 `SUPABASE_SERVICE_ROLE_KEY`가 있을 때만 센다. 없거나 저장소가 응답하지 않으면 `POST /api/scan-games`는 Gemini를 호출하지 않고 503을 준다. 스키마는 `supabase/migrations/20261215170000_scan_daily_quota.sql`이며, 운영 적용은 소유자가 한다. 마이그레이션을 적용하기 전에 환경변수만 넣으면 호출은 막힌 채로 남는다.
 
 ### 8.2 출시 패키지의 광고·결제 (D-048)
 
