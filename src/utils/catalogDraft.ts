@@ -69,6 +69,19 @@ const LICENSE_ALIASES: Record<string, ImageLicense> = {
   'CC BY SA': 'CC-BY-SA'
 };
 
+/**
+ * PostgREST `in` filters are one string. Only a catalog id may be interpolated.
+ * An empty list deletes every row, which is how an empty publish clears the table.
+ * Returns null when any id could change the filter's meaning.
+ */
+export function catalogDeleteFilter(ids: readonly string[]): string | null {
+  if (ids.length === 0) return 'id=not.is.null';
+  for (const id of ids) {
+    if (!ID_RE.test(id)) return null;
+  }
+  return `id=not.in.(${ids.join(',')})`;
+}
+
 export function newCatalogId(): string {
   const raw = crypto.randomUUID().replace(/-/g, '').slice(0, 12);
   return `cat-${raw}`;
