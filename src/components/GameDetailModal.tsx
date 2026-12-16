@@ -23,7 +23,9 @@ import { formatDuration, formatLocaleDate, formatPlayerLabel, formatWon } from '
 import { conditionLabel, genreLabel, ownershipLabel, resultLabelOrRaw } from '../i18n/labels';
 import { getOwnershipBadgeColor } from './GameCard';
 import { useToast } from '../context/ToastContext';
+import { COMMONS_DETAIL_WIDTH } from '../utils/commonsImage';
 import { coverLabels } from '../utils/temporaryCover';
+import { CoverAttribution } from './CoverAttribution';
 import { CoverImage } from './CoverPlaceholder';
 import { useGameTitle } from './useGameTitle';
 import { useDialogA11y } from './useDialogA11y';
@@ -141,6 +143,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
                   credit={game.imageCredit}
                   alt={primary}
                   fit="contain"
+                  thumbWidth={COMMONS_DETAIL_WIDTH}
                   className="h-full w-full"
                 />
               </div>
@@ -193,8 +196,8 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               </div>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="text-xl font-black leading-tight text-[#1E272E]">{primary}</h2>
-                  {secondary && <p className="text-xs text-[#636E72]">{secondary}</p>}
+                  <h2 className="text-xl font-black leading-tight text-[#F6EBD4]">{primary}</h2>
+                  {secondary && <p className="text-xs text-[#E4D3B4]">{secondary}</p>}
                 </div>
                 <span id="game-detail-play-count" className="shrink-0 text-xs font-bold text-[#E2B657]">
                   {t('game.plays', { count: game.playCount || 0 })}
@@ -202,6 +205,15 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
               </div>
             </div>
           </div>
+          {game.imageUrl.trim() ? (
+            <CoverAttribution
+              id="game-detail-attribution"
+              credit={game.imageCredit}
+              license={game.imageLicense}
+              source={game.imageSource}
+              className="shrink-0 border-b border-[#E9ECEF] bg-[#F6EBD4] px-4 py-1.5"
+            />
+          ) : null}
 
           {/* Details Scroll Area */}
           <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">

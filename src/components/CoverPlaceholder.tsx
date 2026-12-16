@@ -1,4 +1,5 @@
 import { useState, type FC, type ReactNode } from 'react';
+import { COMMONS_SHELF_WIDTH, commonsThumbnailUrl } from '../utils/commonsImage';
 import { chestSpecFor, layoutCoverTitle, TEMPORARY_COVER_NOTICE, type ChestSpec } from '../utils/temporaryCover';
 
 interface CoverPlaceholderProps {
@@ -512,10 +513,12 @@ interface CoverImageProps {
   labels?: readonly string[] | null;
   className?: string;
   alt?: string;
-  /** Author and license, shown on the cover when the image is reusable. */
+  /** Author, kept on the image tooltip. The visible license line is CoverAttribution. */
   credit?: string;
   /** cover fills the box. contain keeps the whole picture inside it. */
   fit?: 'cover' | 'contain';
+  /** Commons thumb width. Lists use the shelf default. The detail cover asks for a larger one. */
+  thumbWidth?: number;
 }
 
 export const CoverImage: FC<CoverImageProps> = ({
@@ -526,32 +529,38 @@ export const CoverImage: FC<CoverImageProps> = ({
   className = '',
   alt = '',
   credit = '',
-  fit = 'cover'
+  fit = 'cover',
+  thumbWidth = COMMONS_SHELF_WIDTH
 }) => {
   const trimmed = imageUrl?.trim() ?? '';
   const creditText = credit.trim();
-  const [failedSrc, setFailedSrc] = useState('');
-  if (!trimmed || failedSrc === trimmed) {
+  const thumb = trimmed ? commonsThumbnailUrl(trimmed, thumbWidth) : '';
+  const [failedThumb, setFailedThumb] = useState('');
+  const [failedFull, setFailedFull] = useState('');
+  if (!trimmed || failedFull === trimmed) {
     return <CoverPlaceholder title={title} koreanName={koreanName} labels={labels} className={className} fit={fit} />;
   }
+  const src = failedThumb === thumb && thumb !== trimmed ? trimmed : thumb;
+  // Size the box, not only the img. A full-width wrapper was covering the title beside a small thumb.
   const frame =
-    fit === 'contain' ? 'relative flex h-full w-full items-center justify-center' : 'relative block h-full w-full';
-  const imageClass = fit === 'contain' ? `max-h-full max-w-full object-contain ${className}` : className;
+    fit === 'contain'
+      ? `relative flex items-center justify-center overflow-hidden ${className}`
+      : `relative block overflow-hidden ${className}`;
+  const imageClass = fit === 'contain' ? 'max-h-full max-w-full object-contain' : 'h-full w-full object-cover';
   return (
     <span className={frame}>
       <img
-        src={trimmed}
+        src={src}
         alt={alt}
         title={creditText || undefined}
         referrerPolicy="no-referrer"
         className={imageClass}
-        onError={() => setFailedSrc(trimmed)}
+        onError={() => {
+          // State only. A remote fallback assigned here once looped in production.
+          if (src !== trimmed) setFailedThumb(thumb);
+          else setFailedFull(trimmed);
+        }}
       />
-      {creditText ? (
-        <span className="absolute inset-x-0 bottom-0 truncate bg-black/60 px-1 py-0.5 text-left text-[8px] leading-tight text-white">
-          {creditText}
-        </span>
-      ) : null}
     </span>
   );
 };

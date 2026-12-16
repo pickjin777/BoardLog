@@ -3,6 +3,14 @@ import { gameRow, playRow, putRows, requireUid, visible } from './helpers';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
+function daysAgo(days: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}.${month}.${day}`;
+}
+
 async function skipChest(page: Page) {
   const skip = page.locator('#treasure-skip-btn');
   if (await skip.isVisible()) await skip.click();
@@ -29,7 +37,7 @@ test('home rails use real games and stay hidden when there is nothing to show', 
     },
     {
       store: 'plays',
-      row: { ...playRow('rail-play-new', uid, 'rail-recent', '최근게임', true), date: '2026.11.12' }
+      row: { ...playRow('rail-play-new', uid, 'rail-recent', '최근게임', true), date: daysAgo(5) }
     },
     {
       store: 'plays',

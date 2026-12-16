@@ -4,7 +4,7 @@ import type { PlayRecord, UserGame } from '../types';
 import { applyImageFallback } from '../utils/imageFallback';
 import { memoryFace } from '../utils/memoryCard';
 import { labelsForGameTitle } from '../utils/temporaryCover';
-import { CoverPlaceholder } from './CoverPlaceholder';
+import { CoverImage, CoverPlaceholder } from './CoverPlaceholder';
 
 interface PlayCardProps {
   play: PlayRecord;
@@ -13,9 +13,33 @@ interface PlayCardProps {
   variant?: 'list' | 'sheet';
 }
 
-function MemoryPhoto({ url, title, labels }: { url: string | null; title: string; labels: readonly string[] }) {
-  if (!url) {
+function MemoryPhoto({
+  url,
+  title,
+  labels,
+  kind,
+  thumbWidth
+}: {
+  url: string | null;
+  title: string;
+  labels: readonly string[];
+  kind: 'photo' | 'game' | 'none';
+  thumbWidth?: number;
+}) {
+  if (!url || kind === 'none') {
     return <CoverPlaceholder title={title} labels={labels} className="h-full w-full" />;
+  }
+  if (kind === 'game') {
+    return (
+      <CoverImage
+        title={title}
+        imageUrl={url}
+        labels={labels}
+        alt=""
+        thumbWidth={thumbWidth}
+        className="h-full w-full object-cover"
+      />
+    );
   }
   return (
     <img
@@ -41,7 +65,13 @@ export const PlayCard: React.FC<PlayCardProps> = ({ play, games = [], onClick, v
             : 'h-40 w-full overflow-hidden rounded-lg bg-[#172033]'
         }
       >
-        <MemoryPhoto url={face.imageUrl} title={play.gameTitle} labels={labels} />
+        <MemoryPhoto
+          url={face.imageUrl}
+          title={play.gameTitle}
+          labels={labels}
+          kind={face.imageKind}
+          thumbWidth={variant === 'sheet' ? 160 : 640}
+        />
       </div>
       <div className={variant === 'sheet' ? 'min-w-0 flex-1 space-y-1' : 'mt-3 min-w-0 space-y-1.5'}>
         <p className="text-xs font-medium text-[#1C160E]">{t('play.memoryCard')}</p>

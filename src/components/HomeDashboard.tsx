@@ -95,7 +95,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 imageUrl={treasure.imageUrl}
                 labels={coverLabels(treasure)}
                 credit={treasure.imageCredit}
-                className="home-chest rounded-xl object-cover"
+                className="h-[84px] w-[min(28vw,96px)] shrink-0 rounded-xl object-cover"
               />
             </button>
           ) : (
