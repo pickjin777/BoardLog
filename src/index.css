@@ -913,11 +913,39 @@ button.google-sign-in-btn:disabled {
   container-type: size;
 }
 
+/* The stage is the 240×320 chest. cover fills the box; contain keeps the whole chest in view. */
+.cover-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 3 / 4;
+  transform: translate(-50%, -50%);
+  container-type: size;
+}
+
+.cover-placeholder[data-fit="cover"] .cover-stage {
+  width: max(100cqw, calc(100cqh * 0.75));
+}
+
+.cover-placeholder[data-fit="contain"] .cover-stage {
+  width: min(100cqw, calc(100cqh * 0.75));
+}
+
 .cover-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+}
+
+.cover-window {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  border-radius: calc(100cqw * 5 / 240);
 }
 
 .home-chest {

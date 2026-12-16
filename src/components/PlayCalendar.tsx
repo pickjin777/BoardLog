@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PlayRecord, UserGame } from '../types';
+import { COMMONS_CALENDAR_WIDTH } from '../utils/commonsImage';
 import { labelsForGameTitle } from '../utils/temporaryCover';
-import { CoverPlaceholder } from './CoverPlaceholder';
+import { CoverImage } from './CoverPlaceholder';
 import {
   anchorMonth,
   countPlaysByDate,
   dayAriaLabel,
+  dayCoverImage,
   dayCoverTitle,
   dayPhotoUrl,
   playsOnDate,
@@ -124,6 +126,7 @@ export function PlayCalendar({ plays, games = [], selectedDate, onSelectDate }: 
           const isToday = cell.year === today.year && cell.month === today.month && cell.day === today.day;
           const photo = cell.playCount > 0 ? dayPhotoUrl(plays, cell.key) : null;
           const coverTitle = photo ? null : dayCoverTitle(plays, cell.key);
+          const coverImage = coverTitle ? dayCoverImage(plays, cell.key) : '';
           const coverPlay = coverTitle
             ? playsOnDate(plays, cell.key).find((play) => play.gameTitle.trim() === coverTitle)
             : undefined;
@@ -140,9 +143,12 @@ export function PlayCalendar({ plays, games = [], selectedDate, onSelectDate }: 
             >
               <DayThumb url={photo} />
               {coverTitle && (
-                <CoverPlaceholder
+                <CoverImage
                   title={coverTitle}
+                  imageUrl={coverImage}
                   labels={labelsForGameTitle(coverTitle, coverPlay?.gameId, games)}
+                  alt=""
+                  thumbWidth={COMMONS_CALENDAR_WIDTH}
                   className="absolute inset-0"
                 />
               )}

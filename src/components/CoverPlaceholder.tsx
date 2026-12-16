@@ -1,6 +1,14 @@
-import { useState, type FC, type ReactNode } from 'react';
-import { COMMONS_SHELF_WIDTH, commonsThumbnailUrl } from '../utils/commonsImage';
-import { chestSpecFor, layoutCoverTitle, TEMPORARY_COVER_NOTICE, type ChestSpec } from '../utils/temporaryCover';
+import { useState, type CSSProperties, type FC } from 'react';
+import { COMMONS_DETAIL_WIDTH, COMMONS_SHELF_WIDTH, commonsThumbnailUrl } from '../utils/commonsImage';
+import {
+  chestSpecFor,
+  chestWindow,
+  COVER_NAMEPLATE,
+  layoutCoverTitle,
+  TEMPORARY_COVER_NOTICE,
+  type ChestSpec,
+  type CoverWindow
+} from '../utils/temporaryCover';
 
 interface CoverPlaceholderProps {
   title: string;
@@ -432,34 +440,54 @@ function Confetti() {
   );
 }
 
-function ChestArt({ spec, children }: { spec: ChestSpec; children: ReactNode }) {
+function ChestArt({ spec, showMark }: { spec: ChestSpec; showMark: boolean }) {
   return (
     <g>
       <ChestBody spec={spec} />
-      <Mark spec={spec} />
+      {showMark ? <Mark spec={spec} /> : null}
       {spec.stain ? <Stain /> : null}
       {spec.flashy ? <Confetti /> : null}
-      {children}
     </g>
   );
 }
 
-/**
- * Temporary chest cover. The Korean name sits on a cream nameplate on the chest front.
- * Publisher art stays out until they allow it. See TEMPORARY_COVER_NOTICE.
- */
-export const CoverPlaceholder: FC<CoverPlaceholderProps> = ({
-  title,
-  koreanName,
-  labels,
-  className = '',
-  fit = 'cover'
-}) => {
+const WINDOW_RADIUS = 5;
+
+function windowStyle(win: CoverWindow): CSSProperties {
+  return {
+    left: `${(win.x / 240) * 100}%`,
+    top: `${(win.y / 320) * 100}%`,
+    width: `${(win.width / 240) * 100}%`,
+    height: `${(win.height / 320) * 100}%`
+  };
+}
+
+/** Bands and bars that cross the picture, redrawn so the silhouette still reads. */
+function FaceLines({ spec }: { spec: ChestSpec }) {
+  const { shape, lid } = spec;
+  if (shape === 'gift') {
+    return (
+      <g>
+        <rect x="108" y="96" width="24" height="172" fill={lid} />
+        <rect x="48" y="150" width="144" height="22" fill={lid} />
+      </g>
+    );
+  }
+  if (shape === 'cage') return <path d="M78 128v132 M110 128v132 M150 128v132" stroke={lid} strokeWidth="8" />;
+  if (shape === 'temple') return <path d="M78 150v90 M120 140v100 M162 150v90" stroke={lid} strokeWidth="8" />;
+  if (shape === 'cube') {
+    return <path d="M120 156 V286 M48 124 L120 156 L192 124" stroke={lid} strokeWidth="6" fill="none" />;
+  }
+  return null;
+}
+
+function Nameplate({ spec, title, koreanName }: { spec: ChestSpec; title: string; koreanName?: string | null }) {
   const layout = layoutCoverTitle(title, koreanName);
-  const spec = chestSpecFor(labels);
   const lineHeight = layout.fontSize * 1.25;
   const block = layout.lines.length * lineHeight;
-  const firstBaseline = 240 - block / 2 + layout.fontSize * 0.72;
+  const mid = COVER_NAMEPLATE.y + COVER_NAMEPLATE.height / 2;
+  const firstBaseline = mid - block / 2 + layout.fontSize * 0.72;
+  const anchor = COVER_NAMEPLATE.x + COVER_NAMEPLATE.width / 2;
   const rows: { key: string; line: string; dy: number }[] = [];
   let prefix = '';
   layout.lines.forEach((line, index) => {
@@ -467,44 +495,117 @@ export const CoverPlaceholder: FC<CoverPlaceholderProps> = ({
     rows.push({ key: prefix, line, dy: index === 0 ? 0 : lineHeight });
   });
   return (
+    <g>
+      <rect
+        x={COVER_NAMEPLATE.x}
+        y={COVER_NAMEPLATE.y}
+        width={COVER_NAMEPLATE.width}
+        height={COVER_NAMEPLATE.height}
+        rx="8"
+        fill={CREAM}
+        stroke={spec.accent}
+        strokeWidth="3"
+      />
+      <text
+        x={anchor}
+        y={firstBaseline}
+        textAnchor="middle"
+        fill={INK}
+        fontSize={layout.fontSize}
+        fontWeight="700"
+        fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif"
+      >
+        {rows.map((row) => (
+          <tspan key={row.key} x={anchor} dy={row.dy}>
+            {row.line}
+          </tspan>
+        ))}
+      </text>
+    </g>
+  );
+}
+
+interface ChestCoverProps extends CoverPlaceholderProps {
+  image?: {
+    src: string;
+    alt: string;
+    credit: string;
+    loading: 'lazy' | 'eager';
+    onError: () => void;
+  } | null;
+}
+
+/**
+ * Genre chest. With no picture, the emblem sits on the front. With a picture, that same
+ * front window holds the image and the cream nameplate stays put.
+ */
+function ChestCover({ title, koreanName, labels, className = '', fit = 'cover', image = null }: ChestCoverProps) {
+  const spec = chestSpecFor(labels);
+  const framed = image !== null;
+  const win = chestWindow(spec.shape);
+  const name = layoutCoverTitle(title, koreanName).name;
+  return (
     <div
       className={`cover-placeholder ${className}`}
-      data-cover="temporary"
-      data-placeholder="true"
-      data-temporary-cover="true"
+      data-fit={fit}
+      data-cover={framed ? 'framed' : 'temporary'}
+      data-placeholder={framed ? 'false' : 'true'}
+      data-temporary-cover={framed ? undefined : 'true'}
       data-chest={spec.id}
-      title={TEMPORARY_COVER_NOTICE}
+      title={framed ? undefined : TEMPORARY_COVER_NOTICE}
     >
-      <svg
-        viewBox="0 0 240 320"
-        className="cover-art"
-        preserveAspectRatio={fit === 'contain' ? 'xMidYMid meet' : 'xMidYMid slice'}
-        role="img"
-        aria-label={layout.name}
-      >
-        <rect width="240" height="320" fill="#0E1628" />
-        <ChestArt spec={spec}>
-          <rect x="52" y="206" width="136" height="68" rx="8" fill={CREAM} stroke={spec.accent} strokeWidth="3" />
-          <text
-            x="120"
-            y={firstBaseline}
-            textAnchor="middle"
-            fill={INK}
-            fontSize={layout.fontSize}
-            fontWeight="700"
-            fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif"
-          >
-            {rows.map((row) => (
-              <tspan key={row.key} x="120" dy={row.dy}>
-                {row.line}
-              </tspan>
-            ))}
-          </text>
-        </ChestArt>
-      </svg>
+      <div className="cover-stage">
+        <svg
+          viewBox="0 0 240 320"
+          className="cover-art"
+          preserveAspectRatio="none"
+          role={framed ? undefined : 'img'}
+          aria-hidden={framed ? true : undefined}
+          aria-label={framed ? undefined : name}
+        >
+          <rect width="240" height="320" fill="#0E1628" />
+          <ChestArt spec={spec} showMark={!framed} />
+          {framed ? (
+            <rect x={win.x} y={win.y} width={win.width} height={win.height} rx={WINDOW_RADIUS} fill={spec.body} />
+          ) : null}
+        </svg>
+        {image ? (
+          <img
+            src={image.src}
+            alt={image.alt}
+            title={image.credit || undefined}
+            loading={image.loading}
+            decoding="async"
+            draggable={false}
+            referrerPolicy="no-referrer"
+            className="cover-window"
+            style={windowStyle(win)}
+            onError={image.onError}
+          />
+        ) : null}
+        <svg viewBox="0 0 240 320" className="cover-art" preserveAspectRatio="none" aria-hidden="true">
+          {framed ? (
+            <rect
+              x={win.x}
+              y={win.y}
+              width={win.width}
+              height={win.height}
+              rx={WINDOW_RADIUS}
+              fill="none"
+              stroke={spec.accent}
+              strokeWidth="3"
+            />
+          ) : null}
+          {framed ? <FaceLines spec={spec} /> : null}
+          <Nameplate spec={spec} title={title} koreanName={koreanName} />
+        </svg>
+      </div>
     </div>
   );
-};
+}
+
+/** Temporary chest cover. The Korean name sits on a cream nameplate. See TEMPORARY_COVER_NOTICE. */
+export const CoverPlaceholder: FC<CoverPlaceholderProps> = (props) => <ChestCover {...props} image={null} />;
 
 interface CoverImageProps {
   title: string;
@@ -541,26 +642,24 @@ export const CoverImage: FC<CoverImageProps> = ({
     return <CoverPlaceholder title={title} koreanName={koreanName} labels={labels} className={className} fit={fit} />;
   }
   const src = failedThumb === thumb && thumb !== trimmed ? trimmed : thumb;
-  // Size the box, not only the img. A full-width wrapper was covering the title beside a small thumb.
-  const frame =
-    fit === 'contain'
-      ? `relative flex items-center justify-center overflow-hidden ${className}`
-      : `relative block overflow-hidden ${className}`;
-  const imageClass = fit === 'contain' ? 'max-h-full max-w-full object-contain' : 'h-full w-full object-cover';
   return (
-    <span className={frame}>
-      <img
-        src={src}
-        alt={alt}
-        title={creditText || undefined}
-        referrerPolicy="no-referrer"
-        className={imageClass}
-        onError={() => {
+    <ChestCover
+      title={title}
+      koreanName={koreanName}
+      labels={labels}
+      className={className}
+      fit={fit}
+      image={{
+        src,
+        alt,
+        credit: creditText,
+        loading: thumbWidth >= COMMONS_DETAIL_WIDTH ? 'eager' : 'lazy',
+        onError: () => {
           // State only. A remote fallback assigned here once looped in production.
           if (src !== trimmed) setFailedThumb(thumb);
           else setFailedFull(trimmed);
-        }}
-      />
-    </span>
+        }
+      }}
+    />
   );
 };

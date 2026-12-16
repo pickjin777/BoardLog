@@ -11,6 +11,8 @@
 export const COMMONS_THUMB_STEPS = [20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920] as const;
 export const COMMONS_SHELF_WIDTH = 330;
 export const COMMONS_DETAIL_WIDTH = 960;
+/** Month cells are about 48px. This Commons step stays sharp there without a shelf-sized file. */
+export const COMMONS_CALENDAR_WIDTH = 120;
 
 export function commonsThumbStep(width: number): number | null {
   if (!Number.isInteger(width) || width < 1) return null;
