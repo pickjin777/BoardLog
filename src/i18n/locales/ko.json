@@ -192,7 +192,14 @@
     "none": "없음",
     "noPlace": "장소 없음",
     "cover": {
-      "missing": "표지 없음"
+      "missing": "표지 없음",
+      "attribution": {
+        "source": "위키미디어 공용",
+        "licenseCc0": "CC0",
+        "licenseBy": "CC BY",
+        "licenseBySa": "CC BY-SA",
+        "licensePd": "퍼블릭 도메인"
+      }
     },
     "genres": {
       "strategy": "전략",

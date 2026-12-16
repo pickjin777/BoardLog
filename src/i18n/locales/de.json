@@ -195,7 +195,14 @@
     "none": "Keine",
     "noPlace": "Kein Ort",
     "cover": {
-      "missing": "Kein Cover"
+      "missing": "Kein Cover",
+      "attribution": {
+        "source": "Wikimedia Commons",
+        "licenseCc0": "CC0",
+        "licenseBy": "CC BY",
+        "licenseBySa": "CC BY-SA",
+        "licensePd": "Gemeinfrei"
+      }
     },
     "genres": {
       "strategy": "Strategie",

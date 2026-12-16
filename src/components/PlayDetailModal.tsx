@@ -9,6 +9,7 @@ import { lookup } from '../i18n/messages';
 import type { PlayPhoto, PlayRecord } from '../types';
 import { formatDuration, formatLocaleDate } from '../utils/formatters';
 import { applyImageFallback } from '../utils/imageFallback';
+import { CoverAttribution } from './CoverAttribution';
 import { CoverImage } from './CoverPlaceholder';
 import { useDialogA11y } from './useDialogA11y';
 
@@ -26,6 +27,10 @@ interface PlayDetailModalProps {
   onEdit: (play: PlayRecord) => void;
   onDelete: (play: PlayRecord) => void;
   labels?: readonly string[];
+  /** Set when this play shows the same Commons cover as the game in the shelf. */
+  imageCredit?: string;
+  imageLicense?: string;
+  imageSource?: string;
 }
 
 export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({
@@ -34,7 +39,10 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({
   onClose,
   onEdit,
   onDelete,
-  labels
+  labels,
+  imageCredit,
+  imageLicense,
+  imageSource
 }) => {
   const { t } = useTranslation();
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
@@ -145,6 +153,7 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({
                 <span>{formatDuration(play.durationMinutes)}</span>
               </p>
             </div>
+            <CoverAttribution credit={imageCredit} license={imageLicense} source={imageSource} className="mt-2" />
           </div>
 
           {/* Body Scroll Area */}

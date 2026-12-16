@@ -1,12 +1,14 @@
 import type { SeedGame } from '../types';
+import { applyWikimediaCovers, WIKIMEDIA_COVERS } from '../utils/wikimediaCovers';
 import { SEED_GAMES_EXTRA } from './seedGamesExtra';
 
 /**
- * Seed imageUrl stays empty on purpose.
- * The screen draws a temporary chest cover with the Korean title (see temporaryCover.ts).
+ * Rows keep imageUrl empty.
+ * Verified Wikimedia covers are merged by id from data/research/wikimedia-covers-verified.json.
+ * A game with no verified cover keeps the temporary chest (temporaryCover.ts).
  * A publisher's own art may be stored only after that publisher allows it.
  */
-export const SEED_GAMES: SeedGame[] = [
+const SEED_GAME_ROWS: SeedGame[] = [
   {
     id: 'seed-1',
     title: '스플렌더',
@@ -103,10 +105,7 @@ export const SEED_GAMES: SeedGame[] = [
     title: '아줄',
     titleEn: 'Azul',
     titleJa: 'アズール',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/36/A_four-player_game_of_the_board_game_Azul.jpg',
-    imageSource: 'https://commons.wikimedia.org/wiki/File:A_four-player_game_of_the_board_game_Azul.jpg',
-    imageLicense: 'CC0',
-    imageCredit: 'Gábor Zehetmayer / CC0',
+    imageUrl: '',
     genre: ['추상전략', '타일배치', '드래프트'],
     minPlayers: 2,
     maxPlayers: 4,
@@ -232,10 +231,7 @@ export const SEED_GAMES: SeedGame[] = [
     title: '아그리콜라',
     titleEn: 'Agricola',
     titleJa: 'アグリコラ',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/End_of_first_game_of_Agricola.jpg',
-    imageSource: 'https://commons.wikimedia.org/wiki/File:End_of_first_game_of_Agricola.jpg',
-    imageLicense: 'CC0',
-    imageCredit: 'Daniel Gómez / CC0',
+    imageUrl: '',
     genre: ['일꾼배치', '농장경영', '헤비전략'],
     minPlayers: 1,
     maxPlayers: 4,
@@ -287,10 +283,7 @@ export const SEED_GAMES: SeedGame[] = [
     title: '코드네임',
     titleEn: 'Codenames',
     titleJa: 'コードネーム',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/b/b0/Codenames_board_game.jpg',
-    imageSource: 'https://commons.wikimedia.org/wiki/File:Codenames_board_game.jpg',
-    imageLicense: 'CC BY-SA 3.0',
-    imageCredit: 'JIP / CC BY-SA 3.0',
+    imageUrl: '',
     genre: ['단어', '파티', '팀전', '추리'],
     minPlayers: 2,
     maxPlayers: 8,
@@ -307,10 +300,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-17',
     title: '라스베가스',
     titleEn: 'Las Vegas',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Las_Vegas_board_game.jpg',
-    imageSource: 'https://commons.wikimedia.org/wiki/File:Las_Vegas_board_game.jpg',
-    imageLicense: 'CC BY-SA 3.0',
-    imageCredit: 'JIP / CC BY-SA 3.0',
+    imageUrl: '',
     genre: ['주사위', '파티', '눈치', '베팅'],
     minPlayers: 2,
     maxPlayers: 5,
@@ -398,10 +388,7 @@ export const SEED_GAMES: SeedGame[] = [
     title: '패치워크',
     titleEn: 'Patchwork',
     titleJa: 'パッチワーク',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/2/27/Patchwork_board_game.jpg',
-    imageSource: 'https://commons.wikimedia.org/wiki/File:Patchwork_board_game.jpg',
-    imageLicense: 'CC BY-SA 4.0',
-    imageCredit: 'JIP / CC BY-SA 4.0',
+    imageUrl: '',
     genre: ['2인전용', '타일배치', '퍼즐'],
     minPlayers: 2,
     maxPlayers: 2,
@@ -549,10 +536,7 @@ export const SEED_GAMES: SeedGame[] = [
     title: '팬데믹',
     titleEn: 'Pandemic',
     titleJa: 'パンデミック',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Pandemic_board_game.jpg',
-    imageSource: 'https://commons.wikimedia.org/wiki/File:Pandemic_board_game.jpg',
-    imageLicense: 'CC BY-SA 4.0',
-    imageCredit: 'Padaguan / CC BY-SA 4.0',
+    imageUrl: '',
     genre: ['협력', '전략', '의료'],
     minPlayers: 2,
     maxPlayers: 4,
@@ -699,10 +683,7 @@ export const SEED_GAMES: SeedGame[] = [
     title: '에버델',
     titleEn: 'Everdell',
     titleJa: 'エバーデール',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/Gamplay_of_board_game_Everdell.jpg',
-    imageSource: 'https://commons.wikimedia.org/wiki/File:Gamplay_of_board_game_Everdell.jpg',
-    imageLicense: 'CC BY-SA 3.0',
-    imageCredit: 'Daniel Mizieliński / CC BY-SA 3.0',
+    imageUrl: '',
     genre: ['일꾼배치', '태블로빌딩', '동화풍전략'],
     minPlayers: 1,
     maxPlayers: 4,
@@ -939,11 +920,7 @@ export const SEED_GAMES: SeedGame[] = [
     title: '텔레스트레이션',
     titleEn: 'Telestrations',
     titleJa: 'テレストレーション',
-    imageUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/5/50/Telestrations_party_game_of_drawing_and_guessing_02.jpg',
-    imageSource: 'https://commons.wikimedia.org/wiki/File:Telestrations_party_game_of_drawing_and_guessing_02.jpg',
-    imageLicense: 'CC BY 4.0',
-    imageCredit: 'Harrison Keely / CC BY 4.0',
+    imageUrl: '',
     genre: ['그림그리기', '파티', '가족'],
     minPlayers: 4,
     maxPlayers: 8,
@@ -1122,10 +1099,7 @@ export const SEED_GAMES: SeedGame[] = [
     id: 'seed-61',
     title: '푸에르토리코',
     titleEn: 'Puerto Rico',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/07/Puerto_Rico%28board_game%29.jpg',
-    imageSource: 'https://commons.wikimedia.org/wiki/File:Puerto_Rico(board_game).jpg',
-    imageLicense: 'CC BY 2.0',
-    imageCredit: 'Callie Reed / CC BY 2.0',
+    imageUrl: '',
     genre: ['헤비전략', '경제', '일꾼배치'],
     minPlayers: 2,
     maxPlayers: 5,
@@ -5464,3 +5438,5 @@ export const SEED_GAMES: SeedGame[] = [
   },
   ...SEED_GAMES_EXTRA
 ];
+
+export const SEED_GAMES: SeedGame[] = applyWikimediaCovers(SEED_GAME_ROWS, WIKIMEDIA_COVERS);

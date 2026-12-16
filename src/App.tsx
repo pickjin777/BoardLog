@@ -23,6 +23,7 @@ import { TreasureReveal, type TreasureMoment } from './components/TreasureReveal
 import { ownershipLabel, resultLabel } from './i18n/labels';
 import { formatLocaleDate } from './utils/formatters';
 import { dayHeading } from './utils/memoryCard';
+import { matchingCoverAttribution } from './utils/coverAttribution';
 import { labelsForGameTitle } from './utils/temporaryCover';
 import { useGameTitle } from './components/useGameTitle';
 import { isOwnerAccount } from './utils/ownerAccount';
@@ -1112,6 +1113,7 @@ const MainApp: React.FC = () => {
           isOpen={!!viewingPlay}
           play={viewingPlay}
           labels={viewingPlay ? labelsForGameTitle(viewingPlay.gameTitle, viewingPlay.gameId, games) : undefined}
+          {...matchingCoverAttribution(viewingPlay, games)}
           onClose={() => setViewingPlay(null)}
           onEdit={(play) => {
             setViewingPlay(null);

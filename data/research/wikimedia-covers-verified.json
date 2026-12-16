@@ -1,0 +1,2092 @@
+[
+ {
+  "id": "seed-1",
+  "title": "스플렌더",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Playing_board_game_-_Play_465_1693484486999.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_465_1693484486999.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Splendor"
+ },
+ {
+  "id": "seed-2",
+  "title": "카탄",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/%D0%9A%D0%BB%D1%83%D0%B1_%D0%BD%D0%B0%D1%81%D1%82%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85_%D1%96%D0%B3%D0%BE%D1%80_01.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BB%D1%83%D0%B1_%D0%BD%D0%B0%D1%81%D1%82%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85_%D1%96%D0%B3%D0%BE%D1%80_01.jpg",
+  "image_license": "CC0",
+  "image_credit": "Ата",
+  "confidence": "high",
+  "note": "게임 사진 — Settlers of Catan board game"
+ },
+ {
+  "id": "seed-3",
+  "title": "루미큐브 클래식",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Rummikub1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Rummikub1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "No machine-readable author provided. Peng assumed (based on copyright claims).",
+  "confidence": "high",
+  "note": "게임 사진 — Source:selbst fotografiert am 22.9.04, gnu-fdl, Bild:Spiel und Ständer in meinem Besitz, B"
+ },
+ {
+  "id": "seed-4",
+  "title": "테라포밍 마스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Terraforming_Mars.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Terraforming_Mars.jpg",
+  "image_license": "CC0",
+  "image_credit": "Mshuang2",
+  "confidence": "high",
+  "note": "구성품 사진 — Board game Terraforming Mars showing board with tiles and colored cubes placed."
+ },
+ {
+  "id": "seed-5",
+  "title": "윙스팬",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Cards_in_Wingspan_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Cards_in_Wingspan_board_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Pongrácz Zsolt",
+  "confidence": "high",
+  "note": "구성품 사진 — Cards in Wingspan hungarian version (Fesztáv)"
+ },
+ {
+  "id": "seed-6",
+  "title": "아줄",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Azul_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Azul_board_game.jpg",
+  "image_license": "CC0",
+  "image_credit": "Gepsimos",
+  "confidence": "high",
+  "note": "게임 사진 — Azul board game ending"
+ },
+ {
+  "id": "seed-7",
+  "title": "카르카손",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Carcassone_jogo-game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Carcassone_jogo-game.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "L'Éclipse",
+  "confidence": "low",
+  "note": "게임 사진 — Jogo Carcassone"
+ },
+ {
+  "id": "seed-10",
+  "title": "클루",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Hry_a_hlavolamy_2009_-_Cluedo_0173u.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Hry_a_hlavolamy_2009_-_Cluedo_0173u.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj \"Dědek\" Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Hry a hlavolamy 2009"
+ },
+ {
+  "id": "seed-11",
+  "title": "할리갈리",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Halli_Galli_2.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Halli_Galli_2.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Druyts.t",
+  "confidence": "high",
+  "note": "구성품 사진 — The card game Halli Galli"
+ },
+ {
+  "id": "seed-12",
+  "title": "보난자",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Deskohran%C3%AD_08s4_235_-_Bohnanza.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_08s4_235_-_Bohnanza.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Two players playing a game of Bohnanza"
+ },
+ {
+  "id": "seed-13",
+  "title": "아그리콜라",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Agricola_%284427039965%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Agricola_(4427039965).jpg",
+  "image_license": "CC-BY",
+  "image_credit": "artfulblogger",
+  "confidence": "high",
+  "note": "게임 사진 — Agricola"
+ },
+ {
+  "id": "seed-14",
+  "title": "세븐 원더스 듀얼",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/7_Wonders_Duel_avec_extension_Panth%C3%A9on.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:7_Wonders_Duel_avec_extension_Panth%C3%A9on.jpg",
+  "image_license": "CC0",
+  "image_credit": "Bourbak",
+  "confidence": "low",
+  "note": "게임 플레이 사진 — Partie en cours (âge II) de 7 Wonders Duel avec extension Panthéon"
+ },
+ {
+  "id": "seed-15",
+  "title": "스플렌더 듀얼",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Play_533_1697289143094.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Play_533_1697289143094.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — partida a Splendor Duel"
+ },
+ {
+  "id": "seed-16",
+  "title": "코드네임",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Codenames_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Codenames_board_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A game of Codenames being played at the annual board game festival of Finland in Helsinki,"
+ },
+ {
+  "id": "seed-18",
+  "title": "브라스 버밍엄",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Playing_board_game_-_Play_1048_1724352635173.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_1048_1724352635173.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Brass: Birmingham"
+ },
+ {
+  "id": "seed-20",
+  "title": "아크 노바",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Ark_Nova_-_4c0b85ad-9d86-4491-85bc-f88def354ec3~1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Ark_Nova_-_4c0b85ad-9d86-4491-85bc-f88def354ec3~1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "low",
+  "note": "게임 플레이 사진 — Partida a Ark Nova con la expansión Mundo Marino"
+ },
+ {
+  "id": "seed-21",
+  "title": "사이드",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Scythe_set-up_1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Scythe_set-up_1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Charlestpt",
+  "confidence": "high",
+  "note": "게임 사진 — Set-up of a game of Scythe."
+ },
+ {
+  "id": "seed-22",
+  "title": "패치워크",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Patchwork_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Patchwork_board_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A game of Patchwork at the end of play, played in a private apartment. The image has been "
+ },
+ {
+  "id": "seed-25",
+  "title": "젝스님트",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sechs_nimmt%21.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Sechs_nimmt!.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A game of Sechs nimmt! (literally: six takes) during play at a special board game camp in "
+ },
+ {
+  "id": "seed-27",
+  "title": "러브레터",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Partida_Love_Letter.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Partida_Love_Letter.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Urci dream",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Muestra de una partida de Love Letter, con las prendas del juego, el mazo y las cartas des"
+ },
+ {
+  "id": "seed-29",
+  "title": "도미니언",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Playing_Dominion_card_game.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_Dominion_card_game.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Moroboshi",
+  "confidence": "high",
+  "note": "게임 사진 — Partita di Dominion in corso"
+ },
+ {
+  "id": "seed-30",
+  "title": "팬데믹",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Pandemic_board_game_CDC.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Pandemic_board_game_CDC.jpg",
+  "image_license": "PD",
+  "image_credit": "Unknown author Unknown author",
+  "confidence": "high",
+  "note": "게임 사진 — Overview of the board game Pandemic."
+ },
+ {
+  "id": "seed-31",
+  "title": "티켓 투 라이드: 유럽",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Playing_board_game_-_Play_45_1669574362150.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_45_1669574362150.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Ticket to Ride Europe"
+ },
+ {
+  "id": "seed-34",
+  "title": "돌팔이 약장수",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/The_Quacks_of_Quedlinburg.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:The_Quacks_of_Quedlinburg.jpg",
+  "image_license": "CC0",
+  "image_credit": "Honza F.",
+  "confidence": "high",
+  "note": "게임 사진 — The Quacks of Quedlinburg - Red player perspective of game board."
+ },
+ {
+  "id": "seed-35",
+  "title": "버건디의 성",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Castles_of_Burgundy_%28Board_Game%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Castles_of_Burgundy_(Board_Game).jpg",
+  "image_license": "CC0",
+  "image_credit": "Mshuang2",
+  "confidence": "high",
+  "note": "구성품 사진 — Castles of Burgundy board game, focused on personal player's mat with two blue dice in top"
+ },
+ {
+  "id": "seed-37",
+  "title": "오딘을 위하여",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/A_Feast_For_Odin_Phases.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:A_Feast_For_Odin_Phases.jpg",
+  "image_license": "CC0",
+  "image_credit": "Photo: Michael Wißner",
+  "confidence": "high",
+  "note": "구성품 사진 — A cardboard cutout from A Feast for Odin by Uwe Rosenberg, photo taken by Michael Wißner o"
+ },
+ {
+  "id": "seed-38",
+  "title": "에버델",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Gamplay_of_board_game_Everdell.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Gamplay_of_board_game_Everdell.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Daniel Mizieliński",
+  "confidence": "high",
+  "note": "게임 사진 — You can play a lot of Everdell when you’re stuck home."
+ },
+ {
+  "id": "seed-41",
+  "title": "루트 (Root)",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Turn_1_in_board_game_Root.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Turn_1_in_board_game_Root.jpg",
+  "image_license": "CC0",
+  "image_credit": "murphzero",
+  "confidence": "high",
+  "note": "구성품 사진 — Partway into turn 1, using my custom building tokens"
+ },
+ {
+  "id": "seed-42",
+  "title": "로스트 시티",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Lost_cities.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Lost_cities.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "zizou man",
+  "confidence": "high",
+  "note": "게임 사진 — Jeu de société lost cities"
+ },
+ {
+  "id": "seed-43",
+  "title": "쇼텐토텐",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Playing_board_game_-_Play_2006_1777227252500.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_2006_1777227252500.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Schotten Totten"
+ },
+ {
+  "id": "seed-45",
+  "title": "티츄",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Tichu_Special_Cards.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Tichu_Special_Cards.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Iaberis",
+  "confidence": "high",
+  "note": "구성품 사진 — Tichu card game special cards (Mah Jong, Dog, Phoenix, Dragon)"
+ },
+ {
+  "id": "seed-49",
+  "title": "저스트 원",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Just_One_party_game_box%2C_rules%2C_cards%2C_and_pieces_02.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Just_One_party_game_box,_rules,_cards,_and_pieces_02.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Harrison Keely",
+  "confidence": "high",
+  "note": "박스/구성 사진 — The Just One party game box, rules, cards, and pieces"
+ },
+ {
+  "id": "seed-51",
+  "title": "텔레스트레이션",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Telestrations_party_game_of_drawing_and_guessing_02.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Telestrations_party_game_of_drawing_and_guessing_02.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Harrison Keely",
+  "confidence": "high",
+  "note": "게임 사진 — Telestrations party game of drawing and guessing"
+ },
+ {
+  "id": "seed-53",
+  "title": "그레이트 웨스턴 트레일",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Herders_on_the_trail_in_the_board_game_Great_Western_Trail.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Herders_on_the_trail_in_the_board_game_Great_Western_Trail.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Pongrácz Zsolt",
+  "confidence": "high",
+  "note": "게임 사진 — Herders on the trail in the board game Great Western Trail"
+ },
+ {
+  "id": "seed-60",
+  "title": "젠가",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Jenga_1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Jenga_1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Jenga (Essen Spiel'07)"
+ },
+ {
+  "id": "seed-61",
+  "title": "푸에르토리코",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Puerto_rico.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Puerto_rico.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "dirt",
+  "confidence": "high",
+  "note": "게임 사진 — the game played in the place"
+ },
+ {
+  "id": "seed-62",
+  "title": "파워그리드",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Funkenschlag-Power_Grid_%283393216746%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Funkenschlag-Power_Grid_(3393216746).jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Frank Monnerjahn",
+  "confidence": "high",
+  "note": "게임 사진 — Funkenschlag-Power Grid (3393216746).jpg"
+ },
+ {
+  "id": "seed-63",
+  "title": "스톤에이지",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Stone_Age_%28board_game%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Stone_Age_(board_game).jpg",
+  "image_license": "CC-BY",
+  "image_credit": "zizou man",
+  "confidence": "high",
+  "note": "게임 사진 — Jeu de société l'Âge de pierre"
+ },
+ {
+  "id": "seed-65",
+  "title": "카일루스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Deskohran%C3%AD_2008_0021.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_2008_0021.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Herní festival Deskohraní 2008 - Caylus"
+ },
+ {
+  "id": "seed-68",
+  "title": "엘 그란데",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Playing_board_game_-_Play_652_1703759804362.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_652_1703759804362.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa El Grande"
+ },
+ {
+  "id": "seed-72",
+  "title": "산토리니",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Santorini_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Santorini_board_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A two-player game of Santorini at the end of play."
+ },
+ {
+  "id": "seed-74",
+  "title": "우봉고",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Hry_a_hlavolamy_2008_-_Ubongo_1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Hry_a_hlavolamy_2008_-_Ubongo_1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Hry a hlavolamy 2008 - festival her a hlavolamů v Praze, Holešovicích"
+ },
+ {
+  "id": "seed-75",
+  "title": "블로커스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Bernard_Tavitian_et_Blokus.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Bernard_Tavitian_et_Blokus.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Original uploader was FH at fr.wikipedia",
+  "confidence": "high",
+  "note": "게임 사진 — Photo réalisée par François haffner au salon Univers d'enfants 2006"
+ },
+ {
+  "id": "seed-76",
+  "title": "쿼리도",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Hry_a_hlavolamy_2013_-_Quoridor_6250u.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Hry_a_hlavolamy_2013_-_Quoridor_6250u.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj \"Dědek\" Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Hry a hlavolamy 2013"
+ },
+ {
+  "id": "seed-78",
+  "title": "도블",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Dobble_jeu.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Dobble_jeu.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "zizou man",
+  "confidence": "high",
+  "note": "게임 사진 — Jeu de société Dobble"
+ },
+ {
+  "id": "seed-80",
+  "title": "치킨차차",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Chicken_Cha_Cha_Cha_-_Jakkiebak%21_Kippenkak%21_-_Zicke_Zacke_H%C3%BChnerkacke.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Chicken_Cha_Cha_Cha_-_Jakkiebak!_Kippenkak!_-_Zicke_Zacke_H%C3%BChnerkacke.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Druyts.t",
+  "confidence": "low",
+  "note": "게임 사진 — The game: Chicken Cha Cha Cha"
+ },
+ {
+  "id": "seed-81",
+  "title": "우노",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/UNO_-_table_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:UNO_-_table_game.jpg",
+  "image_license": "CC0",
+  "image_credit": "Behruznurullayevv",
+  "confidence": "high",
+  "note": "게임 사진 — UNO stol o'yini"
+ },
+ {
+  "id": "seed-82",
+  "title": "아발론",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Playing_board_game_-_Play_1521_1745100006682.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_1521_1745100006682.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "low",
+  "note": "게임 플레이 사진 — Partida al juego de mesa La Resistencia Avalon"
+ },
+ {
+  "id": "seed-84",
+  "title": "모노폴리",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Monopoly_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Monopoly_board_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Yahya",
+  "confidence": "high",
+  "note": "게임 사진 — Monopoly board game"
+ },
+ {
+  "id": "seed-85",
+  "title": "커넥트4",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Connect-four.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Connect-four.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Jonathan Kellenberg from Seattle, WA",
+  "confidence": "high",
+  "note": "구성품 사진 — Material und Spielprinzip."
+ },
+ {
+  "id": "seed-86",
+  "title": "쿼클",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Qwirkle.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Qwirkle.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Lymantria",
+  "confidence": "high",
+  "note": "게임 사진 — Spelpositie van Qwirkle na enkele rondjes spelen"
+ },
+ {
+  "id": "seed-89",
+  "title": "딕싯",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Dixit_scoring_board.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Dixit_scoring_board.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "구성품 사진 — The scoring board of a six-player game of Dixit played at a special board game camp in Hat"
+ },
+ {
+  "id": "seed-91",
+  "title": "바나나그램",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Bananagrams_players.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Bananagrams_players.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Mark Levisay",
+  "confidence": "high",
+  "note": "게임 사진 — An after party game of Bananagrams."
+ },
+ {
+  "id": "seed-93",
+  "title": "포비든 아일랜드",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/L%27illa_prohibida.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:L%27illa_prohibida.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Ferinancat",
+  "confidence": "high",
+  "note": "게임 사진 — forbidden island boardgame"
+ },
+ {
+  "id": "seed-94",
+  "title": "포비든 데저트",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Forbidden_Desert_board_game_layout.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Forbidden_Desert_board_game_layout.jpg",
+  "image_license": "CC0",
+  "image_credit": "Marco Grubert",
+  "confidence": "high",
+  "note": "게임 사진 — Forbidden Desert board game. Meeple's hiding from 3D printed storm"
+ },
+ {
+  "id": "seed-96",
+  "title": "시타델",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/%D0%9A%D0%BB%D1%83%D0%B1_%D0%BD%D0%B0%D1%81%D1%82%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85_%D1%96%D0%B3%D0%BE%D1%80_06.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BB%D1%83%D0%B1_%D0%BD%D0%B0%D1%81%D1%82%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85_%D1%96%D0%B3%D0%BE%D1%80_06.jpg",
+  "image_license": "CC0",
+  "image_credit": "Ата",
+  "confidence": "high",
+  "note": "구성품 사진 — Elements of Citadels card game (New Edition)"
+ },
+ {
+  "id": "seed-101",
+  "title": "아이스쿨",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Icecool_penguins.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Icecool_penguins.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Achim Raschka",
+  "confidence": "high",
+  "note": "구성품 사진 — Spielmaterial von : Pinguine und Fische"
+ },
+ {
+  "id": "seed-102",
+  "title": "캐멀업",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Camel_Up_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Camel_Up_board_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A game of Camel Up being played at a special board game day in cultural centre Gloria in K"
+ },
+ {
+  "id": "seed-103",
+  "title": "킹 오브 도쿄",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/King_of_Tokyo_jeu.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:King_of_Tokyo_jeu.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "zizou man",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Une partie du jeu King of Tokyo"
+ },
+ {
+  "id": "seed-104",
+  "title": "사보타지",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/17-01-08_Saboteur_01.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:17-01-08_Saboteur_01.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Achim Raschka",
+  "confidence": "high",
+  "note": "구성품 사진 — card game Saboteur"
+ },
+ {
+  "id": "seed-105",
+  "title": "리스크",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Partie_de_Risk%2C_%C3%A9dition_1970.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Partie_de_Risk,_%C3%A9dition_1970.jpg",
+  "image_license": "CC0",
+  "image_credit": "Document02",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — partie en cours de Risk a trois joueurs : noir, rouge, violet."
+ },
+ {
+  "id": "seed-106",
+  "title": "미스테리움",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Playing_board_game_-_Play_1826_1763230844260.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_1826_1763230844260.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Mysterium"
+ },
+ {
+  "id": "seed-107",
+  "title": "스킵보",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Skip-Bo2.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Skip-Bo2.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Daliiiah",
+  "confidence": "high",
+  "note": "구성품 사진 — Aktuelles Aussehen des Kartenspiels"
+ },
+ {
+  "id": "seed-109",
+  "title": "하이브",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Hive_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Hive_game.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Chris Schrier",
+  "confidence": "high",
+  "note": "게임 사진 — Jeu de société Hive"
+ },
+ {
+  "id": "seed-110",
+  "title": "아줄: 서머 파빌리온",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Scoreboard_of_Azul_Summer_Pavilion.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Scoreboard_of_Azul_Summer_Pavilion.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — The scoreboard of Azul Summer Pavilion on the sixth and final round of the game."
+ },
+ {
+  "id": "seed-111",
+  "title": "아줄: 시트라",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Azul_-_Stained_Glass_of_Sintra.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Azul_-_Stained_Glass_of_Sintra.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A two-player game of Azul: Stained Glass of Sintra played at a private apartment in Helsin"
+ },
+ {
+  "id": "seed-112",
+  "title": "콜트 익스프레스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Colt_Express_-_IMG_20220902_195349-cropped.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Colt_Express_-_IMG_20220902_195349-cropped.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Colt Express"
+ },
+ {
+  "id": "seed-117",
+  "title": "테라 미스티카",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Terra_Mystica_-_detail.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Terra_Mystica_-_detail.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Hubert Figuière from Montréal, Canada",
+  "confidence": "low",
+  "note": "게임 플레이 사진 — Detailed view at the board during Terra Mystica gameplay"
+ },
+ {
+  "id": "seed-118",
+  "title": "마르코 폴로의 여행",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Play_1868_1766745157620.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Play_1868_1766745157620.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "low",
+  "note": "게임 플레이 사진 — partida a Los Viajes de Marco Polo"
+ },
+ {
+  "id": "seed-119",
+  "title": "팬데믹 레거시: 시즌 1",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Playing_board_game_-_IMG_20240110_183908.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_IMG_20240110_183908.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Pandemic Legacy Season 1"
+ },
+ {
+  "id": "seed-121",
+  "title": "러시아워",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Rush_Hour_%28board_game%29_-_The_red_car.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Rush_Hour_(board_game)_-_The_red_car.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Druyts.t",
+  "confidence": "high",
+  "note": "게임 사진 — Rush Hour (board game) - The red car"
+ },
+ {
+  "id": "seed-123",
+  "title": "콰르토",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Quarto%C7%83_als_Gro%C3%9Fspiel.png",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Quarto%C7%83_als_Gro%C3%9Fspiel.png",
+  "image_license": "CC-BY",
+  "image_credit": "Ankermast",
+  "confidence": "high",
+  "note": "게임 사진 — Großspiel „Quartoǃ“"
+ },
+ {
+  "id": "seed-124",
+  "title": "펜타고",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Pentago_7140.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Pentago_7140.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Stolní hry upravené pro potřeby zrakově postižených"
+ },
+ {
+  "id": "seed-125",
+  "title": "마라케시",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Marrakech_jeu_2.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Marrakech_jeu_2.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "zizou man",
+  "confidence": "high",
+  "note": "게임 사진 — Matériel jeu de société Marrakech: le pion Assam- un dé-des dirhams"
+ },
+ {
+  "id": "seed-126",
+  "title": "아그리콜라: 모든 동물 큰 작은",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Agricola_All_Creatures_Big_And_Small_%2815165251510%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Agricola_All_Creatures_Big_And_Small_(15165251510).jpg",
+  "image_license": "CC-BY",
+  "image_credit": "yoppy from Kawasaki, Kanagawa, Japan",
+  "confidence": "high",
+  "note": "게임 사진 — Agricola All Creatures Big And Small"
+ },
+ {
+  "id": "seed-127",
+  "title": "스몰월드",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Small_World_game_being_played.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Small_World_game_being_played.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Muovailuvaha",
+  "confidence": "low",
+  "note": "게임 사진 — Small World game being played"
+ },
+ {
+  "id": "seed-128",
+  "title": "티켓 투 라이드",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Ticket_to_Ride_at_JunaCon_2020.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Ticket_to_Ride_at_JunaCon_2020.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A four-player game of Ticket to Ride at the end of play at the Ticket to Ride Finnish cham"
+ },
+ {
+  "id": "seed-129",
+  "title": "레이스 포 더 갤럭시",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Race_for_the_Galaxy_table_gameplay.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Race_for_the_Galaxy_table_gameplay.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Klapi",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Gra karciana Race for the Galaxy - przykładowa rozgrywka."
+ },
+ {
+  "id": "seed-132",
+  "title": "고스트 블리츠",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Geistesblitz_03.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Geistesblitz_03.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Achim Raschka",
+  "confidence": "high",
+  "note": "구성품 사진 — Spielmaterial des Spiels Geistesblitz"
+ },
+ {
+  "id": "seed-133",
+  "title": "센추리: 스파이스 로드",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Century_Game_01.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Century_Game_01.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Achim Raschka",
+  "confidence": "low",
+  "note": "게임 사진 — Spices from Century: Spice Road"
+ },
+ {
+  "id": "seed-136",
+  "title": "라비린스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Labyrinth-boardgame.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Labyrinth-boardgame.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "David Goehring from San Francisco, CA, USA",
+  "confidence": "high",
+  "note": "구성품 사진 — Four-person game of Labyrinth . I think the yellow piece is Jennifer Connolly. Not sure ho"
+ },
+ {
+  "id": "seed-138",
+  "title": "스크래블",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Scrabble_game_complete.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Scrabble_game_complete.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Jacobin_357",
+  "confidence": "low",
+  "note": "게임 사진 — A completed Scrabble board from the WikiConference North America 2023 Reception at the Sna"
+ },
+ {
+  "id": "seed-139",
+  "title": "트리비얼 퍼슈트",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Trivial_pursuits_colors.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Trivial_pursuits_colors.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Gaetan Lee from London, UK",
+  "confidence": "high",
+  "note": "게임 사진 — Durchsichtiger Spielstein."
+ },
+ {
+  "id": "seed-140",
+  "title": "소리!",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Sorry_board_game_%28i%29_%28161457575%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Sorry_board_game_(i)_(161457575).jpg",
+  "image_license": "CC-BY",
+  "image_credit": "ashish joy from Portland, USA",
+  "confidence": "high",
+  "note": "게임 사진 — sorry board game (i)"
+ },
+ {
+  "id": "seed-141",
+  "title": "게스 후",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Essen08_-_Kdo_jsem.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Essen08_-_Kdo_jsem.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Internationalen Spieltage SPIEL 2008"
+ },
+ {
+  "id": "seed-143",
+  "title": "배틀쉽",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Travel_Battleship_%288415915595%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Travel_Battleship_(8415915595).jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "James Petts from London, England",
+  "confidence": "high",
+  "note": "게임 사진 — Travel Battleship"
+ },
+ {
+  "id": "seed-144",
+  "title": "야찌",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Yahtzee.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Yahtzee.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Michiel1972 at Dutch Wikipedia",
+  "confidence": "high",
+  "note": "게임 사진 — Benodigdheden voor het spelen van Yahtzee"
+ },
+ {
+  "id": "seed-145",
+  "title": "타부",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Taboo_02.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Taboo_02.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "The original uploader was FH at French Wikipedia .",
+  "confidence": "high",
+  "note": "박스/구성 사진 — Photo d'une boîte de Taboo prise dans mon jardin"
+ },
+ {
+  "id": "seed-146",
+  "title": "픽셔너리",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Ca_dessine_et_ca_s%27engueule._-Pictionary_-DessinYeuxFerm%C3%A9s_-MainGauche_%286528021827%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Ca_dessine_et_ca_s%27engueule._-Pictionary_-DessinYeuxFerm%C3%A9s_-MainGauche_(6528021827).jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Guillaume Capron from Issy les Moulineaux, France",
+  "confidence": "high",
+  "note": "게임 사진 — Ça dessine et ca s'engueule."
+ },
+ {
+  "id": "seed-147",
+  "title": "보글",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Boggle.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Boggle.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Stilfehler",
+  "confidence": "low",
+  "note": "게임 사진 — Boggle"
+ },
+ {
+  "id": "seed-148",
+  "title": "마스터마인드",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Mastermind_beispiel_png.png",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Mastermind_beispiel_png.png",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Thomas Steiner",
+  "confidence": "high",
+  "note": "게임 사진 — png rendering of File:Mastermind beispiel.svg"
+ },
+ {
+  "id": "seed-150",
+  "title": "세븐 원더스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/7_Wonders_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:7_Wonders_game.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Marcin Wichary",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Une partie du jeu de société 7wonders"
+ },
+ {
+  "id": "seed-151",
+  "title": "로스트 루인스 오브 아르낙",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Playing_board_game_-_Play_640_1703268303001.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_640_1703268303001.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "low",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Las Ruinas Perdidas de Arnak"
+ },
+ {
+  "id": "seed-154",
+  "title": "블러드 레이지",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Playing_board_game_-_Play_701_1705690728515.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_701_1705690728515.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Blood Rage"
+ },
+ {
+  "id": "seed-156",
+  "title": "메이지 나이트",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Mage_Knight_Board_Game_In_Progress.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Mage_Knight_Board_Game_In_Progress.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Farley Santos",
+  "confidence": "high",
+  "note": "게임 사진 — An example of a game of Mage Knight Board Game being played"
+ },
+ {
+  "id": "seed-157",
+  "title": "트와일라잇 스트러글",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/TS1.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:TS1.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Novodomus",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida de Twilight Struggle al término de la guerra inicial."
+ },
+ {
+  "id": "seed-158",
+  "title": "엘드리치 호러",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Eldrich_Horror_board_game_2017.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Eldrich_Horror_board_game_2017.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Klapi",
+  "confidence": "low",
+  "note": "게임 플레이 사진 — People playing Eldritch Horror board game, Poland 2017."
+ },
+ {
+  "id": "seed-160",
+  "title": "디센트: 지하세계로의 여정",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Descent_boardgame_%28cropped%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Descent_boardgame_(cropped).jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "GatitaCelosa69",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Guys playing descent"
+ },
+ {
+  "id": "seed-162",
+  "title": "로빈슨 크루소",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Pyrkon_2017_Robinson_Crusoe_Board_Game_4280061.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Pyrkon_2017_Robinson_Crusoe_Board_Game_4280061.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Klapi",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Rozgrywka w grę planszową \"Robinson Crusoe: Przygoda na przeklętej wyspie\", Pyrkon, Poznań"
+ },
+ {
+  "id": "seed-167",
+  "title": "저택에서의 배신",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Betrayal_at_House_on_the_Hill_setup.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Betrayal_at_House_on_the_Hill_setup.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Carlos Pacheco",
+  "confidence": "high",
+  "note": "구성품 사진 — Game pieces and tiles for the board game Betrayal at House on the Hill"
+ },
+ {
+  "id": "seed-168",
+  "title": "킹도미노",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Kingdomino_-_0fb5d6f8-0cb9-4156-8d20-0cdf5899ca36~1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Kingdomino_-_0fb5d6f8-0cb9-4156-8d20-0cdf5899ca36~1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a Kingdomino"
+ },
+ {
+  "id": "seed-169",
+  "title": "퀸도미노",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Elements_queendomino_1640280358650.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Elements_queendomino_1640280358650.jpg",
+  "image_license": "PD",
+  "image_credit": "Senzefrau",
+  "confidence": "high",
+  "note": "구성품 사진 — Spielmaterial des Brettspiels \"Queendomino\" von Bruno Cathala."
+ },
+ {
+  "id": "seed-170",
+  "title": "스타 렐름즈",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/%D0%9A%D0%BB%D1%83%D0%B1_%D0%BD%D0%B0%D1%81%D1%82%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85_%D1%96%D0%B3%D0%BE%D1%80_03.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BB%D1%83%D0%B1_%D0%BD%D0%B0%D1%81%D1%82%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85_%D1%96%D0%B3%D0%BE%D1%80_03.jpg",
+  "image_license": "CC0",
+  "image_credit": "Ата",
+  "confidence": "high",
+  "note": "게임 사진 — Star Realms tabletop game"
+ },
+ {
+  "id": "seed-172",
+  "title": "익스플로딩 키튼즈",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Exploding_Kittens_game_play_test_02.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Exploding_Kittens_game_play_test_02.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Geraldshields11",
+  "confidence": "high",
+  "note": "게임 사진 — On 11 April 2015, the Elite Team Kitten play tested the new game called Exploding Kittens "
+ },
+ {
+  "id": "seed-174",
+  "title": "코드네임: 픽처스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/CodenamesPictures.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:CodenamesPictures.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Hujber Tünde at Hungarian Wikipedia",
+  "confidence": "high",
+  "note": "게임 사진 — Codenames: Pictures társasjáték játék közben egy budapesti társasjáték-klubban"
+ },
+ {
+  "id": "seed-175",
+  "title": "오니타마",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Onitama_02.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Onitama_02.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Achim Raschka",
+  "confidence": "high",
+  "note": "구성품 사진 — Onitama: Spielmaterial"
+ },
+ {
+  "id": "seed-181",
+  "title": "하나비",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Hanabi_card_game_materials.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Hanabi_card_game_materials.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Mannivu",
+  "confidence": "high",
+  "note": "구성품 사진 — Carte e materiali per il gioco di carte Hanabi"
+ },
+ {
+  "id": "seed-183",
+  "title": "카토그래퍼스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Map_in_board_game_Cartographers.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Map_in_board_game_Cartographers.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Daniel Thurot",
+  "confidence": "high",
+  "note": "게임 사진 — My fantasy kingdom. Wait, no, that’s not what I mean."
+ },
+ {
+  "id": "seed-184",
+  "title": "레일로드 잉크",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Railroad_Ink_Blazing_Red_Edition_C60ff761-f66c-4f26-aaa5-f28c9f3bb5ef~1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Railroad_Ink_Blazing_Red_Edition_C60ff761-f66c-4f26-aaa5-f28c9f3bb5ef~1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a Railroad Ink: Blazing Red Edition"
+ },
+ {
+  "id": "seed-191",
+  "title": "파이브 트라이브즈",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Play_1945_1770411445650.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Play_1945_1770411445650.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — partida a Five Tribes"
+ },
+ {
+  "id": "seed-192",
+  "title": "쓰루 더 에이지스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Deskohran%C3%AD_2009_0310.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_2009_0310.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Herní festival Deskohraní 2009)"
+ },
+ {
+  "id": "seed-193",
+  "title": "네이션즈",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Nations_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Nations_board_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A game of Nations being played at a special board game day in central Helsinki, Finland."
+ },
+ {
+  "id": "seed-194",
+  "title": "촐킨: 마야 달력",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Tzolk%27in_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Tzolk%27in_board_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A game of Tzolk'in being played at a board game event in Espoo, Uusimaa, Finland."
+ },
+ {
+  "id": "seed-195",
+  "title": "워터딥의 영주들",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Deskohran%C3%AD_2012_-_6778.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_2012_-_6778.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Deskohraní 2012 - Lords of Waterdeep"
+ },
+ {
+  "id": "seed-204",
+  "title": "타코 캣 고트 치즈 피자",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Taco_Cat_Goat_Cheese_Pizza_Card_Game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Taco_Cat_Goat_Cheese_Pizza_Card_Game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Dragonhawk12",
+  "confidence": "high",
+  "note": "구성품 사진 — The Taco Cat Goat Cheese Pizza card game"
+ },
+ {
+  "id": "seed-211",
+  "title": "디 아일 오브 캣츠",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/The_Isle_of_Cats_-_4c534def-47e8-4e61-bcd1-3ff9fbd0e326~1-cropped.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:The_Isle_of_Cats_-_4c534def-47e8-4e61-bcd1-3ff9fbd0e326~1-cropped.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa The Isle of Cats"
+ },
+ {
+  "id": "seed-217",
+  "title": "좀비사이드",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Pyrkon_2015_Zombicide.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Pyrkon_2015_Zombicide.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Klapi",
+  "confidence": "high",
+  "note": "게임 사진 — Zombicide board game, Pyrkon, Poznań"
+ },
+ {
+  "id": "seed-221",
+  "title": "피트",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Game%2C_cards_%28AM_1999.143.34-1%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Game,_cards_(AM_1999.143.34-1).jpg",
+  "image_license": "CC-BY",
+  "image_credit": "A.D. Willis Limited",
+  "confidence": "high",
+  "note": "박스/구성 사진 — Card game- Pit 65 cards inside buff coloured box with red printing, on obverse- STILL THE "
+ },
+ {
+  "id": "seed-223",
+  "title": "티그리스 & 유프라테스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Deskohran%C3%AD_2008_0109.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_2008_0109.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Herní festival Deskohraní 2008 - Eufrat a Tigrys"
+ },
+ {
+  "id": "seed-224",
+  "title": "사무라이",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Deskohran%C3%AD_08s4_155_-_Samurai.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_08s4_155_-_Samurai.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Deskohraní 2008"
+ },
+ {
+  "id": "seed-225",
+  "title": "타지 마할",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Deskohran%C3%AD_08-10-03_020.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_08-10-03_020.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Herní festival Deskohraní 2008 - Taj Mahal"
+ },
+ {
+  "id": "seed-226",
+  "title": "블루문 시티",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/GOADA_2009_-_Blue_Moon_City_005-1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:GOADA_2009_-_Blue_Moon_City_005-1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj \"Dědek\" Baťha",
+  "confidence": "low",
+  "note": "게임 사진 — Herní festival Goliáš a David 2009 v Nepomuku"
+ },
+ {
+  "id": "seed-227",
+  "title": "아문레",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Deskohran%C3%AD_2008_0033.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_2008_0033.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Herní festival Deskohraní 2008 - Amun-Re"
+ },
+ {
+  "id": "seed-229",
+  "title": "갤럭시 트러커",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Deskohran%C3%AD_08-10-05_070.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_08-10-05_070.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Deskohraní 2008"
+ },
+ {
+  "id": "seed-230",
+  "title": "던전 펫츠",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Deskohran%C3%AD_2012_-_6769.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_2012_-_6769.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Deskohraní 2012 - Příšerky z podzemí"
+ },
+ {
+  "id": "seed-233",
+  "title": "코스믹 인카운터",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Cosmic_Encounter.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Cosmic_Encounter.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A game of Cosmic Encounter being played at Café Mascot in Helsinki, Uusimaa, Finland."
+ },
+ {
+  "id": "seed-236",
+  "title": "트리오미노",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Triomino-Legespiel.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Triomino-Legespiel.jpg",
+  "image_license": "CC0",
+  "image_credit": "Uwe Rohwedder",
+  "confidence": "high",
+  "note": "게임 사진 — Triomino-Legespiel, Variante mit Punkten statt Zahlen"
+ },
+ {
+  "id": "seed-237",
+  "title": "아바론",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Abalone_game_board.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Abalone_game_board.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Immanuel Giel 12:33, 20 Apr 2005 (UTC)",
+  "confidence": "high",
+  "note": "게임 사진 — the board game Abalone"
+ },
+ {
+  "id": "seed-245",
+  "title": "어콰이어",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Acquire_cards_and_buildings.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Acquire_cards_and_buildings.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Pongrácz Zsolt",
+  "confidence": "high",
+  "note": "구성품 사진 — Aquire cards and buildings"
+ },
+ {
+  "id": "seed-246",
+  "title": "메트로",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Metro_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Metro_board_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A three-player game of Metro near the end of play in a private apartment. The image has be"
+ },
+ {
+  "id": "seed-247",
+  "title": "그랜드 오스트리아 호텔",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Playing_board_game_-_Play_965_1720890815192.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_965_1720890815192.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "low",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Gran Hotel Austria"
+ },
+ {
+  "id": "seed-250",
+  "title": "스타워즈: 리벨리온",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Star-Wars-Rebellion_board_game_2016_20180505.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Star-Wars-Rebellion_board_game_2016_20180505.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "San Andreas",
+  "confidence": "high",
+  "note": "게임 사진 — Star Wars: Rebellion Brettspiel 2016"
+ },
+ {
+  "id": "seed-252",
+  "title": "광기의 저택 2판",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/MoM2Comp1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:MoM2Comp1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "BateauO",
+  "confidence": "high",
+  "note": "박스/구성 사진 — Boîte de jeu et ordi 2"
+ },
+ {
+  "id": "seed-256",
+  "title": "피 안 섞인 시계탑",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/C%C3%B3rdoba-Espa%C3%B1a-IMG_20241013_114754.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba-Espa%C3%B1a-IMG_20241013_114754.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 사진 — Festival Internacional de Juegos en Córdoba 2024"
+ },
+ {
+  "id": "seed-278",
+  "title": "푸드 체인 거물",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Food_Chain_Magnate_-_Nazaret_Jerez_-_IMG_20260124_184742-cropped.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Food_Chain_Magnate_-_Nazaret_Jerez_-_IMG_20260124_184742-cropped.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — partida a Food Chain Magnate"
+ },
+ {
+  "id": "seed-285",
+  "title": "서바이브: 아틀란티스 탈출",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Escape_from_Atlantis.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Escape_from_Atlantis.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "low",
+  "note": "게임 사진 — A game of \"Escape from Atlantis\" in the middle of play during a board game weekend in Häme"
+ },
+ {
+  "id": "seed-293",
+  "title": "언더워터 시티즈",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Playing_board_game_-_Play_599_1701456997951.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_599_1701456997951.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Underwater cities"
+ },
+ {
+  "id": "seed-300",
+  "title": "콜로레토",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Coloretto_01.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Coloretto_01.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "ITAX from Japan.",
+  "confidence": "low",
+  "note": "게임 플레이 사진 — Playing Coloretto in Kawagoe, Saitama , Japan."
+ },
+ {
+  "id": "seed-305",
+  "title": "매직 메이즈",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Magic_Maze_-_Aae03e1e-b599-4c5a-942a-b73f3dbc8cc7~1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Magic_Maze_-_Aae03e1e-b599-4c5a-942a-b73f3dbc8cc7~1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a Magic Maze"
+ },
+ {
+  "id": "seed-306",
+  "title": "백로성",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/The_White_Castle_Play_1398_1739098075892.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:The_White_Castle_Play_1398_1739098075892.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a juego de mesa The White Castle"
+ },
+ {
+  "id": "seed-329",
+  "title": "커피 러시",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Coffee_Rush_-_Play_829_1713377945536.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Coffee_Rush_-_Play_829_1713377945536.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a juego de mesa Coffee Rush"
+ },
+ {
+  "id": "seed-331",
+  "title": "나빗길",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Indigo_board_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Indigo_board_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A game of Indigo during play."
+ },
+ {
+  "id": "seed-334",
+  "title": "메나라",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Menara_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Menara_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Achim Raschka",
+  "confidence": "high",
+  "note": "구성품 사진 — Menara; Spielmaterial"
+ },
+ {
+  "id": "seed-335",
+  "title": "줄로레또",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Zooloretto_1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Zooloretto_1.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Zooloretto (Essen Spiel'07)"
+ },
+ {
+  "id": "seed-338",
+  "title": "페루도",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Perudo_01.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Perudo_01.jpg",
+  "image_license": "PD",
+  "image_credit": "User François Haffner on fr.wikipedia",
+  "confidence": "high",
+  "note": "게임 사진 — Jeu Perudo (Asmodée)"
+ },
+ {
+  "id": "seed-352",
+  "title": "맨해튼",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Manhattan_2017.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Manhattan_2017.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Achim Raschka",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Playing Manhattan, 2017 edition"
+ },
+ {
+  "id": "seed-380",
+  "title": "슈뢰딩거의 고양이",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Cat_in_the_Box_-_Play_991_1722724484572.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Cat_in_the_Box_-_Play_991_1722724484572.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "박스/구성 사진 — Partida a juego de mesa Cat in the Box"
+ },
+ {
+  "id": "seed-400",
+  "title": "모자가 아니잖아",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Thats_not_a_hat.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Thats_not_a_hat.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Luna Moonshine",
+  "confidence": "high",
+  "note": "구성품 사진 — Spielaufbau des Kartenspiels That`s not a hat"
+ },
+ {
+  "id": "seed-418",
+  "title": "키포지",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Pyrkon_2019_KeyForge_card_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Pyrkon_2019_KeyForge_card_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Klapi",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Rozgrywka w grę karcianą KeyForge na jednym ze stoisk na Festiwalu Fantastyki Pyrkon 2019 "
+ },
+ {
+  "id": "seed-453",
+  "title": "라이어스 다이스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Liar_Dice.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Liar_Dice.JPG",
+  "image_license": "PD",
+  "image_credit": "Roland Scheicher / Roland Scheicher at German Wikipedia",
+  "confidence": "low",
+  "note": "구성품 사진 — Liar Dice"
+ },
+ {
+  "id": "seed-567",
+  "title": "라 보카",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/La_boca.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:La_boca.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Christopher Ross",
+  "confidence": "high",
+  "note": "게임 사진 — Una partita a La Boca"
+ },
+ {
+  "id": "seed-589",
+  "title": "고다! 고다! 캣어택",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Deskohran%C3%AD_2008_0236.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_2008_0236.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Herní festival Deskohraní 2008 - Gouda! Gouda!"
+ },
+ {
+  "id": "seed-601",
+  "title": "좀비 다이스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Zombie_Dice.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Zombie_Dice.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Casey Fiesler",
+  "confidence": "low",
+  "note": "구성품 사진 — A shot of the dice from the Steve Jackson game."
+ },
+ {
+  "id": "seed-618",
+  "title": "윷놀이",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Yut-nori.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Yut-nori.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "국립국어원",
+  "confidence": "low",
+  "note": "게임 사진 — Yut-nori (game of yut )"
+ },
+ {
+  "id": "seed-631",
+  "title": "마작",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Mahjong_%E5%8A%A8%E7%89%A9%E7%89%8C-1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Mahjong_%E5%8A%A8%E7%89%A9%E7%89%8C-1.jpg",
+  "image_license": "CC0",
+  "image_credit": "Wenlongtian",
+  "confidence": "low",
+  "note": "게임 사진 — ​麻将动物牌-1"
+ },
+ {
+  "id": "seed-635",
+  "title": "피드더크라켄",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Feed_the_Kraken_Play_1095_1726933786283.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Feed_the_Kraken_Play_1095_1726933786283.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a juego de mesa Feed the Kraken"
+ },
+ {
+  "id": "seed-649",
+  "title": "탈리스만",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Talisman12.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Talisman12.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "No machine-readable author provided. Peng assumed (based on copyright claims).",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Spielplan des Brett-Rollenspiels Talisman, german version. Talisman is a mixture between R"
+ },
+ {
+  "id": "seed-655",
+  "title": "쇼기",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Shogi_board_pieces_and_komadai.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Shogi_board_pieces_and_komadai.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Oliver Orschiedt",
+  "confidence": "low",
+  "note": "구성품 사진 — Shogi - Japanese chess. Board, pieces and komadai in a typical game situation."
+ },
+ {
+  "id": "seed-659",
+  "title": "적룡객잔",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Red_Dragon_Inn_%2813832235283%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Red_Dragon_Inn_(13832235283).jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Logan Ingalls from South Boston, MA, USA",
+  "confidence": "high",
+  "note": "게임 사진 — Hilarious and fun. Probably would have been even better with actual drinks."
+ },
+ {
+  "id": "seed-672",
+  "title": "세티",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/SETI_En_busca_de_vida_extraterrestre_Play_1397_1738782531054.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:SETI_En_busca_de_vida_extraterrestre_Play_1397_1738782531054.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a juego de mesa SETI: En busca de vida extraterrestre"
+ },
+ {
+  "id": "seed-674",
+  "title": "캔트스탑",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Can%27t_Stop_mat%C3%A9riel.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Can%27t_Stop_mat%C3%A9riel.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "zizou man",
+  "confidence": "high",
+  "note": "게임 사진 — Jeu de société Can't Stop"
+ },
+ {
+  "id": "seed-683",
+  "title": "체스",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Chess_game_Staunton_No._6.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Chess_game_Staunton_No._6.jpg",
+  "image_license": "CC0",
+  "image_credit": "Wilfredo Rodríguez (Wilfredor)",
+  "confidence": "low",
+  "note": "박스/구성 사진 — Rio Staunton chess set by House of Chess, with pieces of rosewood and boxwood, in the star"
+ },
+ {
+  "id": "seed-690",
+  "title": "리코셰 로봇",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Ricochet_Robots.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Ricochet_Robots.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A game of Ricochet Robots being played at a special board game weekend camp in Finland."
+ },
+ {
+  "id": "seed-691",
+  "title": "마닐라",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Manila_jeu.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Manila_jeu.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "zizou man",
+  "confidence": "high",
+  "note": "게임 사진 — Jeu de société Manila"
+ },
+ {
+  "id": "seed-696",
+  "title": "상트페테르부르크",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Saint_Petersburg_Boardgame.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Saint_Petersburg_Boardgame.jpg",
+  "image_license": "PD",
+  "image_credit": "The White Duke",
+  "confidence": "high",
+  "note": "게임 사진 — Set di gioco di Saaint Petersburg"
+ },
+ {
+  "id": "seed-697",
+  "title": "셀레스티아",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Celestia_aeronave.jpeg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Celestia_aeronave.jpeg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Devid Porrello",
+  "confidence": "high",
+  "note": "게임 사진 — Aeronave utilizzata nel gioco da tavolo \"Celestia\" con a bordo le 6 pedine"
+ },
+ {
+  "id": "seed-701",
+  "title": "추축군과 연합군",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Axis%26Allies_Afrique.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Axis%26Allies_Afrique.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Antoninda",
+  "confidence": "high",
+  "note": "게임 사진 — Résistance du Congo Belge face aux allemand au jeu Axis &Allies"
+ },
+ {
+  "id": "seed-702",
+  "title": "킹덤 빌더",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Kingdom_Builder_game.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Kingdom_Builder_game.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Frupa",
+  "confidence": "low",
+  "note": "게임 사진 — a completed game of Kingdom Builder on a wooden table"
+ },
+ {
+  "id": "seed-703",
+  "title": "타케노코",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Deskohran%C3%AD_2012_-_6818.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_2012_-_6818.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Deskohraní 2012 - Takenoko"
+ },
+ {
+  "id": "seed-706",
+  "title": "리빙 포레스트",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Living_Foresti%C3%A8re_Board_Game_Exemple.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Living_Foresti%C3%A8re_Board_Game_Exemple.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Loxyger",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partie à 2 joueurs du jeu de société Living Forest . L'Hiver gagne contre l'Automne en aya"
+ },
+ {
+  "id": "seed-707",
+  "title": "도르프로만틱",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Playing_board_game_-_IMG_20240928_120924.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_IMG_20240928_120924.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Dorfromantik"
+ },
+ {
+  "id": "seed-713",
+  "title": "투 매니 본즈",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Too_Many_Bones_-_IMG_20240127_182430.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Too_Many_Bones_-_IMG_20240127_182430.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — partida a Too Many Bones"
+ },
+ {
+  "id": "seed-722",
+  "title": "엔데버: 심해",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Endeavor_Deep_Sea_%E2%80%94_Box.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Endeavor_Deep_Sea_%E2%80%94_Box.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Sean Jacquemain (Burnt Island Games).",
+  "confidence": "high",
+  "note": "박스/구성 사진 — Box of board game Endeavor: Deep Sea . Photo of box. Gameplay photo 1 of 4. Gameplay photo"
+ },
+ {
+  "id": "seed-723",
+  "title": "팬데믹 레거시: 시즌2",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Playing_board_game_-_Play_1337_1736534208315.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_1337_1736534208315.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Pandemic Legacy Season 2"
+ },
+ {
+  "id": "seed-724",
+  "title": "슬리핑 갓즈",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Juego_de_mesa_-_Play_107_1674233774623.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Juego_de_mesa_-_Play_107_1674233774623.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 사진 — Juego de mesa Sleeping Gods"
+ },
+ {
+  "id": "seed-727",
+  "title": "안드로이드 넷러너",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Netrunner_-_Gateway_starter_decks.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Netrunner_-_Gateway_starter_decks.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Phelpysan",
+  "confidence": "low",
+  "note": "구성품 사진 — A game of Netrunner in progress, using the starter decks from the System Gateway card set"
+ },
+ {
+  "id": "seed-729",
+  "title": "리바이브",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Juego_de_mesa_-_Play_455_1693332388678.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Juego_de_mesa_-_Play_455_1693332388678.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 사진 — Juego de mesa Revive"
+ },
+ {
+  "id": "seed-736",
+  "title": "용스팬",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Wyrmspan_Play_1062_1724777397063.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Wyrmspan_Play_1062_1724777397063.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a juego de mesa Wyrmspan"
+ },
+ {
+  "id": "seed-739",
+  "title": "뉴클리엄",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Nucleum_Play_1078_1725818437536.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Nucleum_Play_1078_1725818437536.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a juego de mesa Nucleum"
+ },
+ {
+  "id": "seed-749",
+  "title": "갠지스의 라자",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Playing_board_game_-_Play_996_1722880907609.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_996_1722880907609.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Rajas of Ganges"
+ },
+ {
+  "id": "seed-758",
+  "title": "X-윙",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Star_Wars%CB%90_X_Wing_Miniatures%2C_Madrid%2C_Espa%C3%B1a%2C_2016_01.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Star_Wars%CB%90_X_Wing_Miniatures,_Madrid,_Espa%C3%B1a,_2016_01.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Benjamín Núñez González",
+  "confidence": "low",
+  "note": "게임 사진 — Final del Star Wars: X-Wing Miniatures Game en Madrid (España)."
+ },
+ {
+  "id": "seed-770",
+  "title": "바둑",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Go_board.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Go_board.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Donarreiskoffer",
+  "confidence": "low",
+  "note": "게임 사진 — Go board, at a Go-weekend, Hoge Rielen, Belgium"
+ },
+ {
+  "id": "seed-771",
+  "title": "왕좌의 게임: 보드 게임",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/BoardGOT.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:BoardGOT.jpg",
+  "image_license": "CC0",
+  "image_credit": "BrokeTheInterweb ( talk ) ( Uploads )",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Playing Game of Thrones board game Playing Game of Thrones board game"
+ },
+ {
+  "id": "seed-778",
+  "title": "인쉬",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Deskohran%C3%AD_08-10-02_028.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_08-10-02_028.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Herní festival Deskohraní 2008 - YINSH"
+ },
+ {
+  "id": "seed-779",
+  "title": "클라스크",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/KLASK_07.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:KLASK_07.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Achim Raschka",
+  "confidence": "low",
+  "note": "게임 사진 — KLASK - danish physical-skill game (Game Factory)"
+ },
+ {
+  "id": "seed-785",
+  "title": "코드네임: 듀엣",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Codenames_Duet.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Codenames_Duet.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "JIP",
+  "confidence": "high",
+  "note": "게임 사진 — A game of Codenames Duet in the middle of play."
+ },
+ {
+  "id": "seed-795",
+  "title": "롤 플레이어",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Roll_Player_Play_1512_1744820906999.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Roll_Player_Play_1512_1744820906999.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a juego de mesa Roll Player"
+ },
+ {
+  "id": "seed-797",
+  "title": "피렌체의 제후",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Princes_de_Florence_%28jeu%29.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Princes_de_Florence_(jeu).jpg",
+  "image_license": "PD",
+  "image_credit": "Juan Luis Martinez",
+  "confidence": "high",
+  "note": "구성품 사진 — Princes of Florence boardgame material"
+ },
+ {
+  "id": "seed-798",
+  "title": "케메트: 피와 모래",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Kemet_Blood_and_Sand_Play_1490_1743530507491.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Kemet_Blood_and_Sand_Play_1490_1743530507491.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a juego de mesa Kemet: Blood and Sand"
+ },
+ {
+  "id": "seed-817",
+  "title": "크툴루 워즈",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Robcthulhugame.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Robcthulhugame.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "CSATechArt",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Robert playing Cthulhu Wars board game."
+ },
+ {
+  "id": "seed-821",
+  "title": "타임 스토리즈",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Playing_board_game_-_Play_113_1674837645747.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_113_1674837645747.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa TIME Stories"
+ },
+ {
+  "id": "seed-829",
+  "title": "티칼",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Tikal_001.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Tikal_001.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "The White Duke",
+  "confidence": "high",
+  "note": "구성품 사진 — Materiale di gioco di Tikal"
+ },
+ {
+  "id": "seed-831",
+  "title": "플레임크래프트",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Juego_de_mesa_-_Play_271_1686162330413.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Juego_de_mesa_-_Play_271_1686162330413.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 사진 — Juego de mesa Flamecraft"
+ },
+ {
+  "id": "seed-847",
+  "title": "Russian Railroads",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Play_1584_1747573239266.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Play_1584_1747573239266.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — partida a Russian Railroads"
+ },
+ {
+  "id": "seed-852",
+  "title": "Magic: The Gathering",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Magicgathering1.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Magicgathering1.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Andre Engels",
+  "confidence": "high",
+  "note": "구성품 사진 — People playing the collectible card game Magic: The gathering."
+ },
+ {
+  "id": "seed-860",
+  "title": "Memoir '44",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/M%C3%A9moire_44_-_Quatre_cartes.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:M%C3%A9moire_44_-_Quatre_cartes.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Marind",
+  "confidence": "high",
+  "note": "게임 사진 — Mémoire 44 est un jeu de société"
+ },
+ {
+  "id": "seed-866",
+  "title": "Suburbia",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Borough_board_and_borough_development_in_board_game_Suburbia.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Borough_board_and_borough_development_in_board_game_Suburbia.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "Chris Norwood",
+  "confidence": "high",
+  "note": "구성품 사진 — Borough board (with income and reputation tracks) and borough development (hex tiles) in b"
+ },
+ {
+  "id": "seed-869",
+  "title": "Western Legends",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Juego_de_mesa_-_IMG_20220916_200703.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Juego_de_mesa_-_IMG_20220916_200703.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 사진 — Juego de mesa Western Legends"
+ },
+ {
+  "id": "seed-870",
+  "title": "Isle of Skye: From Chieftain to King",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Isle_of_Skye%2C_From_Chieftain_to_King_-_IMG_20230104_110334.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Isle_of_Skye,_From_Chieftain_to_King_-_IMG_20230104_110334.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — partida a Isla de Skye: De Líder a Rey"
+ },
+ {
+  "id": "seed-899",
+  "title": "Space Alert",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Spacealert.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Spacealert.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Luk",
+  "confidence": "high",
+  "note": "게임 사진 — Space alert board game"
+ },
+ {
+  "id": "seed-907",
+  "title": "Imperial Settlers",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Player_board_of_Imperial_Settlers%2C_Hungarian_edition.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Player_board_of_Imperial_Settlers,_Hungarian_edition.jpg",
+  "image_license": "CC0",
+  "image_credit": "Gábor Zehetmayer",
+  "confidence": "high",
+  "note": "게임 사진 — Player board in the Hungarian edition of the board game Imperial Settlers."
+ },
+ {
+  "id": "seed-909",
+  "title": "Fury of Dracula",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Play_694_1705177100839.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Play_694_1705177100839.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "low",
+  "note": "게임 플레이 사진 — partida a La Furia de Drácula"
+ },
+ {
+  "id": "seed-914",
+  "title": "Neuroshima Hex",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Neuroshima_Hex_2.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Neuroshima_Hex_2.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Neuroshima Hex (Essen Spiel'07)"
+ },
+ {
+  "id": "seed-918",
+  "title": "데이브레이크",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Playing_board_game_-_Play_1585_1747584430601.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_1585_1747584430601.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida al juego de mesa Daybreak"
+ },
+ {
+  "id": "seed-924",
+  "title": "시드마이어의 문명",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Sid_meier%27s_civilization_the_board_game_in_progress.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Sid_meier%27s_civilization_the_board_game_in_progress.jpg",
+  "image_license": "CC-BY",
+  "image_credit": "yoppy from Kawasaki, Kanagawa, Japan",
+  "confidence": "high",
+  "note": "게임 사진 — A overhead view of a game of Sid Meier's Civilization: The Board Game\" in progress."
+ },
+ {
+  "id": "seed-931",
+  "title": "Dungeon Lords",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Deskohran%C3%AD_2012_-_6854.JPG",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_2012_-_6854.JPG",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Deskohraní 2012 - Vládci podzemí"
+ },
+ {
+  "id": "seed-945",
+  "title": "BattleLore",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Essen_2007_%28a%29_210.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Essen_2007_(a)_210.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "Matěj Baťha",
+  "confidence": "high",
+  "note": "게임 사진 — Herní festival Essen SPIEL 2007 - BattleLore"
+ },
+ {
+  "id": "seed-951",
+  "title": "대지의 기둥",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Saeulen_der_Erde-Arbeiter.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Saeulen_der_Erde-Arbeiter.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "flickodelius",
+  "confidence": "high",
+  "note": "구성품 사진 — some tiles for parlor game The Pillars of the Earth ."
+ },
+ {
+  "id": "seed-954",
+  "title": "쿠트나 호라: 은의 도시",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Kutn%C3%A1_Hora_The_City_of_Silver_Play_1005_1723314372153.jpg",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Kutn%C3%A1_Hora_The_City_of_Silver_Play_1005_1723314372153.jpg",
+  "image_license": "CC-BY-SA",
+  "image_credit": "El Pantera",
+  "confidence": "high",
+  "note": "게임 플레이 사진 — Partida a juego de mesa Kutná Hora: The City of Silver"
+ }
+]
