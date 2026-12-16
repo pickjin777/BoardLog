@@ -53,9 +53,32 @@ test('a verified cover uses a Commons thumbnail and names the author, license, a
   await skipChest(page);
   await page.locator('#nav-tab-games').click();
 
-  const shelfImage = page.locator('#game-card-cover-yes img');
+  const framed = page.locator('#game-card-cover-yes [data-cover="framed"]');
+  await expect(framed).toBeVisible();
+  await expect(framed).toContainText(azul.title);
+  const shelfImage = framed.locator('img');
   await expect(shelfImage).toHaveAttribute('src', /\/wikipedia\/commons\/thumb\/.*\/330px-/);
+  await expect(shelfImage).toHaveAttribute('loading', 'lazy');
+  const shelfFit = await shelfImage.evaluate((img) => getComputedStyle(img).objectFit);
+  expect(shelfFit).toBe('cover');
+  const insets = await framed.evaluate((root) => {
+    const img = root.querySelector('img');
+    if (!img) return null;
+    const rootBox = root.getBoundingClientRect();
+    const imgBox = img.getBoundingClientRect();
+    return {
+      left: imgBox.left - rootBox.left,
+      top: imgBox.top - rootBox.top,
+      right: rootBox.right - imgBox.right,
+      bottom: rootBox.bottom - imgBox.bottom
+    };
+  });
+  expect(insets?.left).toBeGreaterThan(4);
+  expect(insets?.right).toBeGreaterThan(4);
+  expect(insets?.top).toBeGreaterThan(4);
+  expect(insets?.bottom).toBeGreaterThan(12);
   await expect(page.locator('#game-card-cover-no [data-temporary-cover="true"]')).toBeVisible();
+  await expect(page.locator('#game-card-cover-no img')).toHaveCount(0);
   await expect
     .poll(async () => shelfImage.evaluate((img: HTMLImageElement) => img.naturalWidth), { timeout: 20_000 })
     .toBeGreaterThan(0);
@@ -73,8 +96,9 @@ test('a verified cover uses a Commons thumbnail and names the author, license, a
     'https://creativecommons.org/publicdomain/zero/1.0/'
   );
   await expect(attribution.getByRole('link', { name: '위키미디어 공용' })).toHaveAttribute('href', azul.image_source);
-  const detailImage = page.locator('#game-detail-cover img');
+  const detailImage = page.locator('#game-detail-cover [data-cover="framed"] img');
   await expect(detailImage).toHaveAttribute('src', /\/960px-/);
+  await expect(detailImage).toHaveAttribute('loading', 'eager');
   await expect
     .poll(async () => detailImage.evaluate((img: HTMLImageElement) => img.naturalWidth), { timeout: 20_000 })
     .toBeGreaterThan(0);

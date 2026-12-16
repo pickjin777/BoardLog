@@ -29,6 +29,7 @@ function MemoryPhoto({
   if (!url || kind === 'none') {
     return <CoverPlaceholder title={title} labels={labels} className="h-full w-full" />;
   }
+  // A play photo is the table that day, so it stays full-bleed. Game art uses the chest window.
   if (kind === 'game') {
     return (
       <CoverImage
