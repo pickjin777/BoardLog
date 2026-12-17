@@ -116,7 +116,7 @@
 
 | 비밀값 | 위치 | 환경 | 접근 |
 |---|---|---|---|
-| `SUPABASE_SERVICE_ROLE_KEY` | Vercel 환경변수(Sensitive 유형) | Production만 | `api/delete-account.ts`만 |
+| `SUPABASE_SERVICE_ROLE_KEY` | Vercel 환경변수(Sensitive 유형) | Production만 | `api/delete-account.ts`, `api/scanQuota.ts`(D-062) |
 | Supabase DB 비밀번호 | 운영자 비밀번호 관리자 | — | `supabase db push`/`dump` 시 운영자 |
 | Supabase CLI 접근 토큰 | 운영자 PC | — | 운영자 |
 | 카카오 REST API 키·Client Secret | Supabase 대시보드 Auth 설정 | — | 저장소·Vercel에 두지 않음 |

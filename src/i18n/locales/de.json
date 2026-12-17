@@ -110,6 +110,8 @@
   },
   "scan": {
     "failed": "Die Fotoerkennung wurde nicht fertig. Bitte kurz warten und es noch einmal versuchen.",
+    "dailyLimit": "Die Fotoerkennung für heute ist aufgebraucht.",
+    "quotaUnavailable": "Die Fotoerkennung ist gerade nicht verfügbar. Bitte gleich noch einmal versuchen.",
     "notConfigured": "Die Fotoerkennung ist noch nicht eingerichtet. Bitte die Person kontaktieren, die BoardLog betreibt.",
     "consentRequired": "Die Fotoerkennung braucht deine Zustimmung.",
     "disabled": "Die Fotoerkennung ist aus."

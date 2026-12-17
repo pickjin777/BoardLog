@@ -51,8 +51,9 @@ until `boardlog.monetization=true` (D-048). It is not what Vercel serves.
 6. **Gemini errors are classified, not lumped** (`classifyProviderError` in `api/scan-games.ts`):
    unavailable model vs. temporary overload vs. key/quota/region. A model id that a fresh
    `listUsableModels()` still lists is a transient provider issue, not a config error.
-7. **No secrets in client code or `VITE_*` variables.** The Supabase service-role key will live only
-   in `api/delete-account.ts` on Vercel Production (D-037). `check:secrets` scans `dist/` and `android/`.
+7. **No secrets in client code or `VITE_*` variables.** The Supabase service-role key stays on the
+   server (`api/delete-account.ts`, and `api/scanQuota.ts` for the daily scan limit, D-062).
+   `check:secrets` scans `dist/` and `android/`.
 8. **Rules that must be testable are pure functions in `src/utils/`** (hub key, merge, share-link
    parsing), independent of React and storage.
 9. **Usage statistics go only through `track()`** (`src/services/analytics.ts`), whose allowlist lives in

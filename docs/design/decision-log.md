@@ -74,6 +74,7 @@
 | D-058 | (사진 인식) | 서버 키가 없으면 기기의 본인 Gemini 키로 직접 읽는다. 키는 백업과 서버에 없다 | Implemented, 소유자 사후 검토 | 2026-11-28 |
 | D-059 | (법적 고지) | 개인정보 처리방침·이용약관 초안을 공개 HTML로 둔다. 만 14세 미만은 기기 밖 전송을 끈다. Play 대상 연령은 13세 이상, Designed for Families 제외 (안 A 확정) | Implemented, 법률 검토 전 | 2026-11-24 |
 | D-061 | (관리) | 관리 화면은 Supabase RLS로만 쓴다. 주소가 없으면 로컬 카탈로그 작업대만 열리고 공지·문의·집계는 꺼진다 | Implemented, 소유자 사후 검토 | 2026-12-05 |
+| D-062 | (사진 인식) | 서버 키 사진 인식은 한국 시간으로 하루 10회. 확인된 Supabase 사용자, 아니면 IP. 저장은 HMAC만. 저장소를 못 쓰면 호출 전에 막는다 | Implemented, 소유자 사후 검토 | 2026-12-15 |
 
 ### D-001 두 축 동등
 - **Question:** P1-Q01 보드로그가 가장 먼저 해결해야 할 사람
@@ -496,6 +497,15 @@
 - **함수 실행 (2026-12-05 후속):** `20261205180000_admin_function_grants.sql`이 PUBLIC·anon·authenticated의 EXECUTE를 걷고 다시 최소만 준다. `record_usage`는 anon만(앱이 세션 없이 anon 키로 호출). `admin_probe`, `admin_usage_summary`, `is_boardlog_admin`은 authenticated만. `admin_probe`는 security invoker다. `is_boardlog_admin`은 정책이 호출하고 `auth.users`를 읽으므로 public에 security definer로 둔다
 - **하지 않음:** Supabase 프로젝트 생성, 키 커밋, 마이그레이션의 프로덕션 적용, 병합, 배포, 메일 발송, 서비스 역할 키를 쓰는 함수
 - **Impacted:** `supabase/migrations/20261205120000_admin_console.sql`, `src/admin/`, `src/services/cloud/`, `public/privacy/`, `public/account-deletion/`, `docs/play/data-safety.md`, AGENTS.md
+
+### D-062 서버 사진 인식은 하루 10회
+- **결정 (2026-12-15, 소유자 요청):** `POST /api/scan-games`는 한국 시간(Asia/Seoul)으로 하루 10회를 넘기면 Gemini를 호출하지 않고 429를 준다. 다음 날 0시에 다시 센다. GET 가용성 조회는 세지 않는다
+- **한 사람:** 서버가 Supabase `auth/v1/user`로 확인한 사용자 id가 있으면 그 id다. 기기 안 Google 로그인(D-060)은 Supabase 사용자가 아니라서, 브라우저가 보내는 로컬 id는 받지 않는다. 토큰이 없거나 확인되지 않으면 Vercel이 덮어쓴 클라이언트 IP로 센다(`x-vercel-forwarded-for`, 없으면 `x-real-ip`, `x-forwarded-for`). 익명 인식은 막지 않는다. 같은 공유망의 비로그인 호출은 10회를 같이 쓴다
+- **저장:** 원문 id와 IP는 테이블에 넣지 않는다. 서비스 역할 키를 HMAC 키로 쓴 해시만 `scan_quota`에 둔다. RLS를 켜고 정책은 없으며 anon·authenticated·service_role의 테이블 권한을 걷는다. 증가는 `consume_scan_quota`만 하고 EXECUTE는 service_role뿐이다. 한국 날짜로 이틀보다 오래된 행은 다음 호출 때 지운다. 서비스 역할 키를 바꾸면 해시가 바뀌어 그날 횟수가 처음부터 다시 센다
+- **저장소를 못 쓸 때:** 503이고 Gemini를 호출하지 않는다. 통과시키면 저장소 장애가 횟수 제한을 없앤다
+- **본인 키:** D-058 그대로, 서버 키가 있으면 서버가 먼저라 그 호출은 이 제한에 들어간다. 서버 키가 없어 기기가 Gemini에 직접 보내는 본인 키는 이 함수를 타지 않으므로 세지 않는다
+- **하지 않음:** 운영 DB 적용, Vercel 환경변수 입력, 병합, 배포, Gemini 실호출
+- **Impacted:** `api/scan-games.ts`, `api/scanQuota.ts`, `supabase/migrations/20261215170000_scan_daily_quota.sql`, `src/services/gameScanner.ts`, `docs/legal/privacy-policy.md`, AGENTS.md
 
 | ID | 내용 | 해결 조건 / 담당 |
 |---|---|---|
