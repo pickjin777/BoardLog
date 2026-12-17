@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import handler, { classifyProviderError, isScanConfigured, nativeShellAllowOrigin } from '../../api/scan-games';
+import handler, {
+  classifyProviderError,
+  imageBytesMatchMime,
+  isScanConfigured,
+  nativeShellAllowOrigin
+} from '../../api/scan-games';
 
 const { generateContent } = vi.hoisted(() => ({ generateContent: vi.fn() }));
 
@@ -80,11 +85,46 @@ describe('scan-games availability', () => {
   });
 });
 
-const oneImage = { data: 'QQ==', mimeType: 'image/jpeg' };
+function bytesToBase64(bytes: number[]): string {
+  return btoa(String.fromCharCode(...bytes));
+}
+
+const jpegBytes = [0xff, 0xd8, 0xff, 0xe0, 0, 16, 0, 0, 0, 0, 0, 0];
+const pngBytes = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0];
+const webpBytes = [0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50];
+const oneImage = { data: bytesToBase64(jpegBytes), mimeType: 'image/jpeg' };
 
 describe('one photo limit and multi-game parse', () => {
   afterEach(() => {
     generateContent.mockReset();
+  });
+
+  it('rejects a payload whose bytes are not the declared image type', async () => {
+    process.env.GEMINI_API_KEY = 'not-a-real-key';
+    expect(imageBytesMatchMime(bytesToBase64(jpegBytes), 'image/jpeg')).toBe(true);
+    expect(imageBytesMatchMime(bytesToBase64(pngBytes), 'image/png')).toBe(true);
+    expect(imageBytesMatchMime(bytesToBase64(webpBytes), 'image/webp')).toBe(true);
+    expect(imageBytesMatchMime(bytesToBase64(webpBytes), 'image/jpeg')).toBe(false);
+    expect(imageBytesMatchMime(bytesToBase64([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0, 0, 0, 0]), 'image/webp')).toBe(
+      false
+    );
+    expect(imageBytesMatchMime('QQ==', 'image/jpeg')).toBe(false);
+    expect(imageBytesMatchMime('!!!!not-base64!!!!', 'image/png')).toBe(false);
+    expect(imageBytesMatchMime(bytesToBase64(jpegBytes), 'image/gif')).toBe(false);
+
+    const res = capture();
+    await handler(
+      {
+        method: 'POST',
+        body: {
+          images: [{ data: bytesToBase64([0x3c, 0x73, 0x76, 0x67, 0, 0, 0, 0, 0, 0, 0, 0]), mimeType: 'image/jpeg' }]
+        }
+      },
+      res.res
+    );
+    expect(res.state.status).toBe(400);
+    expect(res.state.body).toEqual({ error: '지원되지 않는 이미지 형식입니다. JPG, PNG, WebP', code: 'VALIDATION' });
+    expect(generateContent).not.toHaveBeenCalled();
   });
 
   it('rejects a second photo before Gemini is called', async () => {
