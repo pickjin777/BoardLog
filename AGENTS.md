@@ -44,8 +44,8 @@ until `boardlog.monetization=true` (D-048). It is not what Vercel serves.
    Verify with a multi-account test (`src/services/storage.test.ts`), never a single-user one.
 3. **Restore/import never reuses incoming ids.** Fresh ids, plays re-linked through a source-id map,
    fields whitelisted (`src/utils/backupImport.ts`), so a file cannot set `userId` or `order`.
-4. **Shared play links (`#play=`) are untrusted input.** Decode with caps, then store only via
-   `normalizePlay → planImport → commitImport` (`src/utils/sharedPlay.ts`).
+4. **Shared play links (`#play=` and `/share?p=`) are untrusted input.** Decode with caps, then store
+   only via `normalizePlay → planImport → commitImport` (`sharedPlay.ts`, `sharePayload.ts`).
 5. **Every `<img onError>` uses `applyImageFallback`** (`src/utils/imageFallback.ts`). A remote
    fallback once caused an infinite request loop in production.
 6. **Gemini errors are classified, not lumped** (`classifyProviderError` in `api/scan-games.ts`):

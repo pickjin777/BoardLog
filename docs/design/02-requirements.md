@@ -13,8 +13,8 @@
 | FR-PLAY-02 | 게임 선택 목록은 검색 전에도 최근 플레이한 게임을 맨 위에 '최근' 표시와 함께 보인다 | 기존 구현 |
 | FR-PLAY-03 | 과거 기록의 동행자를 빈도순 칩(최대 8개)으로 보여주고, 탭 한 번으로 추가한다 | 기존 구현 |
 | FR-PLAY-04 | 새 기록 저장 후 결과 공유 시트를 띄운다. 공유 문구의 '나'는 공유자 이름으로 바꾼다. 게스트는 공유 전에 표시 이름을 한 번 입력한다 | 기존 구현 |
-| FR-PLAY-05 | 공유 문구에 기록을 담은 링크(URL `#play=`)를 넣는다. 사진·평점·후기는 제외한다 | 기존 구현 |
-| FR-PLAY-06 | 공유 링크를 열면 결과 카드를 보여주고, 받는 사람이 자기 이름을 고르면 자기 입장의 결과로 바꿔 저장한다. 같은 링크를 두 번 추가하지 않는다 | 기존 구현 |
+| FR-PLAY-05 | 공유 문구에 기록을 담은 링크(`/share?p=`)와 같은 링크의 QR을 넣는다. 사진·평점·계정 정보는 제외하고, 메모는 넣는다. 예전 `#play=` 링크는 계속 읽는다 (D-062) | D-062 |
+| FR-PLAY-06 | `/share`를 열면 로그인 없이 구성원·승패·내용을 보여 준다. 앱에서는 원클릭으로 저장하고, 같은 링크를 두 번 추가하지 않는다. 예전 `#play=` 링크는 이름을 고르는 기존 화면을 유지한다 | D-062 |
 | FR-PLAY-07 | 플레이 기록 탭: 검색(게임명·사람·장소), 결과 필터 | 기존 구현 |
 | FR-PLAY-08 | 수집가 레벨은 기기 안의 경험치로 계산한다. 값은 `src/config/collectorXp.ts`의 고정 점수이고, 같은 기록에는 한 번만 준다. 기록을 지우면 그 점수도 빠진다. 레벨 칸과 문제, 배지는 지금 기기에 있는 게임·기록으로만 센다 (D-051) | D-051 |
 
@@ -43,7 +43,7 @@
 |---|---|
 | FR-MEAS-01 | GA4는 환경변수 `VITE_GA_MEASUREMENT_ID`가 있을 때만 불러온다. 없으면 아무 데이터도 보내지 않는다 |
 | FR-MEAS-02 | 이벤트: `play_saved`, `share_sheet_opened`, `share_link_opened`, `share_link_added`, `game_added`(method: `manual`/`seed`/`scan`), `game_hub_viewed`, `catalog_exported`, `kakao_list_shared`, `backup_exported`, `backup_restored`, `backup_prompt_shown`(group: `ios_safari_browser`/`other`), `backup_login_completed`, `play_photo_added`(count), `backup_upload_result`(result: `ok`/`network`/`auth`/`conflict`/`server`) (D-036), `app_error`(kind: `render`/`storage`/`cloud`/`scan`/`unknown`) (D-036) |
-| FR-MEAS-03 | 이벤트 매개변수는 FR-MEAS-02에 적힌 값 목록만 허용한다. 이름·게임명·장소·점수·사진은 보내지 않는다. 허용 목록 밖의 값은 코드에서 전송 전에 막는다. 페이지 주소는 `#` 조각을 떼고 보낸다(공유 링크의 기록이 그 안에 있음, D-044) |
+| FR-MEAS-03 | 이벤트 매개변수는 FR-MEAS-02에 적힌 값 목록만 허용한다. 이름·게임명·장소·점수·사진은 보내지 않는다. 허용 목록 밖의 값은 코드에서 전송 전에 막는다. 페이지 주소는 `#` 조각과 `/share` 쿼리를 떼고 보낸다(공유 링크의 기록이 그 안에 있음, D-044, D-062) |
 | FR-MEAS-04 | Vercel Web Analytics로 방문 추세를 수집한다(`@vercel/analytics/react`) |
 
 ### 1.5 클라우드 백업 🆕 (D-010~D-016)

@@ -174,7 +174,7 @@
     "statsVercel": "Auf der Website werden Besuchstrends, wenn du 14 oder älter wählst, mit Vercel Web Analytics ohne Cookies erfasst. Die Android-App und Personen unter 14 senden diese Statistik nicht.",
     "statsExcluded": "Spielnamen, Namen der Mitspielenden, Orte, Punkte, Fotos und der Inhalt von Freigabelinks werden nicht als Statistik gesendet.",
     "shareHeading": "Freigabelinks",
-    "shareBody": "Ein geteilter Partie-Link enthält Spiel, Datum, Ort sowie Namen und Punkte der Mitspielenden. Wer den Link hat, sieht das. Schick ihn nur an Leute, denen du vertraust.",
+    "shareBody": "Ein geteilter Partie-Link enthält Spiel, Datum, Ort, Notizen sowie Namen und Punkte der Mitspielenden. Wer den Link hat, sieht das. Schick ihn nur an Leute, denen du vertraust.",
     "deletionHeading": "Löschen und Kontakt",
     "deletionBody": "Spiele und Partien kannst du in der App löschen. Eine Bestätigung im Bereich „Mein Bereich“ löscht Spiele, Partien und Anmeldedaten dieses Kontos von diesem Gerät. Es gibt kein Serverkonto. Entwickler ist Sangdu Jin (진상두). Löschanfragen und Fragen gehen an pickjin777@gmail.com.",
     "termsIntro": "BoardLog ist eine App, die eine Brettspielsammlung und ein Partieprotokoll auf diesem Gerät behält. Diese Bedingungen beschreiben die Nutzung.",
@@ -637,7 +637,12 @@
       "title": "Ergebnis teilen",
       "myName": "Dein Name, wie Freundinnen und Freunde ihn sehen",
       "namePlaceholder": "z. B. Alex",
-      "native": "Über KakaoTalk und andere teilen"
+      "native": "Über KakaoTalk und andere teilen",
+      "qrHint": "Mitspielende können den Code mit der Kamera scannen und die Partie öffnen.",
+      "qrLabel": "QR-Code des Freigabelinks",
+      "copyLink": "Link kopieren",
+      "linkCopied": "Freigabelink kopiert.",
+      "listShare": "Teilen"
     },
     "shared": {
       "by": "Partie von {{name}} geteilt",
@@ -646,7 +651,7 @@
       "myResult": "Mein Ergebnis:",
       "pickHint": "Wähl deinen Namen, dann rechnen wir das Ergebnis aus deiner Sicht.",
       "add": "Zu meinen Einträgen hinzufügen",
-      "notShared": "Fotos, Bewertungen und Notizen werden nicht geteilt."
+      "notShared": "Fotos und Bewertungen werden nicht geteilt."
     },
     "kakao": {
       "defaultMessage": "Such ein Spiel für das heutige Treffen aus",
@@ -766,7 +771,7 @@
       "deleteError": "Löschen ist fehlgeschlagen.",
       "shareDamaged": "Der Teilen-Link ist beschädigt. Die Partie lässt sich nicht öffnen.",
       "shareUnreadable": "Die geteilte Partie konnte nicht gelesen werden.",
-      "shareDuplicate": "Dieses Spiel ist schon in deinem Protokoll.",
+      "shareDuplicate": "Diese Partie ist schon in deinem Protokoll.",
       "shareAdded": "Ins Protokoll übernommen.",
       "shareAddFailed": "Die Partie konnte nicht hinzugefügt werden.",
       "sampleRemoved": "Beispieldaten entfernt: {{plays}} Partien, {{games}} Spiele.",
@@ -919,5 +924,28 @@
       "inUse": "Aktiv",
       "choose": "Wählen"
     }
+  },
+  "sharePage": {
+    "brand": "BoardLog",
+    "by": "Partie von {{name}} geteilt",
+    "received": "Geteilte Partie",
+    "winners": "Gewonnen",
+    "others": "Mitgespielt",
+    "noWinner": "Kein Sieger markiert",
+    "noLoser": "Keine",
+    "win": "Sieg",
+    "lose": "Niederlage",
+    "rank": "Platz {{n}}",
+    "notes": "Notizen",
+    "install": "BoardLog-App installieren",
+    "reopenHint": "Nach der Installation diesen Link erneut öffnen, um die Partie zu übernehmen.",
+    "openApp": "Schon installiert? In der App öffnen",
+    "webImport": "Im Web übernehmen",
+    "import": "In mein Protokoll übernehmen",
+    "alreadyImported": "Diese Partie ist schon in deinem Protokoll.",
+    "errorTitle": "Die geteilte Partie lässt sich nicht öffnen",
+    "errorDamaged": "Der Link ist beschädigt oder hat ein unbekanntes Format.",
+    "errorTooBig": "Dieser Freigabelink ist zu lang.",
+    "backHome": "Zurück zu BoardLog"
   }
 }
