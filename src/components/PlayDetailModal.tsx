@@ -3,7 +3,19 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Trophy, Clock, Calendar, MapPin, Users, Star, Edit, Trash2, Image as ImageIcon } from 'lucide-react';
+import {
+  X,
+  Trophy,
+  Clock,
+  Calendar,
+  MapPin,
+  Users,
+  Star,
+  Edit,
+  Trash2,
+  Share2,
+  Image as ImageIcon
+} from 'lucide-react';
 import { resultLabel } from '../i18n/labels';
 import { lookup } from '../i18n/messages';
 import type { PlayPhoto, PlayRecord } from '../types';
@@ -26,6 +38,7 @@ interface PlayDetailModalProps {
   onClose: () => void;
   onEdit: (play: PlayRecord) => void;
   onDelete: (play: PlayRecord) => void;
+  onShare: (play: PlayRecord) => void;
   labels?: readonly string[];
   /** Set when this play shows the same Commons cover as the game in the shelf. */
   imageCredit?: string;
@@ -39,6 +52,7 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({
   onClose,
   onEdit,
   onDelete,
+  onShare,
   labels,
   imageCredit,
   imageLicense,
@@ -115,6 +129,16 @@ export const PlayDetailModal: React.FC<PlayDetailModalProps> = ({
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
+                <button
+                  id="play-detail-share-btn"
+                  type="button"
+                  onClick={() => onShare(play)}
+                  className="p-2 text-[#636E72] hover:text-[#E2B657] rounded-full hover:bg-[#F1F3F5] transition-colors"
+                  aria-label={t('play.share.listShare')}
+                  title={t('play.share.listShare')}
+                >
+                  <Share2 className="w-4 h-4" />
+                </button>
                 <button
                   type="button"
                   onClick={() => onEdit(play)}

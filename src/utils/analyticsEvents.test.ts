@@ -66,6 +66,19 @@ describe('safePageLocation', () => {
   it('leaves an address without a fragment unchanged', () => {
     expect(safePageLocation('https://x.app/')).toBe('https://x.app/');
   });
+
+  it('drops the /share query where a compressed play travels', () => {
+    expect(safePageLocation('https://boardlog-app.vercel.app/share?p=z.abc')).toBe(
+      'https://boardlog-app.vercel.app/share'
+    );
+    expect(safePageLocation('https://boardlog-app.vercel.app/share/?p=z.abc#import=1')).toBe(
+      'https://boardlog-app.vercel.app/share/'
+    );
+  });
+
+  it('leaves a malformed address without throwing', () => {
+    expect(safePageLocation('not a url#play=abc')).toBe('not a url');
+  });
 });
 
 describe('isLocalHost', () => {

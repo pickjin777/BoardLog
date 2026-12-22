@@ -172,7 +172,7 @@
     "statsVercel": "On the website, if you choose 14 or older, visit trends are aggregated with Vercel Web Analytics, which does not use cookies. The Android app and anyone under 14 do not send this statistic.",
     "statsExcluded": "Game names, the names of people you played with, places, scores, photos, and the contents of share links are not sent as statistics.",
     "shareHeading": "Share links",
-    "shareBody": "A shared play link contains the game, date, place, and the names and scores of the people who played. Anyone with the link can see that, so send it only to people you trust.",
+    "shareBody": "A shared play link contains the game, date, place, notes, and the names and scores of the people who played. Anyone with the link can see that, so send it only to people you trust.",
     "deletionHeading": "Deletion and contact",
     "deletionBody": "You can delete games and plays inside the app. Confirming on My page deletes that account's games, plays, and sign-in details from this device. There is no server account. The developer is Sangdu Jin (진상두). Deletion requests and questions go to pickjin777@gmail.com. You can also clear the site data or the app's storage.",
     "termsIntro": "BoardLog is an app for keeping a board-game collection and play log on this device. These terms describe how you may use it.",
@@ -635,7 +635,12 @@
       "title": "Share result",
       "myName": "Your name, as friends will see it",
       "namePlaceholder": "e.g. Alex",
-      "native": "Share to KakaoTalk and more"
+      "native": "Share to KakaoTalk and more",
+      "qrHint": "Friends who played can scan this with a camera and open the record.",
+      "qrLabel": "Share link QR code",
+      "copyLink": "Copy link",
+      "linkCopied": "Share link copied.",
+      "listShare": "Share"
     },
     "shared": {
       "by": "Play shared by {{name}}",
@@ -644,7 +649,7 @@
       "myResult": "My result:",
       "pickHint": "Pick your name and we'll sort out the result from your seat.",
       "add": "Add to my records",
-      "notShared": "Photos, ratings, and notes are not shared."
+      "notShared": "Photos and ratings are not shared."
     },
     "kakao": {
       "defaultMessage": "Pick a game for today's meetup",
@@ -764,7 +769,7 @@
       "deleteError": "Couldn't delete it.",
       "shareDamaged": "This share link is damaged, so the play can't be opened.",
       "shareUnreadable": "Couldn't read the shared play.",
-      "shareDuplicate": "That game is already in your log.",
+      "shareDuplicate": "This play is already in your log.",
       "shareAdded": "Added to your log.",
       "shareAddFailed": "Couldn't add the play.",
       "sampleRemoved": "Removed the sample data: {{plays}} plays, {{games}} games.",
@@ -917,5 +922,28 @@
       "inUse": "In use",
       "choose": "Choose"
     }
+  },
+  "sharePage": {
+    "brand": "BoardLog",
+    "by": "Play shared by {{name}}",
+    "received": "Shared play",
+    "winners": "Won",
+    "others": "Also played",
+    "noWinner": "No winner marked",
+    "noLoser": "None",
+    "win": "Win",
+    "lose": "Loss",
+    "rank": "Rank {{n}}",
+    "notes": "Notes",
+    "install": "Install the BoardLog app",
+    "reopenHint": "After you install the app, open this link again to add the play to your log.",
+    "openApp": "Already installed? Open in the app",
+    "webImport": "Import on the web",
+    "import": "Add to my log",
+    "alreadyImported": "This play is already in your log.",
+    "errorTitle": "This shared play cannot be opened",
+    "errorDamaged": "The link is damaged or not in the expected format.",
+    "errorTooBig": "This share link is too long.",
+    "backHome": "Back to BoardLog"
   }
 }

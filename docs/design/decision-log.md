@@ -74,6 +74,7 @@
 | D-058 | (사진 인식) | 서버 키가 없으면 기기의 본인 Gemini 키로 직접 읽는다. 키는 백업과 서버에 없다 | Implemented, 소유자 사후 검토 | 2026-11-28 |
 | D-059 | (법적 고지) | 개인정보 처리방침·이용약관 초안을 공개 HTML로 둔다. 만 14세 미만은 기기 밖 전송을 끈다. Play 대상 연령은 13세 이상, Designed for Families 제외 (안 A 확정) | Implemented, 법률 검토 전 | 2026-11-24 |
 | D-061 | (관리) | 관리 화면은 Supabase RLS로만 쓴다. 주소가 없으면 로컬 카탈로그 작업대만 열리고 공지·문의·집계는 꺼진다 | Implemented, 소유자 사후 검토 | 2026-12-05 |
+| D-062 | (공유) | 플레이 공유는 `/share?p=`에 압축해 담고, 첫 방문은 설치 안내, 앱에서는 원클릭 가져오기. QR은 기기에서 만든다. `#play=`는 계속 읽는다 | Implemented, 소유자 사후 검토 | 2026-12-21 |
 
 ### D-001 두 축 동등
 - **Question:** P1-Q01 보드로그가 가장 먼저 해결해야 할 사람
@@ -496,6 +497,11 @@
 - **함수 실행 (2026-12-05 후속):** `20261205180000_admin_function_grants.sql`이 PUBLIC·anon·authenticated의 EXECUTE를 걷고 다시 최소만 준다. `record_usage`는 anon만(앱이 세션 없이 anon 키로 호출). `admin_probe`, `admin_usage_summary`, `is_boardlog_admin`은 authenticated만. `admin_probe`는 security invoker다. `is_boardlog_admin`은 정책이 호출하고 `auth.users`를 읽으므로 public에 security definer로 둔다
 - **하지 않음:** Supabase 프로젝트 생성, 키 커밋, 마이그레이션의 프로덕션 적용, 병합, 배포, 메일 발송, 서비스 역할 키를 쓰는 함수
 - **Impacted:** `supabase/migrations/20261205120000_admin_console.sql`, `src/admin/`, `src/services/cloud/`, `public/privacy/`, `public/account-deletion/`, `docs/play/data-safety.md`, AGENTS.md
+
+### D-062 같이한 기록 공유와 원클릭 가져오기
+- **결정 (2026-12-21, 소유자 요청):** 새 공유 링크는 `/share?p=`에 압축한 기록을 담는다. 서버와 DB에는 이름·메모를 저장하지 않는다. 웹은 현재 origin, 네이티브 껍데기는 `https://boardlog-app.vercel.app`을 쓴다. 처음 연 사람은 로그인 없이 구성원·승패·메모를 보고 앱 설치로 이어진다. 설치 주소는 `VITE_APP_INSTALL_URL`, 기본값은 Play 목록이다. 앱이 같은 링크를 다시 열거나 웹에서 가져오기를 고르면 원클릭으로 저장한다. 같은 기록은 다시 넣지 않는다. QR은 외부 API 없이 기기에서 만든다. 예전 `#play=` 링크는 계속 읽는다
+- **하지 않음:** 운영 DB 마이그레이션, 플레이어 이름·메모의 서버 저장, 서명 키 커밋, 병합, 배포
+- **Impacted:** `src/utils/sharePayload.ts`, `src/share/ShareApp.tsx`, `android/app/src/main/AndroidManifest.xml`, `public/.well-known/assetlinks.json`, `vercel.json`, AGENTS.md
 
 | ID | 내용 | 해결 조건 / 담당 |
 |---|---|---|

@@ -140,6 +140,7 @@ RLS 정책:
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | 클라이언트(공개 가능) | Supabase 연결. RLS가 보호 |
 | `VITE_GA_MEASUREMENT_ID` | 클라이언트 | GA4. 없으면 측정 안 함 |
 | `VITE_GOOGLE_WEB_CLIENT_ID` | 클라이언트(공개) | Google 로그인 웹 클라이언트 ID (D-060). 없으면 버튼이 꺼지고 게스트만 된다. 비밀이 아니다. 안드로이드 클라이언트 ID는 넣지 않는다 |
+| `VITE_APP_INSTALL_URL` | 클라이언트(공개) | `/share`의 앱 설치 주소. 비우면 Play 목록. 베타 APK 페이지는 https만 (D-062) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel 서버 전용 | `api/delete-account.ts`만 사용 |
 | `SUPABASE_URL` | Vercel 서버 | 위 함수용 |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Vercel 서버(기존) | 사진 인식 |

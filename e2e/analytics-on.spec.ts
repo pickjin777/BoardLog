@@ -91,9 +91,10 @@ test('with a measurement id: only listed events are sent and the share fragment 
   // ── Friend (영희) opens the shared link and adds the play ──
   const friend = await open();
   await friend.page.goto(link, { waitUntil: 'networkidle' });
-  await friend.page.locator('#shared-play-modal').getByRole('radio', { name: /영희/ }).click();
-  await friend.page.locator('#shared-play-add-btn').click();
-  await visible('영희: 추가 완료', friend.page.getByText('내 기록에 추가했어요'));
+  await friend.page.locator('#share-web-import-btn').click();
+  await friend.page.locator('#share-import-btn').click();
+  await visible('영희: 추가 완료', friend.page.locator('#share-imported'));
+  check('영희: 기록이 실제로 저장됨', (await readStores(friend.page, true)).plays.length === 1);
   const friendLayer = await readDataLayer(friend.page);
   const friendEvents = eventsOf(friendLayer).map((e) => e.name);
   check(
@@ -110,7 +111,7 @@ test('with a measurement id: only listed events are sent and the share fragment 
     '이벤트 이름이 전부 허용 목록 안',
     all.filter((c) => c[0] === 'event').every((c) => ALLOWED_EVENTS.has(String(c[1])))
   );
-  for (const secret of ['철수', '영희', '민수', '카탄', '#play', 'play=']) {
+  for (const secret of ['철수', '영희', '민수', '카탄', '#play', 'play=', 'p=z.']) {
     check(`GA로 가는 데이터에 "${secret}" 없음`, !everything.includes(secret));
   }
   const locations = all.flatMap((c) => {
@@ -126,9 +127,10 @@ test('with a measurement id: only listed events are sent and the share fragment 
   );
   const friendPageView = eventsOf(friendLayer).find((e) => e.name === 'page_view');
   check(
-    '공유 링크로 열었을 때도 page_view 주소에 # 없음',
+    '공유 링크로 열었을 때도 page_view 주소에 # 와 페이로드 없음',
     typeof friendPageView?.params.page_location === 'string' &&
-      !(friendPageView.params.page_location as string).includes('#')
+      !(friendPageView.params.page_location as string).includes('#') &&
+      !(friendPageView.params.page_location as string).includes('p=')
   );
   check(
     '분석 서비스로 직접 나간 요청은 로더 하나뿐 (Google에는 아무것도 안 보냄)',
