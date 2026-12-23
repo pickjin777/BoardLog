@@ -3,6 +3,7 @@ import {
   anchorMonth,
   countPlaysByDate,
   dayAriaLabel,
+  dayCoverImage,
   dayCoverTitle,
   dayHeading,
   dayPhotoUrl,
@@ -149,5 +150,29 @@ describe('calendar days', () => {
       play({ startTime: '18:00', photos: [], gameImageUrl: '', gameTitle: '카탄' })
     ];
     expect(dayCoverTitle(blankThenNamed, '2026.11.12')).toBe('카탄');
+  });
+
+  it('uses the game image on a day with no photo, and drops it when a photo is attached', () => {
+    const pictured = play({
+      photos: [],
+      gameImageUrl: ' https://upload.wikimedia.org/a.jpg ',
+      gameTitle: '아줄',
+      date: '2026.11.12'
+    });
+    expect(dayCoverImage([pictured], '2026.11.12')).toBe('https://upload.wikimedia.org/a.jpg');
+    expect(dayCoverImage([play({ photos: [{ url: 'data:photo' }], gameImageUrl: 'https://x' })], '2026.11.12')).toBe(
+      ''
+    );
+    expect(dayCoverImage([play({ photos: [], gameImageUrl: '', gameTitle: '도미니언' })], '2026.11.12')).toBe('');
+    expect(dayCoverImage([], '2026.11.12')).toBe('');
+    const blankThenNamed = [
+      play({ startTime: '21:00', photos: [], gameImageUrl: 'https://later.example/a.jpg', gameTitle: '   ' }),
+      play({ startTime: '18:00', photos: [], gameImageUrl: ' https://earlier.example/a.jpg ', gameTitle: '카탄' })
+    ];
+    expect(dayCoverImage(blankThenNamed, '2026.11.12')).toBe('https://earlier.example/a.jpg');
+    expect(dayCoverImage([play({ photos: [], gameTitle: '아줄', gameImageUrl: undefined })], '2026.11.12')).toBe('');
+    expect(
+      dayCoverImage([play({ photos: [], gameTitle: '   ', gameImageUrl: 'https://skip.example/a.jpg' })], '2026.11.12')
+    ).toBe('');
   });
 });

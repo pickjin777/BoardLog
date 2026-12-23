@@ -3,18 +3,22 @@ import { SEED_GAMES } from '../data/seedGames';
 import {
   CHEST_CATALOG,
   CHEST_KINDS,
+  CHEST_WINDOWS,
   COVER_CREAM,
   COVER_INK,
+  COVER_NAMEPLATE,
   COVER_NAVY,
   COVER_TEXT_WIDTH,
   TEMPORARY_COVER_NOTICE,
   chestKindFor,
+  chestWindow,
   coverLabels,
   coverDisplayName,
   isForbiddenPurple,
   labelsForGameTitle,
   estimatedCoverWidth,
-  layoutCoverTitle
+  layoutCoverTitle,
+  type ChestShape
 } from './temporaryCover';
 
 function contrast(hex: string, on: string): number {
@@ -129,6 +133,26 @@ describe('temporary cover names', () => {
     }
     expect(emblems.size).toBe(CHEST_CATALOG.length);
     expect(contrast(COVER_INK, COVER_CREAM)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('keeps every art window inside the chest and above the nameplate', () => {
+    const shapes = new Set(CHEST_CATALOG.map((spec) => spec.shape));
+    expect(Object.keys(CHEST_WINDOWS).sort()).toEqual([...shapes].sort());
+    for (const shape of Object.keys(CHEST_WINDOWS) as ChestShape[]) {
+      const win = chestWindow(shape);
+      expect(win.width, shape).toBeGreaterThanOrEqual(44);
+      expect(win.height, shape).toBeGreaterThanOrEqual(32);
+      expect(win.x, shape).toBeGreaterThanOrEqual(20);
+      expect(win.y, shape).toBeGreaterThanOrEqual(64);
+      expect(win.x + win.width, shape).toBeLessThanOrEqual(220);
+      expect(win.y + win.height, shape).toBeLessThanOrEqual(COVER_NAMEPLATE.y - 2);
+      const overlaps =
+        win.x < COVER_NAMEPLATE.x + COVER_NAMEPLATE.width &&
+        win.x + win.width > COVER_NAMEPLATE.x &&
+        win.y < COVER_NAMEPLATE.y + COVER_NAMEPLATE.height &&
+        win.y + win.height > COVER_NAMEPLATE.y;
+      expect(overlaps, shape).toBe(false);
+    }
   });
 
   it('assigns every seed game a known chest', () => {

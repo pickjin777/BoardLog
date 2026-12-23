@@ -118,7 +118,7 @@ export function dayPhotoUrl(plays: readonly MemorySource[], dateKey: string): st
 }
 
 /**
- * Name for the temporary cover on a day that has plays and no attached photo.
+ * Name for the cover on a day that has plays and no attached photo.
  * Photos stay on the day. The cover is the same chest used on the list and the detail.
  */
 export function dayCoverTitle(plays: readonly MemorySource[], dateKey: string): string | null {
@@ -128,6 +128,17 @@ export function dayCoverTitle(plays: readonly MemorySource[], dateKey: string): 
     if (title) return title;
   }
   return null;
+}
+
+/** Game image for that same cover. Empty when the day has a photo, or the game has none. */
+export function dayCoverImage(plays: readonly MemorySource[], dateKey: string): string {
+  if (dayPhotoUrl(plays, dateKey)) return '';
+  for (const play of playsOnDate(plays, dateKey)) {
+    const title = play.gameTitle.trim();
+    if (!title) continue;
+    return play.gameImageUrl?.trim() ?? '';
+  }
+  return '';
 }
 
 export function countPlaysByDate(plays: readonly { date: string }[]): Map<string, number> {

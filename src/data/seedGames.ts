@@ -5,7 +5,8 @@ import { SEED_GAMES_EXTRA } from './seedGamesExtra';
 /**
  * Rows keep imageUrl empty.
  * Verified Wikimedia covers are merged by id from data/research/wikimedia-covers-verified.json.
- * A game with no verified cover keeps the temporary chest (temporaryCover.ts).
+ * Those pictures sit in the genre chest's front window. A game with no verified cover keeps the
+ * temporary chest (temporaryCover.ts).
  * A publisher's own art may be stored only after that publisher allows it.
  */
 const SEED_GAME_ROWS: SeedGame[] = [
