@@ -26,6 +26,7 @@ import { resultLabel } from '../i18n/labels';
 import { getLanguage } from '../i18n/language';
 import { lookup } from '../i18n/messages';
 import { formatDate, formatCurrentTime, calculateDurationMinutes, formatDuration } from '../utils/formatters';
+import { isSuggestedPlaceSelected } from '../utils/suggestedPlace';
 import { matchesAnyTitle } from '../utils/titleMatch';
 import { compressImage, rotateDataUrl } from '../utils/imageCompressor';
 import { applyImageFallback } from '../utils/imageFallback';
@@ -83,7 +84,7 @@ const deriveMyResult = (participants: PlayParticipant[]): MyGameResult | null =>
   return winners.some(isMe) ? '승리' : '패배';
 };
 
-const LOCATION_IDS = ['cafe', 'home', 'friend', 'club', 'partyRoom', 'hideout'] as const;
+const LOCATION_IDS = ['cafe', 'home', 'club', 'partyRoom', 'hideout'] as const;
 
 export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
   isOpen,
@@ -872,12 +873,12 @@ export const PlayRecordFormModal: React.FC<PlayRecordFormModalProps> = ({
                 {LOCATION_IDS.map((id) => {
                   const canonical = lookup('ko', `play.locations.${id}`) ?? '';
                   const label = t(`play.locations.${id}`);
-                  const pureName = canonical.replace(/^[^\s]+\s/, '');
-                  const isSelected = (pureName.length > 0 && location.includes(pureName)) || location === label;
+                  const isSelected = isSuggestedPlaceSelected(location, label, canonical);
                   return (
                     <button
                       key={id}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => setLocation(label)}
                       className={`px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 transition-colors border ${
                         isSelected

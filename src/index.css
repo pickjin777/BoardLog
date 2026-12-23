@@ -72,6 +72,19 @@ button,
   min-height: 48px;
 }
 
+/*
+ * Tailwind preflight sets svg { display: block }. An icon-only button then pins
+ * the glyph to the start of the 48px box. Keep this in @layer base so utilities
+ * such as hidden, flex, and justify-start still win.
+ */
+@layer base {
+  button:has(> svg:only-child) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']),
 select,
 textarea {
