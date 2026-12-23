@@ -224,6 +224,31 @@ class BoardLogStorage {
   }
 
   /**
+   * IndexedDB replaces whatever row already has this id. Reuse it only when it is
+   * free or already this account's. A failed read mints a new id rather than risk
+   * overwriting another account.
+   */
+  private async idForOwner(storeName: string, uid: string, id: string, prefix: string): Promise<string> {
+    if (!id) return randomId(prefix);
+    const db = await this.openDb();
+    if (!db) return randomId(prefix);
+    const owner = await new Promise<string | null | undefined>((resolve) => {
+      try {
+        const request = db.transaction(storeName, 'readonly').objectStore(storeName).get(id);
+        request.onsuccess = () => {
+          const row = request.result as { userId?: unknown } | undefined;
+          resolve(row && typeof row.userId === 'string' ? row.userId : null);
+        };
+        request.onerror = () => resolve(undefined);
+      } catch {
+        resolve(undefined);
+      }
+    });
+    if (owner === null || owner === uid) return id;
+    return randomId(prefix);
+  }
+
+  /**
    * Both stores are keyed by record id alone, so a bare id lookup would reach any
    * account's rows. Every by-id path goes through here to stay inside one owner.
    * `error` means the read itself failed, which is not the same as a missing row.
@@ -379,19 +404,35 @@ class BoardLogStorage {
     if (legacyGames.length === 0 && legacyPlays.length === 0) return true;
 
     const base = Date.now();
+    const gameIdMap = new Map<string, string>();
+    const gamesToPut: Stored<UserGame>[] = [];
+    for (let i = 0; i < legacyGames.length; i += 1) {
+      const game = legacyGames[i];
+      if (!game || typeof game !== 'object') continue;
+      const raw = game as UserGame;
+      const previous = typeof raw.id === 'string' ? raw.id : '';
+      const id = await this.idForOwner(STORE_GAMES, uid, previous, 'game');
+      if (previous && previous !== id) gameIdMap.set(previous, id);
+      gamesToPut.push({ ...raw, id, userId: uid, order: base - i });
+    }
+    const playsToPut: Stored<PlayRecord>[] = [];
+    for (let i = 0; i < legacyPlays.length; i += 1) {
+      const play = legacyPlays[i];
+      if (!play || typeof play !== 'object') continue;
+      const raw = play as PlayRecord;
+      const previous = typeof raw.id === 'string' ? raw.id : '';
+      const id = await this.idForOwner(STORE_PLAYS, uid, previous, 'play');
+      const gameId = typeof raw.gameId === 'string' ? (gameIdMap.get(raw.gameId) ?? raw.gameId) : raw.gameId;
+      playsToPut.push({ ...raw, id, gameId, userId: uid, order: base - i });
+    }
+
     const writtenGames = await this.idbWrite(STORE_GAMES, (store) => {
-      legacyGames.forEach((game, i) => {
-        if (!game || typeof game !== 'object') return;
-        store.put({ ...game, userId: uid, order: base - i });
-      });
+      for (const game of gamesToPut) store.put(game);
     });
     if (!writtenGames) return false;
 
     const writtenPlays = await this.idbWrite(STORE_PLAYS, (store) => {
-      legacyPlays.forEach((play, i) => {
-        if (!play || typeof play !== 'object') return;
-        store.put({ ...play, userId: uid, order: base - i });
-      });
+      for (const play of playsToPut) store.put(play);
     });
     if (!writtenPlays) return false;
 
@@ -806,7 +847,15 @@ class BoardLogStorage {
       const read = await this.idbReadOwned<UserGame>(STORE_GAMES, uid, id);
       if (read.state === 'error') throw new Error('기록을 확인하지 못해 수정하지 못했습니다. 다시 시도해 주세요.');
       if (!read.record) throw new Error(translate('errors.gameMissing'));
-      const merged = { ...read.record, ...updates, updatedAt: formatDate() };
+      // `put` replaces by id. A caller-supplied id or userId would overwrite another account.
+      const merged = {
+        ...read.record,
+        ...updates,
+        id: read.record.id,
+        userId: read.record.userId,
+        order: read.record.order,
+        updatedAt: formatDate()
+      };
       if (await this.idbWrite(STORE_GAMES, (store) => store.put(merged))) {
         const { userId, order, ...game } = merged;
         return game as UserGame;
@@ -819,7 +868,7 @@ class BoardLogStorage {
     if (index === -1) throw new Error(translate('errors.gameMissing'));
     const current = games[index];
     if (!current || typeof current !== 'object') throw new Error(translate('errors.gameMissing'));
-    const next = { ...current, ...updates, updatedAt: formatDate() };
+    const next = { ...current, ...updates, id, updatedAt: formatDate() };
     games[index] = next;
     this.lsSet(gamesKey(uid), games);
     const presented = presentUserGame(next);
@@ -908,7 +957,14 @@ class BoardLogStorage {
       const read = await this.idbReadOwned<PlayRecord>(STORE_PLAYS, uid, id);
       if (read.state === 'error') throw new Error('기록을 확인하지 못해 수정하지 못했습니다. 다시 시도해 주세요.');
       if (!read.record) throw new Error(translate('errors.playMissing'));
-      const merged = { ...read.record, ...updates, updatedAt: formatDate() };
+      const merged = {
+        ...read.record,
+        ...updates,
+        id: read.record.id,
+        userId: read.record.userId,
+        order: read.record.order,
+        updatedAt: formatDate()
+      };
       if (await this.idbWrite(STORE_PLAYS, (store) => store.put(merged))) {
         const { userId, order, ...play } = merged;
         return play as PlayRecord;
@@ -921,7 +977,7 @@ class BoardLogStorage {
     if (index === -1) throw new Error(translate('errors.playMissing'));
     const current = plays[index];
     if (!current || typeof current !== 'object') throw new Error(translate('errors.playMissing'));
-    const next = { ...current, ...updates, updatedAt: formatDate() };
+    const next = { ...current, ...updates, id, updatedAt: formatDate() };
     plays[index] = next;
     this.lsSet(playsKey(uid), plays);
     const presented = presentPlay(next);

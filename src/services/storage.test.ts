@@ -161,6 +161,45 @@ describe('storage: account isolation on the shared IndexedDB stores (invariant 2
     expect((await storage.getUserGames(a))[0].playCount).toBe(before);
   });
 
+  it("does not retarget an update onto another account's id", async () => {
+    const { a, b, aGame, aPlay } = await twoAccounts();
+    const bGame = await storage.addUserGame(b, game('아그리콜라'));
+    const bPlay = await storage.addPlayRecord(b, play('아그리콜라', bGame.id));
+
+    const gameUpdated = await storage.updateUserGame(b, bGame.id, { id: aGame.id, title: '탈취' });
+    expect(gameUpdated.id).toBe(bGame.id);
+    expect(await storage.getUserGames(a)).toMatchObject([{ id: aGame.id, title: '카탄' }]);
+    expect(await storage.getUserGameById(b, bGame.id)).toMatchObject({ id: bGame.id, title: '탈취' });
+
+    const playUpdated = await storage.updatePlayRecord(b, bPlay.id, { id: aPlay.id, review: '탈취' });
+    expect(playUpdated.id).toBe(bPlay.id);
+    expect(await storage.getUserPlays(a)).toMatchObject([{ id: aPlay.id, review: '' }]);
+    expect(await storage.getUserPlayById(b, bPlay.id)).toMatchObject({ id: bPlay.id, review: '탈취' });
+
+    await storage.updateUserGame(b, bGame.id, { title: '다시', userId: a } as Partial<UserGame>);
+    expect((await storage.getUserGames(a)).map((row) => row.title)).toEqual(['카탄']);
+    expect(await storage.getUserGameById(b, bGame.id)).toMatchObject({ title: '다시' });
+    expect(await storage.getUserGameById(a, bGame.id)).toBeNull();
+  });
+
+  it("does not let a LocalStorage import replace another account's row that shares an id", async () => {
+    const { a, aGame, aPlay } = await twoAccounts();
+    const b = freshUid('mig');
+    localStorage.setItem(`boardlog_games_${b}`, JSON.stringify([{ ...aGame, title: '탈취' }]));
+    localStorage.setItem(`boardlog_plays_${b}`, JSON.stringify([{ ...aPlay, review: '탈취', gameTitle: '탈취' }]));
+    const games = await storage.getUserGames(b);
+    const plays = await storage.getUserPlays(b);
+    expect(await storage.getUserGames(a)).toMatchObject([{ id: aGame.id, title: '카탄' }]);
+    expect(await storage.getUserPlays(a)).toMatchObject([{ id: aPlay.id, review: '' }]);
+    expect(games).toHaveLength(1);
+    expect(games[0]?.id).not.toBe(aGame.id);
+    expect(games[0]?.title).toBe('탈취');
+    expect(plays).toHaveLength(1);
+    expect(plays[0]?.id).not.toBe(aPlay.id);
+    expect(plays[0]?.review).toBe('탈취');
+    expect(plays[0]?.gameId).toBe(games[0]?.id);
+  });
+
   it('still lets the owner update and delete', async () => {
     const { a, aGame, aPlay } = await twoAccounts();
     expect((await storage.updateUserGame(a, aGame.id, { notes: '메모' })).notes).toBe('메모');
