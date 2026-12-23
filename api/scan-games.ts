@@ -103,6 +103,44 @@ interface HandlerResponse {
 
 const NATIVE_SHELL_ORIGINS = new Set(['https://localhost', 'http://localhost', 'capacitor://localhost']);
 
+function decodeBase64Prefix(data: string, byteLength: number): Uint8Array | null {
+  const cleaned = data.replace(/\s+/g, '');
+  const chars = Math.ceil(byteLength / 3) * 4;
+  if (cleaned.length < chars) return null;
+  const slice = cleaned.slice(0, chars);
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(slice)) return null;
+  let binary: string;
+  try {
+    binary = atob(slice);
+  } catch {
+    return null;
+  }
+  if (binary.length < byteLength) return null;
+  const bytes = new Uint8Array(byteLength);
+  for (let i = 0; i < byteLength; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function hasPrefix(bytes: Uint8Array, magic: readonly number[], offset = 0): boolean {
+  if (bytes.length < offset + magic.length) return false;
+  return magic.every((value, index) => bytes[offset + index] === value);
+}
+
+/**
+ * The client names the MIME type. A text or SVG payload labeled as JPEG would still
+ * be sent to the paid model, so the first bytes have to match that type.
+ */
+export function imageBytesMatchMime(data: string, mimeType: string): boolean {
+  const bytes = decodeBase64Prefix(data, 12);
+  if (!bytes) return false;
+  if (mimeType === 'image/jpeg') return hasPrefix(bytes, [0xff, 0xd8, 0xff]);
+  if (mimeType === 'image/png') return hasPrefix(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  if (mimeType === 'image/webp') {
+    return hasPrefix(bytes, [0x52, 0x49, 0x46, 0x46]) && hasPrefix(bytes, [0x57, 0x45, 0x42, 0x50], 8);
+  }
+  return false;
+}
+
 /** The bundled shell is a different origin from the Vercel function. Other sites stay blocked. */
 export function nativeShellAllowOrigin(origin: string | string[] | undefined): string | null {
   const value = Array.isArray(origin) ? origin[0] : origin;
@@ -138,6 +176,9 @@ function readImages(body: unknown): IncomingImage[] | string {
     // base64 inflates by 4/3, so this bounds the decoded size.
     if (data.length * 0.75 > MAX_IMAGE_BYTES) {
       return '이미지 용량이 너무 큽니다.';
+    }
+    if (!imageBytesMatchMime(data, mimeType)) {
+      return '지원되지 않는 이미지 형식입니다. JPG, PNG, WebP';
     }
     images.push({ data, mimeType });
   }
