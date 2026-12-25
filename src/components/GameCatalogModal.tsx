@@ -27,6 +27,7 @@ import { useDialogA11y } from './useDialogA11y';
 import { getGameIndexKey, KOREAN_INDEX_KEYS } from '../utils/koreanIndex';
 import { useToast } from '../context/ToastContext';
 import { track } from '../services/analytics';
+import { formatBackupDay } from '../utils/lastBackup';
 
 interface GameCatalogModalProps {
   isOpen: boolean;
@@ -167,7 +168,8 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
         heightLeft -= pdfHeight;
       }
 
-      const dateStr = new Date().toISOString().slice(0, 10);
+      // Local day: the UTC date is still yesterday before 9 AM in Korea.
+      const dateStr = formatBackupDay(new Date());
       const fileName = t('game.catalog.fileName', {
         name: ownerName || t('game.catalog.fallbackName'),
         date: dateStr
