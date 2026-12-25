@@ -208,6 +208,9 @@ describe('decodeSharePayload', () => {
     expect(await decodeSharePayload('%%%')).toEqual({ ok: false, reason: 'damaged' });
     expect(await decodeSharePayload('z.')).toEqual({ ok: false, reason: 'damaged' });
     expect(await decodeSharePayload('z.!!!')).toEqual({ ok: false, reason: 'damaged' });
+    // A length of 4n+1 is not valid base64: atob throws instead of returning bytes.
+    expect(await decodeSharePayload('z.A')).toEqual({ ok: false, reason: 'damaged' });
+    expect(await decodeSharePayload('u.AAAAA')).toEqual({ ok: false, reason: 'damaged' });
     expect(
       await decodeSharePayload(`z.${btoa('not-deflate').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`)
     ).toEqual({
