@@ -64,8 +64,13 @@ function toBase64Url(bytes: Uint8Array): string {
 function fromBase64Url(encoded: string): Uint8Array | null {
   if (!/^[A-Za-z0-9_-]+$/.test(encoded)) return null;
   const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
-  const binary = atob(base64 + '='.repeat((4 - (base64.length % 4)) % 4));
-  return Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  try {
+    const binary = atob(base64 + '='.repeat((4 - (base64.length % 4)) % 4));
+    return Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  } catch {
+    // A link cut short in a chat app can leave a length that is not valid base64.
+    return null;
+  }
 }
 
 async function readCapped(stream: ReadableStream<Uint8Array>, max: number): Promise<Uint8Array | null> {
