@@ -4,6 +4,8 @@
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/account-deletion", "destination": "/account-deletion/index.html" },
     { "source": "/admin", "destination": "/index.html" },
-    { "source": "/admin/", "destination": "/index.html" }
+    { "source": "/admin/", "destination": "/index.html" },
+    { "source": "/share", "destination": "/index.html" },
+    { "source": "/share/", "destination": "/index.html" }
   ]
 }

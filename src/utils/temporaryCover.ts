@@ -633,6 +633,48 @@ export function chestKindFor(labels: readonly string[] | null | undefined): Ches
   return chestSpecFor(labels).id;
 }
 
+/** Cream nameplate on every chest front. Art windows stay above it. */
+export const COVER_NAMEPLATE = { x: 52, y: 206, width: 136, height: 68 } as const;
+
+export interface CoverWindow {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Picture window on the chest front, in the 240×320 cover view.
+ * Each rect sits on that silhouette and stops short of the nameplate.
+ */
+export const CHEST_WINDOWS: Record<ChestShape, CoverWindow> = {
+  dome: { x: 70, y: 128, width: 100, height: 72 },
+  gift: { x: 62, y: 126, width: 116, height: 74 },
+  crate: { x: 60, y: 132, width: 120, height: 68 },
+  ammo: { x: 78, y: 124, width: 84, height: 76 },
+  scroll: { x: 62, y: 128, width: 116, height: 72 },
+  capsule: { x: 86, y: 96, width: 68, height: 100 },
+  barrel: { x: 82, y: 132, width: 76, height: 68 },
+  basket: { x: 80, y: 152, width: 80, height: 48 },
+  case: { x: 56, y: 134, width: 128, height: 66 },
+  toy: { x: 72, y: 156, width: 96, height: 44 },
+  mail: { x: 62, y: 164, width: 116, height: 36 },
+  cage: { x: 74, y: 144, width: 92, height: 56 },
+  satchel: { x: 76, y: 158, width: 88, height: 42 },
+  board: { x: 70, y: 96, width: 100, height: 102 },
+  wedge: { x: 88, y: 156, width: 64, height: 44 },
+  temple: { x: 82, y: 142, width: 76, height: 58 },
+  book: { x: 84, y: 124, width: 72, height: 76 },
+  sleeve: { x: 88, y: 86, width: 64, height: 112 },
+  cube: { x: 90, y: 136, width: 60, height: 64 },
+  alarm: { x: 90, y: 118, width: 60, height: 80 },
+  column: { x: 96, y: 98, width: 48, height: 100 }
+};
+
+export function chestWindow(shape: ChestShape): CoverWindow {
+  return CHEST_WINDOWS[shape];
+}
+
 /** Hue in degrees, or null when the color is too gray to call a hue. */
 export function srgbHue(hex: string): number | null {
   const n = Number.parseInt(hex.slice(1), 16);

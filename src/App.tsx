@@ -23,6 +23,7 @@ import { TreasureReveal, type TreasureMoment } from './components/TreasureReveal
 import { ownershipLabel, resultLabel } from './i18n/labels';
 import { formatLocaleDate } from './utils/formatters';
 import { dayHeading } from './utils/memoryCard';
+import { matchingCoverAttribution } from './utils/coverAttribution';
 import { labelsForGameTitle } from './utils/temporaryCover';
 import { useGameTitle } from './components/useGameTitle';
 import { isOwnerAccount } from './utils/ownerAccount';
@@ -918,7 +919,20 @@ const MainApp: React.FC = () => {
                 {filteredPlays.length > 0 ? (
                   <div id="memory-card-list" className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {filteredPlays.map((play) => (
-                      <StablePlayCard key={play.id} play={play} games={games} onClick={() => setViewingPlay(play)} />
+                      <div key={play.id} className="relative">
+                        <StablePlayCard play={play} games={games} onClick={() => setViewingPlay(play)} />
+                        <button
+                          id={`play-share-btn-${play.id}`}
+                          type="button"
+                          onClick={() => {
+                            track('share_sheet_opened');
+                            setSharingPlay(play);
+                          }}
+                          className="absolute right-3 top-3 rounded-full bg-[#0E1628]/80 px-3 py-1.5 text-xs font-semibold text-[#F6EBD4]"
+                        >
+                          {t('play.share.listShare')}
+                        </button>
+                      </div>
                     ))}
                   </div>
                 ) : plays.length === 0 ? (
@@ -1112,6 +1126,7 @@ const MainApp: React.FC = () => {
           isOpen={!!viewingPlay}
           play={viewingPlay}
           labels={viewingPlay ? labelsForGameTitle(viewingPlay.gameTitle, viewingPlay.gameId, games) : undefined}
+          {...matchingCoverAttribution(viewingPlay, games)}
           onClose={() => setViewingPlay(null)}
           onEdit={(play) => {
             setViewingPlay(null);
@@ -1120,6 +1135,11 @@ const MainApp: React.FC = () => {
           }}
           onDelete={(play) => {
             setDeletingPlay(play);
+          }}
+          onShare={(play) => {
+            setViewingPlay(null);
+            track('share_sheet_opened');
+            setSharingPlay(play);
           }}
         />
       </MountAfterOpen>

@@ -1,4 +1,4 @@
--- Daily server photo-scan counter (D-062).
+-- Daily server photo-scan counter (D-063).
 -- The Vercel function sends an HMAC, never a raw user id or IP.
 -- PostgREST exposes public, so the increment function lives here, but only
 -- service_role may execute it. The table has RLS and no policies, and the

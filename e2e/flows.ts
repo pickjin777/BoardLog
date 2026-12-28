@@ -14,9 +14,10 @@ export async function savePlayAndCopyShareLink(page: Page): Promise<string> {
   await page.locator('#play-form-save-btn').click();
   await page.locator('#play-share-sheet').waitFor();
   await page.locator('#play-share-name-input').fill('철수');
+  await page.locator('#play-share-qr').waitFor();
   await page.locator('#play-share-copy-btn').click();
   const clip = await page.evaluate(() => navigator.clipboard.readText());
-  const link = clip.match(/https?:\/\/\S+#play=\S+/)?.[0];
+  const link = clip.match(/https?:\/\/\S+\/share\?p=\S+/)?.[0];
   if (!link) throw new Error('No share link in the copied text');
   return link;
 }

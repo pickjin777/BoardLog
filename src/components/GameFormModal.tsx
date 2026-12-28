@@ -21,9 +21,9 @@ import { conditionLabel, genreLabel, ownershipLabel } from '../i18n/labels';
 import { seedMatchesQuery } from '../utils/titleMatch';
 import { storage } from '../services/storage';
 import { formatDate, formatLocaleDate, formatPlayerLabel } from '../utils/formatters';
-import { applyImageFallback } from '../utils/imageFallback';
 import { cleanMemo, cleanTags } from '../utils/shelf';
 import { coverLabels } from '../utils/temporaryCover';
+import { CoverAttribution } from './CoverAttribution';
 import { CoverImage } from './CoverPlaceholder';
 import { useDialogA11y } from './useDialogA11y';
 
@@ -535,15 +535,22 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                     />
                   </div>
                   {imageUrl && (
-                    <img
-                      src={imageUrl}
+                    <CoverImage
+                      title={title}
+                      imageUrl={imageUrl}
                       alt={t('game.form.previewAlt')}
-                      referrerPolicy="no-referrer"
-                      className="w-9 h-9 rounded-xl object-cover border border-[#898B8D] shrink-0"
-                      onError={applyImageFallback}
+                      className="h-9 w-9 shrink-0 rounded-xl border border-[#898B8D] object-cover"
                     />
                   )}
                 </div>
+                {imageUrl.trim() ? (
+                  <CoverAttribution
+                    credit={imageCredit}
+                    license={imageLicense}
+                    source={imageSource}
+                    className="mt-1.5"
+                  />
+                ) : null}
               </div>
 
               <label className="block">

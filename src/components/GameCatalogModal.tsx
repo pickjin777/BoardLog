@@ -21,6 +21,7 @@ import { genreLabel, ownershipLabel } from '../i18n/labels';
 import { formatLocaleDate, formatPlayerLabel } from '../utils/formatters';
 import { matchesAnyTitle } from '../utils/titleMatch';
 import { coverLabels } from '../utils/temporaryCover';
+import { CoverAttribution } from './CoverAttribution';
 import { CoverImage } from './CoverPlaceholder';
 import { useDialogA11y } from './useDialogA11y';
 import { getGameIndexKey, KOREAN_INDEX_KEYS } from '../utils/koreanIndex';
@@ -577,6 +578,13 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                             {game.titleEn && (
                               <div className="text-[10px] text-[#636E72] font-medium">{game.titleEn}</div>
                             )}
+                            {game.imageUrl.trim() ? (
+                              <CoverAttribution
+                                credit={game.imageCredit}
+                                license={game.imageLicense}
+                                source={game.imageSource}
+                              />
+                            ) : null}
                           </td>
 
                           <td className="p-2.5 text-center font-semibold text-[11px]">{playerChip(game)}</td>
@@ -687,6 +695,14 @@ export const GameCatalogModal: React.FC<GameCatalogModalProps> = ({ isOpen, game
                       {game.titleEn && (
                         <p className="text-[10px] text-[#636E72] font-medium truncate mb-2">{game.titleEn}</p>
                       )}
+                      {game.imageUrl.trim() ? (
+                        <CoverAttribution
+                          credit={game.imageCredit}
+                          license={game.imageLicense}
+                          source={game.imageSource}
+                          className="mb-1"
+                        />
+                      ) : null}
 
                       {/* Specs */}
                       <div className="grid grid-cols-3 gap-1 py-1.5 my-1.5 border-y border-[#E9ECEF] text-[10px] text-center">

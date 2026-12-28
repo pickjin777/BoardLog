@@ -9,6 +9,7 @@ import { initAnalytics } from './services/analytics.ts';
 import { storage } from './services/storage.ts';
 import { isLocalHost } from './utils/analyticsEvents.ts';
 import { isAdminPath } from './utils/adminGate.ts';
+import { isSharePath, payloadFromIncomingUrl } from './utils/shareLink.ts';
 import { supabaseConfigured } from './config/supabasePublic.ts';
 import { isNativeShell, shouldRegisterOfflineShell } from './utils/nativeShell.ts';
 
@@ -93,15 +94,34 @@ async function boot(): Promise<void> {
   const rootElement = document.getElementById('root');
   if (!rootElement) throw new Error('Root element #root not found');
 
+  if (isNativeShell()) {
+    void import('@capacitor/app').then(async ({ App: NativeApp }) => {
+      const openShare = (raw: string | undefined) => {
+        const payload = raw ? payloadFromIncomingUrl(raw) : null;
+        if (!payload) return;
+        const next = `/share?p=${encodeURIComponent(payload)}&import=1`;
+        if (`${window.location.pathname}${window.location.search}` !== next) window.location.assign(next);
+      };
+      const launch = await NativeApp.getLaunchUrl();
+      openShare(launch?.url);
+      await NativeApp.addListener('appUrlOpen', ({ url }) => openShare(url));
+    });
+  }
+
   const admin = isAdminPath(window.location.pathname);
-  const Root = admin ? (await import('./admin/AdminApp.tsx')).AdminApp : App;
+  const share = isSharePath(window.location.pathname);
+  const Root = admin
+    ? (await import('./admin/AdminApp.tsx')).AdminApp
+    : share
+      ? (await import('./share/ShareApp.tsx')).ShareApp
+      : App;
 
   createRoot(rootElement).render(
     <StrictMode>
       <ErrorBoundary>
         <PreviewCrash />
         <Root />
-        {admin ? null : <VisitAnalytics />}
+        {admin || share ? null : <VisitAnalytics />}
       </ErrorBoundary>
     </StrictMode>
   );

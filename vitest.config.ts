@@ -15,6 +15,9 @@ export default defineConfig({
       exclude: ['src/**/*.test.ts'],
       thresholds: {
         'src/utils/sharedPlay.ts': { branches: 100 },
+        'src/utils/sharePayload.ts': { branches: 100 },
+        'src/utils/shareLink.ts': { branches: 100 },
+        'src/utils/shareImport.ts': { branches: 100 },
         'src/utils/backupImport.ts': { branches: 100 },
         'src/utils/analyticsEvents.ts': { branches: 100 },
         'src/utils/apiOrigin.ts': { branches: 100 },

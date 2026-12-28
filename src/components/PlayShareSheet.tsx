@@ -1,15 +1,18 @@
 import type React from 'react';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
-import { Share2, Copy, X } from 'lucide-react';
+import { Share2, Copy, Link, X } from 'lucide-react';
 import type { PlayRecord, UserGame } from '../types';
 import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import { storage } from '../services/storage';
+import { catalogGames } from '../data/activeCatalog';
 import { formatPlayShareText } from '../utils/playShareText';
-import { buildShareLink } from '../utils/sharedPlay';
+import { findSeedMatch } from '../utils/titleMatch';
+import { buildSharePageLink, currentShareOrigin } from '../utils/shareLink';
 import { PlayCard } from './PlayCard';
+import { ShareQrCode } from './ShareQrCode';
 import { useDialogA11y } from './useDialogA11y';
 
 interface PlayShareSheetProps {
@@ -25,25 +28,39 @@ export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onC
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogA11y(!!play, onClose, dialogRef);
   const { user } = useAuth();
-  // Friends cannot tell who an unnamed guest is, so a guest is asked for a name once.
   const [sharerName, setSharerName] = useState(
     () => storage.getShareName() || (user && !user.isAnonymous ? user.nickname : '')
   );
+  const [link, setLink] = useState('');
   const nameReady = sharerName.trim().length > 0;
 
+  useEffect(() => {
+    let cancelled = false;
+    if (!play || !nameReady) {
+      setLink('');
+      return;
+    }
+    const catalogId = findSeedMatch(play.gameTitle, catalogGames())?.game.id ?? '';
+    void buildSharePageLink(play, sharerName, currentShareOrigin(), catalogId).then((next) => {
+      if (!cancelled) setLink(next ?? '');
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [play, sharerName, nameReady]);
+
   const text = useMemo(() => {
-    if (!play) return '';
-    const link = buildShareLink(play, sharerName, window.location.origin);
+    if (!play || !link) return '';
     return formatPlayShareText(play, link, sharerName);
-  }, [play, sharerName]);
+  }, [play, sharerName, link]);
   const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
-  const copyText = async () => {
+  const copyValue = async (value: string, done: string) => {
     storage.setShareName(sharerName);
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(value);
       if (play) onShared?.(play.id);
-      showToast(t('play.share.copied'), 'success');
+      showToast(done, 'success');
       onClose();
     } catch {
       showToast(t('play.share.copyFailed'), 'error');
@@ -53,13 +70,12 @@ export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onC
   const share = async () => {
     storage.setShareName(sharerName);
     try {
-      await navigator.share({ text });
+      await navigator.share({ text, url: link });
       if (play) onShared?.(play.id);
       onClose();
     } catch (err) {
-      // The user backing out of the share sheet is not a failure.
       if (err instanceof DOMException && err.name === 'AbortError') return;
-      await copyText();
+      await copyValue(text, t('play.share.copied'));
     }
   };
 
@@ -79,7 +95,7 @@ export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onC
           onClick={onClose}
         >
           <motion.div
-            className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl"
+            className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-xl"
             initial={{ y: 12 }}
             animate={{ y: 0 }}
             exit={{ y: 12 }}
@@ -112,35 +128,54 @@ export const PlayShareSheet: React.FC<PlayShareSheetProps> = ({ play, games, onC
               />
             </label>
 
-            <pre className="mb-4 max-h-56 overflow-y-auto whitespace-pre-wrap rounded-2xl border border-[#E9ECEF] bg-[#F8F9FA] p-4 font-sans text-xs leading-relaxed text-[#2D3436]">
+            {link ? (
+              <div className="mb-4 rounded-2xl bg-[#0E1628] px-3 py-4">
+                <ShareQrCode link={link} label={t('play.share.qrLabel')} />
+                <p className="mt-3 text-center text-xs text-[#F6EBD4]">{t('play.share.qrHint')}</p>
+              </div>
+            ) : null}
+
+            <pre className="mb-4 max-h-40 overflow-y-auto whitespace-pre-wrap rounded-2xl border border-[#E9ECEF] bg-[#F8F9FA] p-4 font-sans text-xs leading-relaxed text-[#2D3436]">
               {text}
             </pre>
 
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-2">
               {canNativeShare && (
                 <button
                   id="play-share-native-btn"
                   type="button"
                   onClick={share}
-                  disabled={!nameReady}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#FEE500] py-2.5 text-xs font-black text-[#191919] transition-transform disabled:opacity-40"
+                  disabled={!nameReady || !link}
+                  className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#FEE500] py-2.5 text-xs font-black text-[#191919] transition-transform disabled:opacity-40"
                 >
                   <Share2 className="h-3.5 w-3.5" />
                   {t('play.share.native')}
                 </button>
               )}
-              <button
-                id="play-share-copy-btn"
-                type="button"
-                onClick={copyText}
-                disabled={!nameReady}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold transition-transform disabled:opacity-40 ${
-                  canNativeShare ? 'bg-[#F1F3F5] text-[#2D3436]' : 'bg-[#FEE500] text-[#191919]'
-                }`}
-              >
-                <Copy className="h-3.5 w-3.5" />
-                {t('play.copyPhrase')}
-              </button>
+              <div className="flex gap-2">
+                <button
+                  id="play-share-link-copy-btn"
+                  type="button"
+                  onClick={() => void copyValue(link, t('play.share.linkCopied'))}
+                  disabled={!nameReady || !link}
+                  className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#E2B657] py-2.5 text-xs font-bold text-[#1A1408] disabled:opacity-40"
+                >
+                  <Link className="h-3.5 w-3.5" />
+                  {t('play.share.copyLink')}
+                </button>
+                <button
+                  id="play-share-copy-btn"
+                  type="button"
+                  onClick={() => void copyValue(text, t('play.share.copied'))}
+                  disabled={!nameReady || !link}
+                  className={`flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold transition-transform disabled:opacity-40 ${
+                    canNativeShare ? 'bg-[#F1F3F5] text-[#2D3436]' : 'bg-[#FEE500] text-[#191919]'
+                  }`}
+                >
+                  <Copy className="h-3.5 w-3.5" />
+                  {t('play.copyPhrase')}
+                </button>
+              </div>
             </div>
             <button
               type="button"

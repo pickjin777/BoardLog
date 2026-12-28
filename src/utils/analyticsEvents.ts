@@ -72,10 +72,22 @@ export function validateEvent(name: string, params?: Record<string, unknown>): V
 }
 
 /**
- * A shared play travels in the `#play=` fragment and holds friends' names, so the fragment must never
- * reach an analytics service; the query string stays because campaign tags live there.
+ * A shared play travels in the `#play=` fragment or the `/share?p=` query and holds friends' names,
+ * so neither may reach an analytics service. Other query strings stay because campaign tags live there.
  */
-export const safePageLocation = (href: string): string => href.split('#')[0];
+export const safePageLocation = (href: string): string => {
+  const withoutHash = href.split('#')[0];
+  try {
+    const url = new URL(withoutHash);
+    if (url.pathname === '/share' || url.pathname === '/share/') {
+      url.search = '';
+      return url.toString();
+    }
+  } catch {
+    return withoutHash;
+  }
+  return withoutHash;
+};
 
 /** Local servers are not real visits: nothing is injected there, which also keeps the dev console clean. */
 export const isLocalHost = (hostname: string): boolean =>

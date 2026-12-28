@@ -1,0 +1,58 @@
+{
+ "rejected": [
+  {
+   "id": "seed-180",
+   "title": "스시고!",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Sushi_Go_Party%21_-_1a986acc-cfa3-4e20-8da8-d7d4a5da2d56~1.jpg",
+   "image_source": "https://commons.wikimedia.org/wiki/File:Sushi_Go_Party!_-_1a986acc-cfa3-4e20-8da8-d7d4a5da2d56~1.jpg",
+   "image_license": "CC-BY-SA",
+   "image_credit": "El Pantera",
+   "confidence": "high",
+   "note": "게임 플레이 사진 — Partida al juego de mesa Sushi Go Party!",
+   "reasons": [
+    "다른 게임: 사진은 'Sushi Go Party!'(별도 게임)이고 도록 항목은 '스시고!'(Sushi Go!, bgg 133473)"
+   ]
+  },
+  {
+   "id": "seed-802",
+   "title": "쇼군",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/160507_Shogun_Spielmaterial_01.jpg",
+   "image_source": "https://commons.wikimedia.org/wiki/File:160507_Shogun_Spielmaterial_01.jpg",
+   "image_license": "CC-BY-SA",
+   "image_credit": "Achim Raschka",
+   "confidence": "high",
+   "note": "구성품 사진 — Shogun, playing material",
+   "reasons": [
+    "다른 게임 의심: Commons 분류가 'Shogun (1976 game)'이고 숫자·왕관 타일 사진이라, 도록의 '쇼군'(2006 경제 게임, bgg 20551)과 다름"
+   ]
+  },
+  {
+   "id": "seed-947",
+   "title": "힛스터",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Hitster_auf_der_FemNetzCon_2026.jpg",
+   "image_source": "https://commons.wikimedia.org/wiki/File:Hitster_auf_der_FemNetzCon_2026.jpg",
+   "image_license": "CC-BY-SA",
+   "image_credit": "Nadar13a",
+   "confidence": "low",
+   "note": "게임 사진 — Hitster auf der FemNetzCon 2026",
+   "reasons": [
+    "부적합: 인물 초상 사진이고 힛스터 상자는 아래 가장자리에 일부만 보임(인물 중심, Personality 분류)"
+   ]
+  }
+ ],
+ "review_needed": [
+  {
+   "id": "seed-714",
+   "title": "크로키놀",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Four_tabletop_disk-flicking_games_%27aka%27_Pichenotte_-_crokinole%2C_pitchnut_and_carrom.jpg",
+   "image_source": "https://commons.wikimedia.org/wiki/File:Four_tabletop_disk-flicking_games_%27aka%27_Pichenotte_-_crokinole,_pitchnut_and_carrom.jpg",
+   "image_license": "CC-BY-SA",
+   "image_credit": "David Victor Lagasse",
+   "confidence": "high",
+   "note": "게임 사진 — Four tabletop disk-flicking games 'aka' Pichenotte - crokinole, pitchnut and carrom",
+   "reasons": [
+    "크로키놀 포함 원반 튕기기 게임 4종(Pichenotte·Crokinole·Pitchnut·Carrom)을 비교한 설명 도해 — 크로키놀 단독 사진 아님, 넣을지 결정 필요"
+   ]
+  }
+ ]
+}

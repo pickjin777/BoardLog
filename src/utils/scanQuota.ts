@@ -1,4 +1,4 @@
-/** Server photo scans per Seoul day (D-062). The database stores only a hash of the subject. */
+/** Server photo scans per Seoul day (D-063). The database stores only a hash of the subject. */
 export const SCAN_DAILY_LIMIT = 10;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;

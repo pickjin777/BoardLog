@@ -15,6 +15,8 @@ import {
   type ImageLicense,
   type TitleMode
 } from '../utils/catalogDraft';
+import { CoverAttribution } from '../components/CoverAttribution';
+import { CoverImage } from '../components/CoverPlaceholder';
 import { adminHelp, adminInput, adminLabel, adminPaper } from './adminUi';
 
 const LICENSES: Array<{ value: ImageLicense | ''; label: string }> = [
@@ -415,6 +417,20 @@ export function CatalogWorkshop({
               value={selected.imageCredit}
               onChange={(event) => update({ imageCredit: event.target.value })}
             />
+            {selected.imageUrl ? (
+              <div className="flex items-start gap-3 pt-1">
+                <CoverImage
+                  title={selected.title || selected.titleEn || '표지'}
+                  imageUrl={selected.imageUrl}
+                  className="h-24 w-24 shrink-0 rounded-xl border border-[#C6A36A] object-cover"
+                />
+                <CoverAttribution
+                  credit={selected.imageCredit}
+                  license={selected.imageLicense}
+                  source={selected.imageSource}
+                />
+              </div>
+            ) : null}
             <button
               type="button"
               className="btn-quiet px-3 text-sm"

@@ -16,6 +16,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string;
   /** Public Supabase anon key. Not a service key. Unset leaves the server features off (D-061). */
   readonly VITE_SUPABASE_ANON_KEY?: string;
+  /** Optional https install or beta APK page. Empty uses the Play listing. */
+  readonly VITE_APP_INSTALL_URL?: string;
 }
 
 declare module '*.json' {

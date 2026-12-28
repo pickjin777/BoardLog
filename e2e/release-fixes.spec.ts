@@ -643,14 +643,14 @@ test('broken catalog, seed, and play-form photos use the same fallback', async (
   await page.locator('#game-catalog-modal-overlay button[aria-label="닫기"]').click();
 
   await page.locator('#games-add-game-btn').click();
+  await page.locator('#seed-game-search-input').fill('다빈치 코드');
+  await visible('표지 없는 시드는 임시 표지', page.locator('#game-form-modal-overlay [data-cover="temporary"]'));
   await page.locator('#seed-game-search-input').fill('카탄');
-  await visible(
-    '시드 검색은 외부 사진 없이 자리 표시',
-    page.locator('#game-form-modal-overlay [data-cover="temporary"]')
-  );
+  const catanCover = await page.locator('#game-form-modal-overlay img').first().getAttribute('src');
   check(
-    '시드 검색이 이미지를 요청하지 않음',
-    (await page.locator('#game-form-modal-overlay img[alt="카탄"]').count()) === 0
+    '카탄 표지는 공용 썸네일',
+    !!catanCover && catanCover.includes('/wikipedia/commons/thumb/') && !catanCover.includes('unsplash'),
+    catanCover ?? ''
   );
   await page.locator('#game-form-close-btn').click();
 

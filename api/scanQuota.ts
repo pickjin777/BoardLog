@@ -105,7 +105,7 @@ async function consumeHash(
 
 /**
  * Counts one server scan. Missing config, a store error, or no usable identity
- * is `unavailable`: the caller must not reach Gemini (D-062).
+ * is `unavailable`: the caller must not reach Gemini (D-063).
  * A failed user-token check falls back to the IP bucket so one auth blip
  * does not stop anonymous scans; the IP cap still applies.
  */
