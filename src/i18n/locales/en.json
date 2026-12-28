@@ -108,6 +108,8 @@
   },
   "scan": {
     "failed": "Photo recognition did not finish. Please try again in a moment.",
+    "dailyLimit": "You've used all of today's photo scans.",
+    "quotaUnavailable": "Photo recognition is unavailable right now. Please try again in a moment.",
     "notConfigured": "Photo recognition is not set up yet. Please contact the person who runs BoardLog.",
     "consentRequired": "Photo recognition needs your consent.",
     "disabled": "Photo recognition is off."

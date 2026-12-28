@@ -18,6 +18,7 @@ import {
   type ScanCandidate
 } from '../utils/scanRecognition';
 import { readUserGeminiKey } from './geminiKeyStore';
+import { adminAccessToken } from './cloud/session';
 import { translate } from '../i18n/translate';
 
 export { MAX_SCAN_IMAGES, ONE_PHOTO_LIMIT_MESSAGE };
@@ -51,6 +52,20 @@ export class ScanFailedError extends Error {
   }
 }
 
+export class ScanDailyLimitError extends Error {
+  constructor() {
+    super(translate('scan.dailyLimit'));
+    this.name = 'ScanDailyLimitError';
+  }
+}
+
+export class ScanQuotaUnavailableError extends Error {
+  constructor() {
+    super(translate('scan.quotaUnavailable'));
+    this.name = 'ScanQuotaUnavailableError';
+  }
+}
+
 /** The server cannot scan, and this device has no Gemini key yet. No photo was sent. */
 export class ScanNeedsUserKeyError extends Error {
   constructor() {
@@ -79,8 +94,16 @@ function looksLikeProviderDump(text: string): boolean {
 }
 
 /** Validation text we wrote may be shown. Provider text and model lists never are. */
+export function scanPostHeaders(accessToken: string | null): Record<string, string> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+  return headers;
+}
+
 export function errorForScanResponse(payload: { code?: unknown; error?: unknown }): Error {
   if (payload.code === 'NOT_CONFIGURED') return new ScanNotConfiguredError();
+  if (payload.code === 'DAILY_LIMIT') return new ScanDailyLimitError();
+  if (payload.code === 'QUOTA_UNAVAILABLE') return new ScanQuotaUnavailableError();
   if (payload.code === 'VALIDATION' && typeof payload.error === 'string' && !looksLikeProviderDump(payload.error)) {
     return new Error(payload.error);
   }
@@ -150,7 +173,7 @@ async function scanOnServer(
 ): Promise<ScanCandidate[]> {
   const response = await postJson(
     scanApiUrl(),
-    { 'Content-Type': 'application/json' },
+    scanPostHeaders(await adminAccessToken()),
     JSON.stringify({ images: [image] }),
     timeoutMs,
     fetch,

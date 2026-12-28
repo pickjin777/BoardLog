@@ -175,3 +175,17 @@ test('a slow read shows progress before the result', async ({ page }) => {
   release();
   await visible('카탄', page.locator('input[value="카탄"]'));
 });
+
+test('a daily limit shows the notice and does not render the server payload', async ({ page }) => {
+  await page.route('**/api/scan-games', (route) => {
+    if (route.request().method() === 'GET') return fulfillJson(route, 200, { available: true });
+    return fulfillJson(route, 429, { error: '<script>alert(1)</script>', code: 'DAILY_LIMIT' });
+  });
+
+  await openScanPicker(page);
+  await page.locator('#scan-file-input').setInputFiles({ name: 'limit.png', mimeType: 'image/png', buffer: PNG });
+  await visible('하루 한도', page.locator('#scan-error'));
+  await expect(page.locator('#scan-error')).toContainText('오늘 사진 인식을 모두 썼어요.');
+  await expect(page.locator('#scan-error')).not.toContainText('alert');
+  await expect(page.locator('#scan-result-list')).toHaveCount(0);
+});

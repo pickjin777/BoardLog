@@ -35,19 +35,31 @@ vi.stubGlobal('localStorage', new MemoryStorage());
 const fetchMock = vi.fn();
 vi.stubGlobal('fetch', fetchMock);
 
+const { adminAccessToken } = vi.hoisted(() => ({
+  adminAccessToken: vi.fn(async () => null as string | null)
+}));
+
+vi.mock('./cloud/session', () => ({
+  adminAccessToken
+}));
+
 const { storage } = await import('./storage');
 const {
   errorForScanResponse,
   fetchScanAvailable,
   planScanEntry,
   scanGamePhotos,
+  scanPostHeaders,
   errorForScanTransport,
   OFFLINE_SCAN_ERROR,
   ScanConsentRequiredError,
+  ScanDailyLimitError,
+  ScanQuotaUnavailableError,
   ScanDisabledError,
   ScanFailedError,
   ONE_PHOTO_LIMIT_MESSAGE
 } = await import('./gameScanner');
+const { setLanguage } = await import('../i18n/language');
 const { SEED_GAMES } = await import('../data/seedGames');
 
 const file = {} as File;
@@ -55,6 +67,8 @@ const file = {} as File;
 describe('scan consent gate', () => {
   beforeEach(() => {
     fetchMock.mockReset();
+    adminAccessToken.mockReset();
+    adminAccessToken.mockResolvedValue(null);
     storage.setAgeBand('14_or_over');
     storage.revokePhotoScanConsent();
     storage.setPhotoRecognitionEnabled(true);
@@ -101,6 +115,20 @@ describe('scan consent gate', () => {
       '사진은 한 장만 보낼 수 있습니다.'
     );
     expect(errorForScanResponse({ code: 'VALIDATION', error: '모델 목록 gemini-x' })).toBeInstanceOf(ScanFailedError);
+    const script = '<script>alert(1)</script>';
+    const limited = errorForScanResponse({ code: 'DAILY_LIMIT', error: script });
+    expect(limited).toBeInstanceOf(ScanDailyLimitError);
+    expect(limited.message).toBe('오늘 사진 인식을 모두 썼어요.');
+    expect(limited.message).not.toContain('script');
+    setLanguage('en');
+    expect(new ScanDailyLimitError().message).toBe("You've used all of today's photo scans.");
+    setLanguage('de');
+    expect(new ScanDailyLimitError().message).toBe('Die Fotoerkennung für heute ist aufgebraucht.');
+    expect(new ScanQuotaUnavailableError().message).toBe(
+      'Die Fotoerkennung ist gerade nicht verfügbar. Bitte gleich noch einmal versuchen.'
+    );
+    setLanguage('ko');
+    expect(errorForScanResponse({ code: 'QUOTA_UNAVAILABLE', error: script }).message).not.toContain('script');
   });
 
   it('turns a failed fetch into an offline message and hides the browser text', () => {
@@ -118,6 +146,8 @@ describe('one photo, many games', () => {
 
   beforeEach(() => {
     fetchMock.mockReset();
+    adminAccessToken.mockReset();
+    adminAccessToken.mockResolvedValue(null);
     localStorage.removeItem('boardlog_gemini_user_key');
     storage.setAgeBand('14_or_over');
     storage.setPhotoRecognitionEnabled(true);
@@ -148,6 +178,7 @@ describe('one photo, many games', () => {
     const found = await scanGamePhotos([file], seeds);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(String(fetchMock.mock.calls[1]?.[0])).toContain('/api/scan-games');
+    expect(fetchMock.mock.calls[1]?.[1]?.headers).toEqual({ 'Content-Type': 'application/json' });
     const body = JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body));
     expect(body.images).toHaveLength(1);
     expect(body.images[0].mimeType).toBe('image/jpeg');
@@ -157,6 +188,24 @@ describe('one photo, many games', () => {
       '없는게임'
     ]);
     expect(found.filter((candidate) => candidate.match === null)).toHaveLength(1);
+    expect(scanPostHeaders(null)).toEqual({ 'Content-Type': 'application/json' });
+  });
+
+  it('sends a verified session token and shows the daily limit without the server payload', async () => {
+    const token = 'header-token-not-a-secret';
+    adminAccessToken.mockResolvedValue(token);
+    fetchMock
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ available: true }) })
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 429,
+        json: async () => ({ error: '<img onerror=alert(1)>', code: 'DAILY_LIMIT' })
+      });
+    await expect(scanGamePhotos([file], seeds)).rejects.toBeInstanceOf(ScanDailyLimitError);
+    const headers = fetchMock.mock.calls[1]?.[1]?.headers as Record<string, string>;
+    expect(headers.Authorization).toBe(`Bearer ${token}`);
+    expect(String(fetchMock.mock.calls[1]?.[1]?.body)).not.toContain(token);
+    expect(String(fetchMock.mock.calls[1]?.[0])).not.toContain(token);
   });
 
   it('skips a stuck server check when a personal key is already saved', async () => {

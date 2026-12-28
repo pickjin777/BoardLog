@@ -65,7 +65,7 @@
       <h2>4. 사진 인식</h2>
       <p>만 14세 이상으로 고르고, 설정에서 사진 인식이 켜져 있고, 안내를 읽고 확인란을 직접 체크한 뒤에만 사진을 보냅니다. 확인란은 미리 체크되지 않습니다.</p>
       <p>본인이 찍었거나 쓸 권한이 있는 상자 사진만 올려 주세요. 사람 얼굴, 이름, 주소 같은 개인정보가 나오지 않게 해 주세요.</p>
-      <p>고른 사진 1장은 이 기기에서 크기를 줄이고 위치 정보를 뺀 뒤 게임 이름을 읽는 데 쓰입니다. 서버에 인식 키가 있으면 서버 함수를 거쳐 Google Gemini로 갑니다. 서버 키가 없으면 이 기기에 저장한 본인 키로 Google Gemini에 직접 보냅니다. 그 키는 보드로그 서버와 백업 파일에 들어가지 않습니다. Gemini API는 만 18세 이상 이용 조건이 있습니다. 보드로그는 이 사진을 저장하지 않습니다. 끄거나 동의를 철회하면 그 다음부터 보내지 않고, 이름은 직접 입력합니다.</p>
+      <p>고른 사진 1장은 이 기기에서 크기를 줄이고 위치 정보를 뺀 뒤 게임 이름을 읽는 데 쓰입니다. 서버에 인식 키가 있으면 서버 함수를 거쳐 Google Gemini로 갑니다. 서버 키가 없으면 이 기기에 저장한 본인 키로 Google Gemini에 직접 보냅니다. 그 키는 보드로그 서버와 백업 파일에 들어가지 않습니다. Gemini API는 만 18세 이상 이용 조건이 있습니다. 보드로그는 이 사진을 저장하지 않습니다. 서버 키로 인식하는 호출은 한국 시간 기준 하루 10회입니다. 그 횟수를 세기 위해 확인된 Supabase 사용자 id 또는 접속 IP의 HMAC만 Supabase에 남기고, 원문은 남기지 않습니다. 한국 날짜로 이틀보다 오래된 행은 다음 호출 때 지웁니다. 끄거나 동의를 철회하면 그 다음부터 보내지 않고, 이름은 직접 입력합니다.</p>
 
       <h2>5. 처리위탁과 국외 이전</h2>
       <p>기록을 판매하지 않습니다. 광고 회사에 넘기지 않습니다.</p>
@@ -79,7 +79,7 @@
           <tr><th scope="row">시기와 방법</th><td>웹사이트에 접속하거나 사진 인식 함수를 호출할 때 HTTPS로 전송</td></tr>
           <tr><th scope="row">받는 자</th><td>Vercel Inc. 연락처는 <a href="https://vercel.com/legal/privacy-policy">Vercel 개인정보 처리방침</a></td></tr>
           <tr><th scope="row">목적</th><td>웹사이트와 사진 인식 함수를 제공하고, 웹 방문 추세를 집계</td></tr>
-          <tr><th scope="row">보유 기간</th><td>보드로그는 이용자 데이터베이스에 접속 기록을 저장하지 않습니다. 보유는 Vercel 개인정보 처리방침에 따릅니다</td></tr>
+          <tr><th scope="row">보유 기간</th><td>보드로그는 이용자 데이터베이스에 접속 기록 원문을 저장하지 않습니다. 사진 인식 횟수용 HMAC만 Supabase에 짧게 남습니다(사진 인식 절). 그 밖에는 Vercel 개인정보 처리방침에 따릅니다</td></tr>
           <tr><th scope="row">거부하면</th><td>사진 인식을 끄면 이미지를 보내지 않습니다. 나이를 만 14세 이상으로 고르지 않으면 웹 방문 통계를 보내지 않습니다. 안드로이드 앱은 웹 방문 통계를 보내지 않습니다. 기기 안 기록은 그대로 쓸 수 있습니다</td></tr>
         </tbody>
       </table>
@@ -155,7 +155,7 @@
         <h2>Google sign-in</h2>
         <p>Continue with Google signs in with a Google account. This device then stores the email Google verified, the name (the first display name), the profile photo address, and the Google account id. A nickname edited in the app stays on the device and is kept on the next sign-in. No password is created. None of this is sent to a BoardLog server, and it is not included in usage statistics (game names, people's names, places, scores, photos). The profile photo is not saved as a file. When My page shows it, Google serves the image from that address. Google handles the sign-in itself. Google's handling follows the <a href="https://policies.google.com/privacy">Google privacy policy</a>. An email account and password hash left by an older version are removed from the device after records move to Google.</p>
         <h2>Photos and Gemini</h2>
-        <p>A photo is sent only after you choose 14 or older, turn photo recognition on, and agree. That one photo is reduced on the device and stripped of location data. If the server has a recognition key, Google Gemini reads it through the BoardLog server. If not, the photo goes directly to Google Gemini with the key you saved on this device. That key is not sent to the BoardLog server and is not in a backup file. BoardLog does not store the photo. The Gemini API terms require age 18 or older.</p>
+        <p>A photo is sent only after you choose 14 or older, turn photo recognition on, and agree. That one photo is reduced on the device and stripped of location data. If the server has a recognition key, Google Gemini reads it through the BoardLog server. If not, the photo goes directly to Google Gemini with the key you saved on this device. That key is not sent to the BoardLog server and is not in a backup file. BoardLog does not store the photo. Server-key scans are limited to 10 a day in Korea time. Only an HMAC of the verified Supabase user id or the connection IP is kept in Supabase for that count, not the raw value. Rows older than two Seoul days are deleted on the next scan. The Gemini API terms require age 18 or older.</p>
         <h2>When a server is connected</h2>
         <p>A build without a server address does not send notices, requests, or usage counts. When an address is present, and only after you choose 14 or older, the app reads notices and catalog additions and sends a hash of the Google account id plus the count of plays and the count of games. Game names, the people you played with, scores, places, notes, and photos are not uploaded. If you submit a question or a deletion request in the app, the email and message you type are stored. Replies are sent by the developer from their own mailbox. The app does not send mail. If you have not chosen an age, or you are under 14, these requests do not start.</p>
         <h2>Ads, payments, and statistics</h2>
