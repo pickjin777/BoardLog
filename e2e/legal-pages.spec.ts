@@ -15,10 +15,7 @@ test('public policy pages need no login and switch between Korean and English', 
   await hasText('영어 이름', page.locator('main'), 'Sangdu Jin');
 
   await page.goto('/terms', { waitUntil: 'networkidle' });
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-    'href',
-    'https://boardlog-app.vercel.app/terms'
-  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://boardlog-app.vercel.app/terms');
   await visible('영어가 다음 페이지에도 남음', page.getByRole('heading', { name: 'Terms of use' }));
   await page.getByRole('button', { name: '한국어' }).click();
   await visible('약관 제목', page.getByRole('heading', { name: '이용약관' }));
