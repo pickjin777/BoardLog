@@ -71,8 +71,8 @@ pickjin777@gmail.com
 | 상호 | 픽진 (Pickjin) |
 | 이메일 | pickjin777@gmail.com |
 | 주소 | 경기도 군포시 번영로 314 4층 공유오피스1호 |
-| 웹사이트 | https://board-log.vercel.app |
-| 개인정보처리방침 URL | https://board-log.vercel.app/privacy.html |
+| 웹사이트 | https://boardlog-app.vercel.app |
+| 개인정보처리방침 URL | https://boardlog-app.vercel.app/privacy.html |
 
 개인정보처리방침 URL은 로그인 없이 열리는 HTML이다.
 
@@ -97,7 +97,7 @@ pickjin777@gmail.com
 | 보안 질문 | 답 |
 |---|---|
 | 전송 중 암호화 | 예. 운영 주소는 HTTPS |
-| 사용자가 삭제를 요청할 수 있나 | 예. 마이 화면에서 그 계정의 게임, 플레이, 로그인 정보를 이 기기에서 지운다. 안내 https://board-log.vercel.app/account-deletion/ |
+| 사용자가 삭제를 요청할 수 있나 | 예. 마이 화면에서 그 계정의 게임, 플레이, 로그인 정보를 이 기기에서 지운다. 안내 https://boardlog-app.vercel.app/account-deletion/ |
 | 독립 보안 심사 | 아니오 |
 
 ## 데이터 보안 (출시 빌드가 아닌 경우)
