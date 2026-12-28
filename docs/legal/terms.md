@@ -1,6 +1,6 @@
 # 보드로그 이용약관
 
-공개 페이지: [public/terms.html](../../public/terms.html) → `https://board-log.vercel.app/terms.html`
+공개 페이지: [public/terms.html](../../public/terms.html) → `https://boardlog-app.vercel.app/terms.html`
 
 시행일: 2026-11-24
 
@@ -63,7 +63,7 @@
 
 ## 10. 약관의 변경
 
-약관을 바꾸면 https://board-log.vercel.app/terms.html 에 날짜와 요지를 적습니다. 일반적인 변경은 시행 7일 전에, 이용자에게 불리한 변경은 시행 30일 전에 알립니다. 앱을 열 때에도 알립니다.
+약관을 바꾸면 https://boardlog-app.vercel.app/terms.html 에 날짜와 요지를 적습니다. 일반적인 변경은 시행 7일 전에, 이용자에게 불리한 변경은 시행 30일 전에 알립니다. 앱을 열 때에도 알립니다.
 
 변경에 동의하지 않으면 마이 화면에서 JSON으로 백업한 뒤, 계정과 이 기기의 기록을 삭제하고 앱 사용을 멈추면 됩니다. 앱을 지우거나 브라우저에서 이 사이트의 데이터를 지워도 사용을 멈출 수 있습니다.
 

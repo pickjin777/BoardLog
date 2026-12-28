@@ -1,6 +1,6 @@
 # 개인정보 처리방침
 
-공개 페이지: [public/privacy.html](../../public/privacy.html) → `https://board-log.vercel.app/privacy.html`
+공개 페이지: [public/privacy.html](../../public/privacy.html) → `https://boardlog-app.vercel.app/privacy.html`
 
 시행일: 2026-11-24
 
@@ -16,7 +16,7 @@
 | 이메일 | pickjin777@gmail.com |
 | 앱 이름 | 보드로그 |
 | 애플리케이션 ID | com.pickjin.boardlog |
-| 웹 | https://board-log.vercel.app |
+| 웹 | https://boardlog-app.vercel.app |
 
 개인정보 보호책임자는 진상두이고, 연락은 위 이메일입니다.
 
@@ -115,7 +115,7 @@
 - 게임과 플레이는 앱 안에서 하나씩 지울 수 있습니다.
 - 마이 화면에서 확인하면 그 계정의 게임, 플레이, 로그인 정보를 그 기기에서 지웁니다.
 - 웹은 브라우저에서 이 사이트의 데이터를 지우면 됩니다. 안드로이드는 시스템 설정에서 저장공간을 지우거나 앱을 지우면 됩니다.
-- 안내: https://board-log.vercel.app/account-deletion/
+- 안내: https://boardlog-app.vercel.app/account-deletion/
 
 서버에 이용자 계정이 없으므로, 서버에서 지울 이용자 계정은 없습니다. JSON 백업과 이미 보낸 공유 링크는 이용자가 저장하거나 전달한 곳에 남습니다.
 
@@ -133,7 +133,7 @@ Google 로그인과 사이트, API는 HTTPS입니다. 새 비밀번호는 저장
 
 ## 10. 방침의 변경
 
-내용이 바뀌면 https://board-log.vercel.app/privacy.html 에 날짜와 요지를 적습니다. 앱 안의 개인정보처리방침 링크는 이 문서를 엽니다.
+내용이 바뀌면 https://boardlog-app.vercel.app/privacy.html 에 날짜와 요지를 적습니다. 앱 안의 개인정보처리방침 링크는 이 문서를 엽니다.
 
 ## 11. 시행일
 

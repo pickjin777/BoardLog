@@ -7,10 +7,10 @@ describe('contact', () => {
     expect(CONTACT.businessName).toBe('픽진');
     expect(CONTACT.email).toBe('pickjin777@gmail.com');
     expect(CONTACT.address).toBe('경기도 군포시 번영로 314 4층 공유오피스1호');
-    expect(CONTACT.privacyPolicyUrl).toBe('https://board-log.vercel.app/privacy');
-    expect(CONTACT.termsUrl).toBe('https://board-log.vercel.app/terms');
-    expect(CONTACT.accountDeletionUrl).toBe('https://board-log.vercel.app/account-deletion');
-    expect(CONTACT.websiteUrl).toBe('https://board-log.vercel.app');
+    expect(CONTACT.privacyPolicyUrl).toBe('https://boardlog-app.vercel.app/privacy');
+    expect(CONTACT.termsUrl).toBe('https://boardlog-app.vercel.app/terms');
+    expect(CONTACT.accountDeletionUrl).toBe('https://boardlog-app.vercel.app/account-deletion');
+    expect(CONTACT.websiteUrl).toBe('https://boardlog-app.vercel.app');
     expect(contactHref()).toBe('mailto:pickjin777@gmail.com');
   });
 

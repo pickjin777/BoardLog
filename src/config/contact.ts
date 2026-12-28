@@ -8,10 +8,10 @@ export const CONTACT = {
   businessName: '픽진',
   email: 'pickjin777@gmail.com',
   address: '경기도 군포시 번영로 314 4층 공유오피스1호',
-  privacyPolicyUrl: 'https://board-log.vercel.app/privacy',
-  termsUrl: 'https://board-log.vercel.app/terms',
-  accountDeletionUrl: 'https://board-log.vercel.app/account-deletion',
-  websiteUrl: 'https://board-log.vercel.app'
+  privacyPolicyUrl: 'https://boardlog-app.vercel.app/privacy',
+  termsUrl: 'https://boardlog-app.vercel.app/terms',
+  accountDeletionUrl: 'https://boardlog-app.vercel.app/account-deletion',
+  websiteUrl: 'https://boardlog-app.vercel.app'
 } as const;
 
 export interface ContactChannel {
