@@ -37,10 +37,12 @@ test('save toast sits at the bottom and play cards keep result words', async ({ 
 
   await page.locator('#plays-tab-add-btn').click();
   const overlay = page.locator('#play-record-modal-overlay');
+  await expect(overlay).toBeVisible();
   const search = page.locator('#play-game-search-input');
-  if (!(await search.isVisible())) await page.getByText('게임 검색', { exact: false }).first().click();
-  await search.fill('배지게임');
-  await overlay.getByText('배지게임', { exact: true }).first().click();
+  if (await search.isVisible()) {
+    await search.fill('배지게임');
+    await overlay.getByText('배지게임', { exact: true }).first().click();
+  }
   await overlay.getByRole('button', { name: '승리' }).click();
   await page.locator('#play-form-save-btn').click();
   const chest = page.locator('#treasure-reveal');

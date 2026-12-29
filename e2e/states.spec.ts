@@ -45,19 +45,17 @@ test('a filter with no matches can be cleared', async ({ page }) => {
 });
 
 test('a failed load shows retry instead of a spinner', async ({ page }) => {
-  await page.addInitScript(() => {
-    const original = IDBFactory.prototype.open;
-    IDBFactory.prototype.open = function (...args) {
-      if (String(args[0]).includes('board_log')) {
-        throw new Error('forced-load-failure');
-      }
-      return original.apply(this, args);
-    };
-  });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/', { waitUntil: 'networkidle' });
   await skipChest(page);
+  await page.evaluate(() => {
+    const raw = localStorage.getItem('boardlog_active_user');
+    const uid = raw ? (JSON.parse(raw) as { uid: string }).uid : '';
+    localStorage.setItem(`boardlog_games_${uid}`, '{');
+  });
+  await page.reload();
+  await skipChest(page);
   await expect(page.locator('#error-state-view')).toBeVisible();
   await expect(page.locator('#error-state-retry-btn')).toBeVisible();
-  await expect(page.locator('#loading-state-view')).toHaveCount(0);
+  await expect(page.locator('#home-skeleton')).toHaveCount(0);
 });

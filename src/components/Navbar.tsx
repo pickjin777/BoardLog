@@ -18,12 +18,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, chestVariant }) => {
 
   return (
     <header id="top-app-header" className="sticky top-0 z-30 border-b border-[#2C3C56] bg-[#0E1628]">
-      <div className="mx-auto flex h-14 max-w-xl items-center justify-between gap-2 px-4 md:max-w-3xl md:px-6 lg:max-w-6xl">
+      <div className="mx-auto flex min-h-14 max-w-xl flex-wrap items-center justify-between gap-2 px-4 py-1 md:max-w-3xl md:px-6 lg:max-w-6xl">
         <div className="flex min-w-0 items-center gap-2">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#E2B657]">
             <TreasureChest className="h-8 w-8" variant={chestVariant} />
           </div>
-          <h1 className="truncate text-lg font-medium text-[#F6EBD4]">{t('shell.brand')}</h1>
+          <h1 className="text-lg font-medium text-[#F6EBD4]">{t('shell.brand')}</h1>
           <span className="hidden rounded-full border border-[#2C3C56] px-2 py-0.5 text-[10px] font-medium text-[#E2B657] sm:inline">
             Board Log
           </span>
