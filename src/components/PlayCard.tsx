@@ -5,6 +5,8 @@ import { applyImageFallback } from '../utils/imageFallback';
 import { memoryFace } from '../utils/memoryCard';
 import { labelsForGameTitle } from '../utils/temporaryCover';
 import { CoverImage, CoverPlaceholder } from './CoverPlaceholder';
+import { playStatusMarks } from '../utils/playStatusMarks';
+import { genreLabel, resultLabelOrRaw } from '../i18n/labels';
 
 interface PlayCardProps {
   play: PlayRecord;
@@ -57,6 +59,13 @@ export const PlayCard: React.FC<PlayCardProps> = ({ play, games = [], onClick, v
   const { t } = useTranslation();
   const face = memoryFace(play);
   const labels = labelsForGameTitle(play.gameTitle, play.gameId, games);
+  const game = games.find((entry) => entry.id === play.gameId) ?? games.find((entry) => entry.title === play.gameTitle);
+  const marks = playStatusMarks({
+    myResult: play.myResult,
+    participantCount: play.participants?.length ?? 0,
+    genres: game?.genre,
+    isTeamPlay: play.isTeamPlay
+  });
   const body = (
     <>
       <div
@@ -78,6 +87,21 @@ export const PlayCard: React.FC<PlayCardProps> = ({ play, games = [], onClick, v
         <p className="text-xs font-medium text-[#1C160E]">{t('play.memoryCard')}</p>
         <p className="text-sm text-[#1C160E]">{face.dateLabel}</p>
         <p className="break-words text-base font-medium text-[#1C160E]">{play.gameTitle}</p>
+        <div className="flex flex-wrap gap-1">
+          <span className="rounded-full border border-[#C6B48A] bg-[#F6EBD4] px-2 py-0.5 text-xs font-medium text-[#1C160E]">
+            {resultLabelOrRaw(marks.result)}
+          </span>
+          {marks.solo && (
+            <span className="rounded-full border border-[#C6B48A] bg-[#F6EBD4] px-2 py-0.5 text-xs font-medium text-[#1C160E]">
+              {t('shell.filters.solo')}
+            </span>
+          )}
+          {marks.coop && (
+            <span className="rounded-full border border-[#C6B48A] bg-[#F6EBD4] px-2 py-0.5 text-xs font-medium text-[#1C160E]">
+              {genreLabel('협력')}
+            </span>
+          )}
+        </div>
         <p className="break-words text-sm text-[#5C4632]">{face.playerLabel}</p>
         <p className="break-words text-sm font-medium text-[#1C160E]">{face.winnerLabel}</p>
       </div>

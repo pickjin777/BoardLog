@@ -9,6 +9,7 @@ import { findRemovableSampleData } from '../services/storage';
 import { activitySummary, neglectedGames, recentPlayRail, todaysTreasure } from '../utils/shelf';
 import { coverLabels } from '../utils/temporaryCover';
 import { CoverImage } from './CoverPlaceholder';
+import { CountUpNumber } from './CountUpNumber';
 
 export interface QuestTeaser {
   id: string;
@@ -174,29 +175,38 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
       <div className="grid grid-cols-4 gap-2">
         <div id="home-kpi-games" className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.ownedGames')}</span>
-          <span className="text-xl font-medium tabular-nums text-[#1C160E]">{totalGames}</span>
+          <span className="home-kpi-label mb-1 block text-[12px] text-[#5C4632]">{t('shell.home.ownedGames')}</span>
+          <CountUpNumber
+            id="home-kpi-games-count"
+            value={totalGames}
+            className="text-xl font-medium tabular-nums text-[#1C160E]"
+          />
           <span className="block text-[12px] text-[#5C4632]">{t('shell.home.gamesUnit', { count: totalGames })}</span>
         </div>
         <div className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.totalPlays')}</span>
-          <span className="text-xl font-medium tabular-nums text-[#1C160E]">{totalPlays}</span>
+          <span className="home-kpi-label mb-1 block text-[12px] text-[#5C4632]">{t('shell.home.totalPlays')}</span>
+          <CountUpNumber value={totalPlays} className="text-xl font-medium tabular-nums text-[#1C160E]" />
           <span className="block text-[12px] text-[#5C4632]">{t('shell.home.playsUnit', { count: totalPlays })}</span>
         </div>
         <div className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.winRate')}</span>
-          <span id="home-kpi-winrate" className="stat-win text-xl font-medium tabular-nums">
-            {winRate}%
-          </span>
+          <span className="home-kpi-label mb-1 block text-[12px] text-[#5C4632]">{t('shell.home.winRate')}</span>
+          <CountUpNumber
+            id="home-kpi-winrate"
+            value={winRate}
+            suffix="%"
+            className="stat-win text-xl font-medium tabular-nums"
+          />
           <span className="block text-[12px] text-[#5C4632]">
             {t('shell.home.wins', { count: winCount, n: winCount })}
           </span>
         </div>
         <div className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.totalTime')}</span>
-          <span className="mt-1 block text-sm font-medium tabular-nums text-[#1C160E]">
-            {formatDuration(totalMinutes)}
-          </span>
+          <span className="home-kpi-label mb-1 block text-[12px] text-[#5C4632]">{t('shell.home.totalTime')}</span>
+          <CountUpNumber
+            value={totalMinutes}
+            format={formatDuration}
+            className="mt-1 block text-sm font-medium tabular-nums text-[#1C160E]"
+          />
         </div>
       </div>
 

@@ -7,6 +7,8 @@ export const OVERLAY_ORDER = [
   'incoming',
   'share',
   'collector',
+  'gameFilters',
+  'playFilters',
   'game',
   'play',
   'playForm',

@@ -749,7 +749,8 @@
       "directAdd": "„{{query}}“ selbst eintragen",
       "temporaryError": "Gerade ist ein Fehler aufgetreten.",
       "loadFailedTitle": "Laden fehlgeschlagen",
-      "retry": "Noch einmal versuchen"
+      "retry": "Noch einmal versuchen",
+      "resetFilters": "Filter zurücksetzen"
     },
     "confirm": {
       "delete": "Löschen"
@@ -851,6 +852,26 @@
       "mostPlayed": "Am häufigsten gespielt",
       "allMyGames": "Alle meine Spiele",
       "noGames": "Noch keine Spiele."
+    },
+    "filters": {
+      "open": "Alle Filter",
+      "titleGames": "Spielfilter",
+      "titlePlays": "Partiefilter",
+      "apply": "Anwenden",
+      "reset": "Zurücksetzen",
+      "allGenres": "Alle Genres",
+      "allPlaces": "Alle Orte",
+      "genre": "Genre",
+      "players": "Personen",
+      "place": "Ort",
+      "ownership": "Besitzstatus",
+      "tags": "Tags",
+      "result": "Ergebnis",
+      "playersAll": "Beliebige Personenzahl",
+      "solo": "Allein",
+      "two": "2 Personen",
+      "group": "3–4 Personen",
+      "party": "5 oder mehr"
     },
     "quest": {
       "weekly": "Aufgabe dieser Woche"

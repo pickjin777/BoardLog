@@ -49,6 +49,8 @@ test('play form: result follows the winner, recent games first, companion chips'
   await page.getByRole('button', { name: '다음에 할게요' }).click();
   await page.locator('#play-share-sheet').waitFor({ state: 'detached' });
 
+  await page.locator('#home-kpi-winrate').waitFor();
+  await page.waitForFunction(() => document.querySelector('#home-kpi-winrate')?.textContent === '0%');
   // biome-ignore lint/performance/useDomNodeTextContent: Playwright's locator.innerText() (rendered text), not the DOM property
   const winRateText = await page.getByText('승률').locator('..').innerText();
   check(

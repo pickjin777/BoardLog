@@ -63,6 +63,8 @@ test('new accounts start empty, sample data is removed per account, the app is i
   ]);
   await page.reload({ waitUntil: 'networkidle' });
   await visible('예시 데이터 있으면 배너 표시', removeSampleBtn);
+  await page.locator('#home-kpi-winrate').waitFor();
+  await page.waitForFunction(() => document.querySelector('#home-kpi-winrate')?.textContent === '50%');
   check('정리 전 승률 50% (예시 승 + 실제 패)', (await kpi('승률')).includes('50%'), await kpi('승률'));
   const beforeStores = await readStores(page);
   const bBefore = JSON.stringify(owned([...beforeStores.games, ...beforeStores.plays], uidB));
@@ -91,6 +93,7 @@ test('new accounts start empty, sample data is removed per account, the app is i
   check('남은 게임 플레이 수 2 → 1', kept?.playCount === 1, String(kept?.playCount));
   const bAfter = JSON.stringify(owned([...after.games, ...after.plays], uidB));
   check('다른 계정(B)의 예시 데이터는 그대로', bAfter === bBefore && bAfter.includes('sample-play-1-'));
+  await page.waitForFunction(() => document.querySelector('#home-kpi-winrate')?.textContent === '0%');
   const rateAfter = await kpi('승률');
   check('정리 후 승률 0% (실제 패배만)', rateAfter.includes('0%') && !rateAfter.includes('50%'), rateAfter);
   await hidden('정리 후 배너 사라짐', removeSampleBtn);

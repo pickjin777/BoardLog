@@ -53,12 +53,14 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       {children}
       <div
         id="toast-container"
-        className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"
+        role="status"
+        aria-live="polite"
+        className="pointer-events-none fixed bottom-[calc(5.75rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] left-1/2 z-[70] flex w-[90%] max-w-sm -translate-x-1/2 flex-col gap-2 lg:bottom-5"
       >
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`boardlog-toast-in pointer-events-auto flex items-center justify-between gap-3 rounded-xl border border-[#5C4C38] bg-[#1C1812] p-4 text-sm ${
+            className={`boardlog-toast-in pointer-events-auto flex items-start justify-between gap-3 rounded-xl border border-[#5C4C38] bg-[#1C1812] p-4 text-sm ${
               toast.type === 'success' ? 'text-[#9BE7B8]' : toast.type === 'error' ? 'text-[#FFC2BC]' : 'text-[#F6EBD4]'
             }`}
           >
@@ -66,7 +68,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               {toast.type === 'success' && <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.5} />}
               {toast.type === 'error' && <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} />}
               {toast.type === 'info' && <Info className="h-4 w-4 shrink-0" strokeWidth={1.5} />}
-              <span>{toast.message}</span>
+              <span className="min-w-0 break-words">{toast.message}</span>
             </div>
             <button
               type="button"

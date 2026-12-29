@@ -16,11 +16,24 @@ import { StableGameCard, StableGameListItem, StablePlayCard } from './components
 import { MountAfterOpen } from './components/MountAfterOpen';
 import { type SharedPlay, decodeSharedPlay, sharedHashPresent, toRecipientRecord } from './utils/sharedPlay';
 import { normalizePlay } from './utils/backupImport';
-import { gameMatchesFilters, playMatchesFilters } from './utils/collectionQuery';
+import {
+  gameMatchesFilters,
+  playMatchesFilters,
+  uniqueGameGenres,
+  uniqueGameLocations,
+  uniqueGameTags,
+  uniquePlayLocations,
+  type GamePlayerFilter,
+  type PlayPlayerFilter
+} from './utils/collectionQuery';
+import { FilterBottomSheet } from './components/FilterBottomSheet';
+import { listViewKind } from './utils/listViewState';
 import { TermsChangeNotice } from './components/TermsChangeNotice';
-import { LoadingState, EmptyState, ErrorState } from './components/StateViews';
+import { EmptyState, ErrorState, FilterEmptyState } from './components/StateViews';
+import { CalendarSkeleton, PageSkeleton, TabLoadingSkeleton } from './components/Skeletons';
+import { CountUpNumber } from './components/CountUpNumber';
 import { TreasureReveal, type TreasureMoment } from './components/TreasureReveal';
-import { ownershipLabel, resultLabel } from './i18n/labels';
+import { genreLabel, ownershipLabel, resultLabel } from './i18n/labels';
 import { formatLocaleDate } from './utils/formatters';
 import { dayHeading } from './utils/memoryCard';
 import { matchingCoverAttribution } from './utils/coverAttribution';
@@ -122,12 +135,19 @@ const MainApp: React.FC = () => {
   const [gameSearch, setGameSearch] = useState('');
   const [selectedOwnership, setSelectedOwnership] = useState<GameOwnershipStatus | '전체'>('전체');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [selectedGenre, setSelectedGenre] = useState<string | null>(null);
+  const [selectedGamePlayers, setSelectedGamePlayers] = useState<GamePlayerFilter>('all');
+  const [selectedGameLocation, setSelectedGameLocation] = useState<string | null>(null);
+  const [gameFiltersOpen, setGameFiltersOpen] = useState(false);
   const [gameViewMode, setGameViewMode] = useState<'grid' | 'list'>('grid');
 
   // Search & Filter States for Plays tab
   const [playSearch, setPlaySearch] = useState('');
   const [selectedPlayResult, setSelectedPlayResult] = useState<MyGameResult | '전체'>('전체');
   const [selectedPlayDate, setSelectedPlayDate] = useState<string | null>(null);
+  const [selectedPlayLocation, setSelectedPlayLocation] = useState<string | null>(null);
+  const [selectedPlayPlayers, setSelectedPlayPlayers] = useState<PlayPlayerFilter>('all');
+  const [playFiltersOpen, setPlayFiltersOpen] = useState(false);
 
   // Modals Management
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -162,6 +182,8 @@ const MainApp: React.FC = () => {
     incoming: incomingShare !== null,
     share: sharingPlay !== null,
     collector: collectorSheet !== null,
+    gameFilters: gameFiltersOpen,
+    playFilters: playFiltersOpen,
     game: viewingGame !== null,
     play: viewingPlay !== null,
     playForm: isPlayFormOpen,
@@ -182,6 +204,8 @@ const MainApp: React.FC = () => {
     else if (name === 'incoming') setIncomingShare(null);
     else if (name === 'share') setSharingPlay(null);
     else if (name === 'collector') setCollectorSheet(null);
+    else if (name === 'gameFilters') setGameFiltersOpen(false);
+    else if (name === 'playFilters') setPlayFiltersOpen(false);
     else if (name === 'game') setViewingGame(null);
     else if (name === 'play') setViewingPlay(null);
     else if (name === 'playForm') {
@@ -535,18 +559,53 @@ const MainApp: React.FC = () => {
   const filteredGames = useMemo(
     () =>
       games.filter((game) =>
-        gameMatchesFilters(game, { query: gameSearch, ownership: selectedOwnership, tag: selectedTag })
+        gameMatchesFilters(game, {
+          query: gameSearch,
+          ownership: selectedOwnership,
+          tag: selectedTag,
+          genre: selectedGenre,
+          players: selectedGamePlayers,
+          location: selectedGameLocation
+        })
       ),
-    [games, gameSearch, selectedOwnership, selectedTag]
+    [games, gameSearch, selectedOwnership, selectedTag, selectedGenre, selectedGamePlayers, selectedGameLocation]
   );
 
   const filteredPlays = useMemo(
     () =>
       plays.filter((play) =>
-        playMatchesFilters(play, { query: playSearch, result: selectedPlayResult, date: selectedPlayDate })
+        playMatchesFilters(play, {
+          query: playSearch,
+          result: selectedPlayResult,
+          date: selectedPlayDate,
+          location: selectedPlayLocation,
+          players: selectedPlayPlayers
+        })
       ),
-    [plays, playSearch, selectedPlayResult, selectedPlayDate]
+    [plays, playSearch, selectedPlayResult, selectedPlayDate, selectedPlayLocation, selectedPlayPlayers]
   );
+
+  const gameGenres = useMemo(() => uniqueGameGenres(games), [games]);
+  const gameLocations = useMemo(() => uniqueGameLocations(games), [games]);
+  const gameTags = useMemo(() => uniqueGameTags(games), [games]);
+  const playLocations = useMemo(() => uniquePlayLocations(plays), [plays]);
+
+  const resetGameFilters = () => {
+    setGameSearch('');
+    setSelectedOwnership('전체');
+    setSelectedTag(null);
+    setSelectedGenre(null);
+    setSelectedGamePlayers('all');
+    setSelectedGameLocation(null);
+  };
+
+  const resetPlayFilters = () => {
+    setPlaySearch('');
+    setSelectedPlayResult('전체');
+    setSelectedPlayDate(null);
+    setSelectedPlayLocation(null);
+    setSelectedPlayPlayers('all');
+  };
 
   const now = new Date();
   const sourceGames = progressGames(games);
@@ -586,7 +645,7 @@ const MainApp: React.FC = () => {
         className="flex-1 w-full min-w-0 max-w-xl md:max-w-3xl lg:max-w-6xl mx-auto px-4 md:px-6 pt-4 lg:pb-12"
       >
         {isLoading ? (
-          <LoadingState message={t('shell.state.loadingBoardlog')} />
+          <TabLoadingSkeleton tab={activeTab} />
         ) : loadError ? (
           <ErrorState
             message={loadError}
@@ -640,11 +699,11 @@ const MainApp: React.FC = () => {
                       {t('shell.games.collection')}
                     </h2>
                     <p className="text-xs text-[#636E72]">
-                      {t('shell.games.total', { count: games.length, n: games.length })}
+                      <CountUpNumber value={games.length} format={(n) => t('shell.games.total', { count: n, n })} />
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 [&>button]:shrink-0">
+                  <div className="flex flex-wrap items-center gap-1.5 pb-1 [&>button]:shrink-0">
                     {/* Add Game Button */}
                     <button
                       id="games-add-game-btn"
@@ -728,55 +787,90 @@ const MainApp: React.FC = () => {
                   />
                 </div>
 
-                {/* Ownership Filter Pills */}
-                <div id="games-ownership-filters" className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
-                  {OWNERSHIP_TABS.map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => setSelectedOwnership(tab)}
-                      aria-pressed={selectedOwnership === tab}
-                      className={`shrink-0 whitespace-nowrap rounded-full px-4 ${
-                        selectedOwnership === tab ? 'chip-on' : 'chip-off'
-                      }`}
-                    >
-                      {tab === '전체' ? t('common.all') : ownershipLabel(tab)}
-                    </button>
-                  ))}
+                <div className="flex items-center gap-2">
+                  <div
+                    id="games-ownership-filters"
+                    className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto overflow-y-hidden pb-1 scrollbar-none text-xs"
+                  >
+                    {OWNERSHIP_TABS.map((tab) => (
+                      <button
+                        key={tab}
+                        type="button"
+                        onClick={() => setSelectedOwnership(tab)}
+                        aria-pressed={selectedOwnership === tab}
+                        className={`shrink-0 whitespace-nowrap rounded-full px-4 ${
+                          selectedOwnership === tab ? 'chip-on' : 'chip-off'
+                        }`}
+                      >
+                        {tab === '전체' ? t('common.all') : ownershipLabel(tab)}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    id="games-open-filters-btn"
+                    type="button"
+                    onClick={() => setGameFiltersOpen(true)}
+                    className="btn-quiet shrink-0 rounded-full px-3 text-xs"
+                  >
+                    {t('shell.filters.open')}
+                  </button>
                 </div>
 
-                {(() => {
-                  const tags = [...new Set(games.flatMap((game) => game.tags ?? []))].sort((a, b) =>
-                    a.localeCompare(b, 'ko')
-                  );
-                  if (tags.length === 0) return null;
-                  return (
-                    <div id="games-tag-filters" className="flex gap-1.5 overflow-x-auto pb-1 text-xs">
+                {gameGenres.length > 0 && (
+                  <div id="games-genre-filters" className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+                    <button
+                      type="button"
+                      aria-pressed={selectedGenre === null}
+                      onClick={() => setSelectedGenre(null)}
+                      className={`shrink-0 whitespace-nowrap rounded-full px-4 ${selectedGenre === null ? 'chip-on' : 'chip-off'}`}
+                    >
+                      {t('shell.filters.allGenres')}
+                    </button>
+                    {gameGenres.map((genre) => (
                       <button
+                        key={genre}
                         type="button"
-                        aria-pressed={selectedTag === null}
-                        onClick={() => setSelectedTag(null)}
-                        className={`shrink-0 whitespace-nowrap rounded-full px-4 ${selectedTag === null ? 'chip-on' : 'chip-off'}`}
+                        aria-pressed={selectedGenre === genre}
+                        onClick={() => setSelectedGenre(genre)}
+                        className={`shrink-0 whitespace-nowrap rounded-full px-4 ${selectedGenre === genre ? 'chip-on' : 'chip-off'}`}
                       >
-                        {t('shell.games.allTags')}
+                        {genreLabel(genre)}
                       </button>
-                      {tags.map((tag) => (
-                        <button
-                          key={tag}
-                          type="button"
-                          aria-pressed={selectedTag === tag}
-                          onClick={() => setSelectedTag(tag)}
-                          className={`shrink-0 whitespace-nowrap rounded-full px-4 ${selectedTag === tag ? 'chip-on' : 'chip-off'}`}
-                        >
-                          {tag}
-                        </button>
-                      ))}
-                    </div>
-                  );
-                })()}
+                    ))}
+                  </div>
+                )}
+
+                {gameTags.length > 0 && (
+                  <div id="games-tag-filters" className="flex gap-1.5 overflow-x-auto pb-1 text-xs">
+                    <button
+                      type="button"
+                      aria-pressed={selectedTag === null}
+                      onClick={() => setSelectedTag(null)}
+                      className={`shrink-0 whitespace-nowrap rounded-full px-4 ${selectedTag === null ? 'chip-on' : 'chip-off'}`}
+                    >
+                      {t('shell.games.allTags')}
+                    </button>
+                    {gameTags.map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        aria-pressed={selectedTag === tag}
+                        onClick={() => setSelectedTag(tag)}
+                        className={`shrink-0 whitespace-nowrap rounded-full px-4 ${selectedTag === tag ? 'chip-on' : 'chip-off'}`}
+                      >
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
                 {/* Game List / Grid */}
-                {filteredGames.length > 0 ? (
+                {listViewKind({
+                  loading: false,
+                  error: null,
+                  total: games.length,
+                  visible: filteredGames.length
+                }) === 'ready' ? (
                   gameViewMode === 'grid' ? (
                     <div className="game-shelf grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
                       {filteredGames.map((game) => (
@@ -790,7 +884,12 @@ const MainApp: React.FC = () => {
                       ))}
                     </div>
                   )
-                ) : games.length === 0 ? (
+                ) : listViewKind({
+                    loading: false,
+                    error: null,
+                    total: games.length,
+                    visible: filteredGames.length
+                  }) === 'empty' ? (
                   <EmptyState
                     title={t('shell.games.emptyTitle')}
                     description={t('shell.games.emptyDescription')}
@@ -801,20 +900,20 @@ const MainApp: React.FC = () => {
                     }}
                   />
                 ) : (
-                  <div className="p-8 bg-white rounded-2xl border border-[#E9ECEF] text-center space-y-3 shadow-sm">
-                    <p className="text-xs text-[#636E72]">{t('shell.games.noMatch', { query: gameSearch })}</p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingGame(null);
-                        setIsGameFormOpen(true);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#E2B657] hover:bg-[#C9A24A] text-white text-xs font-bold rounded-full transition-colors"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>{t('shell.state.directAdd', { query: gameSearch })}</span>
-                    </button>
-                  </div>
+                  <FilterEmptyState
+                    id="games-filter-empty"
+                    message={t('shell.games.noMatch', { query: gameSearch || t('common.all') })}
+                    onReset={resetGameFilters}
+                    actionText={gameSearch ? t('shell.state.directAdd', { query: gameSearch }) : undefined}
+                    onAction={
+                      gameSearch
+                        ? () => {
+                            setEditingGame(null);
+                            setIsGameFormOpen(true);
+                          }
+                        : undefined
+                    }
+                  />
                 )}
               </div>
             )}
@@ -825,9 +924,11 @@ const MainApp: React.FC = () => {
                 {/* Header */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <h2 className="text-xl font-black text-[#1E272E]">{t('shell.nav.plays')}</h2>
+                    <h2 id="plays-tab-title" className="text-xl font-black text-[#1E272E]">
+                      {t('shell.nav.plays')}
+                    </h2>
                     <p className="text-xs text-[#636E72]">
-                      {t('shell.plays.total', { count: plays.length, n: plays.length })}
+                      <CountUpNumber value={plays.length} format={(n) => t('shell.plays.total', { count: n, n })} />
                     </p>
                   </div>
 
@@ -847,13 +948,7 @@ const MainApp: React.FC = () => {
                 </div>
 
                 {plays.length > 0 && (
-                  <Suspense
-                    fallback={
-                      <div role="status" className="paper rounded-3xl px-4 py-6 text-sm text-[#1C160E]">
-                        {t('shell.plays.calendarLoading')}
-                      </div>
-                    }
-                  >
+                  <Suspense fallback={<CalendarSkeleton />}>
                     <PlayCalendar
                       plays={plays}
                       games={games}
@@ -898,25 +993,70 @@ const MainApp: React.FC = () => {
                   />
                 </div>
 
-                {/* Result Filter Tabs */}
-                <div id="plays-result-filters" className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
-                  {PLAY_RESULT_TABS.map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => setSelectedPlayResult(tab)}
-                      aria-pressed={selectedPlayResult === tab}
-                      className={`shrink-0 whitespace-nowrap rounded-full px-4 ${
-                        selectedPlayResult === tab ? 'chip-on' : 'chip-off'
-                      }`}
-                    >
-                      {tab === '전체' ? t('common.all') : resultLabel(tab)}
-                    </button>
-                  ))}
+                <div className="flex items-center gap-2">
+                  <div
+                    id="plays-result-filters"
+                    className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto overflow-y-hidden pb-1 scrollbar-none text-xs"
+                  >
+                    {PLAY_RESULT_TABS.map((tab) => (
+                      <button
+                        key={tab}
+                        type="button"
+                        onClick={() => setSelectedPlayResult(tab)}
+                        aria-pressed={selectedPlayResult === tab}
+                        className={`shrink-0 whitespace-nowrap rounded-full px-4 ${
+                          selectedPlayResult === tab ? 'chip-on' : 'chip-off'
+                        }`}
+                      >
+                        {tab === '전체' ? t('common.all') : resultLabel(tab)}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    id="plays-open-filters-btn"
+                    type="button"
+                    onClick={() => setPlayFiltersOpen(true)}
+                    className="btn-quiet shrink-0 rounded-full px-3 text-xs"
+                  >
+                    {t('shell.filters.open')}
+                  </button>
                 </div>
 
+                {playLocations.length > 0 && (
+                  <div id="plays-location-filters" className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+                    <button
+                      type="button"
+                      aria-pressed={selectedPlayLocation === null}
+                      onClick={() => setSelectedPlayLocation(null)}
+                      className={`shrink-0 whitespace-nowrap rounded-full px-4 ${
+                        selectedPlayLocation === null ? 'chip-on' : 'chip-off'
+                      }`}
+                    >
+                      {t('shell.filters.allPlaces')}
+                    </button>
+                    {playLocations.map((place) => (
+                      <button
+                        key={place}
+                        type="button"
+                        aria-pressed={selectedPlayLocation === place}
+                        onClick={() => setSelectedPlayLocation(place)}
+                        className={`shrink-0 whitespace-nowrap rounded-full px-4 ${
+                          selectedPlayLocation === place ? 'chip-on' : 'chip-off'
+                        }`}
+                      >
+                        {place}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
                 {/* Plays List */}
-                {filteredPlays.length > 0 ? (
+                {listViewKind({
+                  loading: false,
+                  error: null,
+                  total: plays.length,
+                  visible: filteredPlays.length
+                }) === 'ready' ? (
                   <div id="memory-card-list" className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {filteredPlays.map((play) => (
                       <div key={play.id} className="relative">
@@ -935,7 +1075,12 @@ const MainApp: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                ) : plays.length === 0 ? (
+                ) : listViewKind({
+                    loading: false,
+                    error: null,
+                    total: plays.length,
+                    visible: filteredPlays.length
+                  }) === 'empty' ? (
                   <EmptyState
                     title={t('shell.plays.emptyTitle')}
                     description={t('shell.plays.emptyDescription')}
@@ -947,27 +1092,28 @@ const MainApp: React.FC = () => {
                     }}
                   />
                 ) : (
-                  <div
+                  <FilterEmptyState
                     id="plays-filter-empty"
-                    className="p-8 bg-white rounded-2xl border border-[#E9ECEF] text-center text-sm text-[#F6EBD4] shadow-sm"
-                  >
-                    {selectedPlayDate
-                      ? t('shell.plays.noDayMatch', { day: dayHeading(selectedPlayDate) })
-                      : t('shell.plays.noSearchMatch', { query: playSearch })}
-                  </div>
+                    message={
+                      selectedPlayDate
+                        ? t('shell.plays.noDayMatch', { day: dayHeading(selectedPlayDate) })
+                        : t('shell.plays.noSearchMatch', { query: playSearch || t('common.all') })
+                    }
+                    onReset={resetPlayFilters}
+                    actionText={t('shell.plays.first')}
+                    onAction={() => {
+                      setEditingPlay(null);
+                      setPreselectedGameForPlay(null);
+                      setIsPlayFormOpen(true);
+                    }}
+                  />
                 )}
               </div>
             )}
 
             {/* 4. MY PAGE TAB */}
             {activeTab === 'mypage' && progress && (
-              <Suspense
-                fallback={
-                  <p role="status" className="paper mb-4 rounded-3xl px-4 py-4 text-sm text-[#1C160E]">
-                    {t('shell.plays.badgesLoading')}
-                  </p>
-                }
-              >
+              <Suspense fallback={<PageSkeleton />}>
                 <CollectorBoard
                   mode="badges"
                   games={sourceGames}
@@ -990,13 +1136,7 @@ const MainApp: React.FC = () => {
               </Suspense>
             )}
             {activeTab === 'mypage' && (
-              <Suspense
-                fallback={
-                  <p role="status" className="paper rounded-3xl px-4 py-4 text-sm text-[#1C160E]">
-                    마이 페이지를 불러오는 중
-                  </p>
-                }
-              >
+              <Suspense fallback={<PageSkeleton />}>
                 <MyPageView
                   onOpenAuth={() => setIsAuthOpen(true)}
                   onOpenCatalog={() => setIsCatalogModalOpen(true)}
@@ -1177,6 +1317,113 @@ const MainApp: React.FC = () => {
       <MountAfterOpen open={incomingShare !== null}>
         <SharedPlayModal shared={incomingShare} onClose={() => setIncomingShare(null)} onAdd={handleAddSharedPlay} />
       </MountAfterOpen>
+
+      <FilterBottomSheet
+        open={gameFiltersOpen}
+        title={t('shell.filters.titleGames')}
+        groups={[
+          {
+            id: 'ownership',
+            label: t('shell.filters.ownership'),
+            value: selectedOwnership,
+            choices: OWNERSHIP_TABS.map((tab) => ({
+              id: tab,
+              label: tab === '전체' ? t('common.all') : ownershipLabel(tab)
+            }))
+          },
+          {
+            id: 'genre',
+            label: t('shell.filters.genre'),
+            value: selectedGenre ?? 'all',
+            choices: [
+              { id: 'all', label: t('shell.filters.allGenres') },
+              ...gameGenres.map((genre) => ({ id: genre, label: genreLabel(genre) }))
+            ]
+          },
+          {
+            id: 'players',
+            label: t('shell.filters.players'),
+            value: selectedGamePlayers,
+            choices: [
+              { id: 'all', label: t('shell.filters.playersAll') },
+              { id: 'under4', label: t('play.kakao.under4') },
+              { id: 'twoPlayers', label: t('play.kakao.two') },
+              { id: 'party5Plus', label: t('play.kakao.fivePlus') }
+            ]
+          },
+          {
+            id: 'location',
+            label: t('shell.filters.place'),
+            value: selectedGameLocation ?? 'all',
+            choices: [
+              { id: 'all', label: t('shell.filters.allPlaces') },
+              ...gameLocations.map((place) => ({ id: place, label: place }))
+            ]
+          },
+          {
+            id: 'tag',
+            label: t('shell.filters.tags'),
+            value: selectedTag ?? 'all',
+            choices: [
+              { id: 'all', label: t('shell.games.allTags') },
+              ...gameTags.map((tag) => ({ id: tag, label: tag }))
+            ]
+          }
+        ]}
+        onClose={() => setGameFiltersOpen(false)}
+        onReset={resetGameFilters}
+        onApply={(draft) => {
+          setSelectedOwnership((draft.ownership as GameOwnershipStatus | '전체') ?? '전체');
+          setSelectedGenre(!draft.genre || draft.genre === 'all' ? null : draft.genre);
+          setSelectedGamePlayers((draft.players as GamePlayerFilter) ?? 'all');
+          setSelectedGameLocation(!draft.location || draft.location === 'all' ? null : draft.location);
+          setSelectedTag(!draft.tag || draft.tag === 'all' ? null : draft.tag);
+        }}
+      />
+
+      <FilterBottomSheet
+        open={playFiltersOpen}
+        title={t('shell.filters.titlePlays')}
+        groups={[
+          {
+            id: 'result',
+            label: t('shell.filters.result'),
+            value: selectedPlayResult,
+            choices: PLAY_RESULT_TABS.map((tab) => ({
+              id: tab,
+              label: tab === '전체' ? t('common.all') : resultLabel(tab)
+            }))
+          },
+          {
+            id: 'players',
+            label: t('shell.filters.players'),
+            value: selectedPlayPlayers,
+            choices: [
+              { id: 'all', label: t('shell.filters.playersAll') },
+              { id: 'solo', label: t('shell.filters.solo') },
+              { id: 'two', label: t('shell.filters.two') },
+              { id: 'group', label: t('shell.filters.group') },
+              { id: 'party', label: t('shell.filters.party') }
+            ]
+          },
+          {
+            id: 'location',
+            label: t('shell.filters.place'),
+            value: selectedPlayLocation ?? 'all',
+            choices: [
+              { id: 'all', label: t('shell.filters.allPlaces') },
+              ...playLocations.map((place) => ({ id: place, label: place }))
+            ]
+          }
+        ]}
+        onClose={() => setPlayFiltersOpen(false)}
+        onReset={resetPlayFilters}
+        onApply={(draft) => {
+          setSelectedPlayResult((draft.result as MyGameResult | '전체') ?? '전체');
+          setSelectedPlayPlayers((draft.players as PlayPlayerFilter) ?? 'all');
+          setSelectedPlayLocation(!draft.location || draft.location === 'all' ? null : draft.location);
+        }}
+      />
 
       <MountAfterOpen open={isAuthOpen}>
         <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
