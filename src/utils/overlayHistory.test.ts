@@ -13,6 +13,8 @@ describe('topOverlay', () => {
     expect(topOverlay({ game: true, deleteGame: true })).toBe('deleteGame');
     expect(topOverlay({ play: true, deletePlay: true, deleteGame: true })).toBe('deletePlay');
     expect(topOverlay({ gameForm: true, scan: true })).toBe('scan');
+    expect(topOverlay({ gameFilters: true })).toBe('gameFilters');
+    expect(topOverlay({ playFilters: true, play: true })).toBe('play');
   });
 });
 

@@ -851,6 +851,26 @@
       "allMyGames": "All my games",
       "noGames": "No games yet."
     },
+    "filters": {
+      "open": "All filters",
+      "titleGames": "Game filters",
+      "titlePlays": "Play filters",
+      "apply": "Apply",
+      "reset": "Reset",
+      "allGenres": "All genres",
+      "allPlaces": "All places",
+      "genre": "Genre",
+      "players": "Players",
+      "place": "Place",
+      "ownership": "Ownership",
+      "tags": "Tags",
+      "result": "Result",
+      "playersAll": "Any table size",
+      "solo": "Solo",
+      "two": "2 players",
+      "group": "3–4 players",
+      "party": "5 or more"
+    },
     "quest": {
       "weekly": "This week's quest"
     },

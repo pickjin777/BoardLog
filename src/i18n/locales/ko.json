@@ -850,6 +850,26 @@
       "allMyGames": "내 게임 전체",
       "noGames": "등록된 게임이 없습니다."
     },
+    "filters": {
+      "open": "전체 필터",
+      "titleGames": "게임 필터",
+      "titlePlays": "기록 필터",
+      "apply": "적용",
+      "reset": "초기화",
+      "allGenres": "장르 전체",
+      "allPlaces": "장소 전체",
+      "genre": "장르",
+      "players": "인원",
+      "place": "장소",
+      "ownership": "보유 상태",
+      "tags": "태그",
+      "result": "결과",
+      "playersAll": "인원 전체",
+      "solo": "솔로",
+      "two": "2인",
+      "group": "3~4인",
+      "party": "5인 이상"
+    },
     "quest": {
       "weekly": "이번 주 문제"
     },
