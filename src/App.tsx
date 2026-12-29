@@ -19,6 +19,7 @@ import { normalizePlay } from './utils/backupImport';
 import { gameMatchesFilters, playMatchesFilters } from './utils/collectionQuery';
 import { TermsChangeNotice } from './components/TermsChangeNotice';
 import { LoadingState, EmptyState, ErrorState } from './components/StateViews';
+import { CountUpNumber } from './components/CountUpNumber';
 import { TreasureReveal, type TreasureMoment } from './components/TreasureReveal';
 import { ownershipLabel, resultLabel } from './i18n/labels';
 import { formatLocaleDate } from './utils/formatters';
@@ -640,7 +641,7 @@ const MainApp: React.FC = () => {
                       {t('shell.games.collection')}
                     </h2>
                     <p className="text-xs text-[#636E72]">
-                      {t('shell.games.total', { count: games.length, n: games.length })}
+                      <CountUpNumber value={games.length} format={(n) => t('shell.games.total', { count: n, n })} />
                     </p>
                   </div>
 
@@ -827,7 +828,7 @@ const MainApp: React.FC = () => {
                   <div className="min-w-0">
                     <h2 className="text-xl font-black text-[#1E272E]">{t('shell.nav.plays')}</h2>
                     <p className="text-xs text-[#636E72]">
-                      {t('shell.plays.total', { count: plays.length, n: plays.length })}
+                      <CountUpNumber value={plays.length} format={(n) => t('shell.plays.total', { count: n, n })} />
                     </p>
                   </div>
 
