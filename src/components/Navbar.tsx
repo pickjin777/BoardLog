@@ -17,49 +17,41 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, chestVariant }) => {
   const onDevice = storagePlace(isNativeShell(), navigator.userAgent) === 'device';
 
   return (
-    <header id="top-app-header" className="sticky top-0 z-30 bg-white/90 border-b border-[#E9ECEF]">
-      <div className="mx-auto flex min-h-15 max-w-xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2 md:max-w-3xl md:px-6 lg:max-w-6xl">
-        {/* Brand Logo & Title */}
+    <header id="top-app-header" className="sticky top-0 z-30 border-b border-[#2C3C56] bg-[#0E1628]">
+      <div className="mx-auto flex h-14 max-w-xl items-center justify-between gap-2 px-4 md:max-w-3xl md:px-6 lg:max-w-6xl">
         <div className="flex min-w-0 items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-[#E2B657]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#E2B657]">
             <TreasureChest className="h-8 w-8" variant={chestVariant} />
           </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <h1 className="text-lg font-black  text-[#1E272E]">{t('shell.brand')}</h1>
-              <span className="hidden rounded-full border border-[#E9ECEF] bg-[#F1F3F5] px-2 py-0.5 text-[10px] font-bold text-[#E2B657] sm:inline">
-                Board Log
-              </span>
-            </div>
-          </div>
+          <h1 className="truncate text-lg font-medium text-[#F6EBD4]">{t('shell.brand')}</h1>
+          <span className="hidden rounded-full border border-[#2C3C56] px-2 py-0.5 text-[10px] font-medium text-[#E2B657] sm:inline">
+            Board Log
+          </span>
         </div>
 
-        {/* Right action & status */}
-        <div className="flex items-center gap-2">
-          <button
-            id="header-user-profile-btn"
-            type="button"
-            onClick={onOpenAuth}
-            title={
-              user?.isAnonymous
-                ? t(onDevice ? 'shell.navbar.accountDeviceOnly' : 'shell.navbar.accountBrowserOnly')
-                : t(onDevice ? 'shell.navbar.accountOnDevice' : 'shell.navbar.accountOnBrowser')
-            }
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F1F3F5] hover:bg-[#E9ECEF] active:bg-[#DFE4EA] text-[#2D3436] text-xs font-semibold transition-colors"
-          >
-            {user?.isAnonymous ? (
-              <>
-                <LogIn className="w-3.5 h-3.5 text-[#636E72]" />
-                <span className="max-w-[70px] truncate">{t('shell.navbar.thisDevice')}</span>
-              </>
-            ) : (
-              <>
-                <UserCheck className="w-3.5 h-3.5 text-[#E2B657]" />
-                <span className="max-w-[80px] truncate">{user?.nickname || t('shell.navbar.myAccount')}</span>
-              </>
-            )}
-          </button>
-        </div>
+        <button
+          id="header-user-profile-btn"
+          type="button"
+          onClick={onOpenAuth}
+          title={
+            user?.isAnonymous
+              ? t(onDevice ? 'shell.navbar.accountDeviceOnly' : 'shell.navbar.accountBrowserOnly')
+              : t(onDevice ? 'shell.navbar.accountOnDevice' : 'shell.navbar.accountOnBrowser')
+          }
+          className="flex max-w-[42%] shrink-0 items-center gap-1.5 rounded-full bg-[#172033] px-3 py-1.5 text-xs font-medium text-[#F6EBD4]"
+        >
+          {user?.isAnonymous ? (
+            <>
+              <LogIn className="h-3.5 w-3.5 shrink-0 text-[#E4D3B4]" />
+              <span className="truncate">{t('shell.navbar.thisDevice')}</span>
+            </>
+          ) : (
+            <>
+              <UserCheck className="h-3.5 w-3.5 shrink-0 text-[#E2B657]" />
+              <span className="truncate">{user?.nickname || t('shell.navbar.myAccount')}</span>
+            </>
+          )}
+        </button>
       </div>
     </header>
   );

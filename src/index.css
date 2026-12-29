@@ -26,6 +26,14 @@
   padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
 }
 
+html {
+  scroll-padding-top: calc(3.5rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+
+#app-shell-main :is(h2, h3, section, [id$='-title']) {
+  scroll-margin-top: calc(3.5rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+
 #bottom-navigation-bar {
   padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 }

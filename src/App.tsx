@@ -924,7 +924,9 @@ const MainApp: React.FC = () => {
                 {/* Header */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <h2 className="text-xl font-black text-[#1E272E]">{t('shell.nav.plays')}</h2>
+                    <h2 id="plays-tab-title" className="text-xl font-black text-[#1E272E]">
+                      {t('shell.nav.plays')}
+                    </h2>
                     <p className="text-xs text-[#636E72]">
                       <CountUpNumber value={plays.length} format={(n) => t('shell.plays.total', { count: n, n })} />
                     </p>
