@@ -34,6 +34,24 @@ html {
   scroll-margin-top: calc(3.5rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
 }
 
+#app-shell-main,
+#top-app-header,
+#toast-container,
+#filter-bottom-sheet {
+  max-width: 100%;
+}
+
+#app-shell-main button,
+#filter-bottom-sheet button,
+#toast-container span {
+  max-width: 100%;
+}
+
+.home-kpi-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 #bottom-navigation-bar {
   padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 }

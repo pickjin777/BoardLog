@@ -175,7 +175,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
       <div className="grid grid-cols-4 gap-2">
         <div id="home-kpi-games" className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.ownedGames')}</span>
+          <span className="home-kpi-label mb-1 block text-[12px] text-[#5C4632]">{t('shell.home.ownedGames')}</span>
           <CountUpNumber
             id="home-kpi-games-count"
             value={totalGames}
@@ -184,12 +184,12 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           <span className="block text-[12px] text-[#5C4632]">{t('shell.home.gamesUnit', { count: totalGames })}</span>
         </div>
         <div className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.totalPlays')}</span>
+          <span className="home-kpi-label mb-1 block text-[12px] text-[#5C4632]">{t('shell.home.totalPlays')}</span>
           <CountUpNumber value={totalPlays} className="text-xl font-medium tabular-nums text-[#1C160E]" />
           <span className="block text-[12px] text-[#5C4632]">{t('shell.home.playsUnit', { count: totalPlays })}</span>
         </div>
         <div className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.winRate')}</span>
+          <span className="home-kpi-label mb-1 block text-[12px] text-[#5C4632]">{t('shell.home.winRate')}</span>
           <CountUpNumber
             id="home-kpi-winrate"
             value={winRate}
@@ -201,7 +201,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </span>
         </div>
         <div className="paper rounded-2xl p-2 text-center">
-          <span className="mb-1 block whitespace-nowrap text-[12px] text-[#5C4632]">{t('shell.home.totalTime')}</span>
+          <span className="home-kpi-label mb-1 block text-[12px] text-[#5C4632]">{t('shell.home.totalTime')}</span>
           <CountUpNumber
             value={totalMinutes}
             format={formatDuration}
