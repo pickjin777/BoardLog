@@ -1,25 +1,14 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { PackageOpen, SearchX, AlertTriangle, Loader2, Plus, RefreshCw } from 'lucide-react';
+import { PackageOpen, SearchX, AlertTriangle, Plus, RefreshCw } from 'lucide-react';
+import { TabLoadingSkeleton } from './Skeletons';
 
 interface LoadingStateProps {
   message?: string;
+  tab?: 'home' | 'games' | 'plays' | 'mypage';
 }
 
-export const LoadingState: React.FC<LoadingStateProps> = ({ message }) => {
-  const { t } = useTranslation();
-  return (
-    <div id="loading-state-view" className="flex flex-col items-center justify-center py-16 px-4 text-center">
-      <div className="relative mb-4">
-        <div className="w-12 h-12 rounded-2xl bg-[#E2B657]/10 flex items-center justify-center">
-          <Loader2 className="w-6 h-6 text-[#E2B657] animate-spin" />
-        </div>
-      </div>
-      <p className="text-sm font-bold text-[#1E272E]">{message ?? t('shell.state.loading')}</p>
-      <p className="text-xs text-[#636E72] mt-1">{t('common.loading')}</p>
-    </div>
-  );
-};
+export const LoadingState: React.FC<LoadingStateProps> = ({ tab = 'home' }) => <TabLoadingSkeleton tab={tab} />;
 
 interface EmptyStateProps {
   title: string;
@@ -32,13 +21,13 @@ interface EmptyStateProps {
 export const EmptyState: React.FC<EmptyStateProps> = ({ title, description, actionText, onAction, icon }) => (
   <div
     id="empty-state-view"
-    className="flex flex-col items-center justify-center py-2 px-4 text-center bg-white rounded-2xl border border-dashed border-[#E9ECEF] my-2 shadow-sm"
+    className="paper my-2 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#C6B48A] px-4 py-6 text-center"
   >
-    <div className="w-11 h-11 rounded-2xl bg-[#F8F9FA] border border-[#E9ECEF] flex items-center justify-center mb-2 text-[#636E72]">
-      {icon || <PackageOpen className="w-6 h-6 text-[#E2B657]" />}
+    <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl border border-[#C6B48A] bg-[#F6EBD4] text-[#5C4632]">
+      {icon || <PackageOpen className="h-6 w-6 text-[#6B4423]" />}
     </div>
-    <h3 className="text-sm font-black text-[#1E272E] mb-1">{title}</h3>
-    <p id="empty-state-description" className="text-xs text-[#636E72] max-w-xs mb-2 leading-relaxed">
+    <h3 className="mb-1 text-sm font-medium text-[#1C160E]">{title}</h3>
+    <p id="empty-state-description" className="mb-3 max-w-xs text-xs leading-relaxed text-[#5C4632]">
       {description}
     </p>
     {actionText && onAction && (
@@ -46,14 +35,58 @@ export const EmptyState: React.FC<EmptyStateProps> = ({ title, description, acti
         id="empty-state-action-btn"
         type="button"
         onClick={onAction}
-        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#E2B657] hover:bg-[#C9A24A] text-white rounded-full text-xs font-bold transition-colors"
+        className="btn-gold inline-flex items-center gap-2 rounded-full px-5 text-xs"
       >
-        <Plus className="w-4 h-4 stroke-[2.5]" />
+        <Plus className="h-4 w-4" strokeWidth={1.5} />
         <span>{actionText}</span>
       </button>
     )}
   </div>
 );
+
+interface FilterEmptyStateProps {
+  id?: string;
+  message: string;
+  onReset: () => void;
+  actionText?: string;
+  onAction?: () => void;
+}
+
+export const FilterEmptyState: React.FC<FilterEmptyStateProps> = ({ id, message, onReset, actionText, onAction }) => {
+  const { t } = useTranslation();
+  return (
+    <div
+      id={id ?? 'filter-empty-view'}
+      className="paper my-2 flex flex-col items-center justify-center rounded-2xl border border-[#C6B48A] px-4 py-6 text-center"
+    >
+      <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F6EBD4] text-[#5C4632]">
+        <SearchX className="h-6 w-6" />
+      </div>
+      <p className="mb-3 max-w-xs text-sm leading-relaxed text-[#1C160E]">{message}</p>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button
+          id="filter-empty-reset-btn"
+          type="button"
+          onClick={onReset}
+          className="btn-cream rounded-full px-4 text-xs"
+        >
+          {t('shell.state.resetFilters')}
+        </button>
+        {actionText && onAction && (
+          <button
+            id="filter-empty-action-btn"
+            type="button"
+            onClick={onAction}
+            className="btn-gold inline-flex items-center gap-1.5 rounded-full px-4 text-xs"
+          >
+            <Plus className="h-4 w-4" strokeWidth={1.5} />
+            <span>{actionText}</span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
 
 interface NoSearchResultStateProps {
   query: string;
@@ -69,27 +102,23 @@ export const NoSearchResultState: React.FC<NoSearchResultStateProps> = ({ query,
   return (
     <div
       id="no-search-results-view"
-      className="flex flex-col items-center justify-center py-12 px-6 text-center bg-white rounded-2xl border border-[#E9ECEF] my-4 shadow-sm"
+      className="paper my-4 flex flex-col items-center justify-center rounded-2xl border border-[#C6B48A] px-6 py-8 text-center"
     >
-      <div className="w-12 h-12 rounded-2xl bg-[#F1F3F5] flex items-center justify-center mb-3 text-[#636E72]">
-        <SearchX className="w-6 h-6" />
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F6EBD4] text-[#5C4632]">
+        <SearchX className="h-6 w-6" />
       </div>
-      <h3 className="text-base font-black text-[#1E272E] mb-1">
+      <h3 className="mb-1 text-base font-medium text-[#1C160E]">
         {[
           before,
-          <span key="query" className="text-[#E2B657]">
+          <span key="query" className="text-[#6B4423]">
             {quoted}
           </span>,
           after
         ]}
       </h3>
-      <div className="mt-4 flex items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
         {onReset && (
-          <button
-            type="button"
-            onClick={onReset}
-            className="px-4 py-2 bg-[#F1F3F5] hover:bg-[#E9ECEF] text-[#2D3436] rounded-full text-xs font-bold transition-colors"
-          >
+          <button type="button" onClick={onReset} className="btn-cream rounded-full px-4 text-xs">
             {t('shell.state.resetSearch')}
           </button>
         )}
@@ -98,9 +127,9 @@ export const NoSearchResultState: React.FC<NoSearchResultStateProps> = ({ query,
             id="direct-add-from-search-btn"
             type="button"
             onClick={onDirectAdd}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#E2B657] hover:bg-[#C9A24A] text-white rounded-full text-xs font-bold transition-colors"
+            className="btn-gold inline-flex items-center gap-1.5 rounded-full px-4 text-xs"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="h-3.5 w-3.5" />
             <span>{t('shell.state.directAdd', { query })}</span>
           </button>
         )}
@@ -119,22 +148,24 @@ export const ErrorState: React.FC<ErrorStateProps> = ({ message, onRetry }) => {
   return (
     <div
       id="error-state-view"
-      className="flex flex-col items-center justify-center py-12 px-6 text-center bg-white rounded-2xl border border-[#EB4D4B]/30 my-4 shadow-sm"
+      className="paper my-4 flex flex-col items-center justify-center rounded-2xl border border-[#C4453C]/40 px-6 py-8 text-center"
+      role="alert"
     >
-      <div className="w-12 h-12 rounded-2xl bg-[#FEEBEC] flex items-center justify-center mb-3 text-[#EB4D4B]">
-        <AlertTriangle className="w-6 h-6" />
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F6EBD4] text-[#C4453C]">
+        <AlertTriangle className="h-6 w-6" />
       </div>
-      <h3 className="text-base font-black text-[#1E272E] mb-1">{t('shell.state.loadFailedTitle')}</h3>
-      <p className="text-xs text-[#EB4D4B] max-w-xs mb-5 leading-relaxed">
+      <h3 className="mb-1 text-base font-medium text-[#1C160E]">{t('shell.state.loadFailedTitle')}</h3>
+      <p className="mb-5 max-w-xs text-xs leading-relaxed text-[#5C4632]">
         {message ?? t('shell.state.temporaryError')}
       </p>
       {onRetry && (
         <button
+          id="error-state-retry-btn"
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#EB4D4B] hover:bg-[#d63b39] text-white rounded-full text-xs font-bold shadow-xs transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#C4453C] px-4 text-xs font-medium text-[#F6EBD4]"
         >
-          <RefreshCw className="w-3.5 h-3.5" />
+          <RefreshCw className="h-3.5 w-3.5" />
           <span>{t('shell.state.retry')}</span>
         </button>
       )}

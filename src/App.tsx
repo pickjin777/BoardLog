@@ -17,8 +17,10 @@ import { MountAfterOpen } from './components/MountAfterOpen';
 import { type SharedPlay, decodeSharedPlay, sharedHashPresent, toRecipientRecord } from './utils/sharedPlay';
 import { normalizePlay } from './utils/backupImport';
 import { gameMatchesFilters, playMatchesFilters } from './utils/collectionQuery';
+import { listViewKind } from './utils/listViewState';
 import { TermsChangeNotice } from './components/TermsChangeNotice';
-import { LoadingState, EmptyState, ErrorState } from './components/StateViews';
+import { EmptyState, ErrorState, FilterEmptyState } from './components/StateViews';
+import { CalendarSkeleton, PageSkeleton, TabLoadingSkeleton } from './components/Skeletons';
 import { CountUpNumber } from './components/CountUpNumber';
 import { TreasureReveal, type TreasureMoment } from './components/TreasureReveal';
 import { ownershipLabel, resultLabel } from './i18n/labels';
@@ -587,7 +589,7 @@ const MainApp: React.FC = () => {
         className="flex-1 w-full min-w-0 max-w-xl md:max-w-3xl lg:max-w-6xl mx-auto px-4 md:px-6 pt-4 lg:pb-12"
       >
         {isLoading ? (
-          <LoadingState message={t('shell.state.loadingBoardlog')} />
+          <TabLoadingSkeleton tab={activeTab} />
         ) : loadError ? (
           <ErrorState
             message={loadError}
@@ -777,7 +779,12 @@ const MainApp: React.FC = () => {
                 })()}
 
                 {/* Game List / Grid */}
-                {filteredGames.length > 0 ? (
+                {listViewKind({
+                  loading: false,
+                  error: null,
+                  total: games.length,
+                  visible: filteredGames.length
+                }) === 'ready' ? (
                   gameViewMode === 'grid' ? (
                     <div className="game-shelf grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
                       {filteredGames.map((game) => (
@@ -791,7 +798,12 @@ const MainApp: React.FC = () => {
                       ))}
                     </div>
                   )
-                ) : games.length === 0 ? (
+                ) : listViewKind({
+                    loading: false,
+                    error: null,
+                    total: games.length,
+                    visible: filteredGames.length
+                  }) === 'empty' ? (
                   <EmptyState
                     title={t('shell.games.emptyTitle')}
                     description={t('shell.games.emptyDescription')}
@@ -802,20 +814,24 @@ const MainApp: React.FC = () => {
                     }}
                   />
                 ) : (
-                  <div className="p-8 bg-white rounded-2xl border border-[#E9ECEF] text-center space-y-3 shadow-sm">
-                    <p className="text-xs text-[#636E72]">{t('shell.games.noMatch', { query: gameSearch })}</p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingGame(null);
-                        setIsGameFormOpen(true);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#E2B657] hover:bg-[#C9A24A] text-white text-xs font-bold rounded-full transition-colors"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>{t('shell.state.directAdd', { query: gameSearch })}</span>
-                    </button>
-                  </div>
+                  <FilterEmptyState
+                    id="games-filter-empty"
+                    message={t('shell.games.noMatch', { query: gameSearch || t('common.all') })}
+                    onReset={() => {
+                      setGameSearch('');
+                      setSelectedOwnership('전체');
+                      setSelectedTag(null);
+                    }}
+                    actionText={gameSearch ? t('shell.state.directAdd', { query: gameSearch }) : undefined}
+                    onAction={
+                      gameSearch
+                        ? () => {
+                            setEditingGame(null);
+                            setIsGameFormOpen(true);
+                          }
+                        : undefined
+                    }
+                  />
                 )}
               </div>
             )}
@@ -848,13 +864,7 @@ const MainApp: React.FC = () => {
                 </div>
 
                 {plays.length > 0 && (
-                  <Suspense
-                    fallback={
-                      <div role="status" className="paper rounded-3xl px-4 py-6 text-sm text-[#1C160E]">
-                        {t('shell.plays.calendarLoading')}
-                      </div>
-                    }
-                  >
+                  <Suspense fallback={<CalendarSkeleton />}>
                     <PlayCalendar
                       plays={plays}
                       games={games}
@@ -917,7 +927,12 @@ const MainApp: React.FC = () => {
                 </div>
 
                 {/* Plays List */}
-                {filteredPlays.length > 0 ? (
+                {listViewKind({
+                  loading: false,
+                  error: null,
+                  total: plays.length,
+                  visible: filteredPlays.length
+                }) === 'ready' ? (
                   <div id="memory-card-list" className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {filteredPlays.map((play) => (
                       <div key={play.id} className="relative">
@@ -936,7 +951,12 @@ const MainApp: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                ) : plays.length === 0 ? (
+                ) : listViewKind({
+                    loading: false,
+                    error: null,
+                    total: plays.length,
+                    visible: filteredPlays.length
+                  }) === 'empty' ? (
                   <EmptyState
                     title={t('shell.plays.emptyTitle')}
                     description={t('shell.plays.emptyDescription')}
@@ -948,27 +968,32 @@ const MainApp: React.FC = () => {
                     }}
                   />
                 ) : (
-                  <div
+                  <FilterEmptyState
                     id="plays-filter-empty"
-                    className="p-8 bg-white rounded-2xl border border-[#E9ECEF] text-center text-sm text-[#F6EBD4] shadow-sm"
-                  >
-                    {selectedPlayDate
-                      ? t('shell.plays.noDayMatch', { day: dayHeading(selectedPlayDate) })
-                      : t('shell.plays.noSearchMatch', { query: playSearch })}
-                  </div>
+                    message={
+                      selectedPlayDate
+                        ? t('shell.plays.noDayMatch', { day: dayHeading(selectedPlayDate) })
+                        : t('shell.plays.noSearchMatch', { query: playSearch || t('common.all') })
+                    }
+                    onReset={() => {
+                      setPlaySearch('');
+                      setSelectedPlayResult('전체');
+                      setSelectedPlayDate(null);
+                    }}
+                    actionText={t('shell.plays.first')}
+                    onAction={() => {
+                      setEditingPlay(null);
+                      setPreselectedGameForPlay(null);
+                      setIsPlayFormOpen(true);
+                    }}
+                  />
                 )}
               </div>
             )}
 
             {/* 4. MY PAGE TAB */}
             {activeTab === 'mypage' && progress && (
-              <Suspense
-                fallback={
-                  <p role="status" className="paper mb-4 rounded-3xl px-4 py-4 text-sm text-[#1C160E]">
-                    {t('shell.plays.badgesLoading')}
-                  </p>
-                }
-              >
+              <Suspense fallback={<PageSkeleton />}>
                 <CollectorBoard
                   mode="badges"
                   games={sourceGames}
@@ -991,13 +1016,7 @@ const MainApp: React.FC = () => {
               </Suspense>
             )}
             {activeTab === 'mypage' && (
-              <Suspense
-                fallback={
-                  <p role="status" className="paper rounded-3xl px-4 py-4 text-sm text-[#1C160E]">
-                    마이 페이지를 불러오는 중
-                  </p>
-                }
-              >
+              <Suspense fallback={<PageSkeleton />}>
                 <MyPageView
                   onOpenAuth={() => setIsAuthOpen(true)}
                   onOpenCatalog={() => setIsCatalogModalOpen(true)}

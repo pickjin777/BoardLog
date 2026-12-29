@@ -1073,3 +1073,31 @@ button.google-sign-in-btn:disabled {
   background: #e2b657;
 }
 
+.skeleton-bone {
+  background-color: #243044;
+  background-image: linear-gradient(90deg, #243044 0%, #2c3c56 45%, #243044 90%);
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.2s ease-in-out infinite;
+}
+
+.paper .skeleton-bone {
+  background-color: #e4d3b4;
+  background-image: linear-gradient(90deg, #e4d3b4 0%, #f6ebd4 45%, #e4d3b4 90%);
+}
+
+@keyframes skeleton-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bone {
+    animation: none;
+    background-image: none;
+  }
+}
+

@@ -747,7 +747,8 @@
       "directAdd": "Add '{{query}}' yourself",
       "temporaryError": "Something went wrong for a moment.",
       "loadFailedTitle": "Couldn't load",
-      "retry": "Try again"
+      "retry": "Try again",
+      "resetFilters": "Clear filters"
     },
     "confirm": {
       "delete": "Delete"

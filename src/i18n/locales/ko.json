@@ -746,7 +746,8 @@
       "directAdd": "'{{query}}' 직접 등록하기",
       "temporaryError": "일시적인 오류가 발생했습니다.",
       "loadFailedTitle": "불러오기에 실패했습니다",
-      "retry": "다시 시도하기"
+      "retry": "다시 시도하기",
+      "resetFilters": "필터 초기화"
     },
     "confirm": {
       "delete": "삭제하기"
