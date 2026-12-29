@@ -703,7 +703,7 @@ const MainApp: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 [&>button]:shrink-0">
+                  <div className="flex flex-wrap items-center gap-1.5 pb-1 [&>button]:shrink-0">
                     {/* Add Game Button */}
                     <button
                       id="games-add-game-btn"
@@ -790,7 +790,7 @@ const MainApp: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <div
                     id="games-ownership-filters"
-                    className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs"
+                    className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto overflow-y-hidden pb-1 scrollbar-none text-xs"
                   >
                     {OWNERSHIP_TABS.map((tab) => (
                       <button
@@ -996,7 +996,7 @@ const MainApp: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <div
                     id="plays-result-filters"
-                    className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs"
+                    className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto overflow-y-hidden pb-1 scrollbar-none text-xs"
                   >
                     {PLAY_RESULT_TABS.map((tab) => (
                       <button

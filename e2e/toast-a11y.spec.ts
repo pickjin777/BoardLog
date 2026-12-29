@@ -51,7 +51,10 @@ test('save toast sits at the bottom and play cards keep result words', async ({ 
   const toast = page.locator('#toast-container');
   await expect(toast).toHaveAttribute('role', 'status');
   await expect(toast).toHaveAttribute('aria-live', 'polite');
+  await expect(toast).toBeVisible();
   await expect(toast).toContainText('플레이 기록을 저장했습니다');
+  const toastZ = await toast.evaluate((el) => Number.parseInt(getComputedStyle(el).zIndex, 10));
+  expect(toastZ).toBeGreaterThan(60);
   const toastBox = await toast.boundingBox();
   expect(toastBox).not.toBeNull();
   expect((toastBox?.y ?? 0) + (toastBox?.height ?? 0)).toBeGreaterThan(500);

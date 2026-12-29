@@ -55,7 +55,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         id="toast-container"
         role="status"
         aria-live="polite"
-        className="pointer-events-none fixed bottom-[calc(5.75rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] left-1/2 z-50 flex w-[90%] max-w-sm -translate-x-1/2 flex-col gap-2 lg:bottom-5"
+        className="pointer-events-none fixed bottom-[calc(5.75rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] left-1/2 z-[70] flex w-[90%] max-w-sm -translate-x-1/2 flex-col gap-2 lg:bottom-5"
       >
         {toasts.map((toast) => (
           <div
